@@ -1,6 +1,6 @@
 ---
 name: "speckit-checklist"
-description: "Generate a custom checklist for the current feature based on user requirements."
+description: "현재 기능의 요구사항을 바탕으로 요구사항 품질을 점검하는 맞춤 체크리스트를 만든다. 명세나 계획에서 빠진 점을 항목별로 확인하고 싶을 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -41,12 +41,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다.
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before checklist generation)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before checklist generation)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_checklist`, 필수 훅의 "Wait for..." 대상 섹션은 "the Execution Steps"이다.
 
 ## Allowed Write Paths
@@ -322,5 +322,5 @@ Sample items:
 
 ## Post-Execution Checks
 
-**Check for extension hooks (after checklist generation)**: apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+**Check for extension hooks (after checklist generation)**: apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_checklist`.

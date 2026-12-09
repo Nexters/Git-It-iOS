@@ -1,6 +1,6 @@
 ---
 name: "speckit-tasks"
-description: "Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts."
+description: "설계 산출물을 바탕으로 의존 순서에 맞춰 바로 실행할 수 있는 작업 목록을 만든다. 구현 계획을 마친 기능을 작업 단위로 나눌 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -18,12 +18,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다.
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before tasks generation)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before tasks generation)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_tasks`, 필수 훅의 "Wait for..." 대상 섹션은 "the Outline"이다.
 
 ## Outline
@@ -105,7 +105,7 @@ cache는 허용하되 실행 전후 Git 상태를 비교하고 추적 파일 변
 **You MUST complete this section before reporting completion to the user.**
 
 If no hooks are registered under `hooks.after_tasks`, skip to the Completion Report. Otherwise
-apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_tasks`. For a mandatory hook you MUST emit `EXECUTE_COMMAND:` and
 actually invoke it before continuing to the Completion Report.
 

@@ -1,6 +1,6 @@
 ---
 name: "speckit-clarify"
-description: "Identify underspecified areas in the current feature spec by asking up to 5 highly targeted clarification questions and encoding answers back into the spec."
+description: "현재 기능 명세에서 덜 정해진 부분을 찾아 꼭 필요한 질문을 다섯 개까지 묻고 답을 명세에 반영한다. 계획 전에 명세의 모호함을 줄일 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -18,12 +18,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다.
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before clarification)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before clarification)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_clarify`, 필수 훅의 "Wait for..." 대상 섹션은 "the Outline"이다.
 
 ## Outline
@@ -223,7 +223,7 @@ Context for prioritization: $ARGUMENTS
 **You MUST complete this section before reporting completion to the user.**
 
 If no hooks are registered under `hooks.after_clarify`, skip to the Completion Report. Otherwise
-apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_clarify`. For a mandatory hook you MUST emit `EXECUTE_COMMAND:` and
 actually invoke it before continuing to the Completion Report.
 

@@ -1,6 +1,6 @@
 ---
 name: speckit-swift-format-run
-description: 현재 작업 트리에서 추가 또는 수정된 Swift 파일을 프로젝트 공개 진입점으로 포맷합니다.
+description: 현재 작업 트리에서 추가하거나 수정한 앱 소스 파일을 프로젝트 공개 진입점으로 포맷한다. 구현을 마친 뒤 바뀐 파일만 포맷할 때 쓴다.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit

@@ -1,6 +1,6 @@
 ---
 name: "speckit-constitution"
-description: "Create or update the project constitution from interactive or provided principle inputs, ensuring all dependent templates stay in sync."
+description: "대화로 받거나 주어진 원칙으로 프로젝트 헌법을 만들거나 고치고, 연동된 템플릿과 스킬 지침을 함께 맞춘다. 원칙을 더하거나 바꾸거나 표현을 다듬을 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -18,7 +18,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다(기록 대상은
 `docs/spec-kit/<feature>/` 아래 두 기록 파일).
 
@@ -50,7 +50,7 @@ project configuration, or unrelated agent instructions.
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before constitution update)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before constitution update)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_constitution`, 필수 훅의 "Wait for..." 대상 섹션은 "the Outline"이다.
 
 ## Outline
@@ -125,5 +125,5 @@ Do not create a new template; always operate on the existing `.specify/memory/co
 
 ## Post-Execution Checks
 
-**Check for extension hooks (after constitution update)**: apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+**Check for extension hooks (after constitution update)**: apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_constitution`.

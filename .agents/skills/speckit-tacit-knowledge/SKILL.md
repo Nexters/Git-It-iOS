@@ -1,6 +1,6 @@
 ---
 name: speckit-tacit-knowledge
-description: 여러 Spec Kit 세션과 저장소 근거를 종합해 문서에 명시되지 않은 규칙, 책임 경계, 의사결정 기준 또는 반복 패턴을 해석했을 때 근거, 확신도와 적용 범위를 docs/spec-kit 아래 기능별 tacit-knowledge.md에 append-only로 기록한다. 단일 추측이나 이미 명시된 사실을 복사할 때는 사용하지 않는다.
+description: 여러 세션과 저장소 근거를 종합해 문서에 없는 규칙이나 책임 경계, 판단 기준을 해석했을 때 근거와 확신도, 적용 범위를 기능별 암묵지 기록에 덧붙인다. 단일 추측이나 이미 적힌 사실에는 쓰지 않는다.
 ---
 
 # Spec Kit 암묵지 기록

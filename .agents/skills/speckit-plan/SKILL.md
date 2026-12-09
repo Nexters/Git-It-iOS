@@ -1,6 +1,6 @@
 ---
 name: "speckit-plan"
-description: "Execute the implementation planning workflow using the plan template to generate design artifacts."
+description: "계획 템플릿으로 구현 계획 절차를 실행해 조사 문서와 데이터 모델 같은 설계 산출물을 만든다. 명세를 마친 기능의 구현 방법을 정할 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -18,12 +18,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다.
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before planning)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before planning)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_plan`, 필수 훅의 "Wait for..." 대상 섹션은 "the Outline"이다.
 
 ## Outline
@@ -79,7 +79,7 @@ paths for later task generation instead of modifying source, tests, or configura
 **You MUST complete this section before reporting completion to the user.**
 
 If no hooks are registered under `hooks.after_plan`, skip to the Completion Report. Otherwise
-apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_plan`. For a mandatory hook you MUST emit `EXECUTE_COMMAND:` and
 actually invoke it before continuing to the Completion Report.
 

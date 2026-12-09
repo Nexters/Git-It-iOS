@@ -1,6 +1,6 @@
 ---
 name: speckit-troubleshooting
-description: Spec Kit 작업에서 반복되거나 후속 세션에 영향을 주는 미해결 문제, 재사용 가능한 원인·복구 절차 또는 사용자가 요청한 사건을 docs/spec-kit 아래 기능별 trouble-shooting.md에 append-only로 기록한다. 일시적·단발성 오류에는 사용하지 않는다.
+description: 명세 기반 작업에서 되풀이되거나 다음 세션에 영향을 주는 문제, 재사용할 원인과 복구 절차, 요청받은 사건을 기능별 문제 해결 기록에 덧붙인다. 일시적인 단발성 오류에는 쓰지 않는다.
 ---
 
 # Spec Kit 문제 해결 기록

@@ -1,6 +1,6 @@
 ---
 name: "speckit-implement"
-description: "Execute tasks.md as ordered logical units, including justified multi-package integration units, validating and committing each unit before continuing."
+description: "작업 목록을 논리 단위 순서대로 실행하고, 근거가 있으면 여러 패키지를 묶은 통합 단위도 다루며 단위마다 검증하고 커밋한다. 계획된 작업을 구현할 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -18,7 +18,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다.
 
 ## Pre-Execution Checks
@@ -33,7 +33,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 - Capture `PRE_HOOK_HEAD` and the symbolic branch for invariant checking only. Do not initialize the
   implementation baseline until all mandatory pre-hooks finish.
 
-**Check for extension hooks (before implementation)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before implementation)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_implement`, 필수 훅의 "Wait for..." 대상 섹션은 "the Outline"이다.
 After the hook returns, require the symbolic branch and HEAD to remain at the pre-hook invariant and
 confirm its Git-changing process has ended. If the hook fails or the invariant does not hold, stop
@@ -358,7 +358,7 @@ Completion Report로 건너뛰지 말고 9단계 5번의 정확한 staging으로
 Report로 진행한다.
 
 If no hooks are registered under `hooks.after_implement`, mark hook handling as skipped and return to
-the caller described above. Otherwise apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+the caller described above. Otherwise apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_implement`. For a mandatory hook you MUST emit `EXECUTE_COMMAND:` and
 actually invoke it; if it fails, preserve the `FINAL_UNIT`, do not stage or commit it, and stop with
 the exact hook result. Only a successful mandatory hook may return to 9단계 5번.

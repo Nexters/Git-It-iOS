@@ -1,6 +1,6 @@
 ---
 name: "speckit-converge"
-description: "Assess the current codebase against the feature's spec, plan, and tasks, then append any remaining unbuilt work as new tasks to tasks.md so implement can complete it."
+description: "현재 코드를 기능 명세와 구현 계획, 작업 목록에 대조해 아직 만들지 않은 일을 새 작업으로 덧붙여 구현이 끝까지 이어지게 한다. 구현 뒤 남은 일을 찾을 때 쓴다."
 compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
@@ -18,12 +18,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## 공통 규칙
 
-이 스킬은 [Spec Kit 스킬 공통 규칙](../../../.specify/memory/speckit-common-rules.md)의
+이 스킬은 [Spec Kit 스킬 공통 규칙(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md)의
 산출물 언어, 세션 지식 기록 위임, 인자 이스케이프 규칙을 그대로 따른다.
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before convergence)**: [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
+**Check for extension hooks (before convergence)**: [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)을
 따르되 훅 키는 `hooks.before_converge`, 필수 훅의 "Wait for..." 대상 섹션은 "the Goal"이다.
 
 ## Goal
@@ -240,12 +240,12 @@ Append to the **end** of `tasks.md`, per the append contract:
   baseline commit is optional. Include the newly appended whole convergence-validation task count.
 - On `converged`: recommend proceeding to review / opening a PR. No further implement pass
   is needed for this feature's specified scope. When `연결 issue` in spec.md is `#<번호>`, say whether
-  the PR should use `Closes` or `Refs` under [PR 작성과 머지](../../../docs/conventions/workflow/pull-request.md):
+  the PR should use `Closes` or `Refs` under [PR 작성과 머지(pull-request.md)](../../../docs/conventions/workflow/pull-request.md):
   `Closes` only if this PR finishes every remaining `완료 조건` item.
 
 ### 9. Check for extension hooks
 
 After producing the result, report the convergence outcome (`converged` or `tasks_appended`)
 in-session before listing any hooks, so users can decide whether to run optional follow-up
-commands. Then apply the [공통 확장 훅 프로토콜](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
+commands. Then apply the [공통 확장 훅 프로토콜(speckit-common-rules.md)](../../../.specify/memory/speckit-common-rules.md#확장-훅extension-hooks-프로토콜)
 with hook key `hooks.after_converge`.

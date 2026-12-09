@@ -1,8 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 9.0.0 → 9.0.1
-- Modified principles: 8 — `/speckit-specify` 항목의 스킬 이름 `/start-work`를
-  `/write-issue`로 교체. 규칙의 의미는 그대로이고 이름만 바뀌므로 PATCH
+- Version change: 9.0.1 → 9.0.2
+- Modified principles: 1·7·8 — 본문 링크 라벨을 `설명(파일 이름)` 형태로 바꿈. 링크 대상과
+  규칙의 의미는 그대로이므로 PATCH
 - Added sections: 없음
 - Removed sections: 없음
 - Templates requiring updates: ✅ .specify/templates/spec-template.md (변경 불필요);
@@ -10,19 +10,19 @@ Sync Impact Report
   ✅ .specify/templates/tasks-template.md (변경 불필요);
   ✅ .specify/templates/checklist-template.md (변경 불필요);
   ✅ .specify/templates/constitution-template.md (변경 불필요)
-- Commands requiring updates: ✅ .agents/skills/speckit-specify/SKILL.md 스킬 이름
-- Runtime guidance requiring updates: ✅ AGENTS.md; ✅ docs/conventions/workflow/tooling.md;
-  ✅ .tools/issue-workflow/bin/check-branch.sh·read-issue.sh 진단 문구
-- Evidence records: Nexters/Git-It-iOS#51
+- Commands requiring updates: ✅ .agents/skills/speckit-*/SKILL.md 공통 규칙 링크 라벨과
+  description 표현(기호 없는 한국어 한두 문장)
+- Runtime guidance requiring updates: ✅ AGENTS.md 링크 라벨(같은 issue에서 갱신)
+- Evidence records: Nexters/Git-It-iOS#54
 - Follow-up TODO: 없음
 -->
 
 # Git-It Constitution
 
 **상태**: Ratified<br>
-**버전**: 9.0.1<br>
+**버전**: 9.0.2<br>
 **비준일**: 2026-08-08<br>
-**최종 수정일**: 2026-11-01
+**최종 수정일**: 2026-12-09
 
 ## 원칙
 
@@ -30,7 +30,7 @@ Sync Impact Report
 
 - 모듈은 책임과 공개 API를 명확히 구분합니다.
 - 의존성은 Tuist에 명시하고 순환 의존을 허용하지 않습니다.
-- 모듈 설계와 의존 관계는 [아키텍처 문서](../../docs/architecture.md)를 기준으로 합니다.
+- 모듈 설계와 의존 관계는 [아키텍처 문서(architecture.md)](../../docs/architecture.md)를 기준으로 합니다.
 
 ### 2. 상태와 데이터 안전성
 
@@ -133,7 +133,7 @@ Sync Impact Report
   compile되는 migration처럼 분리하면 중간 상태가 깨지는 경우에는 불가분한 다중 패키지
   integration unit을 허용합니다.
 - 적용 대상 패키지는 의존성 위상 순서로 구현합니다. A가 B를 빌드 의존성으로 참조하면 B를
-  먼저 구현합니다. 순서의 근거는 [아키텍처 문서](../../docs/architecture.md)의 프로젝트 내부
+  먼저 구현합니다. 순서의 근거는 [아키텍처 문서(architecture.md)](../../docs/architecture.md)의 프로젝트 내부
   패키지 의존성 표이며, 고정된 패키지 이름 목록을 이 문서나 하위 산출물에 정본으로 두지
   않습니다.
 - 공개 선언을 제거하는 변경은 예외로 사용처(상위 패키지)부터 역위상 순서로 구현할 수
@@ -238,7 +238,7 @@ Sync Impact Report
   issue에서 낸 `feature/<issue 번호>-<도메인>-<내용>`, 운영 중인 배포본의 긴급 수정은
   `hotfix/<short-name>`, 배포 준비와 안정화는 `release/<version-or-short-name>`을 사용합니다.
   `feature` 접미사의 구성과 issue 흐름은
-  [작업 흐름 컨벤션](../../docs/conventions/workflow.md)이 소유합니다.
+  [작업 흐름 컨벤션(workflow.md)](../../docs/conventions/workflow.md)이 소유합니다.
 - 사용자가 유형을 명시하면 그 값을 사용합니다. 명시하지 않은 경우 배포본의 긴급 수정은
   `hotfix`, 배포 준비와 안정화는 `release`, 그 밖의 변경은 `feature`를 기본값으로
   결정합니다. 서로 충돌하는 유형이 입력되면 브랜치를 생성하지 않고 충돌을 먼저 해소합니다.
