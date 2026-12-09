@@ -1,6 +1,6 @@
 # 프로토콜과 계약
 
-[Git It iOS 네이밍 컨벤션](../naming.md)의 규칙 문서입니다.
+[Git It iOS 네이밍 컨벤션(naming.md)](../naming.md)의 규칙 문서입니다.
 
 - 프로토콜 이름은 구현체의 기술이 아니라 호출자에게 제공하는 능력과 책임을 표현합니다.
 - `Repository`, `Storage`, `Remote`, `Provider` 같은 역할어는 실제 연산 집합과 수명 경계가 해당 역할을 충족할 때만 사용합니다.

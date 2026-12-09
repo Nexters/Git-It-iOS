@@ -1,6 +1,6 @@
 # 데이터 모델: GitHub·Git-It 프로젝트 API Composition Adapter 구축
 
-**날짜**: 2026-08-20 | **명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**날짜**: 2026-08-20 | **명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능은 새 Domain·Data 모델을 도입하지 않는다 — 007이 이미 정의한 모델·DTO·오류 타입을
 그대로 소비한다. 이 문서는 이 기능이 실제로 추가하는 구조물인 Composition Adapter 4종의
@@ -11,7 +11,7 @@
 ### ExternalRepositoryRemoteAdapter (Data↔Infrastructure)
 
 `DataLearningProject`의 `ExternalRepositoryRemote` 프로토콜을 구현한다(007
-[fetch-external-repository.md](../007-learning-project-lifecycle/contracts/fetch-external-repository.md)).
+[FetchExternalRepository 계약(fetch-external-repository.md)](../007-learning-project-lifecycle/contracts/fetch-external-repository.md)).
 
 | 생성자 의존성 | 타입 | 용도 |
 |---|---|---|
@@ -43,7 +43,7 @@ research.md 결정 4).
 ### LearningProjectRemoteAdapter (Data↔Infrastructure)
 
 `DataLearningProject`의 `LearningProjectRemote` 프로토콜을 구현한다(007
-[create-learning-project.md](../007-learning-project-lifecycle/contracts/create-learning-project.md)
+[CreateLearningProject 계약(create-learning-project.md)](../007-learning-project-lifecycle/contracts/create-learning-project.md)
 외 3개 계약 파일).
 
 | 생성자 의존성 | 타입 | 용도 |

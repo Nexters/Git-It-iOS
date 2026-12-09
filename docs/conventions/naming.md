@@ -8,10 +8,10 @@
 
 ## 목적
 
-이 문서는 [Constitution 원칙 10](../../.specify/memory/constitution.md#10-책임과-문맥에-따른-네이밍)의 상세
+이 문서는 [Constitution 원칙 10(constitution.md)](../../.specify/memory/constitution.md#10-책임과-문맥에-따른-네이밍)의 상세
 적용 기준입니다. 프로젝트가 소유하는 공개 API와 패키지·선언 경계를 넘는 값의 이름을 검토할 때 사용합니다. 문서 우선순위, 문서 구조와 문서 간 참조
 규칙은
-[컨벤션 공통 원칙](common/README.md)이 소유합니다.
+[컨벤션 공통 원칙(README.md)](common/README.md)이 소유합니다.
 
 이 문서의 예시는 판단 기준을 설명하기 위한 것이며, 특정 기능에서 사용한 이름을 다른 기능의 필수 접두어·접미어 또는 전역 어휘로 승격하지 않습니다.
 
@@ -35,15 +35,15 @@
 
 ### 2.1 실제 책임을 먼저 설명합니다
 
-→ [실제 책임을 먼저 설명합니다](./naming/responsibility-first.md)
+→ [실제 책임을 먼저 설명합니다(responsibility-first.md)](./naming/responsibility-first.md)
 
 ### 2.2 필요한 최소 문맥을 남깁니다
 
-→ [필요한 최소 문맥을 남깁니다](./naming/minimal-context.md)
+→ [필요한 최소 문맥을 남깁니다(minimal-context.md)](./naming/minimal-context.md)
 
 ### 2.3 표면적 통일보다 독립적인 해석을 우선합니다
 
-→ [표면적 통일보다 독립적인 해석을 우선합니다](./naming/independent-reading.md)
+→ [표면적 통일보다 독립적인 해석을 우선합니다(independent-reading.md)](./naming/independent-reading.md)
 
 ## 3. 선언 종류별 기준
 
@@ -52,27 +52,27 @@
 
 ### 3.1 공개 타입
 
-→ [공개 타입](./naming/public-type.md)
+→ [공개 타입(public-type.md)](./naming/public-type.md)
 
 ### 3.2 프로토콜과 계약
 
-→ [프로토콜과 계약](./naming/protocol-contract.md)
+→ [프로토콜과 계약(protocol-contract.md)](./naming/protocol-contract.md)
 
 ### 3.3 연산
 
-→ [연산](./naming/operation.md)
+→ [연산(operation.md)](./naming/operation.md)
 
 ### 3.4 모델과 DTO
 
-→ [모델과 DTO](./naming/model-dto.md)
+→ [모델과 DTO(model-dto.md)](./naming/model-dto.md)
 
 ### 3.5 경계를 넘는 값
 
-→ [경계를 넘는 값](./naming/boundary-value.md)
+→ [경계를 넘는 값(boundary-value.md)](./naming/boundary-value.md)
 
 ## 4. 패키지 문맥
 
-이름은 [아키텍처의 패키지 책임](../architecture.md#2-패키지-책임)을 넘어서지 않아야 합니다.
+이름은 [아키텍처의 패키지 책임(architecture.md)](../architecture.md#2-패키지-책임)을 넘어서지 않아야 합니다.
 
 | 패키지 | 이름이 사용하는 주된 문맥 | 이름에 노출하지 않는 문맥 |
 | --- | --- | --- |
@@ -86,44 +86,44 @@
 
 패키지 이름을 접두어처럼 붙여 경계를 표시하지 않습니다. 대신 선언 자체가 소유하는 책임을 표현합니다. 패키지 밖에서 충돌하거나 오해할 실제 근거가 있을 때만
 구분 문맥을 추가합니다. Domain·Data·Infrastructure 사이의 관심사 경계와 판정 기준은
-[아키텍처 결정 기록 D-ARCH-004](../architecture.md#9-아키텍처-결정-기록)가 소유합니다.
+[아키텍처 결정 기록 D-ARCH-004(architecture.md)](../architecture.md#9-아키텍처-결정-기록)가 소유합니다.
 
 ### Target과 소스 폴더
 
-→ [Target과 소스 폴더](./naming/target-source-folder.md)
+→ [Target과 소스 폴더(target-source-folder.md)](./naming/target-source-folder.md)
 
 ## 5. 접두어와 접미어
 
 접두어·접미어는 다음 질문에 모두 답할 수 있을 때 사용합니다.
 
-→ [접두어와 접미어](./naming/affixes.md)
+→ [접두어와 접미어(affixes.md)](./naming/affixes.md)
 
 ## 6. 축약과 약어
 
 한 파일이나 target 안에서만 통하는 축약은 공개 API의 근거가 되지 않습니다.
 
-→ [축약과 약어](./naming/abbreviation.md)
+→ [축약과 약어(abbreviation.md)](./naming/abbreviation.md)
 
 ## 7. 외부 고정 명칭과 공급자 중립 경계
 
 외부 API, 서버 schema, 표준과 플랫폼이 고정한 고유 명칭은 원문 의미와 표기를 보존합니다.
 
-→ [외부 고정 명칭과 공급자 중립 경계](./naming/external-names.md)
+→ [외부 고정 명칭과 공급자 중립 경계(external-names.md)](./naming/external-names.md)
 
 외부 서비스·공급자 이름을 Data 공개 이름에 허용하는 기준의 정본은
-[아키텍처 결정 기록 D-ARCH-004](../architecture.md#9-아키텍처-결정-기록)입니다.
+[아키텍처 결정 기록 D-ARCH-004(architecture.md)](../architecture.md#9-아키텍처-결정-기록)입니다.
 
 ## 8. rename과 설계·동작 변경 분리
 
 rename은 기존 책임과 동작을 유지한 채 식별자와 그 참조를 바꾸는 변경입니다.
 
-→ [rename과 설계·동작 변경 분리](./naming/rename.md)
+→ [rename과 설계·동작 변경 분리(rename.md)](./naming/rename.md)
 
 ## 9. 허용·비허용 예
 
 아래 이름은 판단 기준을 보여 주는 예시이며 프로젝트 전체에 그대로 사용해야 하는 식별자 목록이 아닙니다.
 
-→ [허용·비허용 이름 예](./naming/examples.md)
+→ [허용·비허용 이름 예(examples.md)](./naming/examples.md)
 
 ## 10. 검토 체크리스트
 
@@ -158,9 +158,9 @@ rename은 기존 책임과 동작을 유지한 채 식별자와 그 참조를 �
 
 ## 관련 문서
 
-- [Constitution](../../.specify/memory/constitution.md)
-- [아키텍처](../architecture.md)
-- [테스트 컨벤션](./test.md)
+- [프로젝트 헌법(constitution.md)](../../.specify/memory/constitution.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [테스트 컨벤션(test.md)](./test.md)
 
 ## 문서 변경 기준
 

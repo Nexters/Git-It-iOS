@@ -1,6 +1,6 @@
 # 값과 주석
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 **값은 화면에 보이는 최종 한국어 문구입니다.** 줄바꿈은 값 안의 `\n`으로 유지합니다.
 

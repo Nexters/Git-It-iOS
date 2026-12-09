@@ -7,8 +7,8 @@ description: "레거시 이관 코드 제거, 생성 대기 Repository, Infrastr
 
 **입력**: `specs/036-pending-repository-legacy-cleanup/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -26,14 +26,14 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
 - **[P]**: 현재 실행 단위 안에서만 병렬 실행 가능(서로 다른 파일, 미완료 의존성 없음)
-- **[S1]~[S5]**: [spec.md](./spec.md)의 변경 시나리오 1~5
+- **[S1]~[S5]**: [기능 명세(spec.md)](./spec.md)의 변경 시나리오 1~5
 - **[no-write]**: 추적 대상 소스·문서와 Git index를 직접 변경하지 않는 명령 실행 또는 수동 검증. `make tuist`의
   파생 workspace·project·심볼릭 링크·cache 갱신은 허용하되 실행 전후 `git status --short`를 비교하고 추적 파일
   변경이 생기면 완료로 처리하지 않는다.
 - 파일 변경 작업은 정확한 저장소 상대 경로와 책임 실행 단위를 가진다. 문서 루트는 `GIT_IT_DOCS_ROOT` = `docs`다.
 - 서로 다른 실행 단위는 Git index나 같은 파일을 공유하므로 병렬 실행하지 않는다.
 - 공개 API 신설·제거 작업은 확정한 식별자를 설명에 적는다. 이름은
-  [contracts/](./contracts/)가 정본이며, 구현 중 이름을 바꿔야 하면 계약 문서와 이 목록을 먼저 갱신한다.
+  [계약 문서 폴더(contracts/)](./contracts/)가 정본이며, 구현 중 이름을 바꿔야 하면 계약 문서와 이 목록을 먼저 갱신한다.
 
 ## 실행 단위 소유권 규칙
 
@@ -48,7 +48,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ## 실행 단위 U1: 이관 코드 제거 — integration unit (Infrastructure·Data·Composition)
 
-**목표**: 생성 상태 이관과 세션 Keychain 이관 코드를 제거한다([research.md](./research.md) R7).
+**목표**: 생성 상태 이관과 세션 Keychain 이관 코드를 제거한다([조사 문서(research.md)](./research.md) R7).
 
 **분리 불가 근거**: Data 공개 타입 `GenerationStateMigration`·`SessionStorageMigration`과 Infrastructure 공개 함수
 `AppGroupKeychainStore.makeLegacy()`를 지우면 이를 호출하는 Composition 조립 코드가 같은 단위에서 바뀌어야
@@ -87,7 +87,7 @@ compile된다.
 ## 실행 단위 U2: Data 기술 재구현 제거 — Data 단일 패키지
 
 **목표**: Data의 HTTP method 재선언과 변환 분기를 제거하고 요청 기술 표현을 Data 내부에서만 Infrastructure 타입으로
-구성한다([research.md](./research.md) R8).
+구성한다([조사 문서(research.md)](./research.md) R8).
 
 **소유 경로**: `sources/Projects/Data/{Authentication,ExternalRepository,LearningProject,Member}/**`와 해당 테스트
 
@@ -138,7 +138,7 @@ compile된다.
 ## 실행 단위 U3: `DataShared` target과 키 기반 값 저장 전환 — integration unit (Tuist·tools·Data·Composition·docs)
 
 **목표**: Data가 기술 이름 없는 `KeyValueStorage`를 정의하고 공유 로그인 상태·약관 동의 저장이 이를 주입받게 한다
-([contracts/data-capability-contracts.md](./contracts/data-capability-contracts.md) 1·2.1·2.4장).
+([Data 기술 능력 역할 Protocol과 생성 진입점 계약(data-capability-contracts.md)](./contracts/data-capability-contracts.md) 1·2.1·2.4장).
 
 **분리 불가 근거**: 새 target은 manifest·`source-roots`·전체 테스트 scheme과 함께 추가해야 검사기와 빌드가 통과하고,
 `SharedSessionStateMarkerCoding`·`LocalPolicyConsentStore` 공개 initializer 변경은 Composition 조립·테스트와 함께
@@ -197,7 +197,7 @@ compile된다.
 ## 실행 단위 U4: 생성 대기 Repository — integration unit (Domain·Data·Composition)
 
 **목표**: Domain `PendingGenerationRepository` 하나가 생성 진행 기록과 완료 알림 대기를 소유하고, 생성 요청과 목록 조회의
-대기 확인 경계가 된다([contracts/pending-generation-repository.md](./contracts/pending-generation-repository.md)).
+대기 확인 경계가 된다([생성 대기 Repository 계약(pending-generation-repository.md)](./contracts/pending-generation-repository.md)).
 
 **분리 불가 근거**: Domain 계약 `GenerationStateRepository`·`PendingGenerationReminders`와 Data 계약
 `GenerationStateStore` 제거, UseCase 생성 인자 변경은 Composition Adapter·Assembly와 함께 바뀌어야 compile된다.
@@ -272,7 +272,7 @@ compile된다.
 ## 실행 단위 U5: 보안 저장 전환 — integration unit (Tuist·Data·Composition)
 
 **목표**: Data·Composition 공개 initializer의 `KeychainStore`를 Data `SecureValueStorage`로 바꾼다
-([contracts/data-capability-contracts.md](./contracts/data-capability-contracts.md) 2.2·4·5장).
+([Data 기술 능력 역할 Protocol과 생성 진입점 계약(data-capability-contracts.md)](./contracts/data-capability-contracts.md) 2.2·4·5장).
 
 **분리 불가 근거**: `SessionRecordStorageCoding`·`AppleIdentityStore`·`LocalDeviceIdentifierStore` 공개 initializer와
 이를 받는 Composition 공개 API(`AppComposition.live`, `ShareExtensionComposition.live`, `SessionAvailabilityAssembly`,
@@ -339,8 +339,8 @@ compile된다.
 ## 실행 단위 U6: 요청 전송 전환 — integration unit (Tuist·tools·Data·Composition·docs)
 
 **목표**: Remote 공개 initializer의 `HTTPClient`와 Composition의 `HTTPTransport`·`makeHTTPClient`를 Data
-`RequestTransport`와 생성 인자로 바꾼다([contracts/data-capability-contracts.md](./contracts/data-capability-contracts.md)
-2.3·2.4·4·5장, [research.md](./research.md) R10).
+`RequestTransport`와 생성 인자로 바꾼다([Data 기술 능력 역할 Protocol과 생성 진입점 계약(data-capability-contracts.md)](./contracts/data-capability-contracts.md)
+2.3·2.4·4·5장, [조사 문서(research.md)](./research.md) R10).
 
 **분리 불가 근거**: Remote 7개 공개 initializer 변경, Composition `makeHTTPClient` 제거, 비게 되는 `CompositionShared`
 target 제거가 함께 바뀌어야 compile·검사가 통과한다.
@@ -411,7 +411,7 @@ target 제거가 함께 바뀌어야 compile·검사가 통과한다.
 ## 실행 단위 U7: `DataNotification` target과 알림·푸시·Apple 로그인 전환 — integration unit (Tuist·tools·Data·Composition·docs)
 
 **목표**: Composition의 마지막 Infrastructure 사용(로컬 알림, 푸시, 앱 델리게이트, Apple 로그인 제공자)을 Data로 옮긴다
-([contracts/data-capability-contracts.md](./contracts/data-capability-contracts.md) 3·4·5장).
+([Data 기술 능력 역할 Protocol과 생성 진입점 계약(data-capability-contracts.md)](./contracts/data-capability-contracts.md) 3·4·5장).
 
 **분리 불가 근거**: 새 target은 manifest·`source-roots`·테스트 scheme과 함께 추가되어야 하고, Composition Adapter·
 Assembly·typealias가 같은 단위에서 Data 타입으로 바뀌어야 compile된다.
@@ -478,7 +478,7 @@ Assembly·typealias가 같은 단위에서 Data 타입으로 바뀌어야 compil
 ## 실행 단위 U8: 의존성 규칙 강제 — integration unit (Tuist·tools·docs)
 
 **목표**: Infrastructure에 의존할 수 있는 패키지를 Data로 한정하고 자동 검사가 강제한다
-([contracts/dependency-rules.md](./contracts/dependency-rules.md) 1·2장).
+([패키지 의존성 규칙과 자동 검사 계약(dependency-rules.md)](./contracts/dependency-rules.md) 1·2장).
 
 **분리 불가 근거**: 검사기는 `allowed-dependencies`와 `docs/architecture.md` 3.1 표의 일치(`table-mismatch`)와 manifest
 `.from<패키지>` 선언(`manifest-package`)을 함께 판정하므로 세 파일을 같은 단위에서 바꿔야 통과한다.
@@ -510,7 +510,7 @@ Assembly·typealias가 같은 단위에서 Data 타입으로 바뀌어야 compil
 ## 실행 단위 U9: Home 생성 결과 관찰 재개 — Feature 단일 패키지
 
 **목표**: Home 재진입 시 생성 결과 관찰을 다시 시작하고 보이는 동안 관찰을 하나로 유지한다
-([contracts/home-generation-observation.md](./contracts/home-generation-observation.md)).
+([Home 생성 결과 관찰 lifecycle 계약(home-generation-observation.md)](./contracts/home-generation-observation.md)).
 
 **순서 근거**: Feature는 Domain에만 의존하고 U4에서 `TrackGenerationUseCase` API가 바뀌지 않아 U1~U8과 독립이다.
 아키텍처 위상 순서(Composition 뒤 Feature)에 맞춰 이 위치에 둔다.
@@ -542,7 +542,7 @@ Assembly·typealias가 같은 단위에서 Data 타입으로 바뀌어야 compil
 ## 실행 단위 U10: 규칙 문서 정합 — docs
 
 **목표**: 아키텍처·패키지 규칙·추상화 컨벤션·점검 결과 문서를 이 기능의 코드와 일치시킨다
-([contracts/dependency-rules.md](./contracts/dependency-rules.md) 3장).
+([패키지 의존성 규칙과 자동 검사 계약(dependency-rules.md)](./contracts/dependency-rules.md) 3장).
 
 **관련 변경 시나리오**: S1, S2, S3, S4
 

@@ -11,7 +11,7 @@ description: "기능 구현 작업 목록: UC01~UC20 전체 UseCase end-to-end �
 
 **테스트**: `spec.md` 16장(패키지별 테스트 요구사항)과 `research.md` C-TEST-001/002가 테스트를 명시적으로 요구하므로 각 패키지 단계에 테스트 작업을 포함한다. 테스트 함수 이름은 한국어 동작 문장, Swift Testing을 기본으로 사용한다(`docs/conventions/test.md`).
 
-**구성**: 패키지를 최상위 구현·승인 단위로 사용하고 변경 시나리오(`spec.md`의 S1~S6)는 각 패키지 단계 안에서 `[S#]` 라벨로 추적한다. 순서는 [plan.md의 패키지 진행 순서](./plan.md#패키지-진행-순서)를 그대로 따른다: **Domain → Infrastructure → Data → Composition → UI → Feature → App**.
+**구성**: 패키지를 최상위 구현·승인 단위로 사용하고 변경 시나리오(`spec.md`의 S1~S6)는 각 패키지 단계 안에서 `[S#]` 라벨로 추적한다. 순서는 [구현 계획의 패키지 진행 순서(plan.md)](./plan.md#패키지-진행-순서)를 그대로 따른다: **Domain → Infrastructure → Data → Composition → UI → Feature → App**.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -518,7 +518,7 @@ description: "기능 구현 작업 목록: UC01~UC20 전체 UseCase end-to-end �
 ### 정리와 패키지 검증
 
 - [X] T199 [no-write] `tuist generate` 재실행 후 App shared scheme으로 `build`·`compile`·`test`를 실행하고 결과를 기록한다 — `build`·`compile`은 성공, `test`는 아래 "검증 결과"에 기록한 T186과 동일한 환경 제약으로 미완료다.
-- [ ] T200 [no-write] [S5] Simulator(`iPhone 17 Pro`)에서 앱을 실행해 [quickstart.md](./quickstart.md) 7단계 수동 확인(세션 분기, U01 완료 후 이동, 탭 전환/logout, route payload)을 수행한다 — 아래 "검증 결과"에 기록한 대로 1단계(세션 복원 → U01 분기, stub 없음)만 스크린샷으로 확인했고 2~4단계(Apple 로그인 이후 흐름)는 이 환경에서 실제 Apple ID 로그인과 탭 제스처 자동화 도구가 없어 수행하지 못했다. 미완료로 표시한다.
+- [ ] T200 [no-write] [S5] Simulator(`iPhone 17 Pro`)에서 앱을 실행해 [빠른 시작 안내(quickstart.md)](./quickstart.md) 7단계 수동 확인(세션 분기, U01 완료 후 이동, 탭 전환/logout, route payload)을 수행한다 — 아래 "검증 결과"에 기록한 대로 1단계(세션 복원 → U01 분기, stub 없음)만 스크린샷으로 확인했고 2~4단계(Apple 로그인 이후 흐름)는 이 환경에서 실제 Apple ID 로그인과 탭 제스처 자동화 도구가 없어 수행하지 못했다. 미완료로 표시한다.
 
 **구현 중 확인된 편차**(계획 대비 실제):
 
@@ -621,7 +621,7 @@ description: "기능 구현 작업 목록: UC01~UC20 전체 UseCase end-to-end �
 
 ### 패키지 순서와 승인 게이트
 
-Domain → Infrastructure → Data → Composition → UI → Feature → App. 근거는 [plan.md 패키지 진행 순서](./plan.md#패키지-진행-순서) 표와 동일하다: Domain·Infrastructure·UI는 서로 독립(피의존)이지만 downstream 계약을 먼저 고정하기 위해 Domain을 최우선으로 두고, Data가 즉시 필요로 하는 Infrastructure를 다음으로 둔다. Composition과 UI도 서로 독립이지만 live UseCase graph를 먼저 검증하기 위해 Composition을 UI보다 먼저 둔다. 이 순서는 이 명세의 구현이 끝날 때까지 바꾸지 않는다.
+Domain → Infrastructure → Data → Composition → UI → Feature → App. 근거는 [구현 계획 패키지 진행 순서(plan.md)](./plan.md#패키지-진행-순서) 표와 동일하다: Domain·Infrastructure·UI는 서로 독립(피의존)이지만 downstream 계약을 먼저 고정하기 위해 Domain을 최우선으로 두고, Data가 즉시 필요로 하는 Infrastructure를 다음으로 둔다. Composition과 UI도 서로 독립이지만 live UseCase graph를 먼저 검증하기 위해 Composition을 UI보다 먼저 둔다. 이 순서는 이 명세의 구현이 끝날 때까지 바꾸지 않는다.
 
 각 패키지 단계의 모든 작업과 검증이 끝나고 변경 파일·검증 결과를 보고한 뒤 사용자의 명시적 승인을 받아야 다음 패키지로 진행한다. 승인 전 다음 패키지 영향 분석은 허용하지만 해당 패키지 파일은 변경하지 않는다.
 

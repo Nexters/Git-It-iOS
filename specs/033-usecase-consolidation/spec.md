@@ -134,7 +134,7 @@ Domain 의존성 개수를 세어 기준 이하인지 확인한다.
   중 하나 이상을 수행하거나 (나) 둘 이상의 계약을 조합하는 것이다.
 - **FR-002**: FR-001의 기준을 충족하지 못하는 UseCase는 독립 타입으로 두지 않고 도메인
   능력 단위 계약으로 통합해야 한다. 통합 계약은 Domain 모듈당 1개를 기본으로 한다.
-- **FR-003**: 통합 계약의 이름은 [네이밍 컨벤션](../../docs/conventions/naming.md)을 따르며
+- **FR-003**: 통합 계약의 이름은 [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)을 따르며
   일괄 접두어·접미어를 적용하지 않아야 한다.
 - **FR-004**: FR-001의 기준을 충족하는 UseCase는 독립 타입으로 유지해야 한다. 조율·보상
   (`SignIn`, `SignOut`, `RestoreSession`, `DeleteMemberAccount`), 동시성(`RefreshSession`),
@@ -157,11 +157,11 @@ Domain 의존성 개수를 세어 기준 이하인지 확인한다.
 - **FR-009**: 앱 조립(`AppComposition`)이 공개하는 Domain 의존성은 19개 이하여야 한다.
   이 값도 같은 근거로 조정한 실측값이다.
 - **FR-010**: 상위 Feature가 하위 Feature에 전달할 때 하위가 사용하는 최소 범위만 전달한다는
-  [Feature 패키지 규칙](../../docs/package-rules/feature.md)의 제약을 유지해야 한다. 통합
+  [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md)의 제약을 유지해야 한다. 통합
   계약을 하위에 통째로 넘기는 것이 이 제약을 우회하는 수단이 되어서는 안 된다.
 - **FR-011**: 통합으로 사라지는 UseCase의 프로토콜 파일, 구현 파일, 폴더를 남기지 않아야
   한다.
-- **FR-012**: 남는 UseCase는 [디렉터리·파일 컨벤션](../../docs/conventions/directory-file.md)의
+- **FR-012**: 남는 UseCase는 [디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md)의
   형태 1뎁스·관심사 2뎁스 규칙을 계속 따라야 한다.
 - **FR-013**: 저장소 계약(`Domain/*/Contracts/**`)과 Domain↔Data Adapter의 구조는 바뀌지
   않아야 한다.
@@ -200,7 +200,7 @@ Domain 의존성 개수를 세어 기준 이하인지 확인한다.
 
 ## 수치 목표 조정
 
-근거 문서 [UseCase 통합 요구사항](../../docs/review/usecase-consolidation-requirements.md)의
+근거 문서 [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](../../docs/review/usecase-consolidation-requirements.md)의
 FR-5는 `MainShellRouterFeature` 5개 이하, `AppComposition` 12개 이하를 요구하고 수용 기준은
 UseCase 파일 수 절반 이하를 요구한다. 같은 문서 FR-3이 독립 유지 대상으로 지정한 목록을
 그대로 지키면 이 수치에 닿을 수 없다.
@@ -226,7 +226,7 @@ FR-001의 기준을 충족하지 못하는 것은 순수 위임 7개(`VerifyAcce
 
 ## 가정
 
-- 근거 문서 [UseCase 통합 요구사항](../../docs/review/usecase-consolidation-requirements.md)의
+- 근거 문서 [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](../../docs/review/usecase-consolidation-requirements.md)의
   기준 시점은 commit `bee2388`이고 UseCase 26개를 전제한다. 그 뒤 명세 030·031·032가
   적용되어 현재는 프로토콜 28개, 프로덕션 파일 60개다. 이 명세는 현재 소스에서 직접 센
   값을 기준으로 삼는다.

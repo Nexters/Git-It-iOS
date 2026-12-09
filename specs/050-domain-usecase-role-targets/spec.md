@@ -195,7 +195,7 @@ target으로 나눈 이유가 빌드 그래프에 그대로 드러난다.
 - **FR-019**: 재구성이 끝난 시점에 규칙 문서가 규정한 target 목록, 소유와 허용 의존은 실제 target
   구성과 일치해야 한다. 재구성 중 문서와 다른 구조가 필요해지면 문서를 먼저 고친 뒤 구조를
   바꾼다.
-- **FR-020**: [아키텍처 문서](../../docs/architecture.md)의 패키지 간 허용 의존성 표와 패키지 책임은
+- **FR-020**: [아키텍처 문서(architecture.md)](../../docs/architecture.md)의 패키지 간 허용 의존성 표와 패키지 책임은
   바꾸지 않아야 한다.
 - **FR-021**: 과거 기록 문서(`docs/review/`, `docs/spec-kit/`, `docs/retrospective/`, 다른 기능의
   `specs/` 산출물)는 수정하지 않아야 한다.
@@ -236,7 +236,7 @@ target으로 나눈 이유가 빌드 그래프에 그대로 드러난다.
 
 ## 가정
 
-- 역할 target의 이름은 [Domain 패키지 규칙](../../docs/package-rules/domain.md#역할별-타깃-구성)의
+- 역할 target의 이름은 [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md#역할별-타깃-구성)의
   표를 따른다. production target은 `DomainUseCaseImplementation`, `DomainUseCaseInterface`,
   `DomainUseCaseDependency`다. UseCase Test 역할의 test target은 패키지 전체 test target인
   `DomainTests`로 두어 소스 루트 `Tests/`를 이름에서 계산할 수 있게 한다(2026-10-05 사용자 결정).

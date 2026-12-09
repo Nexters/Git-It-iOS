@@ -1,6 +1,6 @@
 ---
 name: write-project-scripts
-description: 프로젝트가 소유한 POSIX sh 스크립트와 Git 훅을 작성·수정·리팩터링·리뷰하고, 기능 중심 계층 구조·의존 방향·경로 안전성·rollback·진단 규칙을 적용하며 ShellCheck와 shfmt 검증을 수행한다. 프로젝트의 `.tools/githooks/`, 셸 아키텍처, 스크립트 컨벤션, 검증 도구 의존성을 변경하거나 새 자동화 스크립트를 추가할 때 사용한다.
+description: 프로젝트가 소유한 셸 스크립트와 저장소 훅을 작성하고 고치거나 리뷰하며, 계층 구조와 의존 방향, 경로 안전성, 진단 규칙과 정적 검사를 적용한다. 자동화 스크립트나 훅, 셸 구조와 검증 도구를 바꾸거나 새로 더할 때 쓴다.
 ---
 
 # 프로젝트 스크립트 작성
@@ -9,21 +9,21 @@ description: 프로젝트가 소유한 POSIX sh 스크립트와 Git 훅을 작�
 
 작업 전에 다음 문서를 모두 읽는다.
 
-- [아키텍처](references/architecture.md): 기능 경계, 계층 책임과 의존 방향
-- [작성 컨벤션](references/conventions.md): POSIX sh, 경로 전달, 오류 처리와 rollback
+- [아키텍처(architecture.md)](references/architecture.md): 기능 경계, 계층 책임과 의존 방향
+- [작성 컨벤션(conventions.md)](references/conventions.md): POSIX sh, 경로 전달, 오류 처리와 rollback
 
-ShellCheck·shfmt 버전, checksum, 준비 또는 복구를 변경할 때만 [검증 도구 의존성](references/dependencies.md)을 추가로 읽는다.
+ShellCheck·shfmt 버전, checksum, 준비 또는 복구를 변경할 때만 [검증 도구 의존성(dependencies.md)](references/dependencies.md)을 추가로 읽는다.
 
 ## 작업 절차
 
-1. 저장소의 `AGENTS.md`, Git 상태, 대상 스크립트와 인접 테스트를 확인한다.
+1. 저장소의 [에이전트 작업 안내(AGENTS.md)](../../../AGENTS.md), Git 상태, 대상 스크립트와 인접 테스트를 확인한다.
 2. 변경 책임을 하나의 기능 모듈에 배치하고 `bin → core` 방향을 유지한다. 다른 기능의 내부 계층을 source하지 않는다.
 3. 동작 변경이면 격리된 POSIX sh 회귀 테스트를 먼저 추가하거나 수정한다. 경로에는 공백·한글·개행이 올 수 있다고 가정하고 Git 경로는 NUL 경계를 보존한다.
 4. `apply_patch`로 구현한다.
 5. 모든 스크립트 작성 시 과도한 복잡성을 피하고 단순화된 Clean Architecture(bin, core, tests)를 유지하며, 코드의 주요 동작과 단계마다 간단한 주석을 의무적으로 작성한다.
 6. Bash 전용 문법, 암묵적 전역 상태, 중요 생산 명령의 상태를 잃는 pipeline을 사용하지 않는다.
 7. 변경한 기능의 `tests/test-*.sh`를 `/bin/sh`로 직접 실행한다. 스킬의 검증기는 다른 기능 테스트를 대신 실행하지 않는다.
-8. [아키텍처](references/architecture.md)와 [작성 컨벤션](references/conventions.md)을 변경 범위에 맞게 검토한다. 구조적 예외가 생기면 이유, 영향과 검증하지 못한 범위를 변경의 자연어 문서에 기록한다.
+8. [아키텍처(architecture.md)](references/architecture.md)와 [작성 컨벤션(conventions.md)](references/conventions.md)을 변경 범위에 맞게 검토한다. 구조적 예외가 생기면 이유, 영향과 검증하지 못한 범위를 변경의 자연어 문서에 기록한다.
 9. 저장소 루트에서 다음 공용 검증을 실행한다.
 
 ```sh

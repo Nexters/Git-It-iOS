@@ -18,14 +18,14 @@
 
 | 패키지 | 타입 수 | 문서 |
 |---|---|---|
-| App | 32 | [App.md](App.md) |
-| Composition | 33 | [Composition.md](Composition.md) |
-| Feature | 380 | [Feature.md](Feature.md) |
-| Domain | 110 | [Domain.md](Domain.md) |
-| Data | 136 | [Data.md](Data.md) |
-| Infrastructure | 52 | [Infrastructure.md](Infrastructure.md) |
-| UI | 139 | [UI.md](UI.md) |
-| Tuist | 3 | [Tuist.md](Tuist.md) |
+| App | 32 | [App 패키지 타입 목록(App.md)](App.md) |
+| Composition | 33 | [Composition 패키지 타입 목록(Composition.md)](Composition.md) |
+| Feature | 380 | [Feature 패키지 타입 목록(Feature.md)](Feature.md) |
+| Domain | 110 | [Domain 패키지 타입 목록(Domain.md)](Domain.md) |
+| Data | 136 | [Data 패키지 타입 목록(Data.md)](Data.md) |
+| Infrastructure | 52 | [Infrastructure 패키지 타입 목록(Infrastructure.md)](Infrastructure.md) |
+| UI | 139 | [UI 패키지 타입 목록(UI.md)](UI.md) |
+| Tuist | 3 | [Tuist 패키지 타입 목록(Tuist.md)](Tuist.md) |
 | 합계 | 885 | |
 
 | 종류 | 개수 |
@@ -37,7 +37,7 @@
 | class | 12 |
 | actor | 10 |
 
-합성어(단어 2개 이상) 583개, 단일 단어 302개. 고유 단어 328개는 [단어 사전](glossary.md)에 정리했다.
+합성어(단어 2개 이상) 583개, 단일 단어 302개. 고유 단어 328개는 [단어 사전(glossary.md)](glossary.md)에 정리했다.
 
 ## 합성어 분해 규칙
 

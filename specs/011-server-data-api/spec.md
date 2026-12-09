@@ -10,7 +10,7 @@
 
 **입력**: 사용자 설명: "@Git-It Server API 전체 Data 패키지 구현 명세 — SPEC-DATA-API-001 문서를 통해 spec 엔드포인트를 모두 지원하도록 Data 패키지에 구현"
 
-**참조 문서**: [`Git-It Server API 전체 Data 패키지 구현 명세 — SPEC-DATA-API-001.md`](../../Git-It%20Server%20API%20%EC%A0%84%EC%B2%B4%20Data%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EA%B5%AC%ED%98%84%20%EB%AA%85%EC%84%B8%20%E2%80%94%20SPEC-DATA-API-001.md)
+**참조 문서**: `Git-It Server API 전체 Data 패키지 구현 명세 — SPEC-DATA-API-001.md`
 (Spec ID: `SPEC-DATA-API-001`, 대상 계층: `Data`, API 정본: 배포 서버 OpenAPI 문서)
 
 ## 명확화

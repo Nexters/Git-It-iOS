@@ -12,7 +12,7 @@
 
 ## 1. 현상
 
-[composition.md](../package-rules/composition.md)는 이미 세 가지를 금지하고 있습니다.
+[Composition 패키지 규칙(composition.md)](../package-rules/composition.md)는 이미 세 가지를 금지하고 있습니다.
 
 - 비즈니스 규칙을 Adapter 내부에 구현하지 않는다
 - 데이터 캐시·저장·동기화 정책을 Composition에 구현하지 않는다
@@ -73,7 +73,7 @@ Composition 프로덕션 코드 2,451줄의 구성입니다.
 - UserDefaults 직접 IO를 Data 모듈의 store 구현으로 옮긴다. Composition이 `UserDefaultsStore`를 직접 생성하지 않는다.
 - 900초 만료 판정과 GitHub URL 정규화 규칙을 Domain으로 옮긴다.
 - Composition에는 Domain 계약과 Data store를 잇는 변환만 남긴다.
-- 이 요구사항은 [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md) FR-4의 상태 통합과 충돌하지 않아야 한다. FR-4를 먼저 수행하면 이 어댑터 자체가 사라질 수 있으므로 **순서를 확인한 뒤 착수한다.**
+- 이 요구사항은 [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md) FR-4의 상태 통합과 충돌하지 않아야 한다. FR-4를 먼저 수행하면 이 어댑터 자체가 사라질 수 있으므로 **순서를 확인한 뒤 착수한다.**
 
 ### FR-3 `GenerationCompletionReminderCoordinator`를 Domain으로 이동
 
@@ -113,9 +113,9 @@ Composition 프로덕션 코드 2,451줄의 구성입니다.
 ## 4. 비범위
 
 - Domain↔Data Adapter 구조 자체 (현행 유지)
-- `CompositionAdapter` target 분할 — [패키지 의존성 원칙 강제 요구사항](./package-dependency-enforcement-requirements.md) FR-7이 소유
-- UseCase 개수 통합 — [UseCase 통합 요구사항](./usecase-consolidation-requirements.md)이 소유
-- 생성 상태 모델 통합 — [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md)이 소유
+- `CompositionAdapter` target 분할 — [패키지 의존성 원칙 강제 요구사항(package-dependency-enforcement-requirements.md)](./package-dependency-enforcement-requirements.md) FR-7이 소유
+- UseCase 개수 통합 — [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md)이 소유
+- 생성 상태 모델 통합 — [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md)이 소유
 
 ## 5. 수용 기준
 
@@ -147,13 +147,13 @@ Composition 프로덕션 코드 2,451줄의 구성입니다.
 3. FR-4, FR-7 — 판정 규칙과 기기 등록 이동.
 4. FR-3 — 리마인드 정책 이동.
 5. FR-6 — 기동 절차 이동. 위 단계에서 조각이 정리된 뒤 수행합니다.
-6. FR-2, FR-8 — 생성 상태 경로 단일화. [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md) FR-4와 순서를 맞춥니다.
+6. FR-2, FR-8 — 생성 상태 경로 단일화. [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md) FR-4와 순서를 맞춥니다.
 
 ## 관련 문서
 
-- [Composition 패키지 규칙](../package-rules/composition.md)
-- [Domain 패키지 규칙](../package-rules/domain.md)
-- [Data 패키지 규칙](../package-rules/data.md)
-- [아키텍처](../architecture.md)
-- [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md)
-- [패키지 의존성 원칙 강제 요구사항](./package-dependency-enforcement-requirements.md)
+- [Composition 패키지 규칙(composition.md)](../package-rules/composition.md)
+- [Domain 패키지 규칙(domain.md)](../package-rules/domain.md)
+- [Data 패키지 규칙(data.md)](../package-rules/data.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md)
+- [패키지 의존성 원칙 강제 요구사항(package-dependency-enforcement-requirements.md)](./package-dependency-enforcement-requirements.md)

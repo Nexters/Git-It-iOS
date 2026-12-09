@@ -15,7 +15,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **테스트**: 명세의 독립 테스트와 성공 기준(SC-001~SC-005)이 자동 테스트 검증을 요구하므로 테스트 작업을 포함한다.
 Swift Testing(`@Suite`, `@Test`)과 한국어 동작 문장 테스트 이름을 쓰고, Test Double은 initializer로 주입한다
-([테스트 컨벤션](../../docs/conventions/test.md)). 프로토콜 요구사항·새 타입을 참조하는 테스트는 구현 전에 작성하면
+([테스트 컨벤션(test.md)](../../docs/conventions/test.md)). 프로토콜 요구사항·새 타입을 참조하는 테스트는 구현 전에 작성하면
 컴파일 실패가 Red 상태다.
 
 **구성**: plan.md "실행 단위"의 순서(배치 이동 → Data → Domain → Composition → Feature → App)와 integration unit 구분을
@@ -23,7 +23,7 @@ Swift Testing(`@Suite`, `@Test`)과 한국어 동작 문장 테스트 이름을 
 
 **경로 기준**: 모든 소스 경로는 저장소 루트 기준이며 `sources/Projects/` 아래에 있다. 실행 단위 0 이후 공유 확장 흐름의
 소스는 `sources/Projects/Feature/ShareRegistration/ShareRegistration/`, 테스트는
-`sources/Projects/Feature/Tests/ShareRegistration/ShareRegistration/`에 있다([research R9](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29)).
+`sources/Projects/Feature/Tests/ShareRegistration/ShareRegistration/`에 있다([조사 문서 R9(research.md)](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29)).
 
 **검증 명령**: 저장소 루트에서 다음으로 실행기를 판독한 뒤 사용한다. 세 명령은 `sources/DerivedData/PreCommit`을
 공유하므로 순차 실행한다.
@@ -47,7 +47,7 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 ## 실행 단위 소유권 규칙
 
 - 패키지 소스·테스트는 그 패키지를 포함한 실행 단위가 소유한다. 새 target·manifest 변경은 없다.
-- 공개 이름은 [research R7](./research.md#r7-새-공개-이름)에서 확정한 이름만 사용한다.
+- 공개 이름은 [조사 문서 R7(research.md)](./research.md#r7-새-공개-이름)에서 확정한 이름만 사용한다.
 - 실행 단위 0은 파일 위치만 바꾼다. 같은 단위에서 파일 내용을 수정하지 않는다.
 - `docs/spec-kit/047-share-generation-guard/trouble-shooting.md`와 `tacit-knowledge.md`는 작업으로 만들지 않는다.
 
@@ -55,7 +55,7 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 
 ## 실행 단위 0: 공유 확장 흐름 배치 정리 (단일 패키지: Feature)
 
-**목표**: `ShareRegistration` 흐름의 소스와 테스트를 동작 변경 없이 [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)를
+**목표**: `ShareRegistration` 흐름의 소스와 테스트를 동작 변경 없이 [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)를
 따르는 화면 폴더로 옮긴다(FR-012).
 
 **소유 경로**: 아래 T001·T002에 적힌 이동 전·후 경로
@@ -199,7 +199,7 @@ Composition Adapter, Domain 테스트 더블, Feature 테스트 더블 2개, App
 
 ### 준비
 
-- [X] T034 [no-write] [S1] `.agents/skills/implement-figma-ui`의 [Figma 노드 인덱스](../../.agents/skills/implement-figma-ui/references/figma-index.md)에서 공유 확장 생성 중·확인 실패 안내 노드 유무를 확인한다. 노드가 없으면 기존 `GuidanceView` 구성(제목·설명·닫기)을 그대로 쓰고, 노드가 있으면 그 노드 값을 T044·T045에 적용한다
+- [X] T034 [no-write] [S1] `.agents/skills/implement-figma-ui`의 [Figma 노드 인덱스(figma-index.md)](../../.agents/skills/implement-figma-ui/references/figma-index.md)에서 공유 확장 생성 중·확인 실패 안내 노드 유무를 확인한다. 노드가 없으면 기존 `GuidanceView` 구성(제목·설명·닫기)을 그대로 쓰고, 노드가 있으면 그 노드 값을 T044·T045에 적용한다
 
 ### 테스트
 
@@ -262,8 +262,8 @@ Composition Adapter, Domain 테스트 더블, Feature 테스트 더블 2개, App
 `tasks.md` 완료 표시를 위한 별도 최종 검증 단위를 둔다.
 
 - [X] T051 [no-write] `"$project_build_runner" build`, `"$project_build_runner" compile`, `"$project_build_runner" test`를 순서대로 실행하고, 기존 공유 확장·생성 요청·앱 루트 테스트를 포함한 결과를 기록한다(SC-001~SC-005, FR-012)
-- [X] T052 [no-write] [S2] `sources/Projects`에서 `.inProgress`와 `hasRequestInProgress`를 검색해 요청 목록 전체의 진행 중 존재 판정이 `ProjectGenerationState.hasRequestInProgress` 한 곳에만 정의되고 `AppRootFeature`와 `SharedRepositoryRegistrationFeature`가 그 프로퍼티만 쓰는지 확인한다. [research R8](./research.md#r8-테스트-설계)에 따라 단일 요청 단계 분기(`QuizGenerationProgressFeature`), 기록 상태↔단계 매핑(`PendingGenerationRepositoryAdapter`, `ProjectGeneration.phase(of:)`), 같은 저장소 중복 검사(`GenerationState`)는 판정 규칙 정의에서 제외한다(SC-004, FR-009, FR-011)
-- [X] T053 [no-write] [S1] 개발 빌드를 설치한 실기기에서 [quickstart.md](./quickstart.md) "3. 실기기 검증" 1~5단계와 Console.app의 `generationInProgressBlocked` 진단 로그를 확인한다(SC-006). 실기기를 쓸 수 없으면 미검증으로 기록하고, 확인 실패 안내(`generationUnverified`)는 자동 테스트로만 검증했다는 사실과 함께 PR 미검증 범위에 적는다 — 결과: 실기기를 사용할 수 없어 미검증으로 기록
+- [X] T052 [no-write] [S2] `sources/Projects`에서 `.inProgress`와 `hasRequestInProgress`를 검색해 요청 목록 전체의 진행 중 존재 판정이 `ProjectGenerationState.hasRequestInProgress` 한 곳에만 정의되고 `AppRootFeature`와 `SharedRepositoryRegistrationFeature`가 그 프로퍼티만 쓰는지 확인한다. [조사 문서 R8(research.md)](./research.md#r8-테스트-설계)에 따라 단일 요청 단계 분기(`QuizGenerationProgressFeature`), 기록 상태↔단계 매핑(`PendingGenerationRepositoryAdapter`, `ProjectGeneration.phase(of:)`), 같은 저장소 중복 검사(`GenerationState`)는 판정 규칙 정의에서 제외한다(SC-004, FR-009, FR-011)
+- [X] T053 [no-write] [S1] 개발 빌드를 설치한 실기기에서 [빠른 시작 안내(quickstart.md)](./quickstart.md) "3. 실기기 검증" 1~5단계와 Console.app의 `generationInProgressBlocked` 진단 로그를 확인한다(SC-006). 실기기를 쓸 수 없으면 미검증으로 기록하고, 확인 실패 안내(`generationUnverified`)는 자동 테스트로만 검증했다는 사실과 함께 PR 미검증 범위에 적는다 — 결과: 실기기를 사용할 수 없어 미검증으로 기록
 - [X] T054 [no-write] 실행 전후 `git status --porcelain`을 비교해 검증 작업이 추적 파일을 바꾸지 않았는지 확인한다
 
 ## 의존성과 실행 순서
@@ -271,9 +271,9 @@ Composition Adapter, Domain 테스트 더블, Feature 테스트 더블 2개, App
 ### 실행 단위 순서와 위험 기반 승인
 
 - 채택 순서: 실행 단위 0(Feature 배치 이동) → 1(Data) → 2(Domain·Composition) → 3(Feature) → 4(App) → 전체 완료 검증.
-  근거: [아키텍처 문서](../../docs/architecture.md)의 위상 순서 Infrastructure → Data → Domain → Composition → Feature → App.
+  근거: [아키텍처 문서(architecture.md)](../../docs/architecture.md)의 위상 순서 Infrastructure → Data → Domain → Composition → Feature → App.
   단위 0은 단위 1·2와 빌드 의존이 없으므로 위상 순서를 깨지 않으며, 단위 2·3이 이동 후 경로만 참조하도록 기능 변경보다 먼저 둔다
-  ([research R9](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29)). 단위 2의 Composition Adapter는 단위 1의
+  ([조사 문서 R9(research.md)](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29)). 단위 2의 Composition Adapter는 단위 1의
   `LocalPendingGenerationStore.verifiedState()`를, 단위 3은 단위 2의 `currentState()`·`hasRequestInProgress`를, 단위 4는 단위 2의
   `hasRequestInProgress`를 사용한다.
 - 단위 4는 단위 3에 빌드 의존하지 않지만 T048이 T036과 같은 입력 집합으로 결론 일치를 검증하므로 단위 3 뒤에 둔다.

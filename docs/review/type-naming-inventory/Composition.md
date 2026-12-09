@@ -1,6 +1,6 @@
 # Composition 패키지 타입 목록
 
-[인덱스로 돌아가기](README.md) · [단어 사전](glossary.md)
+[인덱스로 돌아가기(README.md)](README.md) · [단어 사전(glossary.md)](glossary.md)
 
 타입 33개, 관심사 폴더 9개. 항목은 파일 경로와 선언 줄 순서다. 각 항목은 `이름` 종류 · 접근 수준 · 파일 링크, 한 줄 설명, 그리고 이름을 이루는 단어와 정의로 구성된다.
 
@@ -71,7 +71,7 @@
 - **`GenerationOutcomeRepositoryAdapter`** `struct` · public · [GenerationOutcomeRepositoryAdapter.swift:6](../../../sources/Projects/Composition/LearningProject/Adapters/GenerationOutcomeRepositoryAdapter.swift#L6) · 채택: GenerationOutcomeRepository  
   `QuizGenerationOutcomeSource`가 내보내는 QuizGenerationOutcomeDTO 스트림을 Domain GenerationOutcome(projectID, completed·failed) AsyncStream으로 변환해 GenerationOutcomeRepository를 구현한다. ConcernUseCaseAssembly와 LearningProjectAssembly가 ProjectGeneration UseCase의 outcomes로 주입한다.  
   단어: `Generation` 생성. 여기서는 프로젝트의 퀴즈를 만드는 서버 생성 작업 · `Outcome` 결과. 여기서는 푸시 페이로드로 전달되는 생성 완료·실패 결과 · `Repository` 저장소. 여기서는 Domain이 정의한 데이터 접근 계약 GenerationOutcomeRepository · `Adapter` 어댑터. 여기서는 Data의 결과 소스를 Domain 프로토콜에 맞게 변환하는 구현체
-- **`GenerationReminderSchedulerAdapter`** `struct` · public · [GenerationReminderSchedulerAdapter.swift:7](../../../sources/Projects/Composition/LearningProject/Adapters/GenerationReminderSchedulerAdapter.swift#L7) · 채택: GenerationReminderScheduler  
+- **`GenerationReminderSchedulerAdapter`** `struct` · public · `GenerationReminderSchedulerAdapter.swift:7` · 채택: GenerationReminderScheduler  
   `LocalReminderNotifier`와 완료·실패 알림의 제목·본문 문자열을 보유하고 GenerationReminderScheduler를 구현한다. 알림 권한 여부를 조회하고, GenerationReminder를 kind별 식별자(generation-completed-/generation-failed-)와 제목·본문을 가진 ReminderNotification으로 바꿔 지정 시각에 예약한다.  
   단어: `Generation` 생성. 여기서는 프로젝트의 퀴즈 생성 작업 · `Reminder` 알림·리마인더. 여기서는 생성 완료·실패를 알리는 로컬 알림 · `Scheduler` 예약자. 여기서는 로컬 알림을 특정 시각에 예약하는 역할 · `Adapter` 어댑터. 여기서는 Data의 알림 발송기를 Domain 프로토콜에 맞게 변환하는 구현체
 - **`NotificationAuthorizationAdapter`** `struct` · public · [NotificationAuthorizationAdapter.swift:6](../../../sources/Projects/Composition/LearningProject/Adapters/NotificationAuthorizationAdapter.swift#L6) · 채택: NotificationAuthorization  

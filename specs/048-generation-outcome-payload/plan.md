@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/generation-outcome-payload`
 
-**날짜**: 2026-09-30 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-30 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/048-generation-outcome-payload/spec.md`의 기능 명세
 
@@ -14,15 +14,15 @@
 결과를 보낸다. 그런데 앱은 `status`만 인식해 모든 결과를 버린다. 이 계획은 두 가지를 함께 처리한다.
 
 - **payload 인식**: Data의 `QuizGenerationOutcomeDTO` 한 곳에서 `type`을 먼저 인식하고, 인식하지 못하면
-  `status`로 판정한다. 네 수신 경로가 모두 이 판정을 거친다([research R1·R2](./research.md#r1-서버-payload-해석-규칙)).
+  `status`로 판정한다. 네 수신 경로가 모두 이 판정을 거친다([조사 문서 R1·R2(research.md)](./research.md#r1-서버-payload-해석-규칙)).
 - **로컬 결과 알림 제거**: 결과 반영이 시작되면 로컬 결과 알림이 서버 알림과 중복되므로, 이 기능을 Domain부터
-  Infrastructure까지 걷어낸다([R5](./research.md#r5-로컬-결과-알림-제거-범위fr-010-fr-011)).
+  Infrastructure까지 걷어낸다([조사 문서 R5(research.md)](./research.md#r5-로컬-결과-알림-제거-범위fr-010-fr-011)).
 
 나머지 변경은 다음과 같다.
 
-- "홈에서 기다리기"의 권한 시트는 유지하고, 어디에도 쓰이지 않던 선택값 전달만 제거한다([R7](./research.md#r7-홈에서-기다리기-흐름fr-012-fr-013)).
-- 설정 화면이 계속 쓰는 권한 계약은 별도 rename 커밋으로 권한 책임 이름으로 바꾼다([R8](./research.md#r8-알림-권한-계약-이름fr-015)).
-- 046 문서의 payload 가정을 정정한다([R9](./research.md#r9-이전-명세-기록fr-008-fr-016)).
+- "홈에서 기다리기"의 권한 시트는 유지하고, 어디에도 쓰이지 않던 선택값 전달만 제거한다([조사 문서 R7(research.md)](./research.md#r7-홈에서-기다리기-흐름fr-012-fr-013)).
+- 설정 화면이 계속 쓰는 권한 계약은 별도 rename 커밋으로 권한 책임 이름으로 바꾼다([조사 문서 R8(research.md)](./research.md#r8-알림-권한-계약-이름fr-015)).
+- 046 문서의 payload 가정을 정정한다([조사 문서 R9(research.md)](./research.md#r9-이전-명세-기록fr-008-fr-016)).
 
 ## 기술 맥락
 
@@ -61,7 +61,7 @@ UserNotifications(Infrastructure 내부)
 | 의존성 방향(architecture.md 7.1) | 새 의존성이 없다. 제거만 한다. Data는 Domain을 모르는 채로 서버 형식만 해석한다. | 통과 |
 | 생성자 주입 | `ProjectGeneration`·Assembly·Feature의 주입 인자를 줄이기만 하고, 새 전역 상태나 `@Dependency`를 쓰지 않는다. | 통과 |
 | 책임 기반 네이밍(원칙 10) | payload 동작 변경과 rename을 분리한다(U5와 U7). 서버 고정 명칭 `QUIZ_READY`·`QUIZ_REJECTED`·`projectId`·`type`은 원문을 보존한다. | 통과 |
-| 위상 순서(원칙 7) | U1→U2→U3은 공개 선언 제거만 하는 단위라 원칙 7의 제거 예외로 사용처부터 역위상 순서를 따른다([R10](./research.md#r10-실행-단위와-위상-순서)). U4~U7은 위상 순서를 지키거나 서로 의존하지 않는다. | 통과(예외 적용) |
+| 위상 순서(원칙 7) | U1→U2→U3은 공개 선언 제거만 하는 단위라 원칙 7의 제거 예외로 사용처부터 역위상 순서를 따른다([조사 문서 R10(research.md)](./research.md#r10-실행-단위와-위상-순서)). U4~U7은 위상 순서를 지키거나 서로 의존하지 않는다. | 통과(예외 적용) |
 | 커밋 단위 구현 | 8개 단위. 다중 패키지 단위 4개(U1·U3·U4·U7)는 아래에 분리 불가 근거와 통합 검증을 적었다. | 통과 |
 | 테스트 컨벤션 | 새·수정 테스트는 Swift Testing과 한국어 동작 문장 이름을 쓴다. | 통과 |
 | 세션 지식 기록(원칙 9) | 서버 payload가 한 번도 실기기에서 확인되지 않은 채 외부 계약으로 고정된 경위는 문턱을 넘는다. 구현 뒤 `speckit-tacit-knowledge` 또는 `speckit-troubleshooting` 사용 여부를 따로 판단하며, 계획 산출물로 만들지 않는다. | 해당 시 별도 |
@@ -122,7 +122,7 @@ App/GitIt/{GitItApp.swift,Localization,Reducers}/       # 결과 알림 문구 �
 
 ## 실행 단위
 
-위상 순서와 근거는 [research R10](./research.md#r10-실행-단위와-위상-순서)을 따른다. 각 단위가 끝나면
+위상 순서와 근거는 [조사 문서 R10(research.md)](./research.md#r10-실행-단위와-위상-순서)을 따른다. 각 단위가 끝나면
 `"$project_build_runner" compile`을 실행하고, 마지막 단위에서 `build`·`compile`·`test`를 모두 실행한다.
 
 ### U1 — [Remove] 생성 결과 로컬 알림 예약 제거 (Domain + Composition + App, 통합 단위)
@@ -182,7 +182,7 @@ App/GitIt/{GitItApp.swift,Localization,Reducers}/       # 결과 알림 문구 �
 - 테스트 수정: `Data/Tests/LearningProject/DTOs/QuizGenerationOutcomeDTOTests.swift`, `Data/Tests/LearningProject/Sources/PushQuizGenerationOutcomeSourceTests.swift`
 - **검증**:
   - `compile`
-  - [contracts/generation-outcome-payload.md](./contracts/generation-outcome-payload.md)의 판정표를 모두 검증한다(SC-001·SC-003). 관찰 payload 원문 3건은 전달 계층 키를 포함해 그대로 사용한다.
+  - [생성 결과 원격 알림 payload 인식 계약(generation-outcome-payload.md)](./contracts/generation-outcome-payload.md)의 판정표를 모두 검증한다(SC-001·SC-003). 관찰 payload 원문 3건은 전달 계층 키를 포함해 그대로 사용한다.
 
 ### U6 — [Test] 알림 센터 경로의 서버 type payload 반영 검증 (Composition)
 
@@ -194,7 +194,7 @@ App/GitIt/{GitItApp.swift,Localization,Reducers}/       # 결과 알림 문구 �
 
 - **분리 불가 근거**: Data 공개 계약·모델·생성 진입점 이름을 바꾸면 Composition의 `NotificationAuthorizationAdapter`와
   `ConcernUseCaseAssembly`가 같은 커밋에서 따라가야 compile된다.
-- 이름 대응은 [research R8](./research.md#r8-알림-권한-계약-이름fr-015)과 [contracts/notification-permission.md](./contracts/notification-permission.md)를 따른다.
+- 이름 대응은 [조사 문서 R8(research.md)](./research.md#r8-알림-권한-계약-이름fr-015)과 [Data 알림 권한 조회·요청 계약(notification-permission.md)](./contracts/notification-permission.md)를 따른다.
 - Data 파일 rename:
   - `Data/Notification/Contracts/LocalReminderNotifier.swift` → `NotificationPermissionRequester.swift`
   - `Data/Notification/Clients/ReminderNotificationClient.swift` → `NotificationPermissionClient.swift`
@@ -215,7 +215,7 @@ App/GitIt/{GitItApp.swift,Localization,Reducers}/       # 결과 알림 문구 �
 - **검증**:
   - 전체 `build`·`compile`·`test`와 필수 `after_implement` hook(`speckit.swift-format.run`)을 실행한다.
   - SC-010 검색을 실행한다. 로컬 결과 알림 전용 식별자·저장 키·문구 참조가 0건이어야 한다.
-  - 실기기 확인(SC-005)은 [quickstart.md](./quickstart.md)를 따르며, 수행하지 못하면 미검증으로 기록한다.
+  - 실기기 확인(SC-005)은 [빠른 시작 안내(quickstart.md)](./quickstart.md)를 따르며, 수행하지 못하면 미검증으로 기록한다.
 
 ## 복잡성 추적
 

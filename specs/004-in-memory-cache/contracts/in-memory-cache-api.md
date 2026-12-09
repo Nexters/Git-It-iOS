@@ -1,7 +1,7 @@
 # 계약: `InfrastructureCache` 공개 API
 
-**날짜**: 2026-08-15 | **명세**: [spec.md](../spec.md) |
-**데이터 모델**: [data-model.md](../data-model.md) | **조사**: [research.md](../research.md)
+**날짜**: 2026-08-15 | **명세**: [기능 명세(spec.md)](../spec.md) |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) | **조사**: [조사 문서(research.md)](../research.md)
 
 `InfrastructureCache` target이 Composition Adapter(또는 다른 Infrastructure API를 조립하는
 쪽)에게 제공하는 인터페이스입니다. 아래 서명은 구현 지침이며, 상태 전이와 검증 규칙은

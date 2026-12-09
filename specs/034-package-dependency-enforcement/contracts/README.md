@@ -1,7 +1,7 @@
 # 계약: 패키지 의존성 검사 도구
 
 이 기능이 외부에 노출하는 인터페이스는 검사 도구의 명령 계약과 저장소 연동점이다.
-Composition 조립 API 변화는 [data-model.md](../data-model.md) 3절에 있다.
+Composition 조립 API 변화는 [데이터 모델(data-model.md)](../data-model.md) 3절에 있다.
 
 ## 1. 공개 진입점
 
@@ -45,7 +45,7 @@ docs/architecture.md:66: [table-mismatch] Composition: 표 Domain, Data, Infrast
 조치: 위 선언이나 import를 아키텍처 3.1 표가 허용하는 방향으로 고치거나, 표와 config/allowed-dependencies를 함께 바꾸세요
 ```
 
-규칙과 오류 종류의 정의는 [data-model.md](../data-model.md) 1.8·1.9절이 정본이다.
+규칙과 오류 종류의 정의는 [데이터 모델(data-model.md)](../data-model.md) 1.8·1.9절이 정본이다.
 
 ## 3. 설정 파일
 

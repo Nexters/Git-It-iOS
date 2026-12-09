@@ -7,8 +7,8 @@ description: "기능 구현 작업 목록 템플릿"
 
 **입력**: `/specs/019-project-registration-flow/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 `tasks.md`의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -42,7 +42,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ## 실행 단위 순서와 근거
 
-[아키텍처 3.1](../../docs/architecture.md#31-프로젝트-내부-패키지-의존성)의 의존 방향에 따라
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md#31-프로젝트-내부-패키지-의존성)의 의존 방향에 따라
 다음 순서로 진행한다(이 명세가 변경하지 않는 UI, Quiz, ProjectDetail, Saved, Settings,
 Onboarding, AppEntry 패키지는 건너뛴다).
 
@@ -336,7 +336,7 @@ quickstart.md의 수동 시나리오로 검증한다(contracts/feature-app-contr
 ### 실행 단위 순서와 위험 기반 승인
 
 - Domain → Infrastructure → Data → Composition → Feature → App 순서로 진행한다. 근거는
-  "실행 단위 순서와 근거" 절과 [plan.md](./plan.md)의 "실행 단위(패키지 위상 순서)" 절과
+  "실행 단위 순서와 근거" 절과 [구현 계획(plan.md)](./plan.md)의 "실행 단위(패키지 위상 순서)" 절과
   동일하다.
 - Feature 패키지 내부의 트랙 A(ProjectRegistration)와 트랙 B(Home/MainShell)는 서로
   다른 파일을 바꾸므로 병렬 진행할 수 있다.

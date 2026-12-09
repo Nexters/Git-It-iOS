@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/domain-usecase-redesign`
 
-**날짜**: 2026-09-18 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-18 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/037-domain-usecase-redesign/spec.md`의 기능 명세
 
@@ -13,7 +13,7 @@
 Domain UseCase 20개와 세 Domain 타깃을 관심사별 UseCase 7개·타깃 7개와 식별자 기반 타깃 `DomainIdentifier`로 재구성하고,
 Data에 요청 인증 정보 구성요소를 두어 만료·401 시 로그아웃하며, Composition·Feature·App 호출부를 새 API로 옮긴다.
 전환은 **새 타깃을 나란히 추가 → 하위 패키지가 새 UseCase를 추가 조립 → 관심사 묶음별 호출부 전환 → 옛 선언 제거** 순서로
-진행해 각 커밋 단위가 독립적으로 compile되게 한다([research R-01](./research.md#r-01-전환-순서--추가-후-전환-마지막에-제거)).
+진행해 각 커밋 단위가 독립적으로 compile되게 한다([조사 문서 R-01(research.md)](./research.md#r-01-전환-순서--추가-후-전환-마지막에-제거)).
 
 ## 기술 맥락
 
@@ -61,16 +61,16 @@ Data에 요청 인증 정보 구성요소를 두어 만료·401 시 로그아웃
 
 **커밋 단위 구현**: 아래 실행 단위를 기준으로 `/speckit-implement`가 커밋을 설계한다.
 
-**책임 기반 네이밍**: [research R-02](./research.md#r-02-구현-타입-이름), [contracts/domain-api.md](./contracts/domain-api.md).
+**책임 기반 네이밍**: [조사 문서 R-02(research.md)](./research.md#r-02-구현-타입-이름), [Domain 공개 API 계약(domain-api.md)](./contracts/domain-api.md).
 
 **실행 단위 진행**: 아래 표. 전환 기간에는 한 파일이 옛 Domain 모듈과 새 Domain 모듈을 함께 import하지 않는다.
 
 **선행 조건 — 기존 미커밋 변경**: 브랜치에 사용자 소유 미커밋 변경 31개 파일이 있고 일부가 이 기능의 수정 대상이다
-([research R-13](./research.md#r-13-기존-미커밋-변경)). `/speckit-implement`는 시작 전에 소유권을 확인해야 한다.
+([조사 문서 R-13(research.md)](./research.md#r-13-기존-미커밋-변경)). `/speckit-implement`는 시작 전에 소유권을 확인해야 한다.
 
 ## 패키지 위상 순서와 실행 단위
 
-[아키텍처 문서 3.1](../../docs/architecture.md): Domain → 없음, Infrastructure → 없음, Data → Infrastructure,
+[아키텍처 문서 3.1(architecture.md)](../../docs/architecture.md): Domain → 없음, Infrastructure → 없음, Data → Infrastructure,
 Composition → Domain·Data, Feature → Domain·UI, App → Feature·Composition·Domain. UI는 변경하지 않는다.
 
 | 단위 | 목적 | 패키지 | 분리 불가 근거 / 비고 | 검증 |
@@ -84,7 +84,7 @@ Composition → Domain·Data, Feature → Domain·UI, App → Feature·Compositi
 | U7 | Project·ProjectGeneration·ExternalRepository 호출부 전환(퀴즈 후 갱신·배너·확장 앱 포함) | Feature + App | 동일. 확장 앱 `ShareViewController`와 `ShareRegistrationFeature` 동시 변경 | 동일 |
 | U8 | 옛 UseCase·계약·모델·어댑터·조립·공개 속성·타깃 제거 | Domain + Composition + Feature + App + Tuist 헬퍼 + 의존성 검사 설정 | 옛 타깃 제거는 모든 참조 제거와 같은 커밋이어야 compile | SC-001·002·004·007 정적 검색, 의존성 검사 스크립트 |
 | U9 | 규칙 문서 갱신 | 문서 | 파일 단위 | 링크·내용 검토 |
-| U10 | 전체 읽기 전용 검증과 포맷 훅 | — | 마지막 단위 | [quickstart.md](./quickstart.md) 1절, 포맷 훅, 사용자 build·compile·test |
+| U10 | 전체 읽기 전용 검증과 포맷 훅 | — | 마지막 단위 | [빠른 시작 안내(quickstart.md)](./quickstart.md) 1절, 포맷 훅, 사용자 build·compile·test |
 
 U5–U7 사이의 상대 순서는 호출부 의존이 적은 순(Account 계열 → QuizDetail → Project 계열)이다. 전환 중 이름 충돌이 해소되지
 않으면 해당 단위들을 하나의 integration unit으로 합친다.
@@ -145,7 +145,7 @@ docs/conventions/directory-file/production-source-root.md
 ```
 
 **구조 결정**: 기존 멀티 패키지 구조를 유지하고 Domain 패키지 안의 타깃만 관심사 단위로 나눈다. Data·Composition 모듈 구성은
-바꾸지 않는다([integration-surface.md](./contracts/integration-surface.md#3-composition)).
+바꾸지 않는다([Infrastructure·Data·Composition·App 연결 표면 계약(integration-surface.md)](./contracts/integration-surface.md#3-composition)).
 
 ## 1단계 설계 후 헌법 재점검
 

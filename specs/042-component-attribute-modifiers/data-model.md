@@ -1,9 +1,9 @@
 # 데이터 모델: UI 컴포넌트 초기화 계약 재구성
 
-**명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능은 저장 데이터를 다루지 않는다. 여기서 "엔터티"는 명세 핵심 엔터티에 대응하는 공개 타입과
-컴포넌트의 입력 구성이다. 공개 시그니처는 [contracts/component-init-contracts.md](./contracts/component-init-contracts.md)가
+컴포넌트의 입력 구성이다. 공개 시그니처는 [UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md)가
 정본이다.
 
 ## 1. 시각 속성 계약
@@ -16,7 +16,7 @@
 | 요구사항 | 선언 메서드 하나, `-> Self` | 공개 프로퍼티 요구사항을 두지 않는다(FR-008) |
 | 위치 | `sources/Projects/UI/Component/Contracts/<계약>.swift` | 파일 하나에 계약 하나 |
 
-관계: 컴포넌트 하나가 계약 0~3개를 채택한다. 채택 목록은 [research.md](./research.md) §3에 있다.
+관계: 컴포넌트 하나가 계약 0~3개를 채택한다. 채택 목록은 [조사 문서(research.md)](./research.md) §3에 있다.
 `IconPlainButton`은 전경색과 배경색 계약을 함께 채택한다. `ActionButton`·`TagBadge`·`IconGlassButton`은
 스타일과 크기 계약을 함께 채택한다.
 
@@ -33,7 +33,7 @@
 | `LabeledCard` | `style` | `LabeledCard.Style` | `.neutral`(신규) |
 | `IconPlainButton` | `foregroundColor` / `backgroundColor` | `ColorToken` | `.white` / `.clear` |
 | `LabeledProgressBar` | `foregroundColor` | `ColorToken` | `.grey400` |
-| `SelectionCard` | `style` | `SelectionCardStyle` | 썸네일 경로 `.detailed`, `Thumbnail == EmptyView` 경로 `.compact`(기존 동작 유지, [research.md](./research.md) §4.6) |
+| `SelectionCard` | `style` | `SelectionCardStyle` | 썸네일 경로 `.detailed`, `Thumbnail == EmptyView` 경로 `.compact`(기존 동작 유지, [조사 문서(research.md)](./research.md) §4.6) |
 | `SelectionCardList` | `style` | `SelectionCardStyle` | `.detailed` |
 | `HomeProjectCard` | `style` | `HomeProjectCard.Style`(이전 `Variant`) | `.purple`(신규) |
 | `ScreenContainer` | `backgroundColor` | `ColorToken` | `.grey700` |
@@ -63,7 +63,7 @@
 | 위치 | 소유 컴포넌트 파일의 `extension {컴포넌트}` | 중첩 값 타입(`SelectionCardList.Item`)은 그 타입 파일(`+Item.swift`) |
 | 컴포넌트 저장 | `private let displayModel: DisplayModel` | `body`는 `displayModel.title`처럼 읽는다 |
 
-대상과 필드 목록은 [research.md](./research.md) §1.3의 표가 정본이다. 대상은 컴포넌트 20개와
+대상과 필드 목록은 [조사 문서(research.md)](./research.md) §1.3의 표가 정본이다. 대상은 컴포넌트 20개와
 `SelectionCardList.Item`이다.
 
 ### 관계와 변환
@@ -96,7 +96,7 @@
 
 | 필드 | 형태 | 규칙 |
 | --- | --- | --- |
-| 대상 | 컴포넌트가 상호작용으로 스스로 바꾸는 상태 | 목록과 쓰기 값은 [research.md](./research.md) §9.1이 정본이다 |
+| 대상 | 컴포넌트가 상호작용으로 스스로 바꾸는 상태 | 목록과 쓰기 값은 [조사 문서(research.md)](./research.md) §9.1이 정본이다 |
 | 선언 | 초기화 인자 `Binding<Value>`, 저장 `@Binding private var` | 기본값을 두지 않는다. `.constant(...)`는 프리뷰·테스트에서만 넘긴다 |
 | 짝 콜백 | 제거 | 그 상태를 바꾸는 용도의 콜백만 제거한다. 동작 콜백(`onOpenLink`·`onActionTap` 등)은 남는다 |
 | 위치 | 표시 값 모델 밖의 개별 인자 | `displayModel` 뒤, 기존 상태 인자 자리에 둔다 |

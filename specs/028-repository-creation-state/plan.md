@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/repository-creation-state`
 
-**날짜**: 2026-09-06 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-06 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/028-repository-creation-state/spec.md`의 기능 명세
 
@@ -92,7 +92,7 @@ specs/028-repository-creation-state/
 ### 소스 코드(저장소 루트)
 
 기존 Tuist 멀티 패키지 구조를 그대로 사용하며 새 패키지를 만들지 않는다. 이 기능이 실제로
-건드리는 범위만 아래에 표시한다(전체 구조는 [아키텍처 문서](../../docs/architecture.md) 참고).
+건드리는 범위만 아래에 표시한다(전체 구조는 [아키텍처 문서(architecture.md)](../../docs/architecture.md) 참고).
 
 ```text
 sources/Projects/

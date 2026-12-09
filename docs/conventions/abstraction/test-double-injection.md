@@ -1,6 +1,6 @@
 # 테스트 더블은 근거가 아닙니다
 
-[Git It iOS 추상화 컨벤션](../abstraction.md)의 규칙 문서입니다.
+[Git It iOS 추상화 컨벤션(abstraction.md)](../abstraction.md)의 규칙 문서입니다.
 
 "테스트에서 이 타입을 대체해야 한다"는 것만으로 프로토콜을 두지 않습니다. 그 대신 그
 타입이 **의존하는 경계 계약**에 더블을 주입합니다. Composition 테스트는 Infrastructure에

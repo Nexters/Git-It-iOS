@@ -2,7 +2,7 @@
 
 **관련 요구사항**: FR-005, FR-006, FR-045 / Constitution 원칙 10 / `docs/conventions/naming.md`
 
-**조사 근거**: [research.md](../research.md) R-001, R-011 ~ R-016
+**조사 근거**: [조사 문서(research.md)](../research.md) R-001, R-011 ~ R-016
 
 ## 1. 이름 규약
 

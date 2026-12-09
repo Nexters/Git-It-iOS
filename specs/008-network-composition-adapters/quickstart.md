@@ -1,7 +1,7 @@
 # 빠른 시작: GitHub·Git-It 프로젝트 API Composition Adapter 검증
 
-**명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md) | **데이터 모델**:
-[data-model.md](./data-model.md) | **계약**: [contracts/](./contracts/)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md) | **데이터 모델**:
+[데이터 모델(data-model.md)](./data-model.md) | **계약**: [계약 문서 폴더(contracts/)](./contracts/)
 
 이 문서는 구현이 끝난 뒤 4개 Composition Adapter가 spec.md의 수용 시나리오대로 "실제로
 동작함"을 검증하는 절차다. `/speckit-implement` 이후 실행 대상이다.

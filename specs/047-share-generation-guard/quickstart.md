@@ -1,6 +1,6 @@
 # 빠른 시작: 공유 확장에서 진행 중인 생성이 있으면 새 생성 요청 차단
 
-**명세**: [spec.md](./spec.md) | **계약**: [contracts/generation-state-read.md](./contracts/generation-state-read.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계약**: [생성 상태 일회 조회와 공유 확장 판정 계약(generation-state-read.md)](./contracts/generation-state-read.md)
 
 ## 1. 준비
 

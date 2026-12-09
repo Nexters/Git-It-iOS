@@ -1,6 +1,6 @@
 # 계약: 목록 확인으로 생성 완료 반영
 
-두 Domain 관심사가 Composition을 거쳐 연결되는 경계다. 근거는 [research R1·R2](../research.md)에 있다.
+두 Domain 관심사가 Composition을 거쳐 연결되는 경계다. 근거는 [조사 문서 R1·R2(research.md)](../research.md)에 있다.
 
 ## 1. `Project` → 알림 클로저
 

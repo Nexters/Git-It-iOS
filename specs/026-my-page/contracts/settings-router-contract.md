@@ -1,6 +1,6 @@
 # 화면 계약: SettingsRouter
 
-**입력**: [spec.md](../spec.md)의 기능 요구사항, [data-model.md](../data-model.md) §3
+**입력**: [기능 명세(spec.md)](../spec.md)의 기능 요구사항, [데이터 모델(data-model.md)](../data-model.md) §3
 
 이 기능은 외부 API를 새로 노출하지 않는다. 여기서 정의하는 계약은 신규
 `SettingsRouter`(View)/`SettingsRouterFeature`(Reducer)가 `ProfileFeature`(신규)와
@@ -39,7 +39,7 @@ struct SettingsRouter: View {
 | 선택/확인 화면의 뒤로가기 | `activeScreen = .settings(.list)` |
 
 전환은 `ActiveScreen`을 바꾸는 상태 전이이며 `NavigationStack`/`StackState`를 쓰지
-않는다([TCA Navigation 컨벤션 §2.3](../../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)).
+않는다([TCA Navigation 컨벤션 §2.3(navigation.md)](../../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)).
 
 ## 3. Delegate 계약 (기존 배선 유지)
 

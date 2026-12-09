@@ -1,6 +1,6 @@
 # 계약: 본 앱과 Extension이 공유하는 저장소
 
-**대상 명세**: [spec.md](../spec.md) · **데이터 모델**: [data-model.md](../data-model.md)
+**대상 명세**: [기능 명세(spec.md)](../spec.md) · **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 
 두 프로세스가 함께 읽고 쓰는 경계다. 값의 형식이나 식별자가 바뀌면 두 target을 함께 바꿔야
 하므로 불가분한 통합 단위로 다룬다.

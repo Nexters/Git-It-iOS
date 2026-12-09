@@ -46,7 +46,7 @@ grep -rnE "\.value\(forKey|\.store\(|keychainStore\.(save|load|delete)" sources/
 ```
 
 **기대 결과**: 결과가 없다. Composition이 저장 API로 직접 읽고 쓰지 않는다. 조립 시점의
-인스턴스 생성은 이 기준의 대상이 아니다([research.md](./research.md) 1절).
+인스턴스 생성은 이 기준의 대상이 아니다([조사 문서(research.md)](./research.md) 1절).
 
 키 보존은 이동 후 소유 패키지의 테스트로 확인한다.
 

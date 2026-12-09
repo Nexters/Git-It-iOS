@@ -4,7 +4,7 @@
 
 **작성일**: 2026-08-07
 
-이 문서는 프로젝트의 패키지 책임, 컴파일 타임 의존성 방향, 의존성 조립 방식과 패키지 경계를 통과하는 제어 흐름을 정의합니다. 패키지 내부의 세부 구현 구조와 개별 기능 설계는 각 패키지 및 기능 문서에서 정의합니다. 프로젝트가 소유하는 공개 API와 경계 값의 이름은 [네이밍 컨벤션](./conventions/naming.md)을 정본으로 따릅니다.
+이 문서는 프로젝트의 패키지 책임, 컴파일 타임 의존성 방향, 의존성 조립 방식과 패키지 경계를 통과하는 제어 흐름을 정의합니다. 패키지 내부의 세부 구현 구조와 개별 기능 설계는 각 패키지 및 기능 문서에서 정의합니다. 프로젝트가 소유하는 공개 API와 경계 값의 이름은 [네이밍 컨벤션(naming.md)](./conventions/naming.md)을 정본으로 따릅니다.
 
 ## 1. 설계 설명
 
@@ -150,7 +150,7 @@ Adapter는 Data 모델·DTO·오류를 Domain 모델·오류로 변환합니다.
 
 Data는 획득·저장 같은 실행 역할을 자신의 언어로 정의한 concrete 타입으로 소유하고, 그 내부 구현에서만 Infrastructure 기술 API를 사용합니다. 이 변환은 Composition Adapter가 아니라 Data 내부 구현이 담당하며, 기술 이름은 Data 공개 선언에 나타나지 않습니다.
 
-Composition이 Infrastructure에 의존할 수 없으므로 Data는 저장·전송·알림 같은 기술 능력을 기술 이름 없는 역할 계약과 실제 구현을 만드는 생성 진입점(`Factories/`)으로 공개합니다. Composition은 생성 진입점으로 실제 구현을 얻고, 테스트는 역할 계약의 대체 구현을 주입합니다. Data target 사이에서 Infrastructure 타입을 주고받아야 하면 `package` 접근 수준으로만 공개합니다. Data 안에 프로토콜을 둘지는 [추상화 컨벤션](./conventions/abstraction.md)의 근거를 따릅니다.
+Composition이 Infrastructure에 의존할 수 없으므로 Data는 저장·전송·알림 같은 기술 능력을 기술 이름 없는 역할 계약과 실제 구현을 만드는 생성 진입점(`Factories/`)으로 공개합니다. Composition은 생성 진입점으로 실제 구현을 얻고, 테스트는 역할 계약의 대체 구현을 주입합니다. Data target 사이에서 Infrastructure 타입을 주고받아야 하면 `package` 접근 수준으로만 공개합니다. Data 안에 프로토콜을 둘지는 [추상화 컨벤션(abstraction.md)](./conventions/abstraction.md)의 근거를 따릅니다.
 
 ```swift
 public struct ExampleRemote: Sendable {
@@ -313,26 +313,26 @@ UI → Feature
 
 ### 7.3 책임 경계 제약
 
-각 패키지가 소유하지 않는 책임의 목록은 해당 [패키지 규칙](./package-rules)의 제약조건이 소유합니다. App이 Feature와 Composition을 직접 연결하는 것은 이 아키텍처의 의도된 조립 방식입니다.
+각 패키지가 소유하지 않는 책임의 목록은 해당 [패키지 규칙(package-rules/)](./package-rules)의 제약조건이 소유합니다. App이 Feature와 Composition을 직접 연결하는 것은 이 아키텍처의 의도된 조립 방식입니다.
 
 ## 8. 패키지별 규칙
 
-- [App 패키지 규칙](./package-rules/app.md)
-- [Composition 패키지 규칙](./package-rules/composition.md)
-- [Feature 패키지 규칙](./package-rules/feature.md)
-- [Data 패키지 규칙](./package-rules/data.md)
-- [UI 패키지 규칙](./package-rules/ui.md)
-- [Domain 패키지 규칙](./package-rules/domain.md)
-- [Infrastructure 패키지 규칙](./package-rules/infrastructure.md)
+- [App 패키지 규칙(app.md)](./package-rules/app.md)
+- [Composition 패키지 규칙(composition.md)](./package-rules/composition.md)
+- [Feature 패키지 규칙(feature.md)](./package-rules/feature.md)
+- [Data 패키지 규칙(data.md)](./package-rules/data.md)
+- [UI 패키지 규칙(ui.md)](./package-rules/ui.md)
+- [Domain 패키지 규칙(domain.md)](./package-rules/domain.md)
+- [Infrastructure 패키지 규칙(infrastructure.md)](./package-rules/infrastructure.md)
 
 ## 9. 아키텍처 결정 기록
 
 ### D-ARCH-003 — Feature → Domain UseCase 의존과 App 소유 의존성 주입
 
-`specs/013-feature-usecase-app-di/spec.md`가 확정한 결정입니다. 이 문서의 3.1·3.3·7.1·7.2와
-4장·5장이 그 결과를 반영하며, 패키지별 규범은 [Feature](./package-rules/feature.md) ·
-[App](./package-rules/app.md) · [Composition](./package-rules/composition.md) ·
-[Data](./package-rules/data.md) 패키지 규칙이 소유합니다.
+[Feature의 Domain UseCase 의존과 App 소유 의존성 주입 기능 명세(spec.md)](../specs/013-feature-usecase-app-di/spec.md)가 확정한 결정입니다. 이 문서의 3.1·3.3·7.1·7.2와
+4장·5장이 그 결과를 반영하며, 패키지별 규범은 [Feature 패키지 규칙(feature.md)](./package-rules/feature.md) ·
+[App 패키지 규칙(app.md)](./package-rules/app.md) · [Composition 패키지 규칙(composition.md)](./package-rules/composition.md) ·
+[Data 패키지 규칙(data.md)](./package-rules/data.md) 패키지 규칙이 소유합니다.
 
 - Feature는 Domain UseCase Protocol에만 의존하고, App이 production Composition을 정확히
   1회 생성해 각 Feature가 실제로 사용하는 UseCase만 주입합니다.
@@ -343,11 +343,11 @@ UI → Feature
 
 ### D-ARCH-004 — Domain·Data·Infrastructure 관심사 경계
 
-`specs/035-domain-data-infra-design-review/spec.md`(FR-017·FR-020과 명확화 1~6)가 확정한
+[Domain·Data·Infrastructure 설계 점검 기능 명세(spec.md)](../specs/035-domain-data-infra-design-review/spec.md)(FR-017·FR-020과 명확화 1~6)가 확정한
 결정입니다. 이 문서의 2장과 3.3이 원칙을 반영하며,
-[Domain](./package-rules/domain.md) · [Data](./package-rules/data.md) ·
-[Infrastructure](./package-rules/infrastructure.md) 패키지 규칙과
-[네이밍 컨벤션 4장](./conventions/naming.md#4-패키지-문맥)은 이 기록을 참조하고 판정 기준을
+[Domain 패키지 규칙(domain.md)](./package-rules/domain.md) · [Data 패키지 규칙(data.md)](./package-rules/data.md) ·
+[Infrastructure 패키지 규칙(infrastructure.md)](./package-rules/infrastructure.md) 패키지 규칙과
+[네이밍 컨벤션 4장(naming.md)](./conventions/naming.md#4-패키지-문맥)은 이 기록을 참조하고 판정 기준을
 다시 서술하지 않습니다.
 
 - Data의 공개 선언(타입·프로토콜·연산·initializer·프로퍼티 이름과 시그니처)은 HTTP,

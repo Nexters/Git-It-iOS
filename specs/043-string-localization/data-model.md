@@ -1,6 +1,6 @@
 # 데이터 모델: 사용자 노출 문자열 현지화 적용
 
-**기능**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능의 “데이터”는 런타임 상태가 아니라 빌드에 포함되는 현지화 리소스와 그 조회 경로다. 저장·전송
 모델은 바뀌지 않는다.
@@ -13,7 +13,7 @@
 | --- | --- |
 | 소유 target | `UIComponent`, `Feature`, `GitIt` 중 하나. 파일은 그 target의 리소스로만 빌드된다(FR-005) |
 | 테이블 이름 | 파일 이름에서 확장자를 뗀 이름. `UIComponent`·`GitIt`은 `Localizable`, `Feature`는 흐름 이름(`Settings`, `Quiz` 등). 같은 target 안에서 유일하다 |
-| 위치 | [research.md 결정 4](./research.md#결정-4-카탈로그-배치와-테이블-이름) |
+| 위치 | [조사 문서 결정 4(research.md)](./research.md#결정-4-카탈로그-배치와-테이블-이름) |
 | 소스 언어 | `ko` |
 | 지원 언어 | `ko`만(FR-008). 다른 언어 값을 두지 않는다 |
 | 항목 | 아래 §2의 현지화 항목 0개 이상 |
@@ -39,7 +39,7 @@
 
 ## 3. 문구 전용 타입 `LocalizedText`
 
-모듈이 소유하는 현지화 문구 조회 진입점. 계약은 [contracts/localized-text.md](./contracts/localized-text.md)가 정한다.
+모듈이 소유하는 현지화 문구 조회 진입점. 계약은 [모듈별 문구 전용 타입 LocalizedText 계약(localized-text.md)](./contracts/localized-text.md)가 정한다.
 
 | 관계 | 규칙 |
 | --- | --- |

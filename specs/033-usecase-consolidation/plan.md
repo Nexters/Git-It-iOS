@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/usecase-consolidation`
 
-**날짜**: 2026-09-16 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-16 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/033-usecase-consolidation/spec.md`의 기능 명세
 
@@ -16,7 +16,7 @@ Domain UseCase를 독립 타입으로 둘 기준을 하나로 정해 `docs/packa
 두 개를 없앤다. 그 결과 조립과 Router가 다루는 Domain 의존성 개수가 줄어든다.
 
 판정 결과는 독립 유지 18개, 통합 8개 → 2개, 제거 2개다. 근거는
-[research.md](./research.md)와 [data-model.md](./data-model.md)에 있다.
+[조사 문서(research.md)](./research.md)와 [데이터 모델(data-model.md)](./data-model.md)에 있다.
 
 ## 기술 맥락
 
@@ -58,7 +58,7 @@ Router Feature 5개, App 조립·프리뷰 3곳.
 
 | 원칙 | 판정 | 근거 |
 | --- | --- | --- |
-| 1. 명세 우선 | 통과 | [spec.md](./spec.md)가 먼저 있고 이 계획이 그것을 따른다 |
+| 1. 명세 우선 | 통과 | [기능 명세(spec.md)](./spec.md)가 먼저 있고 이 계획이 그것을 따른다 |
 | 2. 아키텍처 경계 | 통과 | Domain은 계속 프로젝트 내부 패키지에 의존하지 않는다. 의존 방향이 바뀌는 곳이 없다 |
 | 3. 예외 기록 | 통과 | 근거 문서 수치와의 차이를 명세와 이 계획에 남겼다 |
 | 4. 검증 가능성 | 통과 | SC-001~SC-011이 명령 또는 테스트로 확인된다 |
@@ -129,7 +129,7 @@ sources/Projects/App/GitIt/
 
 ## 실행 단위
 
-[아키텍처 3.1](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Domain`이 가장
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Domain`이 가장
 아래, `Composition`이 그 뒤, `Feature`와 `App`이 마지막이다.
 
 | 단위 | 패키지 | 목적 | 분리 가능성 |
@@ -206,9 +206,9 @@ FR-001의 기준이 I1~I4의 모든 판정 근거다. 기준을 문서에 먼저
 
 ## 검증 계획
 
-1. 각 단위마다 [quickstart.md](./quickstart.md)의 해당 시나리오 grep과 영향 scheme 테스트를
+1. 각 단위마다 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 해당 시나리오 grep과 영향 scheme 테스트를
    실행한다.
 2. 모든 코드 단위 완료 후 `build` → `compile` → `test` 전체를 실행하고 scheme별 성공·실패
    목록이 이 명세 시작 전과 같은지 확인한다.
-3. 기준선을 다시 재고 [research.md](./research.md) 9절의 예상값과 대조한다.
-4. [quickstart.md](./quickstart.md)의 수동 회귀 5종을 확인한다. 실행 주체를 먼저 정한다.
+3. 기준선을 다시 재고 [조사 문서(research.md)](./research.md) 9절의 예상값과 대조한다.
+4. [빠른 시작 안내(quickstart.md)](./quickstart.md)의 수동 회귀 5종을 확인한다. 실행 주체를 먼저 정한다.

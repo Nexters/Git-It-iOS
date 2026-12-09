@@ -7,9 +7,9 @@ description: "Domain 패키지 target의 UseCase 역할 기준 재구성 작업 
 
 **입력**: `/specs/050-domain-usecase-role-targets/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/domain-targets.md](./contracts/domain-targets.md),
-[quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md),
+[빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -37,14 +37,14 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
   `DomainUseCaseImplementation`의 `import`·`@testable import` 줄을 가리킨다.
 - "Domain 모듈 import가 …만 남게 한다"는 옛 Domain 모듈 import를 모두 지우고 적힌 줄만 두라는
   뜻이다. 적힌 줄이 없던 파일에는 추가한다. import 블록의 순서는 기존 관행(일반 import
-  알파벳순, 그 뒤 `@testable` 알파벳순)을 유지한다([research.md R-05](./research.md#r-05-import-갱신-규칙)).
-- 경로와 target 이름은 [plan.md](./plan.md)의 "적용 컨벤션"과
-  [Domain 패키지 규칙 — 역할별 타깃 구성](../../docs/package-rules/domain.md#역할별-타깃-구성)으로
+  알파벳순, 그 뒤 `@testable` 알파벳순)을 유지한다([조사 문서 R-05(research.md)](./research.md#r-05-import-갱신-규칙)).
+- 경로와 target 이름은 [구현 계획(plan.md)](./plan.md)의 "적용 컨벤션"과
+  [Domain 패키지 규칙 — 역할별 타깃 구성(domain.md)](../../docs/package-rules/domain.md#역할별-타깃-구성)으로
   확인한 값이다.
 
 ## 실행 단위 순서
 
-[아키텍처 문서 3.1](../../docs/architecture.md)의 의존 방향은 Domain → (Composition, Feature) → App이다.
+[아키텍처 문서 3.1(architecture.md)](../../docs/architecture.md)의 의존 방향은 Domain → (Composition, Feature) → App이다.
 
 - **완료된 선행 단위** — 규칙 문서 개정. 커밋 `4d13a76`, `2c3ca6e`가 규칙 문서 다섯 개를 네 역할
   target 구조로 고쳤다(FR-014~FR-018). 이 작업 목록에는 그 결과를 확인하는 `[no-write]` 검증만 둔다.
@@ -63,7 +63,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **분리 불가 근거**: 옛 target을 지우면 그 모듈을 import하는 모든 파일이 compile되지 않는다. 새
 target은 소스가 새 소스 루트에 있어야 선언할 수 있다. `source-roots`는 매니페스트와 1:1이 아니면
-의존성 검사가 실패한다([research.md R-04](./research.md#r-04-실행-단위)).
+의존성 검사가 실패한다([조사 문서 R-04(research.md)](./research.md#r-04-실행-단위)).
 
 **소유 경로**: `sources/Projects/Domain/`, `sources/Projects/Composition/`,
 `sources/Projects/Feature/`, `sources/Projects/App/` 아래 이 단위의 작업에 적힌 파일,
@@ -77,7 +77,7 @@ build 실행기의 `compile`
 
 ### 준비와 기반
 
-- [X] T001 [no-write] 기준 상태를 확인하고 보고한다. `git status --short`가 비어 있는지, test 소스 루트별 `@Test` 선언 수가 [research.md R-09](./research.md#r-09-테스트-수-기준선)의 기준선(Domain 129, Feature 421, Composition 59, App 70, Data 195, Infrastructure 59, UI 126)과 같은지, `./.tools/package-dependencies/bin/run.sh`가 위반 0건으로 끝나는지 확인한다
+- [X] T001 [no-write] 기준 상태를 확인하고 보고한다. `git status --short`가 비어 있는지, test 소스 루트별 `@Test` 선언 수가 [조사 문서 R-09(research.md)](./research.md#r-09-테스트-수-기준선)의 기준선(Domain 129, Feature 421, Composition 59, App 70, Data 195, Infrastructure 59, UI 126)과 같은지, `./.tools/package-dependencies/bin/run.sh`가 위반 0건으로 끝나는지 확인한다
 
 ### Domain 소스 이동과 import 갱신
 
@@ -121,16 +121,16 @@ build 실행기의 `compile`
 
 ### Tuist 헬퍼와 검사 설정
 
-- [X] T032 [S2] [S3] `sources/Tuist/ProjectDescriptionHelpers/Projects/DomainModuleName.swift`의 `DomainModuleName` case를 `DomainUseCaseInterface`, `DomainUseCaseDependency`, `DomainUseCaseImplementation`, `DomainTests` 네 개로 바꾸고 옛 case 16개와 그 target 분기를 지운다. `sourceDirectory`는 `rawValue.droppingPrefix(ProjectName.Domain.rawValue)`로 계산하고 `DomainTests`만 `droppingSuffix("Tests")`를 더 적용하며 문자열 리터럴 경로를 쓰지 않는다. target 선언과 Domain 안의 의존은 [contracts/domain-targets.md](./contracts/domain-targets.md#domain-target-선언)의 표를 따른다(production은 `.module`, `DomainTests`는 `productionTarget`이 `DomainUseCaseImplementation`이고 `additionalDependencies`가 `DomainUseCaseInterface`와 `DomainUseCaseDependency`인 `.testModule`). `fromDomain` helper는 그대로 둔다
+- [X] T032 [S2] [S3] `sources/Tuist/ProjectDescriptionHelpers/Projects/DomainModuleName.swift`의 `DomainModuleName` case를 `DomainUseCaseInterface`, `DomainUseCaseDependency`, `DomainUseCaseImplementation`, `DomainTests` 네 개로 바꾸고 옛 case 16개와 그 target 분기를 지운다. `sourceDirectory`는 `rawValue.droppingPrefix(ProjectName.Domain.rawValue)`로 계산하고 `DomainTests`만 `droppingSuffix("Tests")`를 더 적용하며 문자열 리터럴 경로를 쓰지 않는다. target 선언과 Domain 안의 의존은 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#domain-target-선언)의 표를 따른다(production은 `.module`, `DomainTests`는 `productionTarget`이 `DomainUseCaseImplementation`이고 `additionalDependencies`가 `DomainUseCaseInterface`와 `DomainUseCaseDependency`인 `.testModule`). `fromDomain` helper는 그대로 둔다
 - [X] T033 [S2] `sources/Tuist/ProjectDescriptionHelpers/ProjectName.swift`의 `.Domain` scheme에서 `buildTargets`를 `DomainUseCaseInterface`, `DomainUseCaseDependency`, `DomainUseCaseImplementation`으로, `testTargets`를 `DomainTests` 하나로 바꾼다
 - [X] T034 [S2] `sources/Tuist/ProjectDescriptionHelpers/AllTestsScheme.swift`에서 옛 Domain test target 8개 항목을 `DomainModuleName.DomainTests` 항목 하나로 바꾼다
-- [X] T035 [S2] [S3] `.tools/package-dependencies/config/source-roots`의 Domain 구간 16줄을 [contracts/domain-targets.md](./contracts/domain-targets.md#검사-설정)의 네 줄로 바꾼다
+- [X] T035 [S2] [S3] `.tools/package-dependencies/config/source-roots`의 Domain 구간 16줄을 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#검사-설정)의 네 줄로 바꾼다
 
 ### Composition
 
-- [X] T036 [S3] `sources/Tuist/ProjectDescriptionHelpers/Projects/CompositionModuleName.swift`의 production target 다섯 개에서 `.fromDomain(…)` 선언을 [contracts/domain-targets.md](./contracts/domain-targets.md#소비-target의-의존-선언)의 표대로 바꾼다(`CompositionAuthentication`: Interface·Dependency, `CompositionLearningProject`와 `CompositionMember`: Interface·Dependency·Implementation, `CompositionApp`: Interface·Implementation, `CompositionShareExtension`: Interface·Dependency). `.fromData(…)` 선언, 같은 패키지 `.target` 선언과 test target은 바꾸지 않는다
-- [X] T037 [P] [S2] `sources/Projects/Composition/Authentication/` 아래 파일 4개의 import를 갱신한다: `Adapters/AuthenticationRepositoryAdapter.swift`, `Adapters/PolicyConsentRepositoryAdapter.swift`, `Adapters/SignInRepositoryAdapter.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/SessionAvailabilityAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseInterface`만 남게 한다. 모듈 이름으로 한정한 참조는 [contracts/domain-targets.md](./contracts/domain-targets.md#모듈-한정-참조)의 표대로 바꾼다.
-- [X] T038 [P] [S2] `sources/Projects/Composition/LearningProject/` 아래 파일 12개의 import를 갱신한다: `Adapters/ExternalRepositoryLocatorAdapter.swift`, `Adapters/ExternalRepositoryLookupAdapter.swift`, `Adapters/GenerationOutcomeRepositoryAdapter.swift`, `Adapters/NotificationAuthorizationAdapter.swift`, `Adapters/PendingGenerationRepositoryAdapter.swift`, `Adapters/ProjectGenerationRepositoryAdapter.swift`, `Adapters/ProjectRepositoryAdapter.swift`, `Adapters/QuizAnswerRepositoryAdapter.swift`, `Adapters/QuizBookmarkRepositoryAdapter.swift`, `Adapters/QuizSetRepositoryAdapter.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/ExternalRepositoryAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseImplementation`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/LearningProjectAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseImplementation`, `import DomainUseCaseInterface`만 남게 한다. 모듈 이름으로 한정한 참조는 [contracts/domain-targets.md](./contracts/domain-targets.md#모듈-한정-참조)의 표대로 바꾼다.
+- [X] T036 [S3] `sources/Tuist/ProjectDescriptionHelpers/Projects/CompositionModuleName.swift`의 production target 다섯 개에서 `.fromDomain(…)` 선언을 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#소비-target의-의존-선언)의 표대로 바꾼다(`CompositionAuthentication`: Interface·Dependency, `CompositionLearningProject`와 `CompositionMember`: Interface·Dependency·Implementation, `CompositionApp`: Interface·Implementation, `CompositionShareExtension`: Interface·Dependency). `.fromData(…)` 선언, 같은 패키지 `.target` 선언과 test target은 바꾸지 않는다
+- [X] T037 [P] [S2] `sources/Projects/Composition/Authentication/` 아래 파일 4개의 import를 갱신한다: `Adapters/AuthenticationRepositoryAdapter.swift`, `Adapters/PolicyConsentRepositoryAdapter.swift`, `Adapters/SignInRepositoryAdapter.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/SessionAvailabilityAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseInterface`만 남게 한다. 모듈 이름으로 한정한 참조는 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#모듈-한정-참조)의 표대로 바꾼다.
+- [X] T038 [P] [S2] `sources/Projects/Composition/LearningProject/` 아래 파일 12개의 import를 갱신한다: `Adapters/ExternalRepositoryLocatorAdapter.swift`, `Adapters/ExternalRepositoryLookupAdapter.swift`, `Adapters/GenerationOutcomeRepositoryAdapter.swift`, `Adapters/NotificationAuthorizationAdapter.swift`, `Adapters/PendingGenerationRepositoryAdapter.swift`, `Adapters/ProjectGenerationRepositoryAdapter.swift`, `Adapters/ProjectRepositoryAdapter.swift`, `Adapters/QuizAnswerRepositoryAdapter.swift`, `Adapters/QuizBookmarkRepositoryAdapter.swift`, `Adapters/QuizSetRepositoryAdapter.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/ExternalRepositoryAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseImplementation`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/LearningProjectAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseImplementation`, `import DomainUseCaseInterface`만 남게 한다. 모듈 이름으로 한정한 참조는 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#모듈-한정-참조)의 표대로 바꾼다.
 - [X] T039 [P] [S2] `sources/Projects/Composition/Member/` 아래 파일 5개의 import를 갱신한다: `Adapters/DeviceIdentifierRepositoryAdapter.swift`, `Adapters/DeviceRegistrationRepositoryAdapter.swift`, `Adapters/UserInfoRepositoryAdapter.swift`, `Adapters/WithdrawalRepositoryAdapter.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseInterface`만 남게 한다; `Assemblies/MemberAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseImplementation`, `import DomainUseCaseInterface`만 남게 한다.
 - [X] T040 [P] [S2] `sources/Projects/Composition/App/` 아래 파일 2개의 import를 갱신한다: `Assemblies/AppComposition.swift` — Domain 모듈 import가 `import DomainUseCaseInterface`만 남게 한다; `Assemblies/ConcernUseCaseAssembly.swift` — Domain 모듈 import가 `import DomainUseCaseImplementation`, `import DomainUseCaseInterface`만 남게 한다.
 - [X] T041 [P] [S2] `sources/Projects/Composition/ShareExtension/` 아래 파일 1개의 import를 갱신한다: `Assemblies/ShareExtensionComposition.swift` — Domain 모듈 import가 `import DomainUseCaseDependency`, `import DomainUseCaseInterface`만 남게 한다.
@@ -178,8 +178,8 @@ build 실행기의 `compile`
 ### 정리와 단위 검증
 
 - [X] T076 [no-write] `make tuist`로 workspace와 project를 다시 만든다. 실행 전후 `git status --short`를 비교해 이 단위의 작업에 적힌 파일 외에 추적 파일 변경이 없는지 확인한다
-- [X] T077 [no-write] [S2] [S3] 구조를 확인한다. `sources/Projects/Domain/` 아래 소스 폴더가 `UseCaseInterface`, `UseCaseDependency`, `UseCaseImplementation`, `Tests` 넷뿐인지, [quickstart.md](./quickstart.md) 4절의 옛 target 이름 검색 결과가 0건인지, `./.tools/package-dependencies/bin/run.sh`가 위반 0건으로 끝나는지, 세 매니페스트의 `.fromDomain(…)` 선언이 [contracts/domain-targets.md](./contracts/domain-targets.md#소비-target의-의존-선언)의 표와 같은지 확인한다
-- [X] T078 [no-write] [S2] build 실행기의 `compile`(build-for-testing)이 통과하는지 확인한다. 실패하면 [quickstart.md](./quickstart.md)의 "실패했을 때" 표에 따라 처리하고, 표가 사용자 확인을 요구하는 경우에는 중단한다
+- [X] T077 [no-write] [S2] [S3] 구조를 확인한다. `sources/Projects/Domain/` 아래 소스 폴더가 `UseCaseInterface`, `UseCaseDependency`, `UseCaseImplementation`, `Tests` 넷뿐인지, [빠른 시작 안내(quickstart.md)](./quickstart.md) 4절의 옛 target 이름 검색 결과가 0건인지, `./.tools/package-dependencies/bin/run.sh`가 위반 0건으로 끝나는지, 세 매니페스트의 `.fromDomain(…)` 선언이 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#소비-target의-의존-선언)의 표와 같은지 확인한다
+- [X] T078 [no-write] [S2] build 실행기의 `compile`(build-for-testing)이 통과하는지 확인한다. 실패하면 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 "실패했을 때" 표에 따라 처리하고, 표가 사용자 확인을 요구하는 경우에는 중단한다
 
 **진행 점검**: T001~T078의 변경 파일과 검증 결과를 보고하고 전체 완료 검증으로 진행한다. 새 범위나
 권한이 필요하면 여기서 중단하고 명시적 승인을 요청한다.
@@ -197,16 +197,16 @@ commit된 단순 재개에서는 `tasks.md` 완료 표시를 위한 별도 최�
 검증은 반복 승인 없이 같은 실행에서 이어서 수행한다.
 
 - [X] T079 [no-write] build 실행기의 `build`, `compile`, `test`를 순서대로 하나씩 실행하고 결과를 기록한다. test 소스 루트별 `@Test` 선언 수가 T001의 기준선과 같은지, test 로그의 Domain 실행 테스트 수가 129 이상인지 확인한다(SC-002)
-- [X] T080 [no-write] [S1] 시나리오 1의 수용 기준을 [quickstart.md](./quickstart.md) 1절과 5절로 검증한다. `docs/`만 바꾼 커밋 `4d13a76`, `2c3ca6e`가 `sources/`나 `.tools/`를 바꾼 첫 커밋보다 앞에 있는지(SC-009), [Domain 패키지 규칙](../../docs/package-rules/domain.md#역할별-타깃-구성)의 target 목록·소유·허용 의존이 실제 target 구성과 같은지(SC-010), 규칙 문서만으로 새 관심사의 다섯 선언 경로를 정할 수 있는지(SC-008), `./.tools/script-tests/bin/run.sh`가 통과하는지(SC-007) 확인한다
-- [X] T081 [no-write] [S2] 시나리오 2의 수용 기준을 [quickstart.md](./quickstart.md) 2절과 4절로 검증한다. Domain target이 4개인지(SC-001), `git diff --stat -M a4cc97c..HEAD -- sources/Projects/Domain`에서 production 104개 파일이 rename으로 잡히고 내용이 바뀐 46개 파일의 변경이 import 줄뿐인지(SC-006), 옛 target 이름 검색 결과가 0건인지(SC-004) 확인한다. 변경은 아직 commit 전이므로 diff는 작업 트리 기준으로 본다
-- [X] T082 [no-write] [S3] 시나리오 3의 수용 기준을 [quickstart.md](./quickstart.md) 3절로 검증한다. 패키지 의존성 검사 위반이 0건인지(SC-003), `AppModuleName.swift`와 `FeatureModuleName.swift`에 `DomainUseCaseImplementation` 선언이 없는지(SC-005), 각 소비 target의 선언이 실제 import와 1:1인지 확인한다
+- [X] T080 [no-write] [S1] 시나리오 1의 수용 기준을 [빠른 시작 안내(quickstart.md)](./quickstart.md) 1절과 5절로 검증한다. `docs/`만 바꾼 커밋 `4d13a76`, `2c3ca6e`가 `sources/`나 `.tools/`를 바꾼 첫 커밋보다 앞에 있는지(SC-009), [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md#역할별-타깃-구성)의 target 목록·소유·허용 의존이 실제 target 구성과 같은지(SC-010), 규칙 문서만으로 새 관심사의 다섯 선언 경로를 정할 수 있는지(SC-008), `./.tools/script-tests/bin/run.sh`가 통과하는지(SC-007) 확인한다
+- [X] T081 [no-write] [S2] 시나리오 2의 수용 기준을 [빠른 시작 안내(quickstart.md)](./quickstart.md) 2절과 4절로 검증한다. Domain target이 4개인지(SC-001), `git diff --stat -M a4cc97c..HEAD -- sources/Projects/Domain`에서 production 104개 파일이 rename으로 잡히고 내용이 바뀐 46개 파일의 변경이 import 줄뿐인지(SC-006), 옛 target 이름 검색 결과가 0건인지(SC-004) 확인한다. 변경은 아직 commit 전이므로 diff는 작업 트리 기준으로 본다
+- [X] T082 [no-write] [S3] 시나리오 3의 수용 기준을 [빠른 시작 안내(quickstart.md)](./quickstart.md) 3절로 검증한다. 패키지 의존성 검사 위반이 0건인지(SC-003), `AppModuleName.swift`와 `FeatureModuleName.swift`에 `DomainUseCaseImplementation` 선언이 없는지(SC-005), 각 소비 target의 선언이 실제 import와 1:1인지 확인한다
 
 ## 의존성과 실행 순서
 
 ### 실행 단위 순서와 위험 기반 승인
 
 - 실행 단위는 하나다. 단위 안에서는 Domain → Tuist 헬퍼와 검사 설정 → Composition → Feature →
-  App 순서로 작업한다. 근거는 [아키텍처 문서 3.1](../../docs/architecture.md)의 의존성 표다.
+  App 순서로 작업한다. 근거는 [아키텍처 문서 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표다.
 - 원칙 7의 제거 예외는 쓰지 않는다. 이 변경은 공개 선언의 제거가 아니라 이동이다.
 - 작업 사이의 중간 상태는 build되지 않는다. T002~T075을 모두 끝낸 뒤 T076부터 검증한다.
 - 변경 파일과 검증 결과를 보고하되 같은 기능 범위에서는 반복 승인을 요구하지 않는다.

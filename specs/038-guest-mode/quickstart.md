@@ -1,6 +1,6 @@
 # 빠른 시작: 비로그인(게스트) 모드 검증
 
-**기능**: [spec.md](spec.md) | **계약**: [contracts/feature-actions.md](contracts/feature-actions.md)
+**기능**: [기능 명세(spec.md)](spec.md) | **계약**: [Feature 공개 Action·State 변경 계약(feature-actions.md)](contracts/feature-actions.md)
 
 ## 사전 조건
 

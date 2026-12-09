@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/async-stream-redesign`
 
-**날짜**: 2026-09-15 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-15 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/030-async-stream-redesign/spec.md`의 기능 명세
 
@@ -12,7 +12,7 @@
 
 프로덕션에서 값을 전달하지 않는 Apple 자격 증명 관측 경로를 제거하고 앱 활성 전환 시점의 1회 확인으로 대체한다. 값 없는 연속 전달로 표현된 기기 토큰 갱신 신호를 통지 수단으로 바꾼다. 진행 정보와 등록 상태로 나뉘어 있던 생성 상태를 하나의 기록 집합으로 통합하고, 최신 상태를 보유하는 Domain 관측 대상이 관측 시작 시 현재 상태를 먼저 전달하도록 한다. 이로써 구독 순서에 의존하던 호출 규약과 보상 저장소 두 개가 사라진다.
 
-기술 접근의 근거는 [research.md](./research.md), 값 구조는 [data-model.md](./data-model.md), 경계 계약 변경은 [contracts/README.md](./contracts/README.md)에 있다.
+기술 접근의 근거는 [조사 문서(research.md)](./research.md), 값 구조는 [데이터 모델(data-model.md)](./data-model.md), 경계 계약 변경은 [생성 상태 관측 단일화와 무효 스트림 제거 계약(README.md)](./contracts/README.md)에 있다.
 
 ## 기술 맥락
 
@@ -22,7 +22,7 @@
 
 **저장소**: 앱과 공유 확장이 함께 읽는 `UserDefaults` 공유 저장소, Keychain(이 명세에서 변경하지 않음)
 
-**테스트**: Swift Testing. 테스트 함수 이름은 한국어 동작 문장 ([테스트 컨벤션](../../docs/conventions/test.md))
+**테스트**: Swift Testing. 테스트 함수 이름은 한국어 동작 문장 ([테스트 컨벤션(test.md)](../../docs/conventions/test.md))
 
 **대상 플랫폼**: iOS 26.0 이상
 
@@ -48,14 +48,14 @@
 | --- | --- | --- |
 | 1. 명시적인 경계 | 통과 | 새 계약은 모두 Domain이 소유하고 구현은 Data·Composition에 둔다. 의존성 표를 벗어나는 참조를 만들지 않는다 |
 | 2. 상태와 데이터 안전성 | 통과 | 생성 상태의 소유자를 Domain actor 하나로 명시한다. 관측 취소 경로를 계약에 포함한다 (FR-010) |
-| 3. 검증 가능한 변경 | 통과 | [quickstart.md](./quickstart.md)가 검증 절차를 정의한다. 보장 항목 대조표를 요구한다 |
+| 3. 검증 가능한 변경 | 통과 | [빠른 시작 안내(quickstart.md)](./quickstart.md)가 검증 절차를 정의한다. 보장 항목 대조표를 요구한다 |
 | 4. 스킬별 수정 경로 | 통과 | 이 단계는 계획 산출물만 작성한다. 구현 파일 경로는 `tasks.md`가 소유한다 |
 | 5. Spec-Kit 범위 | 통과 | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 작성했다 |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 작성했다. 식별자와 명령어는 원문 유지 |
 | 7. 위험 기반 실행 단위 | 통과 | 아래 실행 단위에 위상 순서와 불가분 근거를 기록했다 |
 | 8. Git-flow 네임스페이스 | 통과 | `feature/async-stream-redesign`을 생성해 사용 중이다 |
 | 9. 세션 지식 기록 | 해당 없음 | 반복되는 사건이나 여러 세션에서 종합한 해석이 아직 없다 |
-| 10. 책임 기반 네이밍 | 통과 | 새 이름은 소유 책임을 드러내며 일괄 접두어를 적용하지 않는다. 세부 기준은 [네이밍 컨벤션](../../docs/conventions/naming.md) |
+| 10. 책임 기반 네이밍 | 통과 | 새 이름은 소유 책임을 드러내며 일괄 접두어를 적용하지 않는다. 세부 기준은 [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) |
 
 **1단계 설계 후 재점검**: 통과. 설계가 새 패키지나 새 의존 방향을 만들지 않으며 복잡성 추적 대상 위반이 없다.
 
@@ -106,7 +106,7 @@ sources/Projects/
 
 ## 실행 단위
 
-[아키텍처 3.1](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Infrastructure`와 `Domain`은 서로 의존하지 않아 순서가 자유롭고, `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤, `Feature`는 `Domain` 뒤, `App`은 모두의 뒤에 온다.
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Infrastructure`와 `Domain`은 서로 의존하지 않아 순서가 자유롭고, `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤, `Feature`는 `Domain` 뒤, `App`은 모두의 뒤에 온다.
 
 | 단위 | 패키지 | 목적 | 분리 가능성 |
 | --- | --- | --- | --- |
@@ -143,7 +143,7 @@ Feature의 초기화 인자는 App이 채우고 그 값은 Composition이 만든
 - U1~U5는 해당 패키지의 테스트 target으로 집중 검증한다.
 - I1 완료 후 전체 `build` → `compile` → `test`를 순차 실행한다.
 - 보장 항목 대조표를 남긴다. 제거한 테스트가 보장하던 항목이 어느 새 테스트로 옮겨졌는지 1:1로 기록하고, 옮길 곳이 없는 항목은 제거 근거를 적는다.
-- 수동 회귀 3종(프로젝트 등록, 홈 목록 갱신, 리마인드 알림)은 [quickstart.md](./quickstart.md)의 절차를 따른다.
+- 수동 회귀 3종(프로젝트 등록, 홈 목록 갱신, 리마인드 알림)은 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 절차를 따른다.
 
 ## 복잡성 추적
 

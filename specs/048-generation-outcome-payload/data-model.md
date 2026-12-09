@@ -1,11 +1,11 @@
 # 데이터 모델: 생성 결과 원격 알림 payload 인식과 로컬 결과 알림 제거
 
-**기능**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 ## 1. 생성 결과 원격 알림 payload (서버 소유, 변경 없음)
 
 알림 원격 메시지의 `userInfo`는 전달 계층에서 문자열 사전(`[String: String]`)으로 바뀌어 Data에
-도착한다. 해석 규칙은 [contracts/generation-outcome-payload.md](./contracts/generation-outcome-payload.md)를 따른다.
+도착한다. 해석 규칙은 [생성 결과 원격 알림 payload 인식 계약(generation-outcome-payload.md)](./contracts/generation-outcome-payload.md)를 따른다.
 
 | 키 | 필수 | 값 | 의미 |
 |---|---|---|---|
@@ -63,4 +63,4 @@
 | `ReminderAuthorizationStatus` | `NotificationPermissionRequestResult` | `authorized`, `declined`, `previouslyDenied` |
 
 Domain의 `NotificationAuthorizationStatus`(`notDetermined`, `authorized`, `denied`)와 Composition의 대응은
-그대로다. 계약은 [contracts/notification-permission.md](./contracts/notification-permission.md)를 따른다.
+그대로다. 계약은 [Data 알림 권한 조회·요청 계약(notification-permission.md)](./contracts/notification-permission.md)를 따른다.

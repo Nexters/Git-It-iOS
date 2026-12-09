@@ -10,10 +10,10 @@
 Data 형태·특정 API에 의존하지 않는다), FR-020(`Repository` 허용, `Store`·`Registry`·`Gateway`·
 `Parser` 접미어와 `load`/`save` 연산 비허용)과 명확화 1~6(외부 서비스명은 그 서비스가 역할
 대상일 때만 허용, 외부 고정 명칭 보존은 직렬화 key·서버 필드·플랫폼 API 값에만 적용)을
-적용했다. 이 원칙의 정본은 [아키텍처 문서](../architecture.md) 2장과 결정 기록 `D-ARCH-004`에
+적용했다. 이 원칙의 정본은 [아키텍처 문서(architecture.md)](../architecture.md) 2장과 결정 기록 `D-ARCH-004`에
 둔다(U2에서 기록). 항목 구조는
-`specs/035-domain-data-infra-design-review/data-model.md`, 절 구성은
-`specs/035-domain-data-infra-design-review/contracts/review-record.md`를
+[설계 점검 데이터 모델(data-model.md)](../../specs/035-domain-data-infra-design-review/data-model.md), 절 구성은
+[설계 점검 결과 문서 계약(review-record.md)](../../specs/035-domain-data-infra-design-review/contracts/review-record.md)을
 따른다.
 
 점검 대상은 Domain 프로덕션 114파일(`Project.swift` 제외)·테스트 52파일, Data 프로덕션

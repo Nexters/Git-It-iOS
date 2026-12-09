@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/generation-list-completion`
 
-**날짜**: 2026-10-01 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-10-01 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/049-generation-list-completion/spec.md`의 기능 명세
 
@@ -18,8 +18,8 @@
 구현은 이미 있는 두 Domain 관심사 사이의 연결 방식을 그대로 따른다. `Project`(목록)가 삭제 성공을
 `projectDeleted` 클로저로 알리고 Composition이 `ProjectGeneration.release`에 연결한 것과 같은 모양으로,
 `Project`가 목록에 반영한 페이지의 프로젝트 식별자를 `projectsListed` 클로저로 알리고 Composition이
-`ProjectGeneration.confirmCompletion(of:)`에 연결한다([research R1·R2](./research.md)). 완료 전이
-규칙과 중복·뒤집힘 방지는 기존 `GenerationRecord.finishing`이 이미 보장한다([R3](./research.md#r3-중복-반영과-결과-뒤집힘-방지fr-004-fr-005)).
+`ProjectGeneration.confirmCompletion(of:)`에 연결한다([조사 문서 R1·R2(research.md)](./research.md)). 완료 전이
+규칙과 중복·뒤집힘 방지는 기존 `GenerationRecord.finishing`이 이미 보장한다([조사 문서 R3(research.md)](./research.md#r3-중복-반영과-결과-뒤집힘-방지fr-004-fr-005)).
 
 ## 기술 맥락
 
@@ -58,7 +58,7 @@
 | 허용 수정 경로 | 이 명령은 plan·research·data-model·quickstart·contracts만 만든다. 구현 경로는 아래 "실행 단위"에 기록한다. | 통과 |
 | 의존성 방향(architecture.md 7.1) | 새 의존성이 없다. Domain 관심사 타깃(`Project`, `ProjectGeneration`)은 서로 import하지 않고 Composition이 클로저로 연결한다. | 통과 |
 | 생성자 주입 | `Project`의 새 클로저 인자는 생성자로 주입한다. 전역 상태나 `@Dependency`를 쓰지 않는다. | 통과 |
-| 책임 기반 네이밍(원칙 10) | 새 공개 이름 `projectsListed`·`confirmCompletion(of:)`은 [R2](./research.md#r2-공개-이름)에 근거를 둔다. rename은 없다. | 통과 |
+| 책임 기반 네이밍(원칙 10) | 새 공개 이름 `projectsListed`·`confirmCompletion(of:)`은 [조사 문서 R2(research.md)](./research.md#r2-공개-이름)에 근거를 둔다. rename은 없다. | 통과 |
 | 위상 순서(원칙 7) | U1 Domain → U2 Domain+Composition → U3 문서. 제거 예외는 쓰지 않는다. | 통과 |
 | 커밋 단위 구현 | 3개 단위. 다중 패키지 단위 1개(U2)는 아래에 분리 불가 근거와 통합 검증을 적었다. | 통과 |
 | 테스트 컨벤션 | 새 테스트는 Swift Testing과 한국어 동작 문장 이름을 쓰고 Test Double은 initializer로 주입한다. | 통과 |
@@ -73,7 +73,7 @@
 | `docs/architecture.md` | Domain은 Data·Composition을 모른다. 두 관심사의 연결은 Composition이 소유한다. 위상 순서는 Domain → Composition이다. |
 | `docs/package-rules/domain.md` | 관심사 타깃은 서로 import하지 않는다. 그래서 `Project`는 `ProjectGeneration`을 부르지 못하고 클로저로 알린다. 완료 판정 규칙(어느 기록을 끝낼지)은 `ProjectGeneration`이 소유한다. 상태를 가진 관심사는 `actor`이며 순서 보장은 구현 내부 상태로 둔다. |
 | `docs/package-rules/composition.md` | Composition은 조립과 연결만 한다. `projectsListed` 클로저는 `confirmCompletion(of:)`를 그대로 부르며 비즈니스 판정을 넣지 않는다. 공개 API 인자는 Domain 타입만 쓴다. |
-| `docs/conventions/abstraction.md` | 프로토콜은 교체 근거가 있을 때만 둔다. `confirmCompletion(of:)`은 Composition 연결에서만 부르므로 `ProjectGenerationUseCase` 계약에 추가하지 않는다([R2](./research.md#r2-공개-이름)). |
+| `docs/conventions/abstraction.md` | 프로토콜은 교체 근거가 있을 때만 둔다. `confirmCompletion(of:)`은 Composition 연결에서만 부르므로 `ProjectGenerationUseCase` 계약에 추가하지 않는다([조사 문서 R2(research.md)](./research.md#r2-공개-이름)). |
 | `docs/conventions/naming.md` §3.3·§3.5 | 동사와 목적어가 실제 효과를 드러낸다. `confirmCompletion(of:)`은 "확인된 완료를 기록에 반영"을, `projectsListed`는 "목록에 반영된 프로젝트"라는 경계 값을 뜻한다. |
 | `docs/conventions/test.md` | 새 동작은 Domain 테스트로 검증한다. 클로저 호출은 Fixture의 기록 클로저로 관찰하며 Test Double은 initializer로 주입한다. |
 | `docs/conventions/directory-file.md`, `docs/conventions/file-vocabulary.md` | 새 파일·폴더를 만들지 않는다. 기존 UseCase·테스트 파일에 메서드와 테스트를 추가한다. |
@@ -119,7 +119,7 @@ Composition/App/Assemblies/ConcernUseCaseAssembly.swift       # 클로저 연결
 
 - 수정: `Domain/ProjectGeneration/UseCases/ProjectGeneration.swift`
   - `public func confirmCompletion(of projectIDs: [ProjectID]) async` 추가. 규칙은
-    [contracts/list-confirmed-completion.md](./contracts/list-confirmed-completion.md)의 판정표를 따른다.
+    [목록 확인으로 생성 완료 반영 계약(list-confirmed-completion.md)](./contracts/list-confirmed-completion.md)의 판정표를 따른다.
   - `ProjectGenerationUseCase` 계약은 바꾸지 않는다(R2).
 - 테스트 수정: `Domain/Tests/ProjectGeneration/UseCases/ProjectGenerationTests.swift`
 - **검증**: `compile`. 판정표의 각 행과 "도착 알림을 방출하지 않는다", "관찰 전에도 저장소에 반영된다"를
@@ -146,7 +146,7 @@ Composition/App/Assemblies/ConcernUseCaseAssembly.swift       # 클로저 연결
   들어오므로 …" 문장에 이 명세로 갱신되었다는 표시를 붙인다(FR-010, SC-007). 다른 문장은 바꾸지 않는다.
 - **검증**:
   - 전체 `build`·`compile`·`test`와 필수 `after_implement` hook(`speckit.swift-format.run`)을 실행한다.
-  - 실기기 확인(SC-001·SC-002)은 [quickstart.md](./quickstart.md)를 따르며, 수행하지 못하면 미검증으로
+  - 실기기 확인(SC-001·SC-002)은 [빠른 시작 안내(quickstart.md)](./quickstart.md)를 따르며, 수행하지 못하면 미검증으로
     기록한다.
 
 ## 복잡성 추적

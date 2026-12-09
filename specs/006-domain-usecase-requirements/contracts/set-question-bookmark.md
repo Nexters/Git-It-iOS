@@ -1,7 +1,7 @@
 # 계약: SetQuestionBookmark
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-037~039 |
-**데이터 모델**: [data-model.md](../data-model.md) `Question` |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-037~039 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `Question` |
 
 문제의 북마크 상태를 사용자가 원하는 최종 상태로 설정한다.
 

@@ -12,7 +12,7 @@ App은 여러 Feature의 navigation intent를 애플리케이션 수준의 화�
 
 ## 정책
 
-- 공개 이름은 [네이밍 컨벤션](../conventions/naming.md)을 따르며 실행 진입점, 애플리케이션 전체 Navigation과 Feature↔Composition 연결 책임만 드러내야 합니다.
+- 공개 이름은 [네이밍 컨벤션(naming.md)](../conventions/naming.md)을 따르며 실행 진입점, 애플리케이션 전체 Navigation과 Feature↔Composition 연결 책임만 드러내야 합니다.
 - 모든 내부 target은 실행 진입점, 플랫폼 생명주기 연결, Feature↔Composition 조립 또는 Navigation에 기여해야 합니다.
 - production Composition을 정확히 1회 생성하고, 각 Feature에 그 Feature가 실제로 사용하는 UseCase만 initializer 또는 명시적인 초기화 인자로 주입해야 합니다. Composition 컨테이너 전체를 전달하지 않습니다.
 - root Feature와 root Store를 생성하고 세션·온보딩 판정 결과에 따라 root 경로를 선택해야 합니다.
@@ -20,7 +20,7 @@ App은 여러 Feature의 navigation intent를 애플리케이션 수준의 화�
 - 실행 환경 선택이 필요한 경우 App이 실행 환경을 결정해 Composition 생성 시 전달해야 합니다.
 - Navigation과 조립에 필요한 Domain 타입을 직접 사용할 수 있습니다.
 - 프로젝트 내부 의존성은 아키텍처 문서에서 App에 허용한 패키지로 한정해야 합니다. Infrastructure는 직접 의존하거나 import해서는 안 되며, 플랫폼 앱 델리게이트 같은 기술 연결은 Composition이 공개한 타입으로만 사용합니다.
-- 앱이 표시하는 문구(로컬 알림 등)는 [현지화 컨벤션](../conventions/localization.md)을 따릅니다.
+- 앱이 표시하는 문구(로컬 알림 등)는 [현지화 컨벤션(localization.md)](../conventions/localization.md)을 따릅니다.
 
 ## 제약조건
 

@@ -1,7 +1,7 @@
 # 계약: Domain UseCase 분해 기준 확정과 통합
 
 이 명세가 바꾸는 공개 계약이다. 저장소 계약(`Domain/*/Contracts/**`)과 Domain↔Data
-Adapter는 바뀌지 않는다([명세](./../spec.md) FR-013).
+Adapter는 바뀌지 않는다([명세(spec.md)](./../spec.md) FR-013).
 
 ## 1. 신설 계약
 
@@ -105,7 +105,7 @@ Domain 의존성 공개 개수: 25 → 17.
 ## 5. Feature 초기화 인자 변화
 
 상위 Router는 통합 계약을 받고, 하위 Feature에는 그 하위가 쓰는 동작만 전달한다
-([research.md](./../research.md) 8절).
+([조사 문서(research.md)](./../research.md) 8절).
 
 | Feature | 변화 |
 | --- | --- |

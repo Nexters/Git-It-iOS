@@ -1,6 +1,6 @@
 # 연산
 
-[Git It iOS 네이밍 컨벤션](../naming.md)의 규칙 문서입니다.
+[Git It iOS 네이밍 컨벤션(naming.md)](../naming.md)의 규칙 문서입니다.
 
 - 동사와 목적어는 실제 효과와 반환 의미를 드러내야 합니다.
 - `get`, `handle`, `process`, `execute`처럼 대상과 효과를 감추는 일반 동사는 더 구체적인 동사로 대체할 수 있는지 검토합니다.

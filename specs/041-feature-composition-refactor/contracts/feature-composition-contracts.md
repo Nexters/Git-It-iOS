@@ -1,11 +1,11 @@
 # 계약: 추출 기능 Feature의 공개 표면
 
-**기능**: [spec.md](../spec.md) · **데이터 모델**: [data-model.md](../data-model.md)
+**기능**: [기능 명세(spec.md)](../spec.md) · **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 
 이 문서는 이번에 추출하거나 옮기는 기능 Feature가 **상위 Feature에 공개하는 표면**을 정의한다. 표면은
 생성자 의존성, 부모가 보내는 `input`, 화면이 직접 보내는 `view`, 부모가 해석하는 `delegate` 네 가지다.
-Action 분류와 이름 규칙은 [Action 컨벤션](../../../docs/conventions/tca/action.md), 조합 경계는
-[Feature 조합](../../../docs/conventions/tca/feature/composition.md)을 따른다.
+Action 분류와 이름 규칙은 [Action 컨벤션(action.md)](../../../docs/conventions/tca/action.md), 조합 경계는
+[Feature 조합(composition.md)](../../../docs/conventions/tca/feature/composition.md)을 따른다.
 
 ## 공통 계약
 

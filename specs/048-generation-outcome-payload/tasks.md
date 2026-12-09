@@ -15,12 +15,12 @@ contracts/notification-permission.md, quickstart.md
 
 **테스트**: 명세의 독립 테스트와 성공 기준(SC-001, SC-003, SC-004, SC-008, SC-009)이 자동 검증을 요구하므로
 테스트 작업을 포함한다. Swift Testing(`@Suite`, `@Test`)과 한국어 동작 문장 테스트 이름을 쓰고, Test Double은
-initializer로 주입한다([테스트 컨벤션](../../docs/conventions/test.md)). 제거한 동작만 검증하던 테스트는 삭제한다.
+initializer로 주입한다([테스트 컨벤션(test.md)](../../docs/conventions/test.md)). 제거한 동작만 검증하던 테스트는 삭제한다.
 
 **구성**: plan.md "실행 단위"의 순서(U1 Domain+Composition+App → U2 Data → U3 Infrastructure+Data 테스트 →
 U4 Feature+App → U5 Data → U6 Composition 테스트 → U7 Data+Composition rename → U8 문서)를 따른다. 제거를
 사용처(상위)부터 진행해야 단위마다 compile되고, payload 인식은 제거 뒤에 둬야 중간 커밋에서 중복 알림이 생기지
-않는다([research R10](./research.md#r10-실행-단위와-위상-순서)).
+않는다([조사 문서 R10(research.md)](./research.md#r10-실행-단위와-위상-순서)).
 
 **경로 기준**: 모든 소스 경로는 저장소 루트 기준이며 `sources/Projects/` 아래에 있다.
 
@@ -48,11 +48,11 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 ## 실행 단위 소유권 규칙
 
 - 패키지 소스·테스트는 그 패키지를 포함한 실행 단위가 소유한다. 새 target·manifest 변경은 없다.
-- 제거 대상과 유지 대상은 [research R5](./research.md#r5-로컬-결과-알림-제거-범위fr-010-fr-011)를 따른다.
+- 제거 대상과 유지 대상은 [조사 문서 R5(research.md)](./research.md#r5-로컬-결과-알림-제거-범위fr-010-fr-011)를 따른다.
   유지 대상(원격 수신, 결과 반영, 보존 결과, 도착 알림, 만료 타이머, 권한 조회·요청)의 동작은 바꾸지 않는다.
-- 공개 이름 변경은 U7에서만 한다. U1~U6에서 남는 선언의 이름은 바꾸지 않는다([네이밍 컨벤션 §8](../../docs/conventions/naming.md)).
+- 공개 이름 변경은 U7에서만 한다. U1~U6에서 남는 선언의 이름은 바꾸지 않는다([네이밍 컨벤션 §8(naming.md)](../../docs/conventions/naming.md)).
 - Feature 시트 타입 `GenerationReminderSheet`와 문구 키 `ProjectRegistration.GenerationReminderSheet.*`는 유지한다
-  ([research R7](./research.md#r7-홈에서-기다리기-흐름fr-012-fr-013)).
+  ([조사 문서 R7(research.md)](./research.md#r7-홈에서-기다리기-흐름fr-012-fr-013)).
 - 각 단위 시작 시 해당 단위의 식별자를 `sources/Projects`에서 다시 검색한다. 이 문서 작성 시점(2026-09-30)의
   목록과 다른 파일이 나오면 누락 파일을 단위에 추가하기 전에 중단하고 보고한다.
 - `docs/spec-kit/048-generation-outcome-payload/trouble-shooting.md`와 `tacit-knowledge.md`는 작업으로 만들지 않는다.
@@ -239,7 +239,7 @@ delegate만 제거한다(FR-012, FR-013).
 
 **관련 변경 시나리오**: [S1], [S2], [S3]
 
-**독립 검증**: `"$project_build_runner" compile`. [판정표](./contracts/generation-outcome-payload.md#판정표) 12건을 테스트로 검증한다.
+**독립 검증**: `"$project_build_runner" compile`. [판정표(generation-outcome-payload.md)](./contracts/generation-outcome-payload.md#판정표) 12건을 테스트로 검증한다.
 
 ### 테스트
 
@@ -255,7 +255,7 @@ delegate만 제거한다(FR-012, FR-013).
 
 ### 구현
 
-- [X] T044 [S1] [S2] [S3] `sources/Projects/Data/LearningProject/DTOs/QuizGenerationOutcomeDTO.swift`의 `init?(rawPayload:deliveredAt:)`를 [계약의 판정 순서](./contracts/generation-outcome-payload.md#판정-순서)대로 바꾼다
+- [X] T044 [S1] [S2] [S3] `sources/Projects/Data/LearningProject/DTOs/QuizGenerationOutcomeDTO.swift`의 `init?(rawPayload:deliveredAt:)`를 [계약의 판정 순서(generation-outcome-payload.md)](./contracts/generation-outcome-payload.md#판정-순서)대로 바꾼다
   - `type` 값과 `RawStatus`의 대응은 파일 안의 비공개 선언으로 둔다
   - `RawStatus` 이름·케이스와 공개 초기화 형태는 유지한다(R4)
 
@@ -290,7 +290,7 @@ delegate만 제거한다(FR-012, FR-013).
 **독립 검증**: `make tuist` 후 `"$project_build_runner" compile`. `git diff -M --stat`에서 파일 이동이 rename으로 인식되고,
 본문 변경이 식별자 치환뿐이어야 한다.
 
-- [X] T048 [S7] Data 소스 파일을 `git mv`로 옮기고 타입 이름을 바꾼다([research R8](./research.md#r8-알림-권한-계약-이름fr-015))
+- [X] T048 [S7] Data 소스 파일을 `git mv`로 옮기고 타입 이름을 바꾼다([조사 문서 R8(research.md)](./research.md#r8-알림-권한-계약-이름fr-015))
   - `sources/Projects/Data/Notification/Contracts/LocalReminderNotifier.swift` → `sources/Projects/Data/Notification/Contracts/NotificationPermissionRequester.swift` (`LocalReminderNotifier` → `NotificationPermissionRequester`)
   - `sources/Projects/Data/Notification/Clients/ReminderNotificationClient.swift` → `sources/Projects/Data/Notification/Clients/NotificationPermissionClient.swift` (`ReminderNotificationClient` → `NotificationPermissionClient`)
   - `sources/Projects/Data/Notification/Models/ReminderAuthorizationSetting.swift` → `sources/Projects/Data/Notification/Models/NotificationPermissionSetting.swift` (`ReminderAuthorizationSetting` → `NotificationPermissionSetting`)
@@ -313,7 +313,7 @@ delegate만 제거한다(FR-012, FR-013).
 
 **독립 검증**: 문서 검토. SC-006을 확인한다.
 
-- [X] T054 [S4] `specs/046-project-list-refresh/spec.md`를 고친다. 서버 payload를 `status: completed/failed`로 단정한 가정 문장(가정 섹션의 "서버의 생성 결과 원격 알림은 … `status`(`completed`/`failed`)를 payload에 담는다")에 "2026-09-29 실기기 관찰로 정정: 서버는 `type`(`QUIZ_READY`·`QUIZ_REJECTED`)을 보낸다. [048 명세](../048-generation-outcome-payload/spec.md) 참조" 표시를 붙인다. 다른 문장은 바꾸지 않는다
+- [X] T054 [S4] `specs/046-project-list-refresh/spec.md`를 고친다. 서버 payload를 `status: completed/failed`로 단정한 가정 문장(가정 섹션의 "서버의 생성 결과 원격 알림은 … `status`(`completed`/`failed`)를 payload에 담는다")에 "2026-09-29 실기기 관찰로 정정: 서버는 `type`(`QUIZ_READY`·`QUIZ_REJECTED`)을 보낸다. [048 명세(spec.md)](../048-generation-outcome-payload/spec.md) 참조" 표시를 붙인다. 다른 문장은 바꾸지 않는다
 - [X] T055 [S4] `specs/046-project-list-refresh/device-verification.md`의 "서버 payload" 표를 채운다
   - `projectId`·`status` 키와 값 형식 행: "`status` 없음. `type: QUIZ_READY`(완료)·`QUIZ_REJECTED`(생성 불가)와 최상위 `projectId`, 2026-09-29 iPhone 12 mini 관찰 3건"
   - `content-available` 포함 여부 행: "(이번 관찰에서 확인 못 함)"
@@ -324,8 +324,8 @@ delegate만 제거한다(FR-012, FR-013).
 ## 전체 완료 검증 (마지막 적용 단위 뒤, `[no-write]`)
 
 - [X] T056 [no-write] `"$project_build_runner" build`, `"$project_build_runner" compile`, `"$project_build_runner" test`를 순서대로 실행하고 결과를 기록한다(SC-001, SC-003, SC-004, SC-008, SC-009)
-- [X] T057 [no-write] [S7] [quickstart.md](./quickstart.md) "2. 잔여 참조 검색"을 실행해 0건인지 확인한다(SC-010, SC-007)
-- [ ] T058 [no-write] [S1] [S2] [S5] [S6] 실기기에서 [quickstart.md](./quickstart.md) "3. 실기기 검증" 1~6을 확인한다(SC-002, SC-005). 실기기를 쓸 수 없으면 미검증으로 기록하고 PR 미검증 범위에 적는다
+- [X] T057 [no-write] [S7] [빠른 시작 안내(quickstart.md)](./quickstart.md) "2. 잔여 참조 검색"을 실행해 0건인지 확인한다(SC-010, SC-007)
+- [ ] T058 [no-write] [S1] [S2] [S5] [S6] 실기기에서 [빠른 시작 안내(quickstart.md)](./quickstart.md) "3. 실기기 검증" 1~6을 확인한다(SC-002, SC-005). 실기기를 쓸 수 없으면 미검증으로 기록하고 PR 미검증 범위에 적는다
 - [X] T059 [no-write] 실행 전후 `git status --porcelain`을 비교해 검증 작업이 추적 파일을 바꾸지 않았는지 확인한다
 
 ---
@@ -385,6 +385,6 @@ S1·S2(P1)의 사용자 효과는 U5에서 나타난다. U5 이전 단위는 P1 
 
 FR-009(서버 계약·폴링 변경 없음)는 어느 작업도 서버 호출이나 타이머를 추가하지 않는다는 것으로 충족한다.
 FR-007(인식 실패 진단 로그)은 `PushQuizGenerationOutcomeSource.ingest`의 기존 로그를 유지하는 것으로 충족하며
-([research R3](./research.md#r3-인식-실패-진단-로그fr-007)), T058 실기기 검증에서 서버 payload에 "파싱 실패"가
+([조사 문서 R3(research.md)](./research.md#r3-인식-실패-진단-로그fr-007)), T058 실기기 검증에서 서버 payload에 "파싱 실패"가
 남지 않는 것으로 확인한다(SC-005).
 FR-016(이전 명세 대체 기록)은 048 spec·research에 이미 기록했으므로 구현 작업이 없다.

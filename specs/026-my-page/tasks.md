@@ -8,8 +8,8 @@ description: "기능 구현 작업 목록: 마이페이지 구현 (재계획)"
 
 **입력**: `/specs/026-my-page/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **재계획 사유**: `/speckit-implement` T001(Figma 조회)에서 "마이" 탭이 단일 화면이 아니라
 프로필+설정(+선택 3화면) 5개 화면 Router 구조이고, 학습 통계 필드가 Domain 모델과
@@ -30,7 +30,7 @@ Feature → App(연동, Feature의 새 delegate 처리) 순서다(아키텍처 �
 Domain을 다른 모든 패키지가 참조하므로 가장 먼저 진행). 변경 시나리오는 [S1]~[S4] 라벨로
 추적한다.
 
-**UI 패키지에 대한 참고**: [research.md §5](./research.md#5-직군연차-선택-화면--selectioncardlist-재사용)에
+**UI 패키지에 대한 참고**: [조사 문서 §5(research.md)](./research.md#5-직군연차-선택-화면--selectioncardlist-재사용)에
 따라 개발 분야/수준 선택은 기존 `SelectionCardList`로 표현 가능하다고 판단했다. 구현
 단계에서 Figma를 재대조해 기존 컴포넌트(`ScreenHeader`, `SettingRow`,
 `SelectionCardList`, `AccountActionRow`, `EmptyState`)로 표현할 수 없는 요소를 발견하면
@@ -59,7 +59,7 @@ Domain을 다른 모든 패키지가 참조하므로 가장 먼저 진행). 변�
 
 - [X] T001 [S1] `sources/Projects/Domain/Member/Models/MemberProfile/LearningStatistics.swift`의
   `totalAnsweredCount`/`totalCorrectCount`를 `thisWeekSolvedCount`/`thisMonthSolvedCount`로
-  바꾸고 `streakDays: Int`를 추가한다([data-model.md §1](./data-model.md#1-domain-모델-교정-domain-패키지)).
+  바꾸고 `streakDays: Int`를 추가한다([데이터 모델 §1(data-model.md)](./data-model.md#1-domain-모델-교정-domain-패키지)).
 - [X] T002 [S1] `sources/Projects/Domain/Member/Models/MemberProfile/WeeklyLearningCount.swift`의
   `weekStartDate: Date`를 `dayLabel: String`으로 바꾼다.
 - [X] T003 [S1] `sources/Projects/Domain/Tests/Member/Models/MemberProfileTests.swift`,
@@ -128,7 +128,7 @@ Domain을 다른 모든 패키지가 참조하므로 가장 먼저 진행). 변�
   `#expect(profile.statistics.streakDays == 5)`,
   `#expect(profile.statistics.weeklyCounts.first?.dayLabel == "2026-08-17")`(기존 fixture
   문자열 그대로, 날짜 형식이 아니어도 손실 없이 보존되는지 확인하는 것이 목적) 단언을
-  추가하는 실패 테스트로 갱신한다([data-model.md §2](./data-model.md#2-composition-매핑-교정)).
+  추가하는 실패 테스트로 갱신한다([데이터 모델 §2(data-model.md)](./data-model.md#2-composition-매핑-교정)).
 
 ### 구현
 
@@ -189,12 +189,12 @@ Simulator에서 "마이" 탭 진입 시 프로필 화면 → (설정 아이콘) 
 - [X] T011 [P] [S1] `sources/Projects/Feature/Tests/Settings/Profile/ViewModels/ProfileDisplayTests.swift`에
   `ProfileFeature.State.ProfileLoad`의 `idle`/`loading`/`loaded`/`failed` 전이가
   이름·이메일·배지(직군·연차 `nil`이면 배지 숨김)·통계 3종·주간 추이를 올바르게
-  파생하는지 검증하는 실패 테스트를 작성한다([data-model.md §4](./data-model.md#4-신규-표시-모델-feature-패키지)).
+  파생하는지 검증하는 실패 테스트를 작성한다([데이터 모델 §4(data-model.md)](./data-model.md#4-신규-표시-모델-feature-패키지)).
 - [X] T012 [P] [S1] [S2] [S3] `sources/Projects/Feature/Tests/Settings/Router/SettingsRouterFeatureTests.swift`에
   설정 아이콘 탭 → `.settings(.list)`, 개발 분야/수준 행 탭 → 해당 선택 화면,
   뒤로가기 → 이전 화면으로 되돌아가는 `activeScreen` 전이와 `settings(.delegate(...))`가
   Router의 `delegate`로 그대로 전달되는지 검증하는 실패 테스트를 작성한다
-  ([contracts/settings-router-contract.md §2](./contracts/settings-router-contract.md#2-화면-전환-계약)).
+  ([화면 계약: SettingsRouter §2(settings-router-contract.md)](./contracts/settings-router-contract.md#2-화면-전환-계약)).
 
 ### 구현
 
@@ -207,11 +207,11 @@ Simulator에서 "마이" 탭 진입 시 프로필 화면 → (설정 아이콘) 
 - [X] T015 [S1] `sources/Projects/Feature/Settings/Profile/ProfileScreen.swift`와
   `sources/Projects/Feature/Settings/Profile/SubViews/`(프로필 헤더, 통계 카드, 주간
   추이 서브뷰 — T010에서 확정한 구성에 따라 파일 분할)에 화면을 구현한다. 로딩·실패
-  상태를 포함한다([contracts/profile-screen-contract.md §1](./contracts/profile-screen-contract.md#1-profilefeature--profilescreen-신규)).
+  상태를 포함한다([ProfileScreen과 SettingsScreen 화면 계약 §1(profile-screen-contract.md)](./contracts/profile-screen-contract.md#1-profilefeature--profilescreen-신규)).
 - [X] T016 [S1] [S2] [S3] `sources/Projects/Feature/Settings/Router/SettingsRouterFeature.swift`에
   `profile: ProfileFeature.State`·`settings: SettingsFeature.State`를 항상 보유하고
   `ActiveScreen`/`SettingsStep`을 소유하는 Router Reducer를 T012를 통과시키며 구현한다
-  ([data-model.md §3](./data-model.md#3-router-상태-feature-패키지-신규)).
+  ([데이터 모델 §3(data-model.md)](./data-model.md#3-router-상태-feature-패키지-신규)).
 - [X] T017 [S1] [S2] [S3] `sources/Projects/Feature/Settings/Router/SettingsRouter.swift`에
   `activeScreen`을 `switch`해 `ProfileScreen`/`SettingsScreen`(및 그 서브뷰)을 그리는
   Router View를 구현한다.
@@ -221,23 +221,23 @@ Simulator에서 "마이" 탭 진입 시 프로필 화면 → (설정 아이콘) 
   `SelectionCardList` 기반 선택 화면을 구현하고 기존 `SettingsFeature`의
   `positionSelected`/`careerLevelSelected`에 연결한다. 온보딩의
   `PositionSelectionScreen.Display`/`CareerSelectionScreen.Display`와 동일한 문구·순서로
-  설정 전용 `Display`를 각 파일에 정의한다([research.md §5](./research.md#5-직군연차-선택-화면--selectioncardlist-재사용)).
+  설정 전용 `Display`를 각 파일에 정의한다([조사 문서 §5(research.md)](./research.md#5-직군연차-선택-화면--selectioncardlist-재사용)).
 - [X] T019 [S3] `sources/Projects/Feature/Settings/Settings/SubViews/SettingsScreen+AccountDeletionView.swift`에
   `accountAction == .confirmingDeletion` 표시 조건의 계정 삭제 확인 전체 화면을
   구현하고 `deleteAccountConfirmed`/`deleteAccountCancelled`에 연결한다
-  ([research.md §6](./research.md#6-계정-삭제-확인--전체-화면)).
+  ([조사 문서 §6(research.md)](./research.md#6-계정-삭제-확인--전체-화면)).
 - [X] T020 [S2] `sources/Projects/Feature/Settings/Settings/SettingsScreen.swift`에
   `AccountActionRow`로 로그아웃(`.view(.signOutTapped)`)을 추가하고, 미설정 직군·연차는
   "선택 안 함"으로 표시한다(FR-006a).
 - [X] T021 [S4] `sources/Projects/Feature/Settings/Settings/SettingsScreen.swift`에
   "서비스 약관 및 정책" 행을 추가한다. 목적지(정적 인앱 화면 vs 외부 링크)는 T010에서
-  확정한 내용에 따라 구현한다([contracts/profile-screen-contract.md §5](./contracts/profile-screen-contract.md#5-fr-013-확장약관-계약-참고)).
+  확정한 내용에 따라 구현한다([ProfileScreen과 SettingsScreen 화면 계약 §5(profile-screen-contract.md)](./contracts/profile-screen-contract.md#5-fr-013-확장약관-계약-참고)).
 - [X] T022 [S1] [S2] [S3] `sources/Projects/Feature/MainShell/Router/MainShellRouterFeature.swift`의
   `State.settings` 타입을 `SettingsFeature.State`에서 `SettingsRouterFeature.State`로,
   `Action.settings` 페이로드를 `SettingsRouterFeature.Action`으로 바꾸고,
   `Scope(state: \.settings, action: \.settings)`가 `SettingsRouterFeature(...)`를
   생성하도록 갱신한다. `.settings(.delegate(.signedOut)), .settings(.delegate(.accountDeleted))`
-  패턴 매칭 경로도 갱신한다([contracts/settings-router-contract.md §4](./contracts/settings-router-contract.md#4-mainshellrouterfeature-연동)).
+  패턴 매칭 경로도 갱신한다([화면 계약: SettingsRouter §4(settings-router-contract.md)](./contracts/settings-router-contract.md#4-mainshellrouterfeature-연동)).
 - [X] T023 [S1] `sources/Projects/Feature/MainShell/Router/MainShellRouter.swift`의
   `case .settings`가 `Self.PlaceholderView(title: tab.tabTitle)` 대신
   `SettingsRouter(store: store.scope(state: \.settings, action: \.settings))`를
@@ -259,7 +259,7 @@ T010의 Figma 재확인과 Router 설계 과정에서 필요성이 드러난 작
   `careerLevelRowTapped`/`termsTapped`)과 Delegate(`backRequested`/
   `positionSelectionRequested`/`careerLevelSelectionRequested`/`accountDeletionRequested`/
   `accountDeletionCancelled`/`externalURLRequested(URL)`)를 추가한다. 화면 Feature가 이전·
-  다음 화면을 알지 않고 delegate로만 의도를 알리는 [TCA 내비게이션 컨벤션 §2.3](../../docs/conventions/tca/navigation.md)을
+  다음 화면을 알지 않고 delegate로만 의도를 알리는 [TCA 내비게이션 컨벤션 §2.3(navigation.md)](../../docs/conventions/tca/navigation.md)을
   따른다. 실패(`.failed`) 뒤 로그아웃·계정 삭제를 재시도할 수 있게 guard를 완화하고, 약관
   URL은 Figma `1465:19712` 주석("클릭 시 브라우저를 열고 서비스 정책 노션을 호출함")의
   링크를 상수로 둔다.
@@ -336,7 +336,7 @@ Domain·App·Composition·Feature이므로 다음은 전체 완료 검증이다.
 **커밋 경계**: 아래 `[no-write]` 작업은 작업 패키지 5의 마지막 커밋 단위에 배정한다.
 모든 검증과 필수 `after_implement` hook을 마친 뒤 그 단위를 최종 commit한다.
 
-- [ ] T029 [no-write] Simulator에서 [quickstart.md](./quickstart.md)의 시나리오별 수동
+- [ ] T029 [no-write] Simulator에서 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 수동
   검증(S1 프로필 화면, S2 직군·연차 변경, S3 로그아웃·계정 삭제, S4 이용약관)을
   수행하고 결과를 기록한다.
 - [ ] T030 [no-write] `implement-figma-ui` 스킬 기준으로 T010에서 확정한 5개 Figma

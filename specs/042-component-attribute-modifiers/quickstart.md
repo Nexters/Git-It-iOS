@@ -1,6 +1,6 @@
 # 빠른 시작: 전환 검증 절차
 
-**계획**: [plan.md](./plan.md) | **계약**: [contracts/component-init-contracts.md](./contracts/component-init-contracts.md)
+**계획**: [구현 계획(plan.md)](./plan.md) | **계약**: [UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md)
 
 이 문서는 실행 단위(U1~U10)마다, 그리고 마지막에 전환이 명세를 만족하는지 확인하는 절차다. 구현
 방법은 담지 않는다.
@@ -50,7 +50,7 @@ rg -n --glob '*.swift' --glob '!**/Derived/**' \
 ```
 
 여러 줄에 걸친 호출은 위 패턴이 놓칠 수 있다. 그래서 최종 확인은 각 컴포넌트 파일의 `public init`
-시그니처를 [contracts](./contracts/component-init-contracts.md) §2·§3과 대조한다.
+시그니처를 [UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md) §2·§3과 대조한다.
 
 ### 2.2 표시 값 모델만 받음(SC-008)
 
@@ -92,16 +92,16 @@ rg -n 'BindableAction|BindingReducer' sources/Projects/Feature
 ```
 
 여러 줄 호출은 위 패턴이 놓칠 수 있다. 그래서 대상 컴포넌트의 `public init`을
-[contracts](./contracts/component-init-contracts.md) §3.1과 대조한다. Feature Reducer·Action 파일과 Reducer
+[UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md) §3.1과 대조한다. Feature Reducer·Action 파일과 Reducer
 테스트의 diff가 0줄인지도 `git diff --stat`으로 확인한다.
 
 ## 3. 렌더링 동일성 대조(SC-004)
 
-- [research.md](./research.md) §1.2의 명시 호출 수와 전환 뒤 메서드 호출 수를 비교한다. 차이는
+- [조사 문서(research.md)](./research.md) §1.2의 명시 호출 수와 전환 뒤 메서드 호출 수를 비교한다. 차이는
   기본값과 같아 생략한 호출부(§4.1 목록)만큼이어야 한다.
 - `StyledText` 정렬: 전환 전 `alignment: .center` 55곳에 `.multilineTextAlignment(.center)`가 있어야
   한다. `.multilineTextAlignment`를 가진 상위 컨테이너 안에서 정렬을 넘기지 않던 호출부는
-  [research.md](./research.md) §4.2의 조회 결과대로 처리했는지 확인한다.
+  [조사 문서(research.md)](./research.md) §4.2의 조회 결과대로 처리했는지 확인한다.
 - 새 기본값을 쓰게 되는 호출부가 전환 전 같은 값을 명시했는지 확인한다. 대상은 `StyledText` `.body1`,
   `LabeledCard` `.neutral`, `HomeProjectCard` `.purple`이다. 다른 값을 명시했던 호출부는 메서드로 같은
   값을 선언해야 한다.
@@ -110,7 +110,7 @@ rg -n 'BindableAction|BindingReducer' sources/Projects/Feature
 
 - 상태 `Binding` 대상 화면에서 탭·토글·닫기 동작이 전환 전과 같은 View Action을 보내는지 호출부
   diff로 대조한다. 비교 대상은 setter가 보내는 Action과 제거된 콜백이 보내던 Action이다. 대상 화면은
-  Saved 필터, 약관 동의, 북마크, 삭제 확인 모달, 선택 목록이다([research.md](./research.md) §9.3).
+  Saved 필터, 약관 동의, 북마크, 삭제 확인 모달, 선택 목록이다([조사 문서(research.md)](./research.md) §9.3).
 
 ## 4. 계약 단위 테스트(SC-007)
 
@@ -132,7 +132,7 @@ rg -n 'BindableAction|BindingReducer' sources/Projects/Feature
 rg -n '표시 상태를 묶는|상태 wrapper|시각 변형은 .*초기화 인자' docs .agents/skills/implement-figma-ui/references
 ```
 
-그다음 [research.md](./research.md) §7과 명세 FR-016 목록의 문서를 연다. 새 컴포넌트를 가정하고 다음을
+그다음 [조사 문서(research.md)](./research.md) §7과 명세 FR-016 목록의 문서를 연다. 새 컴포넌트를 가정하고 다음을
 판정할 수 있는지 확인한다.
 - 시각 속성 선언 방식
 - 기본값·호출 순서 제약

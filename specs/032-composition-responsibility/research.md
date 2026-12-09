@@ -7,17 +7,17 @@
 것이다. Data가 소유한 구체 저장 타입을 실행 환경에 맞게 **골라서 만들어 넘기는** 것은
 Composition의 일이다.
 
-**근거**: [아키텍처 3.5](../../docs/architecture.md)가 Composition을 "Data가 Infrastructure 기술
+**근거**: [아키텍처 3.5(architecture.md)](../../docs/architecture.md)가 Composition을 "Data가 Infrastructure 기술
 API 위에서 소유하는 concrete 구현을 실행 환경에 맞게 선택해 객체 생성 순서와 수명을 결정"하는
 경계로 정의한다. 생성 자체를 금지하면 조립 경계가 할 일이 없어진다. 실제로 문제가 되는 것은
 `SharedSessionLayout`이 키 문자열을, `SessionRecordKeychainCoding`이 인코딩 형식을 Composition에
 정의해 두어 저장 형식 변경이 조립 코드 변경으로 잡히는 점이다.
 
-**명세와의 차이**: [spec.md](./spec.md)의 SC-002는 "생성하거나 읽고 쓰는 지점이 0개"라고
+**명세와의 차이**: [기능 명세(spec.md)](./spec.md)의 SC-002는 "생성하거나 읽고 쓰는 지점이 0개"라고
 적었다. 이 계획은 SC-002를 **"Composition이 저장 API로 직접 읽고 쓰는 지점 0개, 저장 스키마를
 정의하는 지점 0개"**로 읽는다. 조립 시점의 인스턴스 생성은 남는다. 근거 문서의 수용 기준을
 그대로 옮긴 문장이 아키텍처 3.5와 충돌하므로 아키텍처를 우선한다
-([CLAUDE.md](../../CLAUDE.md)의 우선순위 2).
+([에이전트 작업 안내(CLAUDE.md)](../../CLAUDE.md)의 우선순위 2).
 
 **검토한 대안**:
 
@@ -94,13 +94,13 @@ Composition Adapter는 주입받은 값을 그대로 전달만 하므로 리터�
 Composition은 그 진입점만 호출한다. `PushNotificationAppDelegate`가 노출하는
 `FirebaseMessagingAppDelegate` 별칭도 Infrastructure가 감싼 타입으로 바꾼다.
 
-**근거**: [아키텍처 4](../../docs/architecture.md)에서 Infrastructure는 "외부 라이브러리를
+**근거**: [아키텍처 4(architecture.md)](../../docs/architecture.md)에서 Infrastructure는 "외부 라이브러리를
 프로젝트가 소유한 범용 기술 API로 변환"하는 경계다. 구현이 하나뿐이어도 외부 타입 이름이
 경계 밖으로 새어 나가지 않게 하는 것이 그 경계의 목적이다.
 
 **검토한 대안**:
 
-- Composition이 계속 직접 생성 — [Composition 패키지 규칙](../../docs/package-rules/composition.md)이
+- Composition이 계속 직접 생성 — [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)이
   명시적으로 금지한다.
 - App이 생성해 주입 — App이 Infrastructure에 의존해야 한다(아키텍처 3.1 위반).
 

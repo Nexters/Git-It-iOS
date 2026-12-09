@@ -38,7 +38,7 @@ make tuist
 
    기대 결과: 0건.
 
-4. 테스트로 동작을 확인한다. [contracts/pending-generation-repository.md](./contracts/pending-generation-repository.md)
+4. 테스트로 동작을 확인한다. [생성 대기 Repository 계약(pending-generation-repository.md)](./contracts/pending-generation-repository.md)
    5장의 사례가 모두 존재하고 통과해야 한다.
 
 ## 시나리오 2: 이관 코드 제거 (SC-004)
@@ -85,7 +85,7 @@ git diff develop -- 'sources/Projects/Data/Tests/**/Remotes/*.swift' | grep -E '
    ```
 
    기대 결과: 둘 다 종료 코드 0. `script-tests`에는 Composition의 Infrastructure import를 위반으로 판정하는
-   fixture 사례가 포함된다([contracts/dependency-rules.md](./contracts/dependency-rules.md) 2장).
+   fixture 사례가 포함된다([패키지 의존성 규칙과 자동 검사 계약(dependency-rules.md)](./contracts/dependency-rules.md) 2장).
 
 3. Data 공개 선언에 기술 타입이 없는지 확인한다.
 
@@ -115,7 +115,7 @@ git diff develop -- 'sources/Projects/Data/Tests/**/Remotes/*.swift' | grep -E '
 
 ## 시나리오 5: Home 관찰 재개 (SC-012)
 
-[contracts/home-generation-observation.md](./contracts/home-generation-observation.md) 3장의 테스트 3개가 존재하고
+[Home 생성 결과 관찰 lifecycle 계약(home-generation-observation.md)](./contracts/home-generation-observation.md) 3장의 테스트 3개가 존재하고
 통과해야 한다.
 
 ```sh

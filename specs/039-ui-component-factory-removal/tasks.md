@@ -7,9 +7,9 @@ description: "UIComponent 팩토리 제거 작업 목록"
 
 **입력**: `/specs/039-ui-component-factory-removal/`의 설계 문서
 
-**선행 조건**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md),
-[data-model.md](data-model.md), [contracts/component-creation-api.md](contracts/component-creation-api.md),
-[quickstart.md](quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](plan.md), [기능 명세(spec.md)](spec.md), [조사 문서(research.md)](research.md),
+[데이터 모델(data-model.md)](data-model.md), [UIComponent 공개 생성 API 계약(component-creation-api.md)](contracts/component-creation-api.md),
+[빠른 시작 안내(quickstart.md)](quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -18,7 +18,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 **테스트**: 명세는 새 테스트를 요구하지 않는다. 기존 계약 테스트의 호출부만 전환 범위에
 포함한다(FR-007).
 
-**구성**: [plan.md](plan.md)가 확정한 실행 단위 7개를 최상위 구조로 사용한다. UI 패키지만
+**구성**: [구현 계획(plan.md)](plan.md)가 확정한 실행 단위 7개를 최상위 구조로 사용한다. UI 패키지만
 바꾸는 단위는 단일 패키지, UI 공개 API 제거와 Feature 호출부 전환이 같은 compile 경계를
 공유하는 단위는 integration unit이다.
 
@@ -31,9 +31,9 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
   검증. `make tuist`의 파생 산출물 갱신은 허용하되 실행 전후 Git 상태를 비교하고 추적 파일
   변경이 생기면 완료로 처리하지 않는다.
 - 검증 명령의 실행기 경로는 `project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_PROJECT_BUILD_RUNNER)`로
-  얻는다. 단위 검증은 [quickstart.md](quickstart.md)의 절차를 따른다.
+  얻는다. 단위 검증은 [빠른 시작 안내(quickstart.md)](quickstart.md)의 절차를 따른다.
 - 제거 대상 팩토리 30개와 전환 후 공개 표면은
-  [contracts/component-creation-api.md](contracts/component-creation-api.md)가 정본이다.
+  [UIComponent 공개 생성 API 계약(component-creation-api.md)](contracts/component-creation-api.md)가 정본이다.
 
 ## 실행 단위 소유권 규칙
 
@@ -85,7 +85,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ### 정리와 단위 검증
 
-- [X] T008 [no-write] [quickstart.md](quickstart.md)의 단위 검증 절차로 `compile`을 실행하고
+- [X] T008 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 단위 검증 절차로 `compile`을 실행하고
   `ActionButton` 잔여 팩토리 호출 grep이 0건인지 확인한다
 
 **진행 점검**: T001~T008의 변경 파일과 검증 결과를 보고하고 같은 기능 범위의 다음 실행
@@ -110,7 +110,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 - [X] T009 [S2] `sources/Projects/UI/Component/Overlays/ScreenEdgeScrim.swift`에 공개 변형
   enum `Edge`(`top`, `bottom`)를 추가하고 `GradientToken.topEdgeScrim`·`.bottomEdgeScrim`
-  선택을 이 enum이 소유하게 한다([research.md](research.md) §3의 이름 결정)
+  선택을 이 enum이 소유하게 한다([조사 문서(research.md)](research.md) §3의 이름 결정)
 - [X] T010 [S2] `sources/Projects/UI/Component/Overlays/ScreenEdgeScrim.swift`에
   `public init(edge:height:)`를 추가하고 정적 팩토리 `top(height:)`·`bottom(height:)`와
   같은 파일의 `#Preview` 호출 2곳을 초기화 호출로 전환한다. 이 컴포넌트는 production
@@ -120,7 +120,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ### 정리와 단위 검증
 
-- [X] T012 [no-write] [quickstart.md](quickstart.md)의 단위 검증 절차로 `compile`과
+- [X] T012 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 단위 검증 절차로 `compile`과
   `ScreenEdgeScrim` 계약 테스트를 실행하고 프리뷰 표현이 전환 전과 같은지 확인한다
 
 **진행 점검**: T009~T012의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 진행한다.
@@ -159,7 +159,7 @@ UI만 먼저 변경한 중간 상태는 빌드할 수 없으므로 두 패키지
 
 ### 정리와 단위 검증
 
-- [X] T018 [no-write] [quickstart.md](quickstart.md)의 통합 검증 절차로 `compile`과 `TagBadge`
+- [X] T018 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 통합 검증 절차로 `compile`과 `TagBadge`
   계약 테스트를 실행하고 잔여 팩토리 호출 grep이 0건인지 확인한다
 
 **진행 점검**: T013~T018의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 진행한다.
@@ -203,7 +203,7 @@ compile되지 않는다.
 
 ### 정리와 단위 검증
 
-- [X] T025 [no-write] [quickstart.md](quickstart.md)의 통합 검증 절차로 `compile`과
+- [X] T025 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 통합 검증 절차로 `compile`과
   `LabeledCard` 테스트를 실행하고 프리뷰 표현이 전환 전과 같은지 확인한다
 
 **진행 점검**: T019~T025의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 진행한다.
@@ -264,7 +264,7 @@ compile 경계를 공유한다.
 
 ### 정리와 단위 검증
 
-- [X] T038 [no-write] [quickstart.md](quickstart.md)의 통합 검증 절차로 `compile`을 실행하고
+- [X] T038 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 통합 검증 절차로 `compile`을 실행하고
   잔여 팩토리 호출 grep이 0건인지 확인한다
 
 **진행 점검**: T026~T038의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 진행한다.
@@ -394,7 +394,7 @@ compile 경계를 공유한다.
 
 ### 정리와 단위 검증
 
-- [X] T057 [no-write] [quickstart.md](quickstart.md)의 통합 검증 절차로 `compile`과 `test`를
+- [X] T057 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 통합 검증 절차로 `compile`과 `test`를
   실행하고 `StyledText.` Typography 팩토리 잔여 호출 grep이 0건인지 확인한다
 
 **진행 점검**: T039~T057의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 진행한다.
@@ -458,7 +458,7 @@ compile 경계를 공유한다.
 
 ### 정리와 단위 검증
 
-- [X] T066 [no-write] [quickstart.md](quickstart.md)의 컨벤션 검증 절차로 남은 6개 파일에
+- [X] T066 [no-write] [빠른 시작 안내(quickstart.md)](quickstart.md)의 컨벤션 검증 절차로 남은 6개 파일에
   팩토리 정의를 요구·전제하는 문장이 없고(FR-004b, 금지 서술은 허용), `factory-criteria.md`를 가리키는 링크가
   남지 않았으며(FR-004b-2), `view.md#3-공개-생성-경로` 앵커를 참조하는 세 문서
   (`docs/package-rules/ui.md`, `docs/conventions/ui-component.md`,
@@ -480,11 +480,11 @@ compile 경계를 공유한다.
 - [X] T067 [no-write] `project_build_runner`의 `build`·`compile`·`test`를 순서대로 실행하고
   결과를 기록한다(FR-008)
 - [X] T068 [no-write] 제거 대상 팩토리 30개의 호출과 정의가 저장소에 남지 않았는지
-  [contracts/component-creation-api.md](contracts/component-creation-api.md)의 검증 표대로
+  [UIComponent 공개 생성 API 계약(component-creation-api.md)](contracts/component-creation-api.md)의 검증 표대로
   확인한다
 - [X] T069 [no-write] `TabShellItem.tabColor(isSelected:)`와 `ResourceImage.resizable` 등
   생성 팩토리가 아닌 정적 선언이 변경되지 않았는지 확인한다(FR-009)
-- [X] T070 [no-write] 시나리오 S1~S4의 독립 수용 기준과 SC-001~SC-007을 [spec.md](spec.md)
+- [X] T070 [no-write] 시나리오 S1~S4의 독립 수용 기준과 SC-001~SC-007을 [기능 명세(spec.md)](spec.md)
   기준으로 검증한다. 판정 방법을 다음과 같이 고정한다.
   - SC-003(화면 표현 불변, FR-005): 전환한 컴포넌트의 프리뷰를 렌더링해 전환 전 표현과
     대조하고, 색·크기·간격·타이포그래피의 차이가 없는지 확인한다. 실제로 수행한 대조
@@ -501,7 +501,7 @@ compile 경계를 공유한다.
 
 ### 실행 단위 순서와 위험 기반 승인
 
-- [docs/architecture.md](../../docs/architecture.md)의 의존 방향에서 UI는 Feature의 피의존
+- [아키텍처 문서(architecture.md)](../../docs/architecture.md)의 의존 방향에서 UI는 Feature의 피의존
   패키지다. 따라서 UI 안에서 닫히는 단위(1, 2)를 먼저 두고, UI 공개 API 제거가 Feature
   호출부를 동시에 깨뜨리는 integration unit(3, 4, 5, 6)을 영향 범위가 작은 순서로 잇는다.
 - integration unit 사이의 순서는 호출부 수(TagBadge 11 → LabeledCard 10 → IconGlassButton 20

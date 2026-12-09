@@ -1,6 +1,6 @@
 # SwiftUI 로컬 상태
 
-[Git It iOS TCA 컨벤션 — State](../state.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — State(state.md)](../state.md)의 규칙 문서입니다.
 
 `@State`와 `@FocusState`는 다음 조건을 모두 만족할 때만 화면에 둘 수 있습니다.
 

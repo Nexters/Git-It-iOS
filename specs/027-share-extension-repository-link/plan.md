@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/share-extension-repository-link`
 
-**날짜**: 2026-09-05 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-05 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/027-share-extension-repository-link/spec.md`의 기능 명세
 
@@ -23,7 +23,7 @@ target으로 떼어내 공유 가능한 조립 요소만 남긴다. 둘째, 현�
 잠금 해제 이후 접근성으로 바꾸고 본 앱이 1회성 이전을 수행한다. 셋째, 기존 리마인더는 생성
 완료 시점에 메모리 목록을 보고 예약하므로 Extension이 직접 예약할 수 없다. Extension은 App
 Group에 대기 항목만 남기고 본 앱 조정자가 흡수한다. 근거와 대안은
-[research.md](./research.md)에 있다.
+[조사 문서(research.md)](./research.md)에 있다.
 
 ## 기술 맥락
 
@@ -61,7 +61,7 @@ Extension은 FirebaseCore·FirebaseMessaging을 링크하지 않는다.
 | 1 명시적인 경계 | 새 target의 의존 방향이 아키텍처 표를 지키는가 | 통과 | Extension은 App 패키지 target으로 Feature·Composition·Domain만 참조하고, Composition은 Domain·Data·Infrastructure만 참조한다. 순환은 없다 |
 | 1 명시적인 경계 | 의존성을 Tuist에 명시하는가 | 통과 | 신규·변경 target의 의존성을 manifest에 선언하는 작업을 1·3·5·7 단위에 배정했다 |
 | 2 상태와 데이터 안전성 | 자격 증명 취급과 취소 경로 | 통과 | 토큰은 Keychain에만 두고 `ThisDeviceOnly`를 유지하며, 화면 종료 시 진행 중 요청을 취소한다(FR-018). 공유 저장소에는 토큰을 쓰지 않는다 |
-| 3 검증 가능한 변경 | 동작 변경의 검증 근거 | 통과 | 단위 테스트 범위와 실기기 수동 검증을 [quickstart.md](./quickstart.md)에 정의했다. 실기기 미수행 범위는 PR에 미검증으로 남긴다 |
+| 3 검증 가능한 변경 | 동작 변경의 검증 근거 | 통과 | 단위 테스트 범위와 실기기 수동 검증을 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 정의했다. 실기기 미수행 범위는 PR에 미검증으로 남긴다 |
 | 4·5 수정 경로 | 계획 단계가 산출물 밖을 바꾸지 않는가 | 통과 | 이 실행은 `plan.md`·`research.md`·`data-model.md`·`quickstart.md`·`contracts/**`만 만들었다 |
 | 6 한국어 산출물 | 산출물 언어 | 통과 | 모든 계획 산출물을 한국어로 작성하고 식별자·경로는 원문을 유지했다 |
 | 7 위험 기반 실행 단위 | 위상 순서와 다중 패키지 단위 근거 | 통과 | 아래 "실행 단위와 순서"에 순서, 분리 불가 근거, 통합 검증을 기록했다 |
@@ -162,11 +162,11 @@ sources/Tuist/ProjectDescriptionHelpers/Projects/
 **구조 결정**: 새 코드는 기존 패키지 책임을 그대로 따른다. 화면과 상태는 Feature, 조립은
 Composition, 플랫폼 기능 변환은 Infrastructure, 번들과 진입점은 App이 소유한다. Extension은
 독립 패키지를 만들지 않고 App 패키지의 target으로 둔다. Domain·Data·UI는 이 기능에서 변경하지
-않는다. target 분리 근거는 [research.md](./research.md) R1·R2·R6에 있다.
+않는다. target 분리 근거는 [조사 문서(research.md)](./research.md) R1·R2·R6에 있다.
 
 ## 실행 단위와 순서
 
-의존성 위상 순서는 [아키텍처 문서](../../docs/architecture.md) 7.1을 따른다. 적용 대상은
+의존성 위상 순서는 [아키텍처 문서(architecture.md)](../../docs/architecture.md) 7.1을 따른다. 적용 대상은
 Infrastructure → Composition → Feature → App이며 Domain·Data·UI는 대상이 아니다.
 
 | 순서 | 단위 | 유형 | 범위 | 검증 |
@@ -179,7 +179,7 @@ Infrastructure → Composition → Feature → App이며 Domain·Data·UI는 대
 | 6 | Extension 화면 | 단일 패키지(Feature) | `Feature/ShareRegistration/**`(상태·화면·진단 이벤트)과 테스트 | 단위 테스트 |
 | 7 | Extension 번들과 본 앱 정리 | 다중 패키지 통합 | `App/ShareExtension/**`(진입점·항목 해석·진단 기록), Info.plist, `AppModuleName.swift`, `ProjectName.swift`, 본 앱 복귀 갱신, 선행 구현 잔여 정리 | 전체 build·compile·test |
 
-세부 작업 배정의 정본은 [tasks.md](./tasks.md)다. 세션 이전 절차는 Infrastructure가 아니라
+세부 작업 배정의 정본은 [작업 목록(tasks.md)](./tasks.md)다. 세션 이전 절차는 Infrastructure가 아니라
 Composition이 소유하므로 4번에, target·scheme manifest 변경은 각 target을 도입하는 단위에
 배정했다.
 

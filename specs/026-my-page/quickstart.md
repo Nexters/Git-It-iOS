@@ -1,6 +1,6 @@
 # 빠른 시작: 마이페이지 검증
 
-**입력**: [spec.md](./spec.md)의 수용 시나리오, [contracts/](./contracts/)
+**입력**: [기능 명세(spec.md)](./spec.md)의 수용 시나리오, [계약 문서 폴더(contracts/)](./contracts/)
 
 ## 사전 준비
 
@@ -53,5 +53,5 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 
 ## 완료 기준
 
-[spec.md 성공 기준](./spec.md#측정-가능한-결과) SC-001~SC-005가 모두 위 검증으로
+[기능 명세 성공 기준(spec.md)](./spec.md#측정-가능한-결과) SC-001~SC-005가 모두 위 검증으로
 확인되면 이 기능은 완료 상태다.

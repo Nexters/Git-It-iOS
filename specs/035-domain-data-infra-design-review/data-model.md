@@ -1,7 +1,7 @@
 # 데이터 모델: Domain·Data·Infrastructure 설계 점검과 문서·네이밍 교정
 
 이 기능의 데이터는 코드가 아니라 점검 결과 문서의 항목이다. 문서 형식은
-[contracts/review-record.md](./contracts/review-record.md)가 고정한다.
+[설계 점검 결과 문서 계약(review-record.md)](./contracts/review-record.md)가 고정한다.
 
 ## 1. 점검 기준
 

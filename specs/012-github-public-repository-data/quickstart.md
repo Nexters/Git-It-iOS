@@ -1,7 +1,7 @@
 # 빠른 시작: GitHub Public Repository Data 계약 검증
 
-**명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md) | **계약**:
-[contracts/github-public-repository-data.md](./contracts/github-public-repository-data.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md) | **계약**:
+[GitHub Public Repository Data 계약(github-public-repository-data.md)](./contracts/github-public-repository-data.md)
 
 이 문서는 구현 완료 후 실행할 검증 절차다. 실제 GitHub 네트워크 호출은 Composition 범위이므로
 Data 검증에서는 수행하지 않는다.
@@ -12,8 +12,8 @@ Data 검증에서는 수행하지 않는다.
 - `make init` 또는 `make tuist`로 workspace를 생성했다.
 - 기본 destination인 `iPhone 17 Pro` Simulator를 사용할 수 있거나
   `GIT_IT_TEST_DESTINATION`을 유효한 destination으로 설정했다.
-- 구현 파일이 [data-model.md](./data-model.md)와
-  [contracts/github-public-repository-data.md](./contracts/github-public-repository-data.md)의
+- 구현 파일이 [데이터 모델(data-model.md)](./data-model.md)와
+  [GitHub Public Repository Data 계약(github-public-repository-data.md)](./contracts/github-public-repository-data.md)의
   공개 계약을 따른다.
 
 ## 2. 변경 범위 확인

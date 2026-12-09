@@ -1,6 +1,6 @@
 # 컴포넌트의 공개 생성 경로는 초기화 메서드 하나입니다
 
-[Git It iOS View 컨벤션](../view.md)의 규칙 문서입니다.
+[Git It iOS View 컨벤션(view.md)](../view.md)의 규칙 문서입니다.
 
 컴포넌트가 공개하는 생성 경로는 `init` 하나뿐입니다. 초기화 메서드는 다음만 받습니다.
 
@@ -12,7 +12,7 @@
 - 상태 변경과 무관한 동작 콜백
 - 자식 View: `@ViewBuilder`로 받는 컴포넌트는 `init(..., content:)`를 생성 경로로 둡니다.
 
-인자 구분과 기본값은 [표시 값, Binding과 콜백](./display-value-binding-callback.md)을 따릅니다.
+인자 구분과 기본값은 [표시 값, Binding과 콜백(display-value-binding-callback.md)](./display-value-binding-callback.md)을 따릅니다.
 
 ## 시각 속성은 계약 메서드로 선언합니다
 

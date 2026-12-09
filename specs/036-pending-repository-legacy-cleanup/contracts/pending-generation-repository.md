@@ -1,6 +1,6 @@
 # 계약: 생성 대기 Repository
 
-**요구사항**: FR-001~FR-010, SC-001~SC-003 | **결정**: [research.md](../research.md) R1~R6
+**요구사항**: FR-001~FR-010, SC-001~SC-003 | **결정**: [조사 문서(research.md)](../research.md) R1~R6
 
 이 문서는 생성 대기 상태를 다루는 Domain 계약, Data 저장 구현, Composition 연결의 공개 모양을
 정의한다. 구현 본문은 다루지 않는다.
@@ -100,7 +100,7 @@ public actor LocalPendingGenerationStore {
 
 - `modifyState`는 actor 격리 안에서 읽기·변환·기록을 한 번에 수행한다. 변환이 `nil`을 돌려주면 기록하지 않고
   `nil`을 돌려준다. 기록하면 모든 구독자에게 새 상태를 보낸다.
-- 저장 좌표는 [data-model.md](../data-model.md) "저장 좌표"를 따른다.
+- 저장 좌표는 [데이터 모델(data-model.md)](../data-model.md) "저장 좌표"를 따른다.
 - 제거 대상: `LocalGenerationStateStore`, `PendingGenerationReminderCoding`, Data 계약 `GenerationStateStore`.
   `QuizGenerationOutcomeSource`·`PushQuizGenerationOutcomeSource`는 유지한다.
 

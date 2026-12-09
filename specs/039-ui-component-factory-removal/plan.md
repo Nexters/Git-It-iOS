@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/ui-component-factory-removal`
 
-**날짜**: 2026-09-20 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-20 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/039-ui-component-factory-removal/spec.md`의 기능 명세
 
@@ -22,8 +22,8 @@
 
 팩토리 제거는 View 컨벤션의 생성 경로 규칙과 충돌하므로, 컨벤션 문서 7건(개정 5건 +
 `screen-init.md` 문구 정리 1건 + `factory-criteria.md` 삭제 1건)을 같은 기능에 포함한다. 근거와 대안은
-[research.md](./research.md), 공개 표면 대조는
-[contracts/component-creation-api.md](./contracts/component-creation-api.md)에 있다.
+[조사 문서(research.md)](./research.md), 공개 표면 대조는
+[UIComponent 공개 생성 API 계약(component-creation-api.md)](./contracts/component-creation-api.md)에 있다.
 
 ## 기술 맥락
 
@@ -77,11 +77,11 @@
 
 **컨벤션 근거**: 아래 "적용 컨벤션" 표에 기록했다. 팩토리 규칙 충돌은 명세
 FR-004a~FR-004d와 FR-004b-1~FR-004b-3으로 해소됐고, 남은 기존 문서 불일치는
-[research.md §7](./research.md)에 기록했다. 통과.
+[조사 문서 §7(research.md)](./research.md)에 기록했다. 통과.
 
 **책임 기반 네이밍**: 신규 공개 타입은 `ScreenEdgeScrim.Edge` 하나다. 소유 컴포넌트가 문맥을
 제공하므로 이름에 컴포넌트 이름을 반복하지 않았고, 배치 위치라는 책임을 드러낸다. 근거와
-기각한 대안은 [research.md §3](./research.md). 통과.
+기각한 대안은 [조사 문서 §3(research.md)](./research.md). 통과.
 
 **실행 단위 진행**: 변경 패키지는 UI와 Feature 둘이며 사용 방향은 `Feature → UIComponent`다.
 그룹 A 중 `ActionButton`과 그룹 C는 Feature 호출부가 0건이라 단일 패키지 단위이고, 나머지는
@@ -99,19 +99,19 @@ FR-004a~FR-004d와 FR-004b-1~FR-004b-3으로 해소됐고, 남은 기존 문서 
 
 | 문서 | 이번 설계에 부과한 제약 |
 | --- | --- |
-| [docs/conventions/view.md](../../docs/conventions/view.md) | §3 공개 생성 경로가 이번 변경의 직접 대상이다. §3.2 제목·링크 텍스트, §3.3 절과 링크, §6 체크리스트 2개 항목이 팩토리를 전제하므로 FR-004a에 따라 개정한다. §3 제목과 앵커는 `package-rules/ui.md`·`ui-component.md`·`ui-component/public-contract.md` 세 문서가 참조하므로 유지하고(FR-004b-1), §3.3 삭제 후 §3.4·§3.5는 재번호하지 않는다(FR-004b-3) |
-| [docs/conventions/view/component-init.md](../../docs/conventions/view/component-init.md) | 제목과 본문이 생성 경로를 "init과 팩토리 둘"로 규정하고 팩토리 호출을 정본 예시로 제시한다. 제목을 포함해 초기화 메서드 하나로 개정하고, 삭제하는 `factory-criteria.md`의 팩토리 무관 규칙 두 건을 흡수한다 |
+| [View 컨벤션(view.md)](../../docs/conventions/view.md) | §3 공개 생성 경로가 이번 변경의 직접 대상이다. §3.2 제목·링크 텍스트, §3.3 절과 링크, §6 체크리스트 2개 항목이 팩토리를 전제하므로 FR-004a에 따라 개정한다. §3 제목과 앵커는 `package-rules/ui.md`·`ui-component.md`·`ui-component/public-contract.md` 세 문서가 참조하므로 유지하고(FR-004b-1), §3.3 삭제 후 §3.4·§3.5는 재번호하지 않는다(FR-004b-3) |
+| [View 컨벤션의 컴포넌트 생성 경로(component-init.md)](../../docs/conventions/view/component-init.md) | 제목과 본문이 생성 경로를 "init과 팩토리 둘"로 규정하고 팩토리 호출을 정본 예시로 제시한다. 제목을 포함해 초기화 메서드 하나로 개정하고, 삭제하는 `factory-criteria.md`의 팩토리 무관 규칙 두 건을 흡수한다 |
 | `docs/conventions/view/factory-criteria.md` (삭제 완료, FR-004b-2에 따라 링크를 두지 않음) | "변형이 둘 이상일 때만 팩토리를 정의", "호출부의 기본 선택 수단은 팩토리". 문서 전문이 팩토리 규칙이므로 파일을 삭제하고, `@ViewBuilder` 기본 생성 경로와 기본값 배치 규칙만 `component-init.md`로 옮긴다. 삭제는 사용자 승인 사항이다 |
-| [docs/conventions/view-declarations/internal-declarations.md](../../docs/conventions/view-declarations/internal-declarations.md) | 변형 enum을 소유 컴포넌트에 중첩하고 같은 파일에 둔다. 이름에 컴포넌트 이름을 반복하지 않는다 → `ScreenEdgeScrim.Edge` |
-| [docs/conventions/view-declarations/style.md](../../docs/conventions/view-declarations/style.md) | 변형별로 갈리는 표현 값은 View의 `switch`가 아니라 변형 enum이 소유한다 → `Edge`가 `GradientToken`을 소유. 마지막 문장이 팩토리를 기본 수단으로 지정하므로 개정 대상 |
-| [docs/conventions/view-tokens.md](../../docs/conventions/view-tokens.md) | §2.4와 §3 체크리스트가 Typography 팩토리 사용을 요구한다. 개정 대상 |
-| [docs/conventions/view-tokens/typography.md](../../docs/conventions/view-tokens/typography.md) | 같은 규칙의 구체 명시 문서. 개정 대상 |
-| [docs/conventions/view/preview.md](../../docs/conventions/view/preview.md) | 컴포넌트 프리뷰가 모든 시각 변형을 포함해야 한다. 프리뷰 호출부를 전환 범위에 포함한다(FR-007) |
-| [docs/conventions/file-vocabulary/one-type-per-file.md](../../docs/conventions/file-vocabulary/one-type-per-file.md) | `Edge`는 컴포넌트 중첩 타입이므로 별도 파일로 나누지 않는다 |
-| [docs/package-rules/ui.md](../../docs/package-rules/ui.md) | UIComponent는 Feature·Domain·Data·Composition 타입을 참조하지 않는다. 표시 상태 wrapper를 정의하지 않는다. 이번 변경은 이 경계를 바꾸지 않는다 |
-| [docs/architecture.md](../../docs/architecture.md) | UI의 내부 패키지 의존은 없음. `Feature → UI` 방향만 사용하며 이번 변경이 의존 방향을 바꾸지 않는다 |
-| [docs/conventions/test.md](../../docs/conventions/test.md) | 테스트 파일의 호출부도 전환 범위다. 새 테스트 이름이 필요하면 한국어 동작 문장과 Swift Testing을 따른다 |
-| [.github/COMMIT_CONVENTION.md](../../.github/COMMIT_CONVENTION.md) | 공개 API 제거는 `[Remove]`, 구조 개선은 `[Refactor]`, 문서 개정은 `[Docs]`를 사용한다 |
+| [View 내부 선언 컨벤션의 View 내부 선언(internal-declarations.md)](../../docs/conventions/view-declarations/internal-declarations.md) | 변형 enum을 소유 컴포넌트에 중첩하고 같은 파일에 둔다. 이름에 컴포넌트 이름을 반복하지 않는다 → `ScreenEdgeScrim.Edge` |
+| [View 내부 선언 컨벤션의 Style(style.md)](../../docs/conventions/view-declarations/style.md) | 변형별로 갈리는 표현 값은 View의 `switch`가 아니라 변형 enum이 소유한다 → `Edge`가 `GradientToken`을 소유. 마지막 문장이 팩토리를 기본 수단으로 지정하므로 개정 대상 |
+| [View 토큰 컨벤션(view-tokens.md)](../../docs/conventions/view-tokens.md) | §2.4와 §3 체크리스트가 Typography 팩토리 사용을 요구한다. 개정 대상 |
+| [View 토큰 컨벤션의 Typography(typography.md)](../../docs/conventions/view-tokens/typography.md) | 같은 규칙의 구체 명시 문서. 개정 대상 |
+| [View 컨벤션의 프리뷰(preview.md)](../../docs/conventions/view/preview.md) | 컴포넌트 프리뷰가 모든 시각 변형을 포함해야 한다. 프리뷰 호출부를 전환 범위에 포함한다(FR-007) |
+| [파일·형태 어휘 컨벤션의 파일 하나에 타입 하나(one-type-per-file.md)](../../docs/conventions/file-vocabulary/one-type-per-file.md) | `Edge`는 컴포넌트 중첩 타입이므로 별도 파일로 나누지 않는다 |
+| [UI 패키지 규칙(ui.md)](../../docs/package-rules/ui.md) | UIComponent는 Feature·Domain·Data·Composition 타입을 참조하지 않는다. 표시 상태 wrapper를 정의하지 않는다. 이번 변경은 이 경계를 바꾸지 않는다 |
+| [아키텍처 문서(architecture.md)](../../docs/architecture.md) | UI의 내부 패키지 의존은 없음. `Feature → UI` 방향만 사용하며 이번 변경이 의존 방향을 바꾸지 않는다 |
+| [테스트 컨벤션(test.md)](../../docs/conventions/test.md) | 테스트 파일의 호출부도 전환 범위다. 새 테스트 이름이 필요하면 한국어 동작 문장과 Swift Testing을 따른다 |
+| [커밋 메시지 컨벤션(COMMIT_CONVENTION.md)](../../.github/COMMIT_CONVENTION.md) | 공개 API 제거는 `[Remove]`, 구조 개선은 `[Refactor]`, 문서 개정은 `[Docs]`를 사용한다 |
 
 ## 프로젝트 구조
 
@@ -184,11 +184,11 @@ integration unit으로 계획한다.
 compile되지 않아 SC-005를 위반한다.
 
 **통합 검증**(단위 3~6): 각 단위 커밋 후 `compile`을 실행해 두 패키지가 함께 빌드되는지
-확인한다. 절차는 [quickstart.md](./quickstart.md) §1.
+확인한다. 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md) §1.
 
 **단위 7의 책임 배정**: `docs/conventions/**`는 어떤 Swift 패키지에도 속하지 않는다. 이 기능이
 공개 생성 경로 규칙을 바꾸므로 그 규칙 문서의 개정 책임도 이 기능이 소유한다. 마지막 단위에
-둔 근거는 [research.md §6](./research.md)이며, FR-004c가 요구하는 "같은 변경 단위"는 명세
+둔 근거는 [조사 문서 §6(research.md)](./research.md)이며, FR-004c가 요구하는 "같은 변경 단위"는 명세
 정정으로 브랜치 수준임이 확정됐다. FR-010의 컴포넌트 단위 커밋과 양립하도록 개정을 브랜치의
 마지막 커밋에 둔다.
 
@@ -205,10 +205,10 @@ compile되지 않아 SC-005를 위반한다.
 | 정정 전 | 정정 후 | 영향 |
 | --- | --- | --- |
 | `StyledText` 호출 약 110곳, 합계 약 170곳 | `StyledText` 168곳, 합계 228곳 | 단위 6의 작업량이 초기 추정의 1.5배 |
-| `StyledText` 166곳, 합계 226곳(계획 단계 실측) | `StyledText` 168곳, 합계 228곳 | 구현 단계에서 줄바꿈 호출 2곳을 추가로 발견([research.md §1](./research.md)) |
+| `StyledText` 166곳, 합계 226곳(계획 단계 실측) | `StyledText` 168곳, 합계 228곳 | 구현 단계에서 줄바꿈 호출 2곳을 추가로 발견([조사 문서 §1(research.md)](./research.md)) |
 | 네 컴포넌트가 이미 변형 enum과 초기화 메서드를 갖는다 | `LabeledCard`는 `public init`이 없고 `Style`이 `private` | 단위 4가 공개 계약 신설 단위(FR-001a 신설) |
 
-근거는 [research.md §1](./research.md)과 [§2](./research.md)에 있다.
+근거는 [조사 문서 §1(research.md)](./research.md)과 [조사 문서 §2(research.md)](./research.md)에 있다.
 
 ## 복잡성 추적
 

@@ -1,6 +1,6 @@
 # 빠른 시작: 서버 프로젝트 목록에서 확인된 생성 중 프로젝트를 완료로 반영
 
-**명세**: [spec.md](./spec.md) | **계약**: [contracts/list-confirmed-completion.md](./contracts/list-confirmed-completion.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계약**: [목록 확인으로 생성 완료 반영 계약(list-confirmed-completion.md)](./contracts/list-confirmed-completion.md)
 
 ## 1. 자동 검증
 

@@ -1,6 +1,6 @@
 # App 패키지 타입 목록
 
-[인덱스로 돌아가기](README.md) · [단어 사전](glossary.md)
+[인덱스로 돌아가기(README.md)](README.md) · [단어 사전(glossary.md)](glossary.md)
 
 타입 32개, 관심사 폴더 7개. 항목은 파일 경로와 선언 줄 순서다. 각 항목은 `이름` 종류 · 접근 수준 · 파일 링크, 한 줄 설명, 그리고 이름을 이루는 단어와 정의로 구성된다.
 
@@ -25,7 +25,7 @@
 
 ## GitIt
 
-- **`GenerationReminderContent`** `enum` · internal · [GenerationReminderContent.swift:3](../../../sources/Projects/App/GitIt/GenerationReminderContent.swift#L3)  
+- **`GenerationReminderContent`** `enum` · internal · `GenerationReminderContent.swift:3`  
   학습 세트 생성 완료·실패 알림 문구(title, body, failureTitle, failureBody)를 정적 문자열 상수로 갖는 네임스페이스 열거형이다. GitItApp이 AppComposition.Environment의 generationReminder·generationFailureReminder 제목과 본문으로 넘긴다.  
   단어: `Generation` 생성. 여기서는 프로젝트에서 학습 세트를 만드는 작업 · `Reminder` 알림·상기. 여기서는 생성 결과를 사용자에게 알리는 알림 · `Content` 내용. 여기서는 알림의 제목과 본문 문자열
 - **`GitItApp`** `struct` · internal · [GitItApp.swift:10](../../../sources/Projects/App/GitIt/GitItApp.swift#L10) · 채택: App  

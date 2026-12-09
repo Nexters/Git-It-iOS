@@ -1,6 +1,6 @@
 # 라벨
 
-[Git It iOS 작업 흐름 컨벤션](../workflow.md)의 규칙 문서입니다.
+[Git It iOS 작업 흐름 컨벤션(workflow.md)](../workflow.md)의 규칙 문서입니다.
 
 **카테고리마다 접두사를 붙이고, 한 카테고리에서는 issue 하나에 라벨 하나만 답니다.** 카테고리의 색은
 하나이며, 아래 표는 `.tools/issue-workflow/`가 읽는 정본입니다.

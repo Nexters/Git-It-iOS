@@ -2,11 +2,11 @@
 
 **기능 브랜치**: `feature/generation-reminder-refactoring`
 
-**명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 이 문서는 리팩터링 결과를 검증하는 실행 절차를 기록한다. 구현 코드는 포함하지 않으며
-계약 세부는 [contracts/](./contracts/)를, 타입 변경 목록은
-[data-model.md](./data-model.md)를 참조한다.
+계약 세부는 [계약 문서 폴더(contracts/)](./contracts/)를, 타입 변경 목록은
+[데이터 모델(data-model.md)](./data-model.md)를 참조한다.
 
 ## 사전 조건
 
@@ -185,5 +185,5 @@ pre-commit이 커밋을 막으므로, 포맷 후 변경 파일을 다시 stage�
 1. **manifest 오류** — `make tuist`를 다시 실행했는지 확인한다. 형태 폴더 이동과 테스트 target
    신설은 재생성 없이는 반영되지 않는다.
 2. **이름 변경 누락으로 인한 컴파일 오류** — 어휘 통일은 Domain·Data·Composition·Feature·App을
-   한 커밋 단위로 함께 바꿔야 한다([plan.md](./plan.md)의 실행 단위 U2·U3 참조).
+   한 커밋 단위로 함께 바꿔야 한다([구현 계획(plan.md)](./plan.md)의 실행 단위 U2·U3 참조).
 3. **테스트 destination 오류** — `GIT_IT_TEST_DESTINATION`으로 사용 가능한 Simulator를 지정한다.

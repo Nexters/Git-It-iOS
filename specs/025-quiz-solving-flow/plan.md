@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/quiz-solving-flow` (재사용)
 
-**날짜**: 2026-09-03 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-03 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `specs/025-quiz-solving-flow/spec.md`의 기능 명세 (FR 98 · SC 22)
 
@@ -22,7 +22,7 @@
 단일 문제 진입 조회는 화면 없는 조건부 Feature가 맡는다(D-005). 다섯째, 렌더(`s01`)를 정본으로
 `LearningSetRow`의 공개 계약을 바꾸고 역할을 재판정한다(D-009). 여섯째, Data DTO에 이미
 있으나 Domain이 버리는 값을 Domain 모델과 Composition 매핑에서 복원한다. 자세한 근거는
-[research.md](./research.md)에 있다.
+[조사 문서(research.md)](./research.md)에 있다.
 
 ## 기술 맥락
 
@@ -61,7 +61,7 @@ UI 컴포넌트 1종 계약 변경, Composition 매핑 1곳
 | **허용 수정 경로** (원칙 4·5) | 통과 | 이 실행은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 생성·수정했다. 구현 파일은 아래 §구조에 경로만 기록한다 |
 | **명시적 경계와 의존 방향** (원칙 1) | 통과 | 변경 패키지는 Domain, Composition, UI, Feature, App이며 아키텍처 §3.1의 허용 방향과 §7.1의 금지 목록을 벗어나지 않는다. Domain은 다른 내부 패키지에 의존하지 않고 Feature는 Domain·UI만 참조한다 |
 | **상태와 데이터 안전성** (원칙 2) | 통과 | 병행 operation을 상태로 분리하고(FR-032a), 실패는 오류 의미와 복구 경로를 보존하며(FR-032b), 대체 가능한 요청은 식별 값을 보존한다(FR-032c). 모든 Effect는 `cancellable`과 대상 ID 검증을 가진다(FR-025a) |
-| **검증 가능한 변경** (원칙 3) | 통과 | SC-001~SC-022를 [quickstart.md](./quickstart.md) §3·§4·§5의 테스트·정적 검사·Preview 항목에 대응시켰다 |
+| **검증 가능한 변경** (원칙 3) | 통과 | SC-001~SC-022를 [빠른 시작 안내(quickstart.md)](./quickstart.md) §3·§4·§5의 테스트·정적 검사·Preview 항목에 대응시켰다 |
 | **한국어 산출물** (원칙 6) | 통과 | 이 계획과 하위 산출물을 한국어로 작성했고 코드 식별자·경로만 원문을 유지했다 |
 | **위험 기반 실행 단위** (원칙 7) | 통과 | 아래 §실행 단위가 위상 순서와 불가분한 integration unit의 근거를 명시한다 |
 | **책임 기반 네이밍** (원칙 10) | 통과 | `SubmittedAnswer`, `LearningSetResumption`, `QuestionSolvingFeature`, `SingleQuestionEntryFeature`, `QuestionSourceDisplay` 등 새 공개 이름의 근거를 research.md에 남겼다 |
@@ -187,7 +187,7 @@ sources/Projects/
     └── Tests/GitIt/Reducers/AppRootFeatureTests.swift  # 변경: 진입·복귀·URL 경로 검증
 ```
 
-**구조 결정**: Feature 패키지는 [디렉터리·파일 컨벤션 §4.3](../../docs/conventions/directory-file.md)의
+**구조 결정**: Feature 패키지는 [디렉터리·파일 컨벤션 §4.3(directory-file.md)](../../docs/conventions/directory-file.md)의
 흐름 배치를 따른다. 흐름 폴더는 `Quiz`와 `ProjectDetail`이고, 1뎁스는 `Router/`와 화면 폴더,
 `Shared/`, 역할 폴더(`SubViews/`, `ViewModels/`, `Previews/`)만 사용한다. 활성 화면 값 타입과
 `ScreenTransition`은 Router가 소유하는 상태이므로 `Router/`에 둔다.

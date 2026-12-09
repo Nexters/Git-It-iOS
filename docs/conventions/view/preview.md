@@ -1,6 +1,6 @@
 # 프리뷰
 
-[Git It iOS View 컨벤션](../view.md)의 규칙 문서입니다.
+[Git It iOS View 컨벤션(view.md)](../view.md)의 규칙 문서입니다.
 
 | 대상 | 위치 | 이름 |
 |---|---|---|
@@ -16,10 +16,10 @@
 - 화면 파일 안에 `#Preview`를 두지 않습니다. 화면 프리뷰는 상태 조합마다 늘어나므로
   화면 구현과 분리합니다.
 - Feature 프리뷰 파일이 놓이는 `Previews/` 폴더의 자리는
-  [디렉터리·파일 컨벤션 — Feature 패키지의 흐름 배치](../directory-file/feature-layout.md)가
+  [디렉터리·파일 컨벤션 — Feature 패키지의 흐름 배치(feature-layout.md)](../directory-file/feature-layout.md)가
   소유합니다.
 - 파일 이름은 화면 타입 이름 뒤에 `Previews`를 붙입니다 —
   `ExampleScreenPreviews.swift`, `ExampleRouterPreviews.swift`.
 - 프리뷰 전용 타입의 자리는
-  [파일·형태 어휘 컨벤션 — 프리뷰 전용 타입](../file-vocabulary/preview-type.md)이 소유합니다.
+  [파일·형태 어휘 컨벤션 — 프리뷰 전용 타입(preview-type.md)](../file-vocabulary/preview-type.md)이 소유합니다.
   UIComponent는 컴포넌트 파일 최상위에, Feature는 `Previews/`의 독립 파일에 둡니다.

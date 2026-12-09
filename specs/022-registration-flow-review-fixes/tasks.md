@@ -6,8 +6,8 @@ description: "기능 구현 작업 목록"
 
 **입력**: `/specs/022-registration-flow-review-fixes/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -110,7 +110,7 @@ Composition의 주입 방식과 App의 AppDelegate 배선이 같은 변경에서
 - [X] T020 [S4] `sources/Projects/Infrastructure/PushMessaging/Remote/AppDelegates/FirebaseMessagingAppDelegate.swift`에 콜백 주입 전 도착 payload를 인스턴스 범위 대기 슬롯에 1건 보관했다가 주입 직후 정확히 1회 전달하는 수명 동작을 추가한다
 - [X] T021 [P] [S4] `sources/Projects/Infrastructure/PushMessaging/Local/Models/LocalNotificationRequest.swift:7`의 ParameterFormatter 위반을 해소한다
 - [X] T022 [S4] `sources/Projects/Composition/Adapter/Factories/GenerationCompletionReminderCoordinator.swift`의 `start(...)`가 스트림 확보를 마친 뒤 반환하도록 바꾸고 관찰 Task 생성 순서를 조정한다
-- [X] T023 [S4] `sources/Projects/Composition/Adapter/Assemblies/AppComposition.swift`에서 initializer의 `FirebaseMessagingPushClient` 생성과 `Task { await reminderCoordinator.start(...) }`를 제거하고, [contracts/push-lifecycle.md](./contracts/push-lifecycle.md) §2의 순서 계약을 따르는 `bootstrap` 경계 값을 추가한다
+- [X] T023 [S4] `sources/Projects/Composition/Adapter/Assemblies/AppComposition.swift`에서 initializer의 `FirebaseMessagingPushClient` 생성과 `Task { await reminderCoordinator.start(...) }`를 제거하고, [푸시 수명과 기기 등록 경계 계약(push-lifecycle.md)](./contracts/push-lifecycle.md) §2의 순서 계약을 따르는 `bootstrap` 경계 값을 추가한다
 - [X] T024 [S4] `sources/Projects/App/GitIt/GitItApp.swift`에서 `bootstrap()`을 `await`하고 `@UIApplicationDelegateAdaptor` 인스턴스에 `PushNotificationCallbacks`를 주입한다
 
 ### 정리와 단위 검증
@@ -437,10 +437,10 @@ App 쪽 handler 변경이 같은 단위에 있어야 compile된다.
 **커밋 경계**: 아래 `[no-write]` 작업은 실행 단위 13의 마지막 커밋 단위에 배정한다. 모든 검증과
 필수 `after_implement` hook을 마친 뒤 그 단위를 최종 commit한다.
 
-- [ ] T091 [no-write] [quickstart.md](./quickstart.md) §3.1의 `build`·`compile`·`test`·formatter lint 네 명령을 순차 실행하고 결과를 기록한다 (SC-011, SC-012)
-- [X] T092 [no-write] [quickstart.md](./quickstart.md) §3.3의 심볼 검색을 모두 실행해 잔여 참조가 기대와 일치하는지 확인한다. `projectSelected`는 0건이 아니라 §3.3이 명시한 존속 참조 기준으로 판정한다 (SC-010)
-- [ ] T093 [no-write] [quickstart.md](./quickstart.md) §3.2의 14개 회귀 시나리오가 실제 테스트로 존재하고 통과하는지 대조한다 (SC-012)
-- [ ] T094 [no-write] [quickstart.md](./quickstart.md) §4.1·§4.2·§4.4의 Simulator 수동 검증을 수행하고 결과를 기록한다 (SC-003, SC-005, SC-008)
+- [ ] T091 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) §3.1의 `build`·`compile`·`test`·formatter lint 네 명령을 순차 실행하고 결과를 기록한다 (SC-011, SC-012)
+- [X] T092 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) §3.3의 심볼 검색을 모두 실행해 잔여 참조가 기대와 일치하는지 확인한다. `projectSelected`는 0건이 아니라 §3.3이 명시한 존속 참조 기준으로 판정한다 (SC-010)
+- [ ] T093 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) §3.2의 14개 회귀 시나리오가 실제 테스트로 존재하고 통과하는지 대조한다 (SC-012)
+- [ ] T094 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) §4.1·§4.2·§4.4의 Simulator 수동 검증을 수행하고 결과를 기록한다 (SC-003, SC-005, SC-008)
 - [X] T095 [no-write] 변경 시나리오 S1~S6의 독립 수용 기준을 대조하고, 실행하지 못한 검증(§4.3의 실제 기기 APNs 수신 포함)을 미검증으로 명시한다
 
 ## 의존성과 실행 순서
@@ -480,7 +480,7 @@ Domain (의존 없음) · Infrastructure (의존 없음)
 | S3 | T078~T081 | 권한 거부 상태에서 리마인드 수락 시 Main Thread Checker 경고가 0건이다 |
 | S4 | T017~T024, T027~T034 | 조립만으로 외부 SDK·Keychain·서버 접근이 0건이고, `bootstrap()` 반환 시 리마인드 구독이 확립돼 있으며, 기기 등록 실패 후 앱 활성화·token 갱신으로 재시도하고 동시 trigger는 요청 1회로 직렬화된다 |
 | S5 | T053~T055, T060~T062 | View 재생성 후 단계가 유지되고, 조회 중 도착한 결과가 조회 완료 후 반영된다 |
-| S6 | T003~T015, T036~T044, T056·T056a·T056b·T057, T064~T070, T072~T076, T087, T089 | [contracts/naming-map.md](./contracts/naming-map.md) §7의 심볼 검색이 모두 기대와 일치한다 |
+| S6 | T003~T015, T036~T044, T056·T056a·T056b·T057, T064~T070, T072~T076, T087, T089 | [공개 이름 변경 매핑 계약(naming-map.md)](./contracts/naming-map.md) §7의 심볼 검색이 모두 기대와 일치한다 |
 
 ### 실행 단위 내부 실행
 

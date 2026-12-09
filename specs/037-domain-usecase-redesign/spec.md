@@ -14,8 +14,8 @@
 
 ## 배경
 
-설계 근거는 [Domain UseCase 재설계 문서](../../docs/review/domain-usecase-redesign.md)(이하 "재설계 문서")이며,
-결정 1–27과 공통 API 규칙 R1–R11, [기존 기능 대응표](../../docs/review/domain-usecase-redesign.md#기존-기능-대응표)가
+설계 근거는 [Domain UseCase 재설계 문서(domain-usecase-redesign.md)](../../docs/review/domain-usecase-redesign.md)(이하 "재설계 문서")이며,
+결정 1–27과 공통 API 규칙 R1–R11, [기존 기능 대응표(domain-usecase-redesign.md)](../../docs/review/domain-usecase-redesign.md#기존-기능-대응표)가
 이 명세의 기준입니다. 명세 작성 시점(`760e1e3`)에 관찰한 근거는 다음과 같습니다.
 
 - Domain에는 UseCase 프로토콜 20개가 `DomainAuthentication`·`DomainLearningProject`·`DomainMember`

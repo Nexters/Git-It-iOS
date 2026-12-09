@@ -1,6 +1,6 @@
 # 화면의 생성 경로
 
-[Git It iOS View 컨벤션](../view.md)의 규칙 문서입니다.
+[Git It iOS View 컨벤션(view.md)](../view.md)의 규칙 문서입니다.
 
 Feature 화면은 TCA `Store`를 화면 상태의 단일 정본으로 사용하므로
 `init(store: StoreOf<Feature>)`를 생성 경로로 둡니다. 화면은 컴포넌트와 달리 별도

@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/string-localization`
 
-**날짜**: 2026-09-24 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-24 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/043-string-localization/spec.md`의 기능 명세
 
@@ -14,7 +14,7 @@
 String Catalog로 옮긴다. 카탈로그의 수동 항목(의미 기반 키, 한국어 값, 번역 주석)이 정본이고, Xcode
 생성 심볼을 감싼 모듈별 `internal enum LocalizedText`가 `String`을 제공하는 유일한 진입점이다. 모든
 Tuist 프로젝트의 개발 언어를 `ko`로 바꿔 어떤 기기 언어에서도 한국어가 표시되게 한다. 화면 결과,
-컴포넌트 공개 API, 기존 한국어 기대값 테스트는 바뀌지 않는다. 결정 근거는 [research.md](./research.md)다.
+컴포넌트 공개 API, 기존 한국어 기대값 테스트는 바뀌지 않는다. 결정 근거는 [조사 문서(research.md)](./research.md)다.
 
 ## 기술 맥락
 
@@ -47,18 +47,18 @@ Tuist 프로젝트의 개발 언어를 `ko`로 바꿔 어떤 기기 언어에서
 | --- | --- | --- |
 | 1. 명시적인 경계 | 통과 | 새 의존성 없음. `LocalizedText`는 `internal`이라 모듈 밖으로 나가지 않는다 |
 | 2. 상태와 데이터 안전성 | 통과 | 런타임 상태·저장 형식 변경 없음 |
-| 3. 검증 가능한 변경 | 통과 | build·compile·test와 [quickstart.md](./quickstart.md)의 검사로 검증한다 |
+| 3. 검증 가능한 변경 | 통과 | build·compile·test와 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 검사로 검증한다 |
 | 4·5. 수정 경로 | 통과 | 이 명령은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 작성했다 |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 작성했다 |
 | 7. 위험 기반 실행 단위 | 통과 | 아래 “실행 단위”의 위상 순서와 integration unit 근거 참고 |
 | 8. Git-flow 브랜치 | 통과 | `feature/string-localization`, 이번 명세에서 생성 |
 | 9. 세션 지식 기록 | 해당 없음 | 기록 조건을 충족한 사건이 없다 |
-| 10. 네이밍 | 통과 | `LocalizedText`, 키 규칙은 [research.md 결정 5·7](./research.md) |
+| 10. 네이밍 | 통과 | `LocalizedText`, 키 규칙은 [조사 문서 결정 5·7(research.md)](./research.md) |
 | 11. 컨벤션 근거 | 통과(공백 기록) | 아래 “적용 컨벤션”. `Localization/` 형태 폴더는 컨벤션 공백이며 복잡성 추적에 기록 |
 
 **설계 후 재점검(1단계 이후)**: 통과. 설계가 새 패키지 의존성, 공개 API 변경, Feature의 UI 소유를 만들지 않는다.
 컨벤션 공백 두 가지(`Localization/` 형태 폴더, 현지화 문구의 선언 위치)는 사용자 결정으로 확정했고, 새 현지화
-컨벤션의 구조와 규칙 본문을 [contracts/localization-convention.md](./contracts/localization-convention.md)로 확정해
+컨벤션의 구조와 규칙 본문을 [현지화 컨벤션 문서 계약(localization-convention.md)](./contracts/localization-convention.md)로 확정해
 단위 3에서 컨벤션 문서로 반영한다.
 
 **브랜치 네임스페이스**: 이 헌법 개정 후 새로 생성한 브랜치는 `feature/`, `hotfix/`,
@@ -118,24 +118,24 @@ Constitution 원칙 10을 직접 적용하고, 문서가 작성된 뒤에는 세
 
 | 문서 | 이번 설계에 부과한 제약 |
 | --- | --- |
-| [docs/architecture.md](../../docs/architecture.md) | §3.1 의존성 표(`App → Feature → UI`)로 구현 순서를 UI → Feature → App으로 정한다. 새 패키지 의존성을 만들지 않는다 |
-| [docs/package-rules/ui.md](../../docs/package-rules/ui.md) | `UIComponent`는 Feature 문맥을 참조하지 않는다. 컴포넌트 고정 문구는 `UIComponent`가 소유하고 공개 입력(`String`, `DisplayModel`)은 유지한다 |
-| [docs/package-rules/feature.md](../../docs/package-rules/feature.md) | Feature 문구는 Feature가 소유하고 UIComponent 공개 API로만 전달한다. 표시 모델·Reducer는 `LocalizedText`만 참조하고 컴포넌트 `DisplayModel`을 보유하지 않는 기존 제약을 유지한다 |
-| [docs/package-rules/app.md](../../docs/package-rules/app.md) | `GitIt`은 UI 패키지에 의존하지 않는다. 알림 문구는 `GitIt` 자신의 카탈로그가 소유한다 |
-| [docs/conventions/directory-file/resources.md](../../docs/conventions/directory-file/resources.md) | 카탈로그는 소스 루트 아래 `Resources/`에 두고 Swift 형태 폴더에 섞지 않는다 |
-| [docs/conventions/directory-file/feature-layout.md](../../docs/conventions/directory-file/feature-layout.md) | Feature 흐름 1뎁스는 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`뿐이다. 카탈로그는 `<흐름>/Resources/`, 흐름 공용이 아닌 Swift 선언은 흐름 1뎁스에 두지 않는다 |
-| [docs/conventions/directory-file/tuist-manifest.md](../../docs/conventions/directory-file/tuist-manifest.md) | 리소스 glob은 manifest helper에서 선언하고 source glob은 바꾸지 않는다. 폴더 추가와 manifest 갱신은 같은 커밋에서 한다 |
-| [docs/conventions/file-vocabulary/shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | 표에 없는 형태 폴더(`Localization/`)를 추가하면 같은 PR에서 표를 갱신한다 |
-| [docs/conventions/file-vocabulary/nested-type-split.md](../../docs/conventions/file-vocabulary/nested-type-split.md) | Feature `LocalizedText`의 흐름별 중첩 enum은 `LocalizedText+<흐름>.swift`에 `extension`으로 선언한다 |
-| [docs/conventions/ui-component/folder-file.md](../../docs/conventions/ui-component/folder-file.md) | `UI/Component/` 1뎁스 허용 목록에 `Localization/`을 추가해야 한다. UIComponent 선언은 중첩 타입을 파일로 나누지 않으므로 `LocalizedText`는 한 파일이다 |
-| [docs/conventions/ui-component/asset.md](../../docs/conventions/ui-component/asset.md) | 컴포넌트 자산은 `Component/Resources/`가 소유한다. Feature는 UIComponent 번들을 직접 해석하지 않는다 |
-| [docs/conventions/view-declarations/constant.md](../../docs/conventions/view-declarations/constant.md) | `Constant`는 View 하나에서만 의미 있는 비현지화 값을 소유한다. 현지화 문구는 사용자 결정으로 `LocalizedText`가 소유하며 이 문서에 그 경계를 명시한다 |
-| [docs/conventions/naming.md](../../docs/conventions/naming.md) | `LocalizedText`·키 이름은 책임을 드러내고 축약(`L10n`)·흐름 이름 반복을 피한다 |
-| [docs/conventions/test.md](../../docs/conventions/test.md) · [test/swift-testing.md](../../docs/conventions/test/swift-testing.md) · [test/korean-behavior-sentence.md](../../docs/conventions/test/korean-behavior-sentence.md) | 새 테스트는 Swift Testing, 한국어 동작 문장 이름, production 형태 폴더를 미러링한 위치에 둔다 |
-| [docs/conventions/view/component-init.md](../../docs/conventions/view/component-init.md) | 컴포넌트 초기화 인자와 시각 속성 메서드 계약을 바꾸지 않는다 |
-| [docs/conventions/common/document-structure.md](../../docs/conventions/common/document-structure.md) | 새 현지화 컨벤션은 인덱스(`##` 추상 원칙 + `###` 링크)와 참고 단위 문서로 나눈다. 체크리스트는 인덱스가 소유한다 |
-| [docs/conventions/common/document-format.md](../../docs/conventions/common/document-format.md) | 인덱스는 제목·상태·날짜 → 목적 → 적용 범위 → 세부 규칙 → 검토 체크리스트 → 관련 문서 → 문서 변경 기준 순서다 |
-| [docs/conventions/common/cross-reference.md](../../docs/conventions/common/cross-reference.md) | 현지화 규칙은 현지화 컨벤션 한 곳이 소유한다. 기존 문서에는 한 줄 요약과 링크만 두고, 기존 인덱스 경로·제목은 유지한다 |
+| [아키텍처 문서(architecture.md)](../../docs/architecture.md) | §3.1 의존성 표(`App → Feature → UI`)로 구현 순서를 UI → Feature → App으로 정한다. 새 패키지 의존성을 만들지 않는다 |
+| [UI 패키지 규칙(ui.md)](../../docs/package-rules/ui.md) | `UIComponent`는 Feature 문맥을 참조하지 않는다. 컴포넌트 고정 문구는 `UIComponent`가 소유하고 공개 입력(`String`, `DisplayModel`)은 유지한다 |
+| [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md) | Feature 문구는 Feature가 소유하고 UIComponent 공개 API로만 전달한다. 표시 모델·Reducer는 `LocalizedText`만 참조하고 컴포넌트 `DisplayModel`을 보유하지 않는 기존 제약을 유지한다 |
+| [App 패키지 규칙(app.md)](../../docs/package-rules/app.md) | `GitIt`은 UI 패키지에 의존하지 않는다. 알림 문구는 `GitIt` 자신의 카탈로그가 소유한다 |
+| [디렉터리·파일 컨벤션의 자산과 생성물(resources.md)](../../docs/conventions/directory-file/resources.md) | 카탈로그는 소스 루트 아래 `Resources/`에 두고 Swift 형태 폴더에 섞지 않는다 |
+| [디렉터리·파일 컨벤션의 Feature 패키지의 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md) | Feature 흐름 1뎁스는 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`뿐이다. 카탈로그는 `<흐름>/Resources/`, 흐름 공용이 아닌 Swift 선언은 흐름 1뎁스에 두지 않는다 |
+| [디렉터리·파일 컨벤션의 Tuist 매니페스트와의 일치(tuist-manifest.md)](../../docs/conventions/directory-file/tuist-manifest.md) | 리소스 glob은 manifest helper에서 선언하고 source glob은 바꾸지 않는다. 폴더 추가와 manifest 갱신은 같은 커밋에서 한다 |
+| [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | 표에 없는 형태 폴더(`Localization/`)를 추가하면 같은 PR에서 표를 갱신한다 |
+| [파일·형태 어휘 컨벤션의 중첩 타입 분리(nested-type-split.md)](../../docs/conventions/file-vocabulary/nested-type-split.md) | Feature `LocalizedText`의 흐름별 중첩 enum은 `LocalizedText+<흐름>.swift`에 `extension`으로 선언한다 |
+| [UIComponent 컨벤션의 폴더와 파일(folder-file.md)](../../docs/conventions/ui-component/folder-file.md) | `UI/Component/` 1뎁스 허용 목록에 `Localization/`을 추가해야 한다. UIComponent 선언은 중첩 타입을 파일로 나누지 않으므로 `LocalizedText`는 한 파일이다 |
+| [UIComponent 컨벤션의 자산 규칙(asset.md)](../../docs/conventions/ui-component/asset.md) | 컴포넌트 자산은 `Component/Resources/`가 소유한다. Feature는 UIComponent 번들을 직접 해석하지 않는다 |
+| [View 내부 선언 컨벤션의 Constant(constant.md)](../../docs/conventions/view-declarations/constant.md) | `Constant`는 View 하나에서만 의미 있는 비현지화 값을 소유한다. 현지화 문구는 사용자 결정으로 `LocalizedText`가 소유하며 이 문서에 그 경계를 명시한다 |
+| [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) | `LocalizedText`·키 이름은 책임을 드러내고 축약(`L10n`)·흐름 이름 반복을 피한다 |
+| [테스트 컨벤션(test.md)](../../docs/conventions/test.md) · [테스트 컨벤션의 Swift Testing 기본 사용(swift-testing.md)](../../docs/conventions/test/swift-testing.md) · [테스트 컨벤션의 한국어 동작 문장 이름(korean-behavior-sentence.md)](../../docs/conventions/test/korean-behavior-sentence.md) | 새 테스트는 Swift Testing, 한국어 동작 문장 이름, production 형태 폴더를 미러링한 위치에 둔다 |
+| [View 컨벤션의 컴포넌트 생성 경로(component-init.md)](../../docs/conventions/view/component-init.md) | 컴포넌트 초기화 인자와 시각 속성 메서드 계약을 바꾸지 않는다 |
+| [추상 원칙과 구체 명시의 계층 규칙(document-structure.md)](../../docs/conventions/common/document-structure.md) | 새 현지화 컨벤션은 인덱스(`##` 추상 원칙 + `###` 링크)와 참고 단위 문서로 나눈다. 체크리스트는 인덱스가 소유한다 |
+| [문서 형식과 작성 순서 규칙(document-format.md)](../../docs/conventions/common/document-format.md) | 인덱스는 제목·상태·날짜 → 목적 → 적용 범위 → 세부 규칙 → 검토 체크리스트 → 관련 문서 → 문서 변경 기준 순서다 |
+| [소유 문서 표기와 중복 서술 금지 규칙(cross-reference.md)](../../docs/conventions/common/cross-reference.md) | 현지화 규칙은 현지화 컨벤션 한 곳이 소유한다. 기존 문서에는 한 줄 요약과 링크만 두고, 기존 인덱스 경로·제목은 유지한다 |
 
 ## 프로젝트 구조
 
@@ -207,7 +207,7 @@ docs/
     └── app.md                                   # 정책에 현지화 컨벤션 링크
 ```
 
-컨벤션 문서의 구조와 규칙 본문은 [contracts/localization-convention.md](./contracts/localization-convention.md)가 확정한다.
+컨벤션 문서의 구조와 규칙 본문은 [현지화 컨벤션 문서 계약(localization-convention.md)](./contracts/localization-convention.md)가 확정한다.
 
 **구조 결정**: 기존 Tuist 멀티 패키지 구조를 유지하고 새 target이나 패키지 의존성을 만들지 않는다.
 카탈로그는 각 target의 기존 `Resources/` 자리에, `LocalizedText`는 새 `Localization/` 형태 폴더에 둔다. 이 배치와
@@ -215,25 +215,25 @@ docs/
 
 ## 실행 단위
 
-패키지 위상 순서는 [architecture.md §3.1](../../docs/architecture.md)의 `App → Feature → UI`에서
+패키지 위상 순서는 [아키텍처 문서 §3.1(architecture.md)](../../docs/architecture.md)의 `App → Feature → UI`에서
 UI → Feature → App이다. `Composition`·`Domain`·`Data`·`Infrastructure`는 변경하지 않으므로 건너뛴다.
 
 | 순서 | 단위 | 종류 | 파일 범위 | 집중 검증 |
 | --- | --- | --- | --- | --- |
 | 1 | 공통 manifest | integration unit | `ProjectName.swift`(개발 언어, `resourceSynthesizers`로 strings 합성기 제외), `Target+Module.swift`, `Projects/AppModuleName.swift` | `make tuist`, 기존 assets·fonts 생성 파일 유지와 strings 합성 파일 부재(R2), 전체 `build`, 앱 실행으로 폰트·이미지·정책 문서 표시 확인(R4) |
 | 2 | UIComponent | integration unit(UI, 문서) | `docs/conventions/file-vocabulary/shape-vocabulary.md`, `docs/conventions/ui-component/folder-file.md`, `UI/Component/Localization/`, `UI/Component/Resources/Localizable.xcstrings`, 문구 교체 14개 파일, `UI/Tests/Component/Unit/Localization/` | 폴더 허용 문서를 먼저 고친 뒤 생성 심볼 이름 확인(R1). UI scheme compile·test |
-| 3 | 현지화 컨벤션 문서 | 문서 단위 | [contracts/localization-convention.md §A·§D](./contracts/localization-convention.md)의 `docs/conventions/**`(단위 2가 고친 두 문서는 링크 연결만), `docs/package-rules/{ui,feature,app}.md` | 인덱스·참고 단위 구조와 링크 대상 존재 확인, 단위 2의 실제 코드가 새 규칙과 일치하는지 대조 |
+| 3 | 현지화 컨벤션 문서 | 문서 단위 | [현지화 컨벤션 문서 계약 §A·§D(localization-convention.md)](./contracts/localization-convention.md)의 `docs/conventions/**`(단위 2가 고친 두 문서는 링크 연결만), `docs/package-rules/{ui,feature,app}.md` | 인덱스·참고 단위 구조와 링크 대상 존재 확인, 단위 2의 실제 코드가 새 규칙과 일치하는지 대조 |
 | 4 | Feature 기반 + 첫 흐름 | 단일 패키지(Feature) | `Projects/FeatureModuleName.swift`(Feature 리소스 선언), `Feature/Shared/Localization/LocalizedText.swift`, 첫 흐름의 카탈로그·확장·교체, `Feature/Tests/Shared/Localization/` | Feature scheme compile·test |
 | 5 | Feature 흐름별 | 단일 패키지(Feature), 흐름마다 1단위 | 흐름마다 `<흐름>/Resources/<흐름>.xcstrings`, `LocalizedText+<흐름>.swift`, 그 흐름의 교체 파일 | Feature scheme compile, 해당 흐름 테스트 |
 | 6 | GitIt | 단일 패키지(App) | `App/GitIt/Localization/`, `App/GitIt/Resources/Localizable.xcstrings`, `GitItApp.swift`, `GenerationReminderContent.swift` 삭제, `App/Tests/GitIt/Localization/` | App scheme compile·test |
-| 7 | 전체 검증·마무리 | 최종 단위 | 코드 변경 없음(포맷 훅 결과만) | build·compile·test 전체, [quickstart.md](./quickstart.md) §1–§8, `after_implement` 포맷 훅 |
+| 7 | 전체 검증·마무리 | 최종 단위 | 코드 변경 없음(포맷 훅 결과만) | build·compile·test 전체, [빠른 시작 안내(quickstart.md)](./quickstart.md) §1–§8, `after_implement` 포맷 훅 |
 
 **단위 1이 integration unit인 이유**: `ProjectName.swift`의 `Project.Options`와 `Target+Module.swift`의
 `module(...)`은 7개 Tuist 프로젝트가 함께 쓰는 helper다. 개발 언어가 `ko`가 아닌 상태에서 카탈로그를
 추가하면 영어 환경에서 키가 노출되므로, 이 변경은 어느 카탈로그보다 먼저 한 번에 모든 프로젝트에
 적용되어야 한다. 패키지별로 나눌 수 없으며 통합 검증은 전체 `build`와 앱 실행이다.
 
-**단위 2에 폴더 허용 문서를 포함하는 이유**: [shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md)는
+**단위 2에 폴더 허용 문서를 포함하는 이유**: [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md)는
 표에 없는 형태 폴더를 추가하면 표를 함께 갱신하라고 요구한다. `UI/Component/Localization/`을 처음 만드는 커밋이 그
 폴더를 허용하는 문서 변경을 함께 담아야 중간 커밋이 컨벤션에 없는 폴더를 갖지 않는다. `Feature/Shared/`·`App/GitIt/`의
 `Localization/` 행도 같은 표 변경에 포함해 표를 한 번만 고친다. 링크 대상인 `localization.md`는 아직 없으므로 링크는
@@ -249,7 +249,7 @@ Feature와 무관하지만 순서를 깨지 않는다.
 
 **문서 단위 배정과 순서**: `docs/conventions/**`와 `docs/package-rules/**`는 패키지에 속하지 않으며 FR-010을
 충족하는 독립 단위다. 단, 폴더 허용 문서 두 개는 위 근거로 단위 2가 먼저 고친다. 생성 심볼 규칙(R1)을 확인한 단위 2 직후, Feature 일괄 적용 전에 두어 단위 4–6이 작성된
-컨벤션을 근거로 진행하게 한다. R1 결과가 계약과 다르면 이 단위에서 [contracts/localization-convention.md](./contracts/localization-convention.md)가
+컨벤션을 근거로 진행하게 한다. R1 결과가 계약과 다르면 이 단위에서 [현지화 컨벤션 문서 계약(localization-convention.md)](./contracts/localization-convention.md)가
 허용한 문장만 확인 결과로 바꾼다.
 
 ## 복잡성 추적

@@ -1,10 +1,10 @@
 # `Style`
 
-[Git It iOS View 내부 선언 컨벤션](../view-declarations.md)의 규칙 문서입니다.
+[Git It iOS View 내부 선언 컨벤션(view-declarations.md)](../view-declarations.md)의 규칙 문서입니다.
 
 고정된 토큰 조합을 갖는 시각 변형이 **둘 이상일 때만** `Style`을 정의합니다. 변형이
 하나뿐인 View는 `Style`을 정의하지 않으며, 화면은 시각 변형이 아니라 화면 상태를
-입력받으므로 `Style`을 갖지 않습니다([View 컨벤션 — 화면의 생성 경로](../view/screen-init.md)).
+입력받으므로 `Style`을 갖지 않습니다([View 컨벤션 — 화면의 생성 경로(screen-init.md)](../view/screen-init.md)).
 
 변형에 따라 갈리는 표현 값은 View의 연산 프로퍼티에서 `switch`로 분기하지 않고 `Style`이
 소유합니다. View는 `style.titleColor(isEnabled:)`처럼 결과만 읽습니다. 변형이
@@ -72,5 +72,5 @@ ExampleButton(title: "삭제") { store.send(.deleteTapped) }
 넘기지 않고, 시각 속성 계약의 `style(_:)` 메서드로 변형을 선택합니다. 컴포넌트는
 `Style`을 기본값이 있는 `private var`로 저장하고, `style(_:)`은 그 값을 바꾼 복사본을
 반환합니다. 여러 번 호출하면 마지막 호출이 적용됩니다. 초기화 메서드 구성과 시각 속성
-계약의 전체 규칙은 [View 컨벤션 — 컴포넌트의 공개 생성 경로](../view/component-init.md)를
+계약의 전체 규칙은 [View 컨벤션 — 컴포넌트의 공개 생성 경로(component-init.md)](../view/component-init.md)를
 따릅니다.

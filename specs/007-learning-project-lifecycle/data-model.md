@@ -1,6 +1,6 @@
 # 데이터 모델: 학습 프로젝트 생명주기 UseCase 구현
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 문서는 spec.md `핵심 엔터티`와 006 `data-model.md`의 개념 모델을 이 기능이 실제로
 구현할 Swift 타입 수준으로 확정한다. 필드명은 서버·GitHub API의 wire 이름을 보존하되,

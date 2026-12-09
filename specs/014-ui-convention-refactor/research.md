@@ -82,4 +82,4 @@
 
 ## 미해결 사항
 
-`NEEDS CLARIFICATION` 없음. 구체 parameter 이름과 optional/default 보존은 현재 public behavior와 [UIComponent 공개 계약](./contracts/ui-component-public-contract.md)을 기준으로 구현 단계에서 파일별로 적용한다.
+`NEEDS CLARIFICATION` 없음. 구체 parameter 이름과 optional/default 보존은 현재 public behavior와 [UIComponent 공개 계약(ui-component-public-contract.md)](./contracts/ui-component-public-contract.md)을 기준으로 구현 단계에서 파일별로 적용한다.

@@ -2,13 +2,13 @@
 
 **입력**: `/specs/033-usecase-consolidation/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md)(필수), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/README.md](./contracts/README.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md)(필수), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md), [Domain UseCase 분해 기준 확정과 통합 계약(README.md)](./contracts/README.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를 실행 기준선으로 고정한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 필요한 경우에만 만든다.
 
-**테스트**: 명세 [spec.md](./spec.md)의 SC-007·SC-008·SC-009·SC-010이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다. 특히 순서 보장은 통합 계약 기준으로 다시 확인한다.
+**테스트**: 명세 [기능 명세(spec.md)](./spec.md)의 SC-007·SC-008·SC-009·SC-010이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다. 특히 순서 보장은 통합 계약 기준으로 다시 확인한다.
 
-**구성**: [plan.md](./plan.md)의 실행 단위 U1, I1, I2, I3, I4, U2를 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S4]` 라벨로 추적한다.
+**구성**: [구현 계획(plan.md)](./plan.md)의 실행 단위 U1, I1, I2, I3, I4, U2를 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S4]` 라벨로 추적한다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -19,8 +19,8 @@
 ## 실행 단위 소유권 규칙
 
 - 파일 변경 작업은 책임 패키지 단계에 배치한다.
-- 위상 순서의 근거는 [아키텍처 3.1](../../docs/architecture.md)의 패키지 의존성 표다. `Domain`이 가장 아래, `Composition`이 그 뒤, `Feature`와 `App`이 마지막이다.
-- I1·I2·I4는 다중 패키지 integration unit이다. 근거는 [plan.md](./plan.md)의 각 "I{N}을 다중 패키지 단위로 두는 근거"에 있다. I3은 단일 패키지 단위다.
+- 위상 순서의 근거는 [아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 패키지 의존성 표다. `Domain`이 가장 아래, `Composition`이 그 뒤, `Feature`와 `App`이 마지막이다.
+- I1·I2·I4는 다중 패키지 integration unit이다. 근거는 [구현 계획(plan.md)](./plan.md)의 각 "I{N}을 다중 패키지 단위로 두는 근거"에 있다. I3은 단일 패키지 단위다.
 - U1은 나머지 모든 판정의 근거이므로 코드 단위보다 먼저 둔다. U2는 결과를 기록하므로 모든 코드 단위 뒤에 둔다.
 
 ## 사용자 소유 변경과의 충돌
@@ -42,11 +42,11 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 **관련 변경 시나리오**: S1
 
-**독립 테스트**: `docs/package-rules/domain.md`만 읽고 현재 UseCase 각각의 독립 유지 여부를 [data-model.md](./data-model.md) 2절과 같은 결론으로 판정할 수 있는지 확인한다.
+**독립 테스트**: `docs/package-rules/domain.md`만 읽고 현재 UseCase 각각의 독립 유지 여부를 [데이터 모델(data-model.md)](./data-model.md) 2절과 같은 결론으로 판정할 수 있는지 확인한다.
 
 ### 준비
 
-- [X] T001 [no-write] [S1] 적용 전 지표를 측정한다 — [quickstart.md](./quickstart.md)의 "기준선 측정" 네 명령을 실행하고 값을 이 파일의 "기준선 기록" 절에 적는다
+- [X] T001 [no-write] [S1] 적용 전 지표를 측정한다 — [빠른 시작 안내(quickstart.md)](./quickstart.md)의 "기준선 측정" 네 명령을 실행하고 값을 이 파일의 "기준선 기록" 절에 적는다
 
 ### 구현
 
@@ -54,7 +54,7 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 ### 단위 검증
 
-- [X] T003 [no-write] [S1] [data-model.md](./data-model.md) 2절의 판정 28건을 T002의 기준에 하나씩 대입해 같은 결론이 나오는지 확인하고, 다른 결론이 나오는 항목이 있으면 이 파일의 "판정 기록" 절에 적는다
+- [X] T003 [no-write] [S1] [데이터 모델(data-model.md)](./data-model.md) 2절의 판정 28건을 T002의 기준에 하나씩 대입해 같은 결론이 나오는지 확인하고, 다른 결론이 나오는 항목이 있으면 이 파일의 "판정 기록" 절에 적는다
 
 **진행 점검**: T001~T003의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 계속한다.
 
@@ -111,11 +111,11 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 ### 테스트
 
-- [X] T015 [S2] `sources/Projects/Domain/Tests/Member/UseCases/MemberAccountTests.swift`를 만들어 통합 계약의 네 동작과 순서 보장을 검증한다. 이관 대상은 `CompleteCurationTests`, `FetchMemberProfileTests`, `UpdateMemberCareerLevelTests`, `UpdateMemberPositionTests`의 보장 전부이며, 여기에 [data-model.md](./data-model.md) 4절의 순서 보장 규칙 네 가지를 더한다
+- [X] T015 [S2] `sources/Projects/Domain/Tests/Member/UseCases/MemberAccountTests.swift`를 만들어 통합 계약의 네 동작과 순서 보장을 검증한다. 이관 대상은 `CompleteCurationTests`, `FetchMemberProfileTests`, `UpdateMemberCareerLevelTests`, `UpdateMemberPositionTests`의 보장 전부이며, 여기에 [데이터 모델(data-model.md)](./data-model.md) 4절의 순서 보장 규칙 네 가지를 더한다
 
 ### 구현 — Domain
 
-- [X] T016 [S2] [S3] `sources/Projects/Domain/Member/UseCases/MemberAccount/MemberAccountUseCase.swift`에 [contracts/README.md](./contracts/README.md) 1.2의 계약을 정의한다
+- [X] T016 [S2] [S3] `sources/Projects/Domain/Member/UseCases/MemberAccount/MemberAccountUseCase.swift`에 [Domain UseCase 분해 기준 확정과 통합 계약(README.md)](./contracts/README.md) 1.2의 계약을 정의한다
 - [X] T017 [S2] `sources/Projects/Domain/Member/UseCases/MemberAccount/MemberAccount.swift`에 `actor` 구현을 둔다. `MemberRepository` 하나를 받고, 변경 세 메서드는 키별로 직렬 처리한다. 키는 `"position"`, `"careerLevel"`, `"curation"`으로 통합 전과 같게 둔다
 
 ### 구현 — Composition
@@ -185,7 +185,7 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 ### 테스트
 
-- [X] T037 [S2] `sources/Projects/Domain/Tests/LearningProject/UseCases/SetQuestionBookmarkTests.swift`에 [data-model.md](./data-model.md) 4절의 순서 보장 규칙 네 가지를 `questionID` 기준으로 검증하는 테스트를 더한다
+- [X] T037 [S2] `sources/Projects/Domain/Tests/LearningProject/UseCases/SetQuestionBookmarkTests.swift`에 [데이터 모델(data-model.md)](./data-model.md) 4절의 순서 보장 규칙 네 가지를 `questionID` 기준으로 검증하는 테스트를 더한다
 
 ### 구현
 
@@ -222,7 +222,7 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 ### 구현 — Domain
 
-- [X] T043 [S3] `sources/Projects/Domain/LearningProject/UseCases/LearningLibrary/LearningLibraryUseCase.swift`에 [contracts/README.md](./contracts/README.md) 1.1의 계약을 정의한다
+- [X] T043 [S3] `sources/Projects/Domain/LearningProject/UseCases/LearningLibrary/LearningLibraryUseCase.swift`에 [Domain UseCase 분해 기준 확정과 통합 계약(README.md)](./contracts/README.md) 1.1의 계약을 정의한다
 - [X] T044 [S3] `sources/Projects/Domain/LearningProject/UseCases/LearningLibrary/LearningLibrary.swift`에 구현을 둔다. `LearningProjectRepository`, `LearningSetRepository`, `BookmarkRepository` 셋을 받고 각 메서드는 대응 저장소 메서드를 그대로 호출한다
 
 ### 구현 — Composition
@@ -253,7 +253,7 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 ### 단위 검증
 
-- [X] T058 [no-write] [S4] [quickstart.md](./quickstart.md) 시나리오 4의 grep 두 개가 모두 비어 있는지 확인한다
+- [X] T058 [no-write] [S4] [빠른 시작 안내(quickstart.md)](./quickstart.md) 시나리오 4의 grep 두 개가 모두 비어 있는지 확인한다
 - [X] T059 [no-write] [S3] `Domain`·`Composition`·`Feature` 테스트 scheme과 `AppTests`를 실행하고 `App` scheme 빌드를 확인해 I4를 검증한다
 
 **진행 점검**: T042~T059의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 계속한다.
@@ -290,9 +290,9 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 - [ ] T062 [no-write] `make tuist`로 workspace를 갱신하고 실행 전후 Git 상태를 비교해 추적 파일 변경이 없는지 확인한다
 - [ ] T063 [no-write] 전체 `build` → `compile` → `test`를 실행하고 결과를 기록한다. `Feature`와 `AppTests`의 기존 실패 목록이 늘지 않았는지로 판정한다
-- [ ] T064 [no-write] [S1] [S2] [S3] [S4] [quickstart.md](./quickstart.md)의 시나리오별 검증과 기준선 재측정을 모두 확인하고 값을 이 파일의 "기준선 기록" 절에 적는다
+- [ ] T064 [no-write] [S1] [S2] [S3] [S4] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 검증과 기준선 재측정을 모두 확인하고 값을 이 파일의 "기준선 기록" 절에 적는다
 - [ ] T065 [no-write] 이 파일의 "이관 기록"이 제거된 모든 테스트 파일의 이관처 또는 제거 근거를 담고 있는지 확인한다
-- [ ] T066 [no-write] [quickstart.md](./quickstart.md)의 수동 회귀 5종(프로젝트 상세와 삭제, 학습 세트 풀이, 북마크 토글, 회원 정보 변경, 온보딩 큐레이션)을 확인하고 결과를 보고한다
+- [ ] T066 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 수동 회귀 5종(프로젝트 상세와 삭제, 학습 세트 풀이, 북마크 토글, 회원 정보 변경, 온보딩 큐레이션)을 확인하고 결과를 보고한다
 
 ---
 
@@ -311,7 +311,7 @@ I2와 I4는 아래 두 파일을 함께 고쳐야 한다. 두 파일에는 이 �
 
 ## 판정 기록
 
-> T003에서 채운다. [data-model.md](./data-model.md) 2절의 판정과 `docs/package-rules/domain.md`의 기준이 다른 결론을 내는 항목만 적는다.
+> T003에서 채운다. [데이터 모델(data-model.md)](./data-model.md) 2절의 판정과 `docs/package-rules/domain.md`의 기준이 다른 결론을 내는 항목만 적는다.
 
 | 항목 | 문서 기준 판정 | data-model 판정 | 처리 |
 | --- | --- | --- | --- |

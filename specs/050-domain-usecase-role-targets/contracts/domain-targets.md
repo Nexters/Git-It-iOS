@@ -1,9 +1,9 @@
 # 계약: Domain 역할 target과 소비 target의 의존 선언
 
-**기능**: [spec.md](../spec.md) | **계획**: [plan.md](../plan.md) | **조사**: [research.md](../research.md)
+**기능**: [기능 명세(spec.md)](../spec.md) | **계획**: [구현 계획(plan.md)](../plan.md) | **조사**: [조사 문서(research.md)](../research.md)
 
 이 문서는 재구성 뒤 빌드 그래프가 지켜야 하는 계약이다. target의 목록·소유·허용 import의 정본은
-[Domain 패키지 규칙 — 역할별 타깃 구성](../../../docs/package-rules/domain.md#역할별-타깃-구성)이고,
+[Domain 패키지 규칙 — 역할별 타깃 구성(domain.md)](../../../docs/package-rules/domain.md#역할별-타깃-구성)이고,
 이 문서는 그 표를 매니페스트와 소비 target의 선언으로 옮긴 결과만 적는다.
 
 ## Domain target 선언

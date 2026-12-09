@@ -1,10 +1,10 @@
 # 계약: 현지화 컨벤션 문서
 
-**기능**: [spec.md](../spec.md) FR-010 | **계획**: [plan.md](../plan.md) | **조사**: [research.md 결정 10](../research.md#결정-10-현지화-컨벤션-문서-구조)
+**기능**: [기능 명세(spec.md)](../spec.md) FR-010 | **계획**: [구현 계획(plan.md)](../plan.md) | **조사**: [조사 문서 결정 10(research.md)](../research.md#결정-10-현지화-컨벤션-문서-구조)
 
 이 문서는 구현 단계에서 새로 쓰거나 고칠 컨벤션 문서의 **구조와 규칙 본문**을 확정한다. 구현 단위는
-이 계약을 [컨벤션 공통 원칙](../../../docs/conventions/common/README.md)의 형식에 맞춰 옮겨 쓰며, 계약에
-없는 규칙을 새로 만들지 않는다. [research.md R1](../research.md#위험과-확인-절차) 확인 결과 생성 심볼
+이 계약을 [컨벤션 공통 원칙(README.md)](../../../docs/conventions/common/README.md)의 형식에 맞춰 옮겨 쓰며, 계약에
+없는 규칙을 새로 만들지 않는다. [조사 문서 R1(research.md)](../research.md#위험과-확인-절차) 확인 결과 생성 심볼
 규칙이 다르면 §C.2·§C.5의 해당 문장만 확인 결과로 바꾼다.
 
 ## A. 문서 목록
@@ -25,7 +25,7 @@
 | 기존 수정 | §D의 문서 | 소유 규칙은 현지화 컨벤션에 두고 한 줄 요약과 링크만 추가 |
 
 참고 단위 문서는 제목, `[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.` 한 줄, 규칙
-본문만 가진다([document-structure.md](../../../docs/conventions/common/document-structure.md)).
+본문만 가진다([추상 원칙과 구체 명시의 계층 규칙(document-structure.md)](../../../docs/conventions/common/document-structure.md)).
 
 ## B. 인덱스 `docs/conventions/localization.md`
 
@@ -164,7 +164,7 @@ UIComponent 컨벤션, 네이밍 컨벤션, 테스트 컨벤션
   `AccessibilityLabel`, `AccessibilityHint`, `AccessibilityValue`처럼 표시 위치를 드러내는 명사로 끝낸다.
 - 같은 한국어 값이라도 용도나 화면이 다르면 다른 키를 둔다. 값이 같다는 이유로 키를 공유하지 않는다.
 - 한국어 값을 고쳐도 키는 바꾸지 않는다. 용도가 바뀌면 기존 항목을 지우고 새 키를 만든다.
-- 이름 판단의 일반 기준은 [네이밍 컨벤션](../../../docs/conventions/naming.md)이 소유한다.
+- 이름 판단의 일반 기준은 [네이밍 컨벤션(naming.md)](../../../docs/conventions/naming.md)이 소유한다.
 
 ### C.5 `localization/entry-value.md` — 값과 주석
 
@@ -174,7 +174,7 @@ UIComponent 컨벤션, 네이밍 컨벤션, 테스트 컨벤션
   `%1$(projectName)@` 형식이며, 주석에 `인자이름: 의미`를 인자마다 적는다.
 - 문장을 여러 항목으로 쪼개 코드에서 이어 붙이지 않는다. 한 문장은 한 항목이다.
 - 한국어는 복수 변형을 만들지 않는다. 수량 문구는 정수 지정자로 두어 다른 언어가 복수 변형을 추가할 수 있게 한다.
-- 항목 형태의 예시는 [String Catalog 항목 계약](./string-catalog-entry.md)을 옮겨 둔다.
+- 항목 형태의 예시는 [String Catalog 항목 계약(string-catalog-entry.md)](./string-catalog-entry.md)을 옮겨 둔다.
 
 ### C.6 `localization/localized-text.md` — `LocalizedText`
 
@@ -193,7 +193,7 @@ UIComponent 컨벤션, 네이밍 컨벤션, 테스트 컨벤션
 - `LocalizedText`는 동적 문자열을 키로 받는 멤버를 두지 않는다.
 - `LocalizedText`와 그 확장은 문자열 조회만 하며 흐름·화면 타입을 참조하지 않는다. 그래서 흐름별 확장을
   `Feature/Shared/`에 두어도 `Feature/Shared/**`의 참조 방향 제약을 지킨다.
-- 선언 예시는 [LocalizedText 계약](./localized-text.md)을 옮겨 둔다.
+- 선언 예시는 [LocalizedText 계약(localized-text.md)](./localized-text.md)을 옮겨 둔다.
 
 ### C.7 `localization/call-site.md` — 호출부
 
@@ -231,7 +231,7 @@ UIComponent 컨벤션, 네이밍 컨벤션, 테스트 컨벤션
 - 표시 문구를 검증하는 테스트는 키가 아니라 한국어 최종 문구를 기대값으로 삼는다. 조회에 실패하면 키가
   반환되어 테스트가 실패해야 한다.
 - 카탈로그를 가진 target마다 대표 항목 하나가 한국어로 조회되는지 검증하는 테스트를 둔다
-  (`Tests/<역할>/Localization/LocalizedTextTests.swift`). 테스트 이름과 구성은 [테스트 컨벤션](../../../docs/conventions/test.md)을 따른다.
+  (`Tests/<역할>/Localization/LocalizedTextTests.swift`). 테스트 이름과 구성은 [테스트 컨벤션(test.md)](../../../docs/conventions/test.md)을 따른다.
 - 리뷰는 다음 검사 결과가 제외 대상(§C.2)뿐인지 확인한다.
 
   ```sh
@@ -245,7 +245,7 @@ UIComponent 컨벤션, 네이밍 컨벤션, 테스트 컨벤션
 ## D. 기존 문서 수정
 
 규칙은 현지화 컨벤션이 소유하고, 아래 문서에는 해당 자리의 한 줄 요약과 링크만 둔다
-([cross-reference.md](../../../docs/conventions/common/cross-reference.md)).
+([소유 문서 표기와 중복 서술 금지 규칙(cross-reference.md)](../../../docs/conventions/common/cross-reference.md)).
 
 | 문서 | 수정 |
 | --- | --- |
@@ -257,8 +257,8 @@ UIComponent 컨벤션, 네이밍 컨벤션, 테스트 컨벤션
 | `docs/conventions/ui-component/asset.md` | “컴포넌트 고정 문구는 `Component/Resources/Localizable.xcstrings`가 소유하며 Feature는 UIComponent 문구를 조회하지 않는다” 추가 |
 | `docs/conventions/view-declarations/constant.md` | 첫 문단의 “정적 문자열”을 “사용자에게 보이지 않는 정적 문자열”로 바꾸고, “사용자 노출 문구는 `Constant`가 아니라 현지화 컨벤션 §4.1의 `LocalizedText`가 소유한다” 추가 |
 | `docs/conventions/view-declarations.md` | §2.1 요약 문장을 위와 같게 수정 |
-| `docs/package-rules/ui.md` | “구현 컨벤션”에 “사용자 노출 문구의 소유와 조회는 [현지화 컨벤션](../conventions/localization.md)을 따릅니다” 추가 |
+| `docs/package-rules/ui.md` | “구현 컨벤션”에 “사용자 노출 문구의 소유와 조회는 `[현지화 컨벤션](../conventions/localization.md)`을 따릅니다” 추가 |
 | `docs/package-rules/feature.md` | 같은 문장을 “구현 컨벤션”에 추가 |
-| `docs/package-rules/app.md` | “정책”에 “앱이 표시하는 문구(로컬 알림 등)는 [현지화 컨벤션](../conventions/localization.md)을 따릅니다” 추가 |
+| `docs/package-rules/app.md` | “정책”에 “앱이 표시하는 문구(로컬 알림 등)는 `[현지화 컨벤션](../conventions/localization.md)`을 따릅니다” 추가 |
 
 수정한 문서의 `최종 수정일`을 구현 날짜와 변경 요약으로 갱신한다.

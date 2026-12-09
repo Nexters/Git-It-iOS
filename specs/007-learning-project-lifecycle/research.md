@@ -1,6 +1,6 @@
 # 조사: 학습 프로젝트 생명주기 UseCase 구현
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 spec.md에 `[NEEDS CLARIFICATION]` 표식은 남아 있지 않다(checklists/requirements.md 검증
 결과: 전체 통과). 이 문서는 계획 단계에서 실제로 필요했던 설계 결정을 기록한다 — 요구사항

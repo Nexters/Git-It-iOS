@@ -1,8 +1,8 @@
 # 빠른 시작: Apple 소셜 로그인 검증
 
 이 안내는 구현 완료 후 Apple 로그인 기능을 end-to-end로 검증하는 방법을 정의한다. 상태와
-보안 규칙은 [데이터 및 상태 모델](./data-model.md), 구현 교체 경계는
-[인증 경계 계약](./contracts/authentication-boundary.md)을 따른다.
+보안 규칙은 [데이터 및 상태 모델(data-model.md)](./data-model.md), 구현 교체 경계는
+[인증 경계 계약(authentication-boundary.md)](./contracts/authentication-boundary.md)을 따른다.
 
 ## 사전 조건
 

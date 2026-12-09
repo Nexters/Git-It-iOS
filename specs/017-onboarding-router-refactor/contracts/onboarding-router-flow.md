@@ -1,9 +1,9 @@
 # Feature 경계 계약: Onboarding Router
 
-이 문서는 [016 기능의 `onboarding-flow.md`](../../016-onboarding-login-tutorial-app-integration/contracts/onboarding-flow.md)가
+이 문서는 [016 기능의 UI·Domain 경계 계약: 온보딩 흐름(onboarding-flow.md)](../../016-onboarding-login-tutorial-app-integration/contracts/onboarding-flow.md)가
 정의했던 "App root는 `restoring`/`onboarding`/`mainShell`만 소유하고 복구 가능한 실패는
 onboarding 내부 `restoreError`로 간다"는 경계를 이번 리팩토링에 맞게 갱신한다. 세부
-State·필드는 [data-model.md](../data-model.md)를 따른다.
+State·필드는 [데이터 모델(data-model.md)](../data-model.md)를 따른다.
 
 ## Root 입력과 출력 (갱신)
 

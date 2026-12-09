@@ -18,7 +18,7 @@
 
 ## 변경 시나리오와 테스트 *(필수)*
 
-이 기능의 실제 이해관계자는 이 5개 UseCase 위에 화면(Feature)을 구현할 후속 개발자입니다. [006-domain-usecase-requirements](../006-domain-usecase-requirements/spec.md)가 요구사항과 서버 API 계약을 이미 확정했으므로, 이 기능은 그 요구사항을 `DomainAuthentication`/`DataAuthentication`과 동일한 레이어 경계(Domain: Contracts·Models·UseCases / Data: Contracts·DTOs·Models·Errors·Repository Adapter)로 실제 동작하는 Swift 코드로 옮기는 것을 목표로 합니다. 최종 앱 사용자는 이 코드를 직접 인지하지 않으며, 이 기능이 완료되어야 후속 Feature 스펙이 API를 재조사하거나 재설계하지 않고 화면을 구현할 수 있다는 점에서 간접적인 혜택을 받습니다. 이 기능은 화면(Feature/UI)과 Composition 계층의 DI 배선을 만들지 않습니다.
+이 기능의 실제 이해관계자는 이 5개 UseCase 위에 화면(Feature)을 구현할 후속 개발자입니다. [Git-It 학습 도메인 UseCase 요구사항 기능 명세(spec.md)](../006-domain-usecase-requirements/spec.md)가 요구사항과 서버 API 계약을 이미 확정했으므로, 이 기능은 그 요구사항을 `DomainAuthentication`/`DataAuthentication`과 동일한 레이어 경계(Domain: Contracts·Models·UseCases / Data: Contracts·DTOs·Models·Errors·Repository Adapter)로 실제 동작하는 Swift 코드로 옮기는 것을 목표로 합니다. 최종 앱 사용자는 이 코드를 직접 인지하지 않으며, 이 기능이 완료되어야 후속 Feature 스펙이 API를 재조사하거나 재설계하지 않고 화면을 구현할 수 있다는 점에서 간접적인 혜택을 받습니다. 이 기능은 화면(Feature/UI)과 Composition 계층의 DI 배선을 만들지 않습니다.
 
 ### 시나리오 1 - 외부 Repository 확인과 학습 프로젝트 등록이 실제로 동작한다 (우선순위: P1)
 
@@ -160,7 +160,7 @@
 
 - 이 기능은 spec 006이 이미 확정한 요구사항과 오류 코드를 재해석 없이 그대로 구현 대상으로 삼는다. 요구사항 자체가 다시 바뀌면 spec 006을 먼저 갱신한다.
 - `001-apple-social-login`에서 확립된 인증(로그인된 사용자, 액세스 토큰 자동 첨부·갱신)과 `003-http-client`에서 확립된 HTTP 클라이언트를 그대로 재사용할 수 있다고 가정하며, 이 기능은 새로운 인증·통신 인프라를 만들지 않는다.
-- 이 기능은 Domain·Data 패키지 구현까지만 다루며, 실제 GitHub·Git-It 서버 호출을 수행하는 Composition Adapter(Domain↔Data, Data↔Infrastructure)와 그 DI 배선, Feature/UI 화면 구현은 이 5개 UseCase를 소비할 후속 스펙([008-network-composition-adapters](../008-network-composition-adapters/spec.md) 등)에서 다룬다고 가정한다 — spec 006의 "범위 밖" 절과 동일한 경계다. FR-001~FR-025의 "실제로 호출해야 한다"는 이 기능(Domain·Data 계약과 계약 테스트)과 008(실제 호출을 수행하는 Composition Adapter)이 함께 충족하는 요구사항이며, 007 단독으로는 계약 수준까지만 충족한다.
+- 이 기능은 Domain·Data 패키지 구현까지만 다루며, 실제 GitHub·Git-It 서버 호출을 수행하는 Composition Adapter(Domain↔Data, Data↔Infrastructure)와 그 DI 배선, Feature/UI 화면 구현은 이 5개 UseCase를 소비할 후속 스펙([GitHub·Git-It 프로젝트 API Composition Adapter 구축 기능 명세(spec.md)](../008-network-composition-adapters/spec.md) 등)에서 다룬다고 가정한다 — spec 006의 "범위 밖" 절과 동일한 경계다. FR-001~FR-025의 "실제로 호출해야 한다"는 이 기능(Domain·Data 계약과 계약 테스트)과 008(실제 호출을 수행하는 Composition Adapter)이 함께 충족하는 요구사항이며, 007 단독으로는 계약 수준까지만 충족한다.
 - `git-it-domain-usecases`의 나머지 5개 UseCase(`FetchLearningSet`, `SubmitChoiceAnswer`, `SubmitEssayAnswer`, `SetQuestionBookmark`, `FetchBookmarkedQuestions`)는 이 기능의 범위 밖이며, 별도의 후속 스펙에서 다룬다고 가정한다.
 - `Git-It-server-scheme.json`에 반영된 서버 API 계약(엔드포인트, 요청/응답 필드, 오류 코드)이 구현 시점까지 변경되지 않는다고 가정한다.
 
@@ -168,6 +168,6 @@
 
 - `FetchLearningSet`, `SubmitChoiceAnswer`, `SubmitEssayAnswer`, `SetQuestionBookmark`, `FetchBookmarkedQuestions` — spec 006 시나리오 2·3에 속하며 별도의 후속 스펙에서 다룬다.
 - Feature(화면)·Navigation 구현과 Composition 계층의 DI 배선 — 이 5개 UseCase를 소비할 후속 스펙에서 다룬다.
-- 실제 GitHub 공개 API·Git-It 서버 호출을 수행하는 Composition Adapter 구현 — `ExternalRepositoryLookup`/`LearningProjectRepository`의 Domain↔Data Adapter와 `ExternalRepositoryRemote`/`LearningProjectRemote`의 Data↔Infrastructure Adapter(`HTTPClient` 연동, Bearer 토큰 첨부 포함)는 [008-network-composition-adapters](../008-network-composition-adapters/spec.md)에서 다룬다.
+- 실제 GitHub 공개 API·Git-It 서버 호출을 수행하는 Composition Adapter 구현 — `ExternalRepositoryLookup`/`LearningProjectRepository`의 Domain↔Data Adapter와 `ExternalRepositoryRemote`/`LearningProjectRemote`의 Data↔Infrastructure Adapter(`HTTPClient` 연동, Bearer 토큰 첨부 포함)는 [GitHub·Git-It 프로젝트 API Composition Adapter 구축 기능 명세(spec.md)](../008-network-composition-adapters/spec.md)에서 다룬다.
 - 로컬 캐싱·영속화, Polling/Timer, Timeout 감시, 문제 생성 상태 재시도 전략 — spec 006이 이미 각 UseCase의 책임 밖으로 명시했다.
 - Apple/Google 로그인, 회원 프로필, 문제 생성 재시도(`retryQuizGeneration`) 등 spec 006 범위 밖으로 이미 명시된 API.

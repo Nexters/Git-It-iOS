@@ -15,9 +15,9 @@ DesignSystem은 디자인 토큰과 적용 API를, UIComponent는 Feature 구현
 메서드로 선택받습니다.
 
 이 문서는 UI 패키지가 소유하는 책임과 허용 의존성을 정의합니다. 컴포넌트의 역할 분류,
-공개 입력과 자산 구성은 [UIComponent 컨벤션](../conventions/ui-component.md), 폴더와
-파일 배치는 [디렉터리·파일 컨벤션](../conventions/directory-file.md), 공통 SwiftUI 구현
-방식은 [View 컨벤션](../conventions/view.md)을 따릅니다.
+공개 입력과 자산 구성은 [UIComponent 컨벤션(ui-component.md)](../conventions/ui-component.md), 폴더와
+파일 배치는 [디렉터리·파일 컨벤션(directory-file.md)](../conventions/directory-file.md), 공통 SwiftUI 구현
+방식은 [View 컨벤션(view.md)](../conventions/view.md)을 따릅니다.
 
 ## 적용 범위
 
@@ -29,7 +29,7 @@ Feature 화면 상태, 화면 흐름과 Feature 전용 조립은 UI의 범위가
 
 ## 공개 계약
 
-- 공개 이름은 [네이밍 컨벤션](../conventions/naming.md)을 따르며 시각 의미와 재사용
+- 공개 이름은 [네이밍 컨벤션(naming.md)](../conventions/naming.md)을 따르며 시각 의미와 재사용
   책임을 드러냅니다.
 - production target은 공통 디자인 규칙 또는 화면에서 독립된 재사용 UI 구성요소를
   제공해야 합니다.
@@ -48,8 +48,8 @@ Feature 화면 상태, 화면 흐름과 Feature 전용 조립은 UI의 범위가
 
 - DesignSystem을 사용해 역할별 재사용 컴포넌트와 컴포넌트 자산을 제공합니다.
 - Feature, Domain, Data, Infrastructure 또는 Composition 타입을 참조하지 않습니다.
-- 공개 입력의 형태는 [View 컨벤션 — 공개 생성 경로](../conventions/view.md#3-공개-생성-경로)를,
-  컴포넌트의 상세 구현은 [UIComponent 컨벤션](../conventions/ui-component.md)을
+- 공개 입력의 형태는 [View 컨벤션 — 공개 생성 경로(view.md)](../conventions/view.md#3-공개-생성-경로)를,
+  컴포넌트의 상세 구현은 [UIComponent 컨벤션(ui-component.md)](../conventions/ui-component.md)을
   따릅니다.
 
 ### 검토·테스트 Target
@@ -65,21 +65,21 @@ target의 의존 대상이 되어서는 안 됩니다.
 ## 구현 컨벤션
 
 - 컴포넌트 역할 분류, 재사용 판단, 자산 구성과 검증은
-  [UIComponent 컨벤션](../conventions/ui-component.md)을 따릅니다.
+  [UIComponent 컨벤션(ui-component.md)](../conventions/ui-component.md)을 따릅니다.
 - 소스 루트, 폴더 뎁스와 파일 분할은
-  [디렉터리·파일 컨벤션](../conventions/directory-file.md)을 따릅니다.
+  [디렉터리·파일 컨벤션(directory-file.md)](../conventions/directory-file.md)을 따릅니다.
 - 공개 생성 경로, 디자인 토큰, 내부 선언, 접근성과 프리뷰는
-  [View 컨벤션](../conventions/view.md)을 따릅니다.
+  [View 컨벤션(view.md)](../conventions/view.md)을 따릅니다.
 - 테스트 이름, Test Double, 파일과 target 구성은
-  [테스트 컨벤션](../conventions/test.md)을 따릅니다.
-- 사용자 노출 문구의 소유와 조회는 [현지화 컨벤션](../conventions/localization.md)을 따릅니다.
+  [테스트 컨벤션(test.md)](../conventions/test.md)을 따릅니다.
+- 사용자 노출 문구의 소유와 조회는 [현지화 컨벤션(localization.md)](../conventions/localization.md)을 따릅니다.
 - Figma 노드와 코드 컴포넌트의 대응은
-  [컴포넌트 인덱스](../../.agents/skills/implement-figma-ui/references/component-index.md)에서
+  [컴포넌트 인덱스(component-index.md)](../../.agents/skills/implement-figma-ui/references/component-index.md)에서
   추적합니다.
 
 ## 제약조건
 
-- 프로젝트 내부 패키지 의존성은 [아키텍처 문서 3.1](../architecture.md)이 정한 허용 목록(UI: 없음)을 벗어나서는 안 됩니다.
+- 프로젝트 내부 패키지 의존성은 [아키텍처 문서 3.1(architecture.md)](../architecture.md)이 정한 허용 목록(UI: 없음)을 벗어나서는 안 됩니다.
 - `ComposableArchitecture`에 의존하거나 UI target dependency로 선언해서는 안 됩니다.
 - 특정 Feature의 화면, Action, State 또는 화면 흐름을 소유해서는 안 됩니다.
 - Domain 모델이나 비즈니스 규칙을 참조해서는 안 됩니다.

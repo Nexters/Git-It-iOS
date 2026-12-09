@@ -1,18 +1,18 @@
 # 조사: Domain 패키지 target의 UseCase 역할 기준 재구성
 
-**기능**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md) | **기준 커밋**: `2c3ca6e`
+**기능**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md) | **기준 커밋**: `2c3ca6e`
 
 이 문서는 계획 단계의 결정과 근거를 기록한다. 수치는 기준 커밋의 작업 트리에서 읽기 전용으로
 계산했다. Swift 소스는 기준 커밋과 그 조상 `a4cc97c` 사이에 차이가 없다.
 
 ## R-01 역할 target 이름과 소스 루트
 
-- **결정**: [Domain 패키지 규칙 — 역할별 타깃 구성](../../docs/package-rules/domain.md#역할별-타깃-구성)의
+- **결정**: [Domain 패키지 규칙 — 역할별 타깃 구성(domain.md)](../../docs/package-rules/domain.md#역할별-타깃-구성)의
   표를 그대로 쓴다. `DomainUseCaseInterface`(`UseCaseInterface/`),
   `DomainUseCaseDependency`(`UseCaseDependency/`),
   `DomainUseCaseImplementation`(`UseCaseImplementation/`), `DomainTests`(`Tests/`).
 - **근거**: 규칙 문서가 코드보다 먼저 확정됐고(FR-017) 구조는 그 문서와 일치해야 한다(FR-019).
-  [Tuist 매니페스트와의 일치](../../docs/conventions/directory-file/tuist-manifest.md)는
+  [Tuist 매니페스트와의 일치(tuist-manifest.md)](../../docs/conventions/directory-file/tuist-manifest.md)는
   `sourceDirectory`를 target 이름에서 패키지 접두어를 떼어 계산하도록 한다. 네 이름 모두 이 계산으로
   표의 소스 루트가 나온다. `DomainTests`는 접두어와 `Tests` 접미어를 떼면 빈 문자열이 되고
   `Target.testModule`이 이를 `Tests`로 바꾼다. `FeatureTests`가 같은 방식이다.
@@ -73,7 +73,7 @@ Implementation → Dependency 7개 파일이다. FR-005의 허용 의존과 일�
   같은 파일의 import를 여러 번 고치며, 관심사 target과 역할 target이 섞인 중간 배치는 어떤 규칙
   문서도 설명하지 않는다. 새 target을 나란히 추가한 뒤 전환 — 같은 타입이 두 모듈에 존재해 두
   모듈을 함께 보는 파일에서 이름이 모호해진다.
-  [Constitution 원칙 7](../../.specify/memory/constitution.md)의 제거 예외 — 이 변경은 선언 제거가
+  [Constitution 원칙 7(constitution.md)](../../.specify/memory/constitution.md)의 제거 예외 — 이 변경은 선언 제거가
   아니라 이동이므로 해당하지 않는다.
 
 ## R-05 import 갱신 규칙
@@ -104,13 +104,13 @@ Implementation → Dependency 7개 파일이다. FR-005의 허용 의존과 일�
   4, Composition 테스트 1, Feature production 4, Feature 테스트 15). Domain 타입을 이름으로 쓰지
   않고 추론된 값의 멤버만 쓰거나 기존 import가 쓰이지 않던 파일이다. 이 파일들에서 compile 오류가
   나면 오류가 가리키는 타입의 역할 모듈만 import한다.
-- 모듈 한정 참조 7곳의 치환은 [contracts/domain-targets.md](./contracts/domain-targets.md#모듈-한정-참조)에
+- 모듈 한정 참조 7곳의 치환은 [Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#모듈-한정-참조)에
   있다.
 
 ## R-06 소비 target의 Domain 의존 선언
 
 실제 import를 기준으로 선언한다. 전체 표는
-[contracts/domain-targets.md](./contracts/domain-targets.md#소비-target의-의존-선언)에 있다.
+[Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md#소비-target의-의존-선언)에 있다.
 
 - Feature가 `DomainUseCaseDependency`에 의존하는 이유는 공유 등록 흐름
   (`ShareRegistrationFeature`, `SharedRepositoryRegistrationFeature`)과 테스트 대역
@@ -126,7 +126,7 @@ Implementation → Dependency 7개 파일이다. FR-005의 허용 의존과 일�
 - Feature와 App의 어떤 target도 `DomainUseCaseImplementation`을 import하지 않는다(FR-009). 구현을
   import하는 곳은 Composition의 `CompositionLearningProject`(2개 파일), `CompositionMember`(1개),
   `CompositionApp`(1개)뿐이다.
-- [Composition 패키지 규칙](../../docs/package-rules/composition.md)의 "다른 패키지 모듈 의존 6개
+- [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)의 "다른 패키지 모듈 의존 6개
   이하"는 기준 커밋에서 네 target이 넘는다. 재구성으로 Domain 선언 수가 줄어 초과 target이 넷에서
   셋으로 줄고 늘어나는 target은 없다. 남는 초과는 Data 모듈 선언 수에서 오며 이 명세의 범위
   밖이다.

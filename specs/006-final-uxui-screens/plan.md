@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/final-uxui-screens`
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/006-final-uxui-screens/spec.md`의 기능 명세
 
@@ -206,7 +206,7 @@ Feature와 Composition을 합법적으로 조립할 수 있는 App 프로젝트�
   기록한다. 참조 화면이 사용하는 `subtitle1`, `subtitle2`, `subtitle3`, `body1`, `body2`,
   `caption1`은 Figma 스타일과의 대응을 계약에 열거하고 기존 `TextStyleTokenTests`와
   컴포넌트 사용처 정적 검토로 확인한다.
-- [컴포넌트 교정 계약](./contracts/component-correction.md)의 기준선 4개를 갱신해
+- [컴포넌트 교정 계약(component-correction.md)](./contracts/component-correction.md)의 기준선 4개를 갱신해
   `ProjectRow`, `SheetSurface`, `ActionButton`을 교정한다. 이미 Figma 값 8pt를 사용하는
   `TagBadge`는 회귀 검증으로 값 보존과 근거 승격만 확인한다.
 - `SheetSurface`와 `ProjectRow`의 private 레이아웃 상수를 노출하지 않는다. 단위 테스트는

@@ -1,6 +1,6 @@
 # 빠른 검증: 생성 결과 원격 알림 payload 인식과 로컬 결과 알림 제거
 
-**기능**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 ## 1. 자동 검증
 
@@ -15,7 +15,7 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 
 | 확인 | 근거 |
 |---|---|
-| `QuizGenerationOutcomeDTOTests`가 [판정표](./contracts/generation-outcome-payload.md#판정표) 12건을 검증 | SC-001, SC-003 |
+| `QuizGenerationOutcomeDTOTests`가 [판정표(generation-outcome-payload.md)](./contracts/generation-outcome-payload.md#판정표) 12건을 검증 | SC-001, SC-003 |
 | `PushQuizGenerationOutcomeSourceTests`가 관찰 원문 payload를 결과로 전달 | FR-003 |
 | `GenerationOutcomeRepositoryAdapterTests`가 알림 센터 경로의 `type` payload를 결과로 변환 | FR-003 |
 | `ProjectGenerationTests`의 결과 반영·보존·중복·만료 테스트가 통과하고, 결과 도착 시 로컬 예약 계약이 없음 | SC-004, SC-007 |

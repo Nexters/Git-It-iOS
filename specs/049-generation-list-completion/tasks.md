@@ -14,12 +14,12 @@ description: "서버 프로젝트 목록에서 확인된 생성 중 프로젝트
 
 **테스트**: 명세의 독립 테스트와 성공 기준(SC-001, SC-003, SC-004, SC-005, SC-006)이 자동 검증을 요구하므로
 테스트 작업을 포함한다. Swift Testing(`@Suite`, `@Test`)과 한국어 동작 문장 테스트 이름을 쓰고, Test Double은
-initializer로 주입한다([테스트 컨벤션](../../docs/conventions/test.md)). 테스트 작업은 같은 단위의 구현 작업보다
+initializer로 주입한다([테스트 컨벤션(test.md)](../../docs/conventions/test.md)). 테스트 작업은 같은 단위의 구현 작업보다
 먼저 둔다.
 
 **구성**: plan.md "실행 단위"의 순서(U1 Domain → U2 Domain+Composition → U3 문서)를 따른다. Composition은
 Domain에 의존하므로 Domain이 먼저이고, U2가 U1의 `confirmCompletion(of:)`을 연결하므로 U1이 앞선다
-([research R8](./research.md#r8-실행-단위와-위상-순서)).
+([조사 문서 R8(research.md)](./research.md#r8-실행-단위와-위상-순서)).
 
 **경로 기준**: 모든 소스 경로는 저장소 루트 기준이며 `sources/Projects/` 아래에 있다.
 
@@ -43,9 +43,9 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 ## 실행 단위 소유권 규칙
 
 - 패키지 소스·테스트는 그 패키지를 포함한 실행 단위가 소유한다. 새 파일·target·manifest 변경은 없다.
-- 공개 이름은 [research R2](./research.md#r2-공개-이름)를 따른다. `confirmCompletion(of:)`은
+- 공개 이름은 [조사 문서 R2(research.md)](./research.md#r2-공개-이름)를 따른다. `confirmCompletion(of:)`은
   `ProjectGenerationUseCase` 프로토콜에 추가하지 않는다. 그래서 App·Feature의 conformer는 바꾸지 않는다.
-- `projectsListed`에 기본값을 두지 않는다([R1](./research.md#r1-두-관심사의-연결-방식fr-001)).
+- `projectsListed`에 기본값을 두지 않는다([조사 문서 R1(research.md)](./research.md#r1-두-관심사의-연결-방식fr-001)).
 - 각 단위 시작 시 해당 단위의 식별자를 `sources/Projects`에서 다시 검색한다. 이 문서 작성 시점(2026-10-01)의
   목록과 다른 파일이 나오면 누락 파일을 단위에 추가하기 전에 중단하고 보고한다.
 - `docs/spec-kit/049-generation-list-completion/trouble-shooting.md`와 `tacit-knowledge.md`는 작업으로 만들지 않는다.
@@ -59,7 +59,7 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 
 **관련 변경 시나리오**: [S1], [S2], [S3]
 
-**독립 검증**: `"$project_build_runner" compile`. [판정표](./contracts/list-confirmed-completion.md#판정표) 7행과
+**독립 검증**: `"$project_build_runner" compile`. [판정표(list-confirmed-completion.md)](./contracts/list-confirmed-completion.md#판정표) 7행과
 부수 효과 표를 테스트로 검증한다.
 
 ### 테스트
@@ -98,12 +98,12 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 
 **분리 불가 근거**: `Project.init`에 기본값 없는 인자 `projectsListed`를 추가하면 Composition의
 `ConcernUseCaseAssembly`가 같은 커밋에서 인자를 넘겨야 compile된다. 기본값(no-op)은 production 연결 누락을
-숨기므로 두지 않는다([R1](./research.md#r1-두-관심사의-연결-방식fr-001)).
+숨기므로 두지 않는다([조사 문서 R1(research.md)](./research.md#r1-두-관심사의-연결-방식fr-001)).
 
 **관련 변경 시나리오**: [S1]
 
 **독립 검증**: `"$project_build_runner" compile`. Project 테스트로 알림 조건을 검증한다. Composition 연결은
-compile과 실기기 검증(T011)으로 확인한다([R5](./research.md#r5-composition-연결의-검증-범위)).
+compile과 실기기 검증(T011)으로 확인한다([조사 문서 R5(research.md)](./research.md#r5-composition-연결의-검증-범위)).
 
 ### 테스트
 
@@ -140,15 +140,15 @@ compile과 실기기 검증(T011)으로 확인한다([R5](./research.md#r5-compo
 
 **독립 검증**: 문서 검토. SC-007을 확인한다.
 
-- [X] T008 [S4] `specs/048-generation-outcome-payload/spec.md` 가정 섹션의 "생성 결과는 원격 알림으로만 들어오므로, 로컬 결과 알림을 제거해도 … 원격 알림이 아닌 결과 경로가 생기면 그때 알림 방식을 다시 정한다." 문장 끝에 "*(2026-10-01 갱신: 서버 프로젝트 목록 확인으로도 완료가 들어온다. 목록 경로에는 추가 알림을 두지 않는다. [049 명세](../049-generation-list-completion/spec.md) FR-007 참조)*"를 붙인다. 다른 문장은 바꾸지 않는다
+- [X] T008 [S4] `specs/048-generation-outcome-payload/spec.md` 가정 섹션의 "생성 결과는 원격 알림으로만 들어오므로, 로컬 결과 알림을 제거해도 … 원격 알림이 아닌 결과 경로가 생기면 그때 알림 방식을 다시 정한다." 문장 끝에 "*(2026-10-01 갱신: 서버 프로젝트 목록 확인으로도 완료가 들어온다. 목록 경로에는 추가 알림을 두지 않는다. [049 명세(spec.md)](../049-generation-list-completion/spec.md) FR-007 참조)*"를 붙인다. 다른 문장은 바꾸지 않는다
 
 ---
 
 ## 전체 완료 검증 (마지막 적용 단위 뒤, `[no-write]`)
 
 - [X] T009 [no-write] `"$project_build_runner" build`, `"$project_build_runner" compile`, `"$project_build_runner" test`를 순서대로 실행하고 결과를 기록한다(SC-001, SC-003, SC-004, SC-005, SC-006)
-- [X] T010 [no-write] [S4] [quickstart.md](./quickstart.md) "2. 문서 확인"으로 048 가정에 갱신 표시가 있는지 확인한다(SC-007)
-- [ ] T011 [no-write] [S1] [S2] [S3] 실기기에서 [quickstart.md](./quickstart.md) "3. 실기기 검증" 1~6을 확인한다(SC-001, SC-002). 실기기를 쓸 수 없거나 알림 누락을 재현할 수 없으면 미검증으로 기록하고 PR 미검증 범위에 적는다
+- [X] T010 [no-write] [S4] [빠른 시작 안내(quickstart.md)](./quickstart.md) "2. 문서 확인"으로 048 가정에 갱신 표시가 있는지 확인한다(SC-007)
+- [ ] T011 [no-write] [S1] [S2] [S3] 실기기에서 [빠른 시작 안내(quickstart.md)](./quickstart.md) "3. 실기기 검증" 1~6을 확인한다(SC-001, SC-002). 실기기를 쓸 수 없거나 알림 누락을 재현할 수 없으면 미검증으로 기록하고 PR 미검증 범위에 적는다
 - [X] T012 [no-write] 실행 전후 `git status --porcelain`을 비교해 검증 작업이 추적 파일을 바꾸지 않았는지 확인한다
 
 ---
@@ -193,4 +193,4 @@ U1 (Domain: ProjectGeneration) ─▶ U2 (Domain: Project + Composition) ─▶ 
 
 FR-008(서버 계약·폴링·새 계기 없음)은 어느 작업도 서버 호출·타이머·목록 요청을 추가하지 않는다는 것으로
 충족한다. FR-009(기존 동작 유지)는 T009의 기존 테스트 통과로 확인한다. FR-007(추가 알림 없음)은 048이 로컬
-알림 능력을 이미 제거했고 이 작업이 알림 코드를 추가하지 않는 것으로 충족한다([R6](./research.md#r6-알림-방식fr-007)).
+알림 능력을 이미 제거했고 이 작업이 알림 코드를 추가하지 않는 것으로 충족한다([조사 문서 R6(research.md)](./research.md#r6-알림-방식fr-007)).

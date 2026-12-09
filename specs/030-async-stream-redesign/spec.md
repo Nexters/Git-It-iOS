@@ -12,7 +12,7 @@
 
 **입력**: 사용자 설명: "docs/review/async-stream-redesign-requirements.md 의 요구사항을 기능 명세로 정의한다. 프로덕션에서 이벤트를 내지 않는 Apple 자격 증명 변경 관측 파이프라인을 제거하고, 기기 토큰 갱신 신호를 콜백으로 대체하며, 퀴즈 생성 상태를 구독 시점과 무관하게 최신 상태를 먼저 전달하는 단일 관측 대상으로 통합한다. 또한 스트림 구독 해제 시 구독 레지스트리에서 제거되도록 보장한다."
 
-**근거 문서**: [AsyncStream 재설계 요구사항](../../docs/review/async-stream-redesign-requirements.md)
+**근거 문서**: [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](../../docs/review/async-stream-redesign-requirements.md)
 
 ## 변경 시나리오와 테스트 *(필수)*
 
@@ -126,5 +126,5 @@ Apple 자격 증명 변경을 관측하는 경로는 프로덕션에서 값을 �
 
 ## 의존성
 
-- 이 명세의 완료는 [Composition 책임 정리 요구사항](../../docs/review/composition-responsibility-requirements.md) FR-2의 선행 조건이다.
-- 이 명세의 완료는 [UseCase 통합 요구사항](../../docs/review/usecase-consolidation-requirements.md)의 통합 대상 수를 줄인다.
+- 이 명세의 완료는 [Composition 책임 정리 요구사항(composition-responsibility-requirements.md)](../../docs/review/composition-responsibility-requirements.md) FR-2의 선행 조건이다.
+- 이 명세의 완료는 [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](../../docs/review/usecase-consolidation-requirements.md)의 통합 대상 수를 줄인다.

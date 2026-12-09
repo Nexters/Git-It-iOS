@@ -2,13 +2,13 @@
 
 **입력**: `/specs/031-layer-overengineering/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md)(필수), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/README.md](./contracts/README.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md)(필수), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md), [경계 계약 변경: 값을 더하지 않는 계층과 간접 참조 제거(README.md)](./contracts/README.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를 실행 기준선으로 고정한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 필요한 경우에만 만든다.
 
-**테스트**: 명세 [spec.md](./spec.md)의 SC-003·SC-004·SC-008이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다.
+**테스트**: 명세 [기능 명세(spec.md)](./spec.md)의 SC-003·SC-004·SC-008이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다.
 
-**구성**: [plan.md](./plan.md)의 실행 단위 U1, I1~I5, U2를 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S3]` 라벨로 추적한다.
+**구성**: [구현 계획(plan.md)](./plan.md)의 실행 단위 U1, I1~I5, U2를 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S3]` 라벨로 추적한다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -19,8 +19,8 @@
 ## 실행 단위 소유권 규칙
 
 - 파일 변경 작업은 책임 패키지 단계에 배치한다.
-- 위상 순서의 근거는 [아키텍처 3.1](../../docs/architecture.md)의 패키지 의존성 표다. `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤에 온다. 이 명세에서 `Domain`·`Infrastructure`·`Feature`·`App`·`UI`는 바뀌지 않는다.
-- Data가 계약을 제거하면 그 계약을 초기화 인자 타입으로 쓰는 Composition 어댑터가 같은 순간 컴파일 실패하므로, 모듈별 계약 제거를 불가분한 integration unit I1~I4로 묶는다. Data 오류 case 제거도 Composition의 `switch` 완전성 검사에 걸리므로 I5로 묶는다. 근거는 [plan.md](./plan.md)의 "I1~I4를 다중 패키지 단위로 두는 근거"와 "I5를 다중 패키지 단위로 두는 근거"에 있다.
+- 위상 순서의 근거는 [아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 패키지 의존성 표다. `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤에 온다. 이 명세에서 `Domain`·`Infrastructure`·`Feature`·`App`·`UI`는 바뀌지 않는다.
+- Data가 계약을 제거하면 그 계약을 초기화 인자 타입으로 쓰는 Composition 어댑터가 같은 순간 컴파일 실패하므로, 모듈별 계약 제거를 불가분한 integration unit I1~I4로 묶는다. Data 오류 case 제거도 Composition의 `switch` 완전성 검사에 걸리므로 I5로 묶는다. 근거는 [구현 계획(plan.md)](./plan.md)의 "I1~I4를 다중 패키지 단위로 두는 근거"와 "I5를 다중 패키지 단위로 두는 근거"에 있다.
 - U1(문서)은 코드에 의존하지 않으므로 맨 앞에 둔다. 기준이 먼저 서야 I1~I5의 판단 근거가 문서에 존재한다.
 - U2(기준선 기록)는 모든 코드 단위가 끝난 뒤의 수치를 필요로 하므로 맨 뒤에 둔다.
 
@@ -36,7 +36,7 @@
 
 ### 구현
 
-- [X] T001 [S1] `docs/conventions/abstraction.md`를 인덱스로 만든다. `##`에 추상 원칙을 서술하고 `###` 아래에는 구체 명시 문서 링크만 둔다. 구조 규칙은 [컨벤션 공통 원칙](../../docs/conventions/common/document-structure.md)을 따른다
+- [X] T001 [S1] `docs/conventions/abstraction.md`를 인덱스로 만든다. `##`에 추상 원칙을 서술하고 `###` 아래에는 구체 명시 문서 링크만 둔다. 구조 규칙은 [컨벤션 공통 원칙(document-structure.md)](../../docs/conventions/common/document-structure.md)을 따른다
 - [X] T002 [S1] `docs/conventions/abstraction/protocol-criteria.md`에 프로토콜 생성 기준을 작성한다 — 근거 A(패키지 경계를 넘는 계약), 근거 B(경계를 넘지 않더라도 구현을 교체하는 지점이 프로덕션에 실재), 두 근거 중 어느 것도 아니면 구체 타입 하나만 둔다는 판정 규칙
 - [X] T003 [S1] `docs/conventions/abstraction/test-double-injection.md`에 테스트 더블 배제 규칙을 작성한다 — 테스트 더블 제공만을 근거로 프로토콜을 두지 않으며, 그 타입이 의존하는 경계 계약에 더블을 주입한다. `StubHTTPTransport`를 실례로 인용한다
 - [X] T004 [S1] `docs/conventions/README.md`의 문서 표에 프로토콜 생성 기준 항목을 추가하고, 문서 구조 예시 블록에 `abstraction.md`와 `abstraction/`을 반영한다
@@ -236,7 +236,7 @@
 ### 준비
 
 - [X] T059 [no-write] [S3] 어댑터의 `case` 분기 기준선을 측정한다 — `grep -rhoE "case \.[a-zA-Z]+" sources/Projects/Composition/Adapter/Adapters/*.swift | wc -l`. 값을 이 파일의 "기준선 기록" 절에 적는다
-- [X] T060 [no-write] [S3] 각 Data 오류 타입과 대응 Domain 오류 타입의 case를 [data-model.md](./data-model.md) 5절의 기준(항등 / 접힘 / 실제 변환 / 대응 없음)으로 분류하고, 분류 결과를 이 파일의 "오류 case 분류" 절에 기록한다. `generationRetryUnavailable`처럼 대응이 없는 case는 프로덕션 사용처를 확인해 판단한다
+- [X] T060 [no-write] [S3] 각 Data 오류 타입과 대응 Domain 오류 타입의 case를 [데이터 모델(data-model.md)](./data-model.md) 5절의 기준(항등 / 접힘 / 실제 변환 / 대응 없음)으로 분류하고, 분류 결과를 이 파일의 "오류 case 분류" 절에 기록한다. `generationRetryUnavailable`처럼 대응이 없는 case는 프로덕션 사용처를 확인해 판단한다
 
 ### 구현
 
@@ -293,7 +293,7 @@
 
 - [X] T075 [no-write] `make tuist`로 workspace를 갱신하고 실행 전후 Git 상태를 비교해 추적 파일 변경이 없는지 확인한다
 - [X] T076 [no-write] 전체 `build` → `compile` → `test`를 실행하고 결과를 기록한다. `build` 9/9 성공, `compile` 7/7 성공. `test`는 scheme별로 실행해 `Data`·`Composition`·`Domain`·`Infrastructure`·`UI` 5개가 통과하고 `Feature`·`AppTests` 2개가 실패한다. 두 실패 모두 이 명세와 무관한 기존 문제다 — `Feature`는 T057에 적은 `AppEntryFeatureTests` 세 테스트의 정지이고, `AppTests`는 `AppRootFeatureTests`의 "root 전환" 실패로 둘 다 같은 `AppEntryFeature` 스플래시 게이트 계열이며 각각 별도 명세로 분리했다. 이 명세는 `Data`와 `Composition`만 바꾸고 `Feature`·`App`은 아키텍처 3.1에서 그 둘에 의존하지 않는다
-- [X] T077 [no-write] [S1] [S2] [S3] [quickstart.md](./quickstart.md)의 시나리오별 검증을 모두 확인한다. S1 통과 — `docs/conventions/README.md`에서 링크만 따라 근거 A·B·배제 규칙·대안·기준선에 모두 도달하고, 남은 프로덕션 프로토콜 47개가 기준선 문서에 빠짐없이 대응된다(근거 A 20, 제네릭 제약 1, UseCase 25는 별도 명세, 근거 미충족 1은 다음 점검 대상으로 명시). S2 통과 — Data 프로덕션 Contracts에 `GenerationStateStore`와 `QuizGenerationOutcomeSource`만 남고, 제거 대상 9개의 이름 참조가 없으며, Data 검증 항목 수는 327로 기준선 322를 넘는다. S3 부분 통과 — Domain의 Data 오류 타입 참조는 없다. `case` 분기 수 지표는 T069의 지표 한계로 64에서 움직이지 않는다
+- [X] T077 [no-write] [S1] [S2] [S3] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 검증을 모두 확인한다. S1 통과 — `docs/conventions/README.md`에서 링크만 따라 근거 A·B·배제 규칙·대안·기준선에 모두 도달하고, 남은 프로덕션 프로토콜 47개가 기준선 문서에 빠짐없이 대응된다(근거 A 20, 제네릭 제약 1, UseCase 25는 별도 명세, 근거 미충족 1은 다음 점검 대상으로 명시). S2 통과 — Data 프로덕션 Contracts에 `GenerationStateStore`와 `QuizGenerationOutcomeSource`만 남고, 제거 대상 9개의 이름 참조가 없으며, Data 검증 항목 수는 327로 기준선 322를 넘는다. S3 부분 통과 — Domain의 Data 오류 타입 참조는 없다. `case` 분기 수 지표는 T069의 지표 한계로 64에서 움직이지 않는다
 - [X] T078 [no-write] 이 파일의 "보장 항목 대조표"가 제거된 모든 계약 테스트의 이관처 또는 제거 근거를 담고 있는지 확인한다
 
 ---
@@ -434,8 +434,8 @@ I1~I4는 같은 형태의 변경을 모듈만 바꿔 반복한다. I1에서 확�
 
 ## 참고
 
-- [아키텍처](../../docs/architecture.md)
-- [Data 패키지 규칙](../../docs/package-rules/data.md)
-- [Composition 패키지 규칙](../../docs/package-rules/composition.md)
-- [테스트 컨벤션](../../docs/conventions/test.md)
-- [계층 과잉 축소 요구사항](../../docs/review/layer-overengineering-requirements.md)
+- [아키텍처(architecture.md)](../../docs/architecture.md)
+- [Data 패키지 규칙(data.md)](../../docs/package-rules/data.md)
+- [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)
+- [테스트 컨벤션(test.md)](../../docs/conventions/test.md)
+- [계층 과잉 축소 요구사항(layer-overengineering-requirements.md)](../../docs/review/layer-overengineering-requirements.md)

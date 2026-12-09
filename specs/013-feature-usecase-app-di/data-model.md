@@ -1,6 +1,6 @@
 # 데이터 모델: Feature → Domain UseCase 의존과 App 소유 의존성 주입
 
-**날짜**: 2026-08-21 | **명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**날짜**: 2026-08-21 | **명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능은 새 비즈니스 엔터티를 만들지 않는다. 아래는 이번 변경이 다루는 **계약과 타입 경계**의
 목록이며, 각 항목은 현재 상태와 목표 상태를 함께 기록한다.
@@ -54,7 +54,7 @@
 | `MemberRemote` | `DataMember` | 없음 | **범위 밖** (대응 Domain 계약 없음) |
 
 **범위 근거**: `LearningSetRemote`·`QuizGenerationRemote`·`AnswerRemote`·`BookmarkRemote`는
-[contracts/composition-graph.md](./contracts/composition-graph.md)의 조립 대상 표가 요구하지
+[Composition 실행 그래프 계약(composition-graph.md)](./contracts/composition-graph.md)의 조립 대상 표가 요구하지
 않는다. `LearningProjectRepository`의 연산(`register`, `fetchProjects`, `fetchProjectDetail`,
 `deleteProject`)은 `ProjectRemote`의 연산과 1:1로 대응하므로 이번 조립에는 `HTTPProjectRemote`
 하나만 필요하다(tasks.md 참고 절, plan.md 위험과 대응 표).
@@ -98,7 +98,7 @@ Domain UseCase → (후속) Feature
 
 **검증 규칙**: `HTTPClient`와 Keychain 저장소는 조립 진입점당 1회만 생성해 모든 Adapter가
 공유한다(FR-027, SC-010). 노출되는 property는 §1의 UseCase Protocol 타입뿐이다(FR-022).
-타입 이름 규약과 근거는 [contracts/naming-and-signatures.md](./contracts/naming-and-signatures.md)를 따른다.
+타입 이름 규약과 근거는 [네이밍과 시그니처 계약(naming-and-signatures.md)](./contracts/naming-and-signatures.md)를 따른다.
 
 **표기 일치**: Domain 단계에서 표준 약어 표기 rename을 끝내므로 Domain과 Data의 표기가
 일치한다. Adapter에서 식별자·URL 필드의 표기를 뒤집는 변환은 0건이어야 한다(SC-022, R-020).

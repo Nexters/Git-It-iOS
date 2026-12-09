@@ -11,13 +11,13 @@ description: "온보딩·로그인·튜토리얼 App 통합 구현 작업 목록
 
 **테스트**: 명세가 Domain/Data/Composition/Feature/App 계약 테스트와 UI 접근성 검증을 명시하므로 각 책임 패키지에서 테스트를 구현보다 먼저 작성한다.
 
-**패키지 순서**: `Domain → Infrastructure → Data → Composition → UI → Feature → App`. `App → Feature, Composition, Domain`, `Feature → Domain, UI`, `Composition → Domain, Data, Infrastructure`, `Data → Infrastructure` 의존성에서 피의존 패키지를 먼저 배치했다. Domain과 Infrastructure는 서로 의존하지 않지만 Data가 신규 `UserDefaultsStore`를 소비하려면 Infrastructure가 먼저 완료돼야 하므로 Data 직전에 배치했고, 이미 확정된 Domain 우선 순서는 바꾸지 않았다([plan.md](./plan.md)). UI는 Domain·Data·Composition과 독립이지만 Feature의 두 기반이 모두 안정화된 뒤 Feature를 구현하도록 상대 순서를 고정한다.
+**패키지 순서**: `Domain → Infrastructure → Data → Composition → UI → Feature → App`. `App → Feature, Composition, Domain`, `Feature → Domain, UI`, `Composition → Domain, Data, Infrastructure`, `Data → Infrastructure` 의존성에서 피의존 패키지를 먼저 배치했다. Domain과 Infrastructure는 서로 의존하지 않지만 Data가 신규 `UserDefaultsStore`를 소비하려면 Infrastructure가 먼저 완료돼야 하므로 Data 직전에 배치했고, 이미 확정된 Domain 우선 순서는 바꾸지 않았다([구현 계획(plan.md)](./plan.md)). UI는 Domain·Data·Composition과 독립이지만 Feature의 두 기반이 모두 안정화된 뒤 Feature를 구현하도록 상대 순서를 고정한다.
 
 **재생성 사유**: 이전 버전은 `AuthenticationOutcome`을 `SignInUseCase`·`SignOutUseCase`·`RestoreSessionUseCase`가 공유하는 전제로 작성됐다. `/speckit-analyze` 세션 2026-08-26에서 이 재사용이 `SignInResult.cancelled`를 표현하지 못하는 계약 공백으로 확인됐고, plan.md·data-model.md·contracts/onboarding-flow.md가 상태 조회 타입(`AuthenticationOutcome`, `ObserveAuthenticationOutcomesUseCase` 전용)과 액션 결과 타입(`SignInResult`·`SignOutResult`·`RestoreSessionResult`)을 분리하도록 갱신됐다. 이 문서는 그 분리를 반영해 Domain 작업을 전면 재작성하고 하위 패키지의 관련 작업을 갱신했다.
 
 **부분 갱신 사유 1(같은 세션, needsCuration)**: 같은 `/speckit-analyze` 세션에서 research.md §10·data-model.md("LoginResponse")·contracts/onboarding-flow.md(Phase 계약, 로그인 직후 curation 판정)가 이미 `LoginResponse.needsCuration`으로 로그인 직후 curation 필요 여부를 판정하도록 결정했지만, 이 결정이 Domain·Feature 작업에 반영되지 않은 공백이 확인됐다. 저장소의 현재 미커밋 상태(`LoginResponseDTO.needsCuration`, `LocalOnboardingState.needsCuration`, `LoginSessionRepositoryAdapter.start(with:)`가 로그인 성공 시 `needsCuration`을 세션 record에 저장하는 동작)는 이미 이 값을 세션 정본에 보존하고 있어 Data·Composition 작업은 추가 변경이 필요하지 않다. Domain(SignInResult·SignIn.swift)과 Feature(reducer) 작업을 이 값이 `SignInResult.success`를 통해 Feature까지 손실 없이 전달되도록 갱신했다.
 
-**부분 갱신 사유 2(저장 기술, `/speckit-plan` 재실행)**: 같은 `/speckit-analyze` 세션에서 정책 동의 로컬 저장 기술이 plan.md의 "먼저 검증하고 선택" 요구에도 research.md에 구체 기술명 없이 남아 있는 공백(F2)이 확인됐다. `/speckit-plan`을 다시 실행해 기존 `KeychainStore`(앱 삭제 후에도 유지될 수 있음)와 `InMemoryCache`(프로세스 재시작 시 소실)가 각각 FR-041의 "앱 데이터 삭제 시 무효화"·"로그아웃 후 유지" 요건을 만족하지 못함을 확인했고, Infrastructure에 `UserDefaultsStore` 범용 기술 API를 신설하기로 결정했다([research.md §3.1](./research.md), [plan.md](./plan.md)). 이 문서는 그 결정에 따라 **작업 패키지 2: Infrastructure**를 새로 추가하고, Data 이후 모든 작업 ID를 4개씩 뒤로 밀어 재번호를 매겼다(T028부터 T101까지).
+**부분 갱신 사유 2(저장 기술, `/speckit-plan` 재실행)**: 같은 `/speckit-analyze` 세션에서 정책 동의 로컬 저장 기술이 plan.md의 "먼저 검증하고 선택" 요구에도 research.md에 구체 기술명 없이 남아 있는 공백(F2)이 확인됐다. `/speckit-plan`을 다시 실행해 기존 `KeychainStore`(앱 삭제 후에도 유지될 수 있음)와 `InMemoryCache`(프로세스 재시작 시 소실)가 각각 FR-041의 "앱 데이터 삭제 시 무효화"·"로그아웃 후 유지" 요건을 만족하지 못함을 확인했고, Infrastructure에 `UserDefaultsStore` 범용 기술 API를 신설하기로 결정했다([조사 문서 §3.1(research.md)](./research.md), [구현 계획(plan.md)](./plan.md)). 이 문서는 그 결정에 따라 **작업 패키지 2: Infrastructure**를 새로 추가하고, Data 이후 모든 작업 ID를 4개씩 뒤로 밀어 재번호를 매겼다(T028부터 T101까지).
 
 **부분 갱신 사유 3(Composition Tuist 의존성 공백, `/speckit-implement` 세션 2026-08-26)**: 같은
 `016-onboarding-login-tutorial-app-integration` 기능의 `/speckit-implement` 세션에서 Composition
@@ -129,7 +129,7 @@ Data·Composition·UI 패키지의 작업 ID(T001~T065)와 Feature T066~T080은 
 
 ### 구현
 
-- [X] T030 [S2] `sources/Projects/Infrastructure/Storage/UserDefaultsStore.swift`에 `InMemoryCache`와 같은 스타일의 제네릭 key-value 범용 기술 API(`store(_:forKey:)`, `value(forKey:)`, `removeValue(forKey:)`, `removeAll()`)를 `UserDefaults` 위에 구현한다. Domain·Data 의미를 노출하지 않고 Codable 값만 다룬다([research.md §3.1](../../../specs/016-onboarding-login-tutorial-app-integration/research.md))
+- [X] T030 [S2] `sources/Projects/Infrastructure/Storage/UserDefaultsStore.swift`에 `InMemoryCache`와 같은 스타일의 제네릭 key-value 범용 기술 API(`store(_:forKey:)`, `value(forKey:)`, `removeValue(forKey:)`, `removeAll()`)를 `UserDefaults` 위에 구현한다. Domain·Data 의미를 노출하지 않고 Codable 값만 다룬다([조사 문서 §3.1(research.md)](../../specs/016-onboarding-login-tutorial-app-integration/research.md))
 - [X] T031 [S2] `sources/Tuist/ProjectDescriptionHelpers/Projects/InfrastructureModuleName.swift`에 `UserDefaultsStore`를 포함하는 기존 `InfrastructureCache`(또는 대응 target) source 선언만 갱신한다(`sources/Projects/Infrastructure/Project.swift`는 `ProjectName.Infrastructure.project`만 참조하는 1줄 포인터라 target source 선언을 담지 못함을 확인함). 새 외부 라이브러리 의존성은 추가하지 않는다
 
 ### 정리와 패키지 검증
@@ -300,7 +300,7 @@ SettingsFeature.swift`의 현재 미커밋 상태는 이미 `SignOutResult`로 �
 
 ### 정리와 패키지 검증
 
-- [X] T082 [no-write] `sources/Projects/Feature/`와 `sources/Tuist/ProjectDescriptionHelpers/Projects/FeatureModuleName.swift`를 대상으로 `make tuist` 후 Feature build/test를 실행하고 S1~S4 reducer·Preview 진입점 및 금지 import 0건을 보고한다(결과: `make tuist` 후 Git 추적 변경 없음 확인, project build runner `build` 9/9·`compile` 8/8 성공. `test`는 8개 scheme 중 6개 성공, Feature·AppTests 2개는 xctest 부트스트랩 SIGSEGV로 test-without-building 실패 — [`trouble-shooting.md`](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)의 TS-20260826-012·TS-20260827-001~003이 이미 기록한 이 환경(ComposableArchitecture import scheme) 고유의 기존 결함과 프레임 단위로 동일한 시그니처이며 이번 세션 변경으로 새로 발생한 실패가 아님. Feature 소스에서 Data·Infrastructure·Composition 직접 import 0건, production `@Dependency` 0건을 확인함)
+- [X] T082 [no-write] `sources/Projects/Feature/`와 `sources/Tuist/ProjectDescriptionHelpers/Projects/FeatureModuleName.swift`를 대상으로 `make tuist` 후 Feature build/test를 실행하고 S1~S4 reducer·Preview 진입점 및 금지 import 0건을 보고한다(결과: `make tuist` 후 Git 추적 변경 없음 확인, project build runner `build` 9/9·`compile` 8/8 성공. `test`는 8개 scheme 중 6개 성공, Feature·AppTests 2개는 xctest 부트스트랩 SIGSEGV로 test-without-building 실패 — [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)의 TS-20260826-012·TS-20260827-001~003이 이미 기록한 이 환경(ComposableArchitecture import scheme) 고유의 기존 결함과 프레임 단위로 동일한 시그니처이며 이번 세션 변경으로 새로 발생한 실패가 아님. Feature 소스에서 Data·Infrastructure·Composition 직접 import 0건, production `@Dependency` 0건을 확인함)
 
 **승인 게이트**: T066~T082의 변경 파일과 실제 검증 결과를 보고한 뒤 중단한다. 사용자가 App 진행을 명시적으로 승인하기 전에는 App 또는 App Tuist helper 파일을 변경하지 않는다.
 
@@ -336,7 +336,7 @@ SettingsFeature.swift`의 현재 미커밋 상태는 이미 `SignOutResult`로 �
 
 ### 정리와 패키지 검증
 
-- [X] T095 [no-write] `sources/Projects/App/`와 `sources/Tuist/ProjectDescriptionHelpers/Projects/AppModuleName.swift`를 대상으로 `make tuist` 후 App build/test를 실행하고 S1~S4 root·manifest·composition 수명 계약을 보고한다(결과: `make tuist` 후 Git 추적 변경 없음 확인, project build runner `build` 9/9·`compile` 8/8 성공. `test`는 8개 scheme 중 6개 성공, `AppTests`·`Feature` 2개는 xctest 부트스트랩 SIGSEGV로 실패 — T082·T096과 동일하게 [`trouble-shooting.md`](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)의 TS-20260826-012·TS-20260827-001~003이 이미 기록한 이 환경 고유의 기존 결함이며 이번 세션 변경으로 새로 발생한 실패가 아님. `sources/Projects/App/GitIt/`에서 `Data`/`Infrastructure` 직접 import 0건, production `@Dependency` 0건, `Hello, world!` 잔존 0건 확인)
+- [X] T095 [no-write] `sources/Projects/App/`와 `sources/Tuist/ProjectDescriptionHelpers/Projects/AppModuleName.swift`를 대상으로 `make tuist` 후 App build/test를 실행하고 S1~S4 root·manifest·composition 수명 계약을 보고한다(결과: `make tuist` 후 Git 추적 변경 없음 확인, project build runner `build` 9/9·`compile` 8/8 성공. `test`는 8개 scheme 중 6개 성공, `AppTests`·`Feature` 2개는 xctest 부트스트랩 SIGSEGV로 실패 — T082·T096과 동일하게 [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)의 TS-20260826-012·TS-20260827-001~003이 이미 기록한 이 환경 고유의 기존 결함이며 이번 세션 변경으로 새로 발생한 실패가 아님. `sources/Projects/App/GitIt/`에서 `Data`/`Infrastructure` 직접 import 0건, production `@Dependency` 0건, `Hello, world!` 잔존 0건 확인)
 
 **승인 게이트**: T083~T095의 변경 파일과 실제 검증 결과를 보고한 뒤 중단한다. 사용자가 전체 완료 검증을 명시적으로 승인한 뒤에만 아래 `[no-write]` 검증을 실행한다.
 
@@ -349,8 +349,8 @@ SettingsFeature.swift`의 현재 미커밋 상태는 이미 `SignOutResult`로 �
 - [X] T096 [no-write] `sources/`에 대해 `make tuist` 후 project build runner의 `build → compile → test`를 `iPhone 17 Pro Max` destination에서 순서대로 실행하고 실제 exit status를 기록한다(`iPhone 17 Pro`로 실행, `GIT_IT_TEST_DESTINATION` 기본값과 동일; 결과: build 9/9, compile 8/8, test 6/8 성공 — 실패 2건은 AppTests·Feature로 TS-20260826-012/TS-20260827-001~003의 기존 환경 SIGSEGV와 동일 시그니처)
 - [X] T097 [no-write] `sources/Projects/`의 production import와 source를 검색해 Feature의 Data·Infrastructure·Composition 직접 import, production `@Dependency`, `Hello, world!`, sample root가 0건인지 검증한다(결과: Feature 소스의 `Data`/`DataMember`/`DataLegalConsent`/`Infrastructure`/`InfrastructureCache`/`Composition`/`CompositionAdapter` 직접 import 0건, `sources/Projects/` 전체 production 코드의 `@Dependency` 0건, `Hello, world!` 잔존 0건, `sources/Projects/App/Sources/ContentView.swift` 부재 확인)
 - [X] T098 [no-write] `sources/Projects/Feature/Onboarding/`(경로 정정, `/speckit-analyze`: 초안 시점 `Feature/Presentation/Onboarding/`은 현재 작업 트리에 존재하지 않음)의 모든 기능 View 파일 하단 Preview를 `iPhone 17 Pro Max`에서 렌더링하고 tutorial `779:33450`·`779:33529`·`779:33564`, 약관 전체 선택 `786:38332`, 분야 선택 `737:10367`, Career `737:10358`·`737:10349`를 비교해 일치·수정 완료·승인된 차이로 기록하며 Google 로그인 표현·개인정보 관련 명칭·분야 화면 닫기 표현·360×800 frame 차이는 명세 우선의 승인된 차이로 이유와 영향을 남긴다(결과: `get_screenshot`(fileKey `mCRt0ejmzI4EFW3UnC9Bzb`)로 7개 노드를 모두 조회하고, iOS Simulator(`iPhone 17 Pro`)에서 `App` scheme을 실제로 빌드·실행해 tutorial 1~3페이지를 라이브 스크린샷으로 직접 비교함. tutorial 3개 페이지는 레이아웃·문구·순서가 Figma와 일치(버전 표시만 앱이 실제 bundle version "1.0.0"을 쓰고 Figma는 placeholder "0.0.0"인 의도된 차이). 승인된 차이(Google→Apple 로그인 표현, 개인정보 명칭, 분야 화면 닫기(X) 표현, 360×800 frame)를 실기기 비교와 소스 대조로 확인. 신규 미승인 차이 1건 발견: tutorial 3페이지의 "3초만에 가입하기" 힌트가 Figma에서는 말풍선(tooltip) 배경·포인터가 있는 형태이나 앱은 배경 없는 평문 텍스트로만 렌더링됨(`TutorialScreen.swift`의 `hint`가 `StyledText.caption1`만 사용) — FR-028의 승인된 차이 목록(로그인 제공자·정책 명칭·닫기 표현·360×800 frame)에 포함되지 않아 승인되지 않은 시각 차이로 기록. 약관 전체 선택(`786:38332`)·분야 선택(`737:10367`)·Career 미선택·선택(`737:10358`·`737:10349`) 4개 노드는 Apple 로그인 완료가 필요한 화면이라 이 headless 환경에서 실기기 도달이 불가능해(Sign in with Apple 시스템 시트가 응답하지 않음) `get_design_context` 대신 Figma 스크린샷과 소스 코드(레이아웃·문구·순서·컴포넌트 구성)를 정적으로 대조함 — 4개 모두 구조·문구·순서 일치 확인(단, LegalAgreementScreen의 Preview 라벨은 `786:38332`가 아니라 그 sheet modal 인스턴스인 `786:38391`을 참조하며, `.agents/skills/implement-figma-ui/references/figma-index.md`가 두 node를 "동일 화면의 인스턴스"로 이미 기록해 둔 승인된 대응 관계임). 라이브 실행 비교가 불가능했던 4개 노드는 픽셀 단위 비교가 아닌 정적 대조라는 한계를 명시함)
-- [X] T099 [no-write] `sources/Projects/Feature/Onboarding/`(경로 정정, `/speckit-analyze`)의 접근성 계약을 [`docs/conventions/view.md` §7](../../../docs/conventions/view.md) 기준으로 단독 검증한다. (1) 심볼 전용 컨트롤이 SF Symbol 이름 대신 의미 라벨을 초기화 인자로 받는지, (2) `SelectionCardList`·`PolicyAgreementRow` 등 카드·행이 `accessibilityElement(children: .combine)`으로 하나의 접근성 요소로 묶이는지, (3) 선택 상태가 색·테두리만이 아니라 `.isSelected` trait로도 전달되는지 코드로 확인하고, (4) 작은 지원 iPhone·최대 Dynamic Type·VoiceOver·Reduce Motion에서 수동 검증해 CTA 접근 불가와 색상 단독 정보 전달이 0건인지 기록한다. 이 작업이 기능 전체 접근성 수용의 단독 근거이며 T103과 검증 범위를 공유하지 않는다(결과: `ScreenHeader`(`.back`·`.close`)는 심볼 전용 컨트롤에 의미 라벨을 필수 초기화 인자로 받고 `accessibilityElement(children: .combine)`을 적용함(규칙 (1)(2) 준수). `SelectionCard`(`SelectionCardList`가 사용)는 `accessibilityElement(children: .combine)`과 `isSelected ? .isSelected : []` trait를 모두 적용함(규칙 (2)(3) 준수). `PageIndicator`는 `accessibilityElement(children: .ignore)` + 명시적 라벨·값으로 페이지 정보를 전달함(규칙 준수). 실패 발견: `PolicyAgreementRow`(`LegalAgreementScreen`이 사용)는 규칙 (1)(2)(3)을 모두 위반함 — `accessibilityLabel` 계산 프로퍼티가 정의만 되고 뷰에 미적용, `accessibilityElement(children: .combine)` 없음, `isSelected`가 아이콘 색상·심볼 전환으로만 표현되고 `.isSelected` trait 없음, 내부 `onOpenLink` 심볼 버튼에도 별도 라벨 없음 — 근거는 [`trouble-shooting.md`의 TS-20260827-004](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)에 기록. (4) 작은 지원 iPhone·Dynamic Type·VoiceOver·Reduce Motion 수동 검증은 이 headless 세션에 Accessibility Inspector·VoiceOver 구동 수단이 없어 미실행이며, iOS Simulator에서 tutorial 1~3페이지만 라이브 렌더링으로 CTA 접근 가능함을 육안 확인함. 종합: "색상 단독 정보 전달 0건"·"CTA 접근 불가 0건" 기준을 이 시점 코드는 충족하지 못함(`PolicyAgreementRow` 1건 위반), Dynamic Type·VoiceOver·Reduce Motion의 실기기 수동 검증은 미실행 — 각각 미해결 상태로 명시)
-- [X] T100 [no-write] `specs/016-onboarding-login-tutorial-app-integration/spec.md`의 S1 수용 조건을 fake composition launch 결과와 호출 횟수로 독립 검증한다(결과: 이 환경은 [`trouble-shooting.md`의 TS-20260826-012·TS-20260827-001~003](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)이 기록한 xctest 부트스트랩 SIGSEGV로 `Feature`·`AppTests` scheme을 실행할 수 없어(T082·T095에서 재확인), 실제 test 실행이 아니라 이미 작성된 reducer test 소스를 spec.md 시나리오와 대조하는 정적 검증으로 수행함. 시나리오 1(미인증→tutorial)은 `OnboardingRestoreTests.swift:10`("세션 복구가 미인증이면 tutorial 첫 페이지로 전환하고 restoreSession을 한 번만 호출한다"), 시나리오 2(인증·큐레이션 완료→MainShell)는 `OnboardingRestoreTests.swift:160`과 `AppRootFeatureTests.swift:41`("onboarding delegate mainShellRequested는 route를 mainShell로 전환한다"), 시나리오 3(profile null→position부터 재진행)은 `OnboardingRestoreTests.swift:128`, 시나리오 4(중복 실행 방지)는 `OnboardingRestoreTests.swift:54`와 `AppRootFeatureTests.swift:25`, 시나리오 5(member 404→로컬 정리 후 tutorial)는 `OnboardingRestoreTests.swift:72`, 시나리오 6(복구 가능 실패→재시도 정확히 1회)은 `OnboardingRestoreTests.swift:27`이 각각 커버함을 테스트 이름과 대상 코드 대조로 확인. 실제 xctest 실행 결과(pass/fail)는 검증하지 못했다는 한계를 명시함)
+- [X] T099 [no-write] `sources/Projects/Feature/Onboarding/`(경로 정정, `/speckit-analyze`)의 접근성 계약을 [View 컨벤션 §7(view.md)](../../docs/conventions/view.md) 기준으로 단독 검증한다. (1) 심볼 전용 컨트롤이 SF Symbol 이름 대신 의미 라벨을 초기화 인자로 받는지, (2) `SelectionCardList`·`PolicyAgreementRow` 등 카드·행이 `accessibilityElement(children: .combine)`으로 하나의 접근성 요소로 묶이는지, (3) 선택 상태가 색·테두리만이 아니라 `.isSelected` trait로도 전달되는지 코드로 확인하고, (4) 작은 지원 iPhone·최대 Dynamic Type·VoiceOver·Reduce Motion에서 수동 검증해 CTA 접근 불가와 색상 단독 정보 전달이 0건인지 기록한다. 이 작업이 기능 전체 접근성 수용의 단독 근거이며 T103과 검증 범위를 공유하지 않는다(결과: `ScreenHeader`(`.back`·`.close`)는 심볼 전용 컨트롤에 의미 라벨을 필수 초기화 인자로 받고 `accessibilityElement(children: .combine)`을 적용함(규칙 (1)(2) 준수). `SelectionCard`(`SelectionCardList`가 사용)는 `accessibilityElement(children: .combine)`과 `isSelected ? .isSelected : []` trait를 모두 적용함(규칙 (2)(3) 준수). `PageIndicator`는 `accessibilityElement(children: .ignore)` + 명시적 라벨·값으로 페이지 정보를 전달함(규칙 준수). 실패 발견: `PolicyAgreementRow`(`LegalAgreementScreen`이 사용)는 규칙 (1)(2)(3)을 모두 위반함 — `accessibilityLabel` 계산 프로퍼티가 정의만 되고 뷰에 미적용, `accessibilityElement(children: .combine)` 없음, `isSelected`가 아이콘 색상·심볼 전환으로만 표현되고 `.isSelected` trait 없음, 내부 `onOpenLink` 심볼 버튼에도 별도 라벨 없음 — 근거는 [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록의 TS-20260827-004(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)에 기록. (4) 작은 지원 iPhone·Dynamic Type·VoiceOver·Reduce Motion 수동 검증은 이 headless 세션에 Accessibility Inspector·VoiceOver 구동 수단이 없어 미실행이며, iOS Simulator에서 tutorial 1~3페이지만 라이브 렌더링으로 CTA 접근 가능함을 육안 확인함. 종합: "색상 단독 정보 전달 0건"·"CTA 접근 불가 0건" 기준을 이 시점 코드는 충족하지 못함(`PolicyAgreementRow` 1건 위반), Dynamic Type·VoiceOver·Reduce Motion의 실기기 수동 검증은 미실행 — 각각 미해결 상태로 명시)
+- [X] T100 [no-write] `specs/016-onboarding-login-tutorial-app-integration/spec.md`의 S1 수용 조건을 fake composition launch 결과와 호출 횟수로 독립 검증한다(결과: 이 환경은 [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록의 TS-20260826-012·TS-20260827-001~003(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)이 기록한 xctest 부트스트랩 SIGSEGV로 `Feature`·`AppTests` scheme을 실행할 수 없어(T082·T095에서 재확인), 실제 test 실행이 아니라 이미 작성된 reducer test 소스를 spec.md 시나리오와 대조하는 정적 검증으로 수행함. 시나리오 1(미인증→tutorial)은 `OnboardingRestoreTests.swift:10`("세션 복구가 미인증이면 tutorial 첫 페이지로 전환하고 restoreSession을 한 번만 호출한다"), 시나리오 2(인증·큐레이션 완료→MainShell)는 `OnboardingRestoreTests.swift:160`과 `AppRootFeatureTests.swift:41`("onboarding delegate mainShellRequested는 route를 mainShell로 전환한다"), 시나리오 3(profile null→position부터 재진행)은 `OnboardingRestoreTests.swift:128`, 시나리오 4(중복 실행 방지)는 `OnboardingRestoreTests.swift:54`와 `AppRootFeatureTests.swift:25`, 시나리오 5(member 404→로컬 정리 후 tutorial)는 `OnboardingRestoreTests.swift:72`, 시나리오 6(복구 가능 실패→재시도 정확히 1회)은 `OnboardingRestoreTests.swift:27`이 각각 커버함을 테스트 이름과 대상 코드 대조로 확인. 실제 xctest 실행 결과(pass/fail)는 검증하지 못했다는 한계를 명시함)
 - [X] T101 [no-write] `specs/016-onboarding-login-tutorial-app-integration/spec.md`의 S2 수용 조건을 tutorial·legal·sign-in reducer, 외부 브라우저 열기 요청 실패와 sign-in stale 응답 결과 및 `UserDefaultsStore` 기반 정책 동의 저장 수명(로그아웃 후 유지)으로 독립 검증한다(결과: T100과 동일한 이유로 실제 test 실행 대신 정적 대조로 수행함. 시나리오 1(3페이지·page indicator)은 `OnboardingLegalAndSignInTests.swift:11`("tutorial 페이지 변경은 현재 페이지 값만 갱신한다"), 시나리오 2(미동의→약관 sheet, 로그인 미호출)는 `:79`, 시나리오 3(취소→로그인 미실행)은 `:151`, 시나리오 4(계속하기→동의 저장+로그인 1회)는 `:96`, 시나리오 5(취소/일시 실패 구분)는 `:209`, 시나리오 6(유효 동의→중복 없이 즉시 로그인)은 `:49`, 시나리오 9(외부 브라우저 열기 실패 후 재시도 가능·로그인 1회)는 `:170`(링크 tap→fullsheet 표시/해제)이 기반을 제공하며 재시도 자체는 UI 레벨(`PolicyAgreementRow`의 `onOpenLink`)에서 처리됨을 확인. 시나리오 7(정책 version 불일치→재동의 필요)과 시나리오 8(설치 단위 동의가 로그아웃 후 유지)은 Feature reducer 테스트가 아니라 이미 Composition 패키지에서 검증됨(`PolicyConsentRepositoryAdapterTests.swift`, T046, "manifest 문서와 저장 record의 version 유효성 및 logout 후 유지 테스트") — tasks.md의 변경 시나리오 완료 순서 표에도 두 시나리오가 Composition T046을 거치도록 명시되어 있어 Feature 패키지에 중복 테스트가 없는 것은 설계대로임. `UserDefaultsStore` 수명 계약 자체는 Infrastructure T028~T029(`UserDefaultsStoreTests.swift`)와 Data T036(`LocalPolicyConsentStoreTests.swift`)에서 별도로 검증됨. 실제 xctest 실행 결과는 검증하지 못함)
 - [X] T102 [no-write] `specs/016-onboarding-login-tutorial-app-integration/spec.md`의 S3 수용 조건을 curation 선택·back·submit·retry·MainShell 결과로 독립 검증한다(결과: T100과 동일한 이유로 실제 test 실행 대신 정적 대조로 수행함. 시나리오 1·2(미선택→다음 CTA 비활성, 선택→선택 유지한 채 career로 이동)는 `OnboardingCurationTests.swift:24`·`:35`, 시나리오 3·4(미선택→제출 불가, 중복 제출 방지)는 `:117`, 시나리오 5·6(제출 실패→선택 보존·재시도, 성공→MainShell delegate)은 `:139`, 시나리오 7(position에서 뒤로 가기→sign-out 1회 후 tutorial 3페이지)은 `:65`, 시나리오 8(career에서 뒤로 가기→로그아웃 없이 선택 보존)은 `:49`가 각각 커버함을 테스트 이름과 대상 코드 대조로 확인. `PositionSelectionScreen.swift`·`CareerSelectionScreen.swift`의 소스 검토(T098)로 실제 UI가 이 reducer 계약과 일치하는 order·CTA 활성화 조건을 구현함도 함께 확인. 실제 xctest 실행 결과는 검증하지 못함)
 - [X] T103 [no-write] `specs/016-onboarding-login-tutorial-app-integration/spec.md`의 S4 수용 시나리오(Figma 대응 화면의 Preview를 열어 node ID 또는 상태가 표시된 독립 상태를 즉시 비교)를 Preview·Figma 결과로만 독립 검증한다. 접근성 결과는 T099가 단독으로 검증하므로 이 작업에서 다시 판정하지 않는다(결과: T098에서 수행한 7개 노드 비교가 이 수용 시나리오의 근거임. `SplashScreen.swift`·`TutorialScreen.swift`·`LegalAgreementScreen.swift`·`PositionSelectionScreen.swift`·`CareerSelectionScreen.swift`·`OnboardingScreen.swift` 6개 화면 파일 모두 `#Preview` 하단에 상태를 설명하는 한국어 이름과 Figma node ID를 함께 표기해(예: `"Tutorial - 1페이지 · 779:33450"`) node ID 또는 상태가 표시된 독립 상태를 열람 시 즉시 식별할 수 있음을 확인. 다만 이 Preview들이 `sources/Projects/Feature/Onboarding/Screens/*.swift` 파일 하단에 직접 위치해, `docs/conventions/view.md` §8("화면 파일 안에 #Preview를 두지 않습니다... Previews/<영역>Previews.swift로 분리 관리")과 충돌함을 발견 — 다만 `tasks.md` T075~T080 각 작업이 "파일 하단 Preview를 구현한다"고 명시적으로 지시했으므로 이 세션이 따라야 할 실행 계약(tasks.md)과 view.md 상의 최신 컨벤션이 서로 다른 상태이며, 후자는 이 기능의 구현 완료 이후 다른 이유로 개정된 것으로 보임. tasks.md가 명시한 대로 구현됐으므로 T103 자체는 실패로 판정하지 않되, 두 문서 간 불일치는 `/speckit-analyze` 또는 후속 `/speckit-tasks`가 조정해야 할 별도 사안으로 남김)
@@ -364,7 +364,7 @@ SettingsFeature.swift`의 현재 미커밋 상태는 이미 `SignOutResult`로 �
    `RestoreSessionResult`)의 분리도 이 단계에서 확정한다.
 2. Infrastructure는 다른 프로젝트 내부 패키지에 의존하지 않으며 Domain과도 서로 의존하지
    않는다. 정책 동의 저장 수명 요건(FR-041)을 만족하는 `UserDefaultsStore`를 이 단계에서
-   확정한다([research.md §3.1](./research.md)). 이미 확정된 Domain 우선 순서를 유지하기 위해
+   확정한다([조사 문서 §3.1(research.md)](./research.md)). 이미 확정된 Domain 우선 순서를 유지하기 위해
    그다음 단계로 배치했다.
 3. Data는 Domain과 직접 의존하지 않지만 Composition이 두 경계를 변환하고 정책 동의 store가
    `UserDefaultsStore`를 소비하므로 Domain·Infrastructure 완료 뒤 구현한다.
@@ -426,7 +426,7 @@ SettingsFeature.swift`의 현재 미커밋 상태는 이미 `SignOutResult`로 �
 
 **부분 갱신 사유 5(접근성 작업 정리, `/speckit-tasks` 재실행 2026-08-27)**: 사용자 요청으로
 `/speckit-tasks`를 재실행해 접근성 관련 작업을 점검했다. 접근성 계약 소유권은
-[`docs/conventions/view.md` §7.1](../../../docs/conventions/view.md)에 따라 화면이 아니라
+[View 컨벤션 §7.1(view.md)](../../docs/conventions/view.md)에 따라 화면이 아니라
 UIComponent가 라벨·trait를 소유하므로, 구현 작업(T059·T061·T063~T064의 UI package, T070·
 T075~T080의 Feature package)은 이미 각 소유 패키지에 정확히 분산되어 있고 전면 재구성이
 필요하지 않음을 확인했다(모두 완료, `[X]`). 이 원칙에 따라 접근성 요구를 별도 시나리오나
@@ -447,15 +447,15 @@ T099·T103의 작업 ID와 완료 표시는 바꾸지 않았고, 두 작업의 �
 **부분 갱신 사유 6(전체 완료 검증 후속 결함 3건, `/speckit-tasks` 재실행 2026-08-27)**:
 `/speckit-implement`의 전체 완료 검증(T096~T103, 모두 완료)에서 사용자가 승인하지 않은
 결함 3건이 새로 발견됐다. (1) `PolicyAgreementRow`가
-[`docs/conventions/view.md` §7.2](../../../docs/conventions/view.md)의 접근성 규칙
+[View 컨벤션 §7.2(view.md)](../../docs/conventions/view.md)의 접근성 규칙
 3가지(라벨 미적용·`accessibilityElement(children: .combine)` 누락·`.isSelected` trait
 누락)를 위반함
-([trouble-shooting.md TS-20260827-004](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)).
+([온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-004(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)).
 (2) tutorial 힌트("3초만에 가입하기")가 Figma `779:33564`의 말풍선(tooltip) 형태와 달리
 배경 없는 평문 텍스트로 구현되어 FR-028의 승인된 차이 목록에 없는 미승인 시각 차이로
 남음(T098 결과). (3) Onboarding 화면 6개의 `#Preview`가 화면 파일 안에 직접 위치해
 `docs/conventions/view.md` §8("화면 파일 안에 `#Preview`를 두지 않는다")과 충돌함
-([trouble-shooting.md TS-20260827-005](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)).
+([온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-005(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)).
 세 결함 모두 이미 완료·승인된 UI·Feature 패키지 범위 안의 파일을 수정해야 하므로, 새
 승인 게이트를 갖는 후속 패키지 단계로 T104~T109를 추가했다. 패키지 의존 순서(UI가
 Feature보다 먼저 완료돼야 함)를 그대로 유지해 UI 후속 수정을 Feature 후속 수정보다 앞에
@@ -465,7 +465,7 @@ Feature보다 먼저 완료돼야 함)를 그대로 유지해 UI 후속 수정�
 2026-08-27)**: `/speckit-implement`의 T109(작업 패키지 9 검증)에서 `UIUITests` scheme이
 처음으로 TS-20260827-006의 xctest 부트스트랩 SIGSEGV 없이 실제로 실행됐고,
 `LayoutContractUITests`의 `PolicyAgreementRow` 관련 테스트 3개가 실제로 실패했다
-([trouble-shooting.md TS-20260827-007](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)).
+([온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-007(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)).
 원인은 `LayoutContractCatalog.swift`가 `PolicyAgreementRow` 전체에 건
 `.accessibilityIdentifier`가, 자체 identifier가 없는 `onOpenLink` 버튼에도 SwiftUI 규칙에
 따라 전파되어 `onToggle` 버튼과 identifier가 겹치는 것이다. T104~T106(작업 패키지 8)이
@@ -485,14 +485,14 @@ Feature 코드를 다시 열지 않는다). 기존 T001~T109의 작업 ID와 완
 
 ## 작업 패키지 8: UI (후속 수정 — PolicyAgreementRow 접근성)
 
-**목표**: `PolicyAgreementRow`가 [`docs/conventions/view.md` §7.2](../../../docs/conventions/view.md)의
+**목표**: `PolicyAgreementRow`가 [View 컨벤션 §7.2(view.md)](../../docs/conventions/view.md)의
 접근성 규칙(의미 라벨 적용, `accessibilityElement(children: .combine)` 결합, `.isSelected`
 trait, 독립 동작 버튼의 별도 라벨)을 모두 충족하도록 수정한다.
 
 **소유 경로**: `sources/Projects/UI/Component/Controls/PolicyAgreementRow/`,
 `sources/Projects/UI/ComponentPreviewApp/Catalogs/`, `sources/Projects/UI/Tests/Component/UI/`
 
-**관련 결함**: [trouble-shooting.md TS-20260827-004](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
+**관련 결함**: [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-004(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
 
 **독립 검증**: `sources/Projects/UI/Tests/Component/UI/LayoutContractUITests.swift`가
 `XCUIApplication()`으로 `ComponentPreviewApp`을 실제 구동해 `PolicyAgreementRow`의 실제
@@ -527,7 +527,7 @@ trait를 검사할 수 없음을 확인했으므로 이 패키지의 기존 `Lay
       `testPolicyAgreementRowExposesIsSelectedTraitSeparatelyFromColor`·
       `testPolicyAgreementRowOpenLinkButtonHasOwnAccessibilityLabel` 3개 테스트를 추가함.
       "테스트 우선 실패 확인"은 실행 기반으로 검증하지 못함 —
-      [TS-20260827-006](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)이
+      [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-006(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)이
       기록한 `UIUITests` scheme의 xctest 부트스트랩 SIGSEGV가 이 세션에서 4회 연속(시뮬레이터
       재부팅 1회 포함) 재현되어 실행 자체가 불가능했음. `project_build_runner compile`로
       8개 scheme build-for-testing 전부 성공해 코드 자체의 컴파일 정합성만 확인함)
@@ -553,10 +553,10 @@ trait를 검사할 수 없음을 확인했으므로 이 패키지의 기존 `Lay
 
 - [X] T106 [no-write] `sources/Projects/UI/`를 대상으로 `LayoutContractUITests`가 속한
       `UIUITests` scheme을 실행하고 T104~T105 접근성 계약 통과와
-      [TS-20260827-004](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
+      [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-004(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
       재현 여부를 보고한다(결과: `xcodebuild -scheme UIUITests test`를 4회 시도(시뮬레이터
       재부팅 1회 포함)했으나 매번
-      [TS-20260827-006](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)의
+      [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-006(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)의
       xctest 부트스트랩 SIGSEGV로 실행 자체가 불가능해 T104~T105 접근성 계약의 실행 기반
       통과 여부를 이 환경에서 검증하지 못함. 대신 코드 검토로 대체: T105 구현이
       `docs/conventions/view.md` §7.2 규칙 4가지(의미 라벨, combine 결합, `.isSelected`
@@ -575,7 +575,7 @@ Feature 후속 수정 진행을 명시적으로 승인하기 전에는 작업 �
 ## 작업 패키지 9: Feature (후속 수정 — Tutorial 힌트 표현과 Preview 위치)
 
 **목표**: tutorial 힌트의 Figma 대비 미승인 시각 차이를 명세 우선 원칙으로 해소하고,
-Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../../docs/conventions/view.md)이
+Onboarding 화면 6개의 `#Preview`를 [View 컨벤션 §8(view.md)](../../docs/conventions/view.md)이
 요구하는 `Previews/` 위치로 이동한다.
 
 **소유 경로**: `sources/Projects/Feature/Onboarding/Screens/`,
@@ -584,7 +584,7 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
 갱신 시에만, T107이 그 경로를 선택한 경우로 한정)
 
 **관련 결함**: T098 결과(tutorial 힌트 미승인 차이),
-[trouble-shooting.md TS-20260827-005](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
+[온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-005(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
 
 **독립 검증**: Feature build/test로 tutorial 힌트 반영과 Preview 파일 위치 이동을
 검증하고, 다시 렌더링한 Preview로 상태·Figma node ID 표기가 유지됨을 확인한다.
@@ -613,7 +613,7 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
       `*Previews.swift` 파일(예: `SplashScreenPreviews.swift`)로 이동한다. Preview 상태
       조합과 Figma node ID 표기(예: `"Tutorial - 1페이지 · 779:33450"`)는 그대로 유지하고,
       Screens 파일에서는 `#Preview`를 완전히 제거해
-      [`docs/conventions/view.md` §8](../../../docs/conventions/view.md)을 충족시킨다(결과:
+      [View 컨벤션 §8(view.md)](../../docs/conventions/view.md)을 충족시킨다(결과:
       `sources/Projects/Feature/Onboarding/Previews/`에 `SplashScreenPreviews.swift`·
       `TutorialScreenPreviews.swift`·`LegalAgreementScreenPreviews.swift`·
       `PositionSelectionScreenPreviews.swift`·`CareerSelectionScreenPreviews.swift`·
@@ -627,8 +627,8 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
 
 - [X] T109 [no-write] `sources/Projects/Feature/`를 대상으로 `make tuist` 후 Feature
       build/test를 실행하고 T107~T108 반영 결과,
-      [TS-20260827-005](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
-      재현 여부, [`docs/conventions/view.md` §8·§9](../../../docs/conventions/view.md)
+      [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-005(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
+      재현 여부, [View 컨벤션 §8·§9(view.md)](../../docs/conventions/view.md)
       체크리스트("화면 프리뷰가 `Previews/`에 있는가?") 충족 여부를 보고한다(결과: `make
       tuist` 후 Git 추적 변경 없음(`sources/Tuist`·workspace 심볼릭 링크만 재생성). 활성
       Swift 파일에 `speckit-swift-format-run`을 실행해 0 violations 확인. project build
@@ -637,7 +637,7 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
       실행됐으나 `LayoutContractUITests`의 `PolicyAgreementRow` 관련 테스트 3개가 진짜로
       실패함(원인: `LayoutContractCatalog.swift`가 `PolicyAgreementRow` 전체에 건
       `.accessibilityIdentifier`가 `onOpenLink` 버튼에도 전파돼 `onToggle`과 identifier가
-      겹침) — [TS-20260827-007](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)에
+      겹침) — [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-007(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)에
       근본 원인과 함께 기록함. 이 파일은 이미 승인된 작업 패키지 8(UI) 소유 경로라 이
       패키지(9) 범위에서 직접 수정하지 않고 시도한 수정을 되돌림 — 소유권 규칙(9번)에 따라
       `/speckit-tasks` 재실행으로 새 UI 후속 작업을 추가해야 함. (2)(3) `AppTests`·`Feature`는
@@ -645,7 +645,7 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
       T107~T108 자체가 원인이 아닌 기존 환경 결함. T107~T108이 도입한 회귀는 없음(T108의
       Preview 이동은 build/compile 성공으로 컴파일 정합성만 확인, 실행 기반 검증은
       `Feature` scheme의 SIGSEGV로 이 세션에서 불가능)
-      [`docs/conventions/view.md` §8·§9](../../../docs/conventions/view.md) 체크리스트는
+      [View 컨벤션 §8·§9(view.md)](../../docs/conventions/view.md) 체크리스트는
       코드 검토로 충족 확인: Screens 파일에 `#Preview` 0건, `Previews/` 하위 6개 파일에
       상태·Figma node ID 표기 유지)
 
@@ -662,7 +662,7 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
 
 **소유 경로**: `sources/Projects/UI/Component/Controls/PolicyAgreementRow/`
 
-**관련 결함**: [trouble-shooting.md TS-20260827-007](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
+**관련 결함**: [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-007(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
 
 **독립 검증**: `sources/Projects/UI/Tests/Component/UI/LayoutContractUITests.swift`의 기존
 3개 테스트(`testPolicyAgreementRowCombinesTitleAndRequirementIntoSingleAccessibilityElement`·
@@ -688,7 +688,7 @@ Onboarding 화면 6개의 `#Preview`를 [`docs/conventions/view.md` §8](../../.
 
 - [X] T111 [no-write] `sources/Projects/UI/`를 대상으로 `UIUITests` scheme을 실제 실행하고
       T104의 3개 `LayoutContractUITests` 테스트 통과 여부와
-      [TS-20260827-007](../../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
+      [온보딩·로그인·튜토리얼 App 통합 기능의 문제 해결 기록 TS-20260827-007(trouble-shooting.md)](../../docs/spec-kit/016-onboarding-login-tutorial-app-integration/trouble-shooting.md)
       재현 여부를 보고한다. `project_build_runner build`·`compile`도 함께 실행해 회귀
       여부를 확인한다(결과: `UIUITests` scheme을 `xcodebuild test-without-building`으로 직접
       실행해 `LayoutContractUITests` 19개 테스트 전부(대상 3개 포함) 통과 확인, TS-20260827-007

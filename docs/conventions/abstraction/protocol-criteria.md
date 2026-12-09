@@ -1,6 +1,6 @@
 # 두 가지 근거
 
-[Git It iOS 추상화 컨벤션](../abstraction.md)의 규칙 문서입니다.
+[Git It iOS 추상화 컨벤션(abstraction.md)](../abstraction.md)의 규칙 문서입니다.
 
 프로젝트가 소유한 타입에 프로토콜을 두는 근거는 다음 둘뿐입니다.
 

@@ -4,7 +4,7 @@
 
 **날짜**: 2026-09-01
 
-**명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능은 새 데이터를 도입하지 않는다. 아래는 기존 개념이 어느 경계에서 어떤 타입으로
 표현되는지와, 이 리팩터링이 바꾸는 이름·소유 위치를 기록한다. 필드 구성과 값 의미는
@@ -131,10 +131,10 @@ FR-017에 따라 각 분기를 검증하는 테스트를 추가한다.
 
 **파일 분리 이유**: 최상위 enum과 프로토콜이 한 파일에 있어 "파일 하나에 타입 하나" 규칙을
 위반한다(FR-003). Swift는 protocol 내부에 타입을 중첩할 수 없으므로(언어 제약,
-[research.md](./research.md) R-010) 프로토콜 안에 중첩하는 대신
+[조사 문서(research.md)](./research.md) R-010) 프로토콜 안에 중첩하는 대신
 `Infrastructure/PushMessaging/Local/Models/LocalNotificationAuthorizationOutcome.swift`로
 파일만 분리한다. 이름은 바꾸지 않는다
-([file-vocabulary.md §2.4](../../docs/conventions/file-vocabulary.md#24-중첩할-수-없는-타입)).
+([파일·형태 어휘 컨벤션 §2.4(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md#24-중첩할-수-없는-타입)).
 
 ---
 

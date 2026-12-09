@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/002-design-token-system` (생성됨)
 
-**날짜**: 2026-08-12 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-12 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **Input**: Feature specification from `/specs/002-design-token-system/spec.md`
 

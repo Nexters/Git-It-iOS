@@ -19,13 +19,13 @@
 구조가 여러 번 바뀌었습니다. 그 과정에서 규칙 문서와 코드가 어긋난 흔적이 확인됩니다.
 명세 작성 시점에 관찰한 예시는 다음과 같으며, 점검 범위를 이 목록으로 한정하지 않습니다.
 
-- [Infrastructure 패키지 규칙](../../docs/package-rules/infrastructure.md)은 "Composition의
+- [Infrastructure 패키지 규칙(infrastructure.md)](../../docs/package-rules/infrastructure.md)은 "Composition의
   Adapter가 해당 API를 Data의 기술 계약과 연결"한다고 설명하지만, D-ARCH-003 이후 그 변환은
   Data 내부 구현이 담당합니다.
 - `sources/Projects/Domain/Authentication/README.md`는 코드에 존재하지 않는
   `AuthenticationOutcome`을 공개 모델로 설명합니다.
 - Data의 `DataAuthenticationError`, `DataMemberError`, `DataLearningProjectError`,
-  `DataExternalRepositoryError`는 [네이밍 컨벤션](../../docs/conventions/naming.md) 4장이
+  `DataExternalRepositoryError`는 [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) 4장이
   금지하는 패키지 이름 접두어 형태입니다.
 - Data에는 `APIResponseDTO`, `FieldErrorDTO`, `EmptyResponseData`, `ServerAPIError`가 여러
   target에 같은 이름으로 반복되고, Infrastructure와 같은 이름의 `HTTPMethod`가 Data에도

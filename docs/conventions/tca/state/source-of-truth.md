@@ -1,6 +1,6 @@
 # 정본과 파생값
 
-[Git It iOS TCA 컨벤션 — State](../state.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — State(state.md)](../state.md)의 규칙 문서입니다.
 
 - `State`는 사용자가 인지하는 Presentation 상태와 화면 흐름에 필요한 최소 정본만
   소유합니다.

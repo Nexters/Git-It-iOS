@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/domain-usecase-role-targets`
 
-**날짜**: 2026-10-05 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-10-05 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/050-domain-usecase-role-targets/spec.md`의 기능 명세
 
@@ -20,8 +20,8 @@ Domain 패키지의 target 16개(관심사 production 8, 관심사 test 8)를 �
 
 규칙 문서 개정(U0)은 커밋 `4d13a76`, `2c3ca6e`로 이미 끝났다. 남은 구현은 파일 이동, Tuist
 매니페스트, import 갱신과 검사 설정 갱신을 묶은 integration unit(U1) 하나다. 결정과 근거는
-[research.md](./research.md), 재구성 뒤의 target·의존 계약은
-[contracts/domain-targets.md](./contracts/domain-targets.md)에 있다.
+[조사 문서(research.md)](./research.md), 재구성 뒤의 target·의존 계약은
+[Domain 역할 target과 소비 target의 의존 선언 계약(domain-targets.md)](./contracts/domain-targets.md)에 있다.
 
 ## 기술 맥락
 
@@ -53,12 +53,12 @@ Domain 패키지의 target 16개(관심사 production 8, 관심사 test 8)를 �
 
 | 원칙 | 판정 | 근거 |
 | --- | --- | --- |
-| 1. 명시적인 경계 | 통과 | 패키지 간 의존성 표는 그대로다. Domain 안의 target 사이 의존은 단방향이고 순환이 없다([data-model.md](./data-model.md#관계)) |
+| 1. 명시적인 경계 | 통과 | 패키지 간 의존성 표는 그대로다. Domain 안의 target 사이 의존은 단방향이고 순환이 없다([데이터 모델(data-model.md)](./data-model.md#관계)) |
 | 2. 상태와 데이터 안전성 | 해당 없음 | 런타임 상태와 데이터를 바꾸지 않는다 |
-| 3. 검증 가능한 변경 | 통과 | U1 끝에 build, build-for-testing, test, 패키지 의존성 검사, 셸 회귀 테스트를 실행한다([quickstart.md](./quickstart.md)) |
+| 3. 검증 가능한 변경 | 통과 | U1 끝에 build, build-for-testing, test, 패키지 의존성 검사, 셸 회귀 테스트를 실행한다([빠른 시작 안내(quickstart.md)](./quickstart.md)) |
 | 4·5. 스킬별 수정 경로 | 통과 | 이 계획은 이 기능의 계획 산출물만 만든다. 규칙 문서 개정은 사용자의 직접 지시로 계획 전에 끝났다 |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 썼다 |
-| 7. 위험 기반 실행 단위 | 통과(다중 패키지 단위 1개) | 아래 "실행 단위 진행"과 [research.md R-04](./research.md#r-04-실행-단위) |
+| 7. 위험 기반 실행 단위 | 통과(다중 패키지 단위 1개) | 아래 "실행 단위 진행"과 [조사 문서 R-04(research.md)](./research.md#r-04-실행-단위) |
 | 8. Git-flow 네임스페이스 | 통과 | `feature/domain-usecase-role-targets`. `/speckit-specify`가 직접 생성했다 |
 | 9. 세션 지식 기록 | 해당 없음 | 기록 조건을 충족한 사건이 없다 |
 | 10. 책임과 문맥에 따른 네이밍 | 통과 | 새 공개 이름은 target 네 개뿐이고 규칙 문서가 이미 정했다. 타입·프로토콜·연산의 이름은 바꾸지 않는다 |
@@ -99,7 +99,7 @@ Domain 패키지의 target 16개(관심사 production 8, 관심사 test 8)를 �
   루트에 있어야 선언할 수 있다. `source-roots`는 매니페스트와 1:1이어야 의존성 검사가 통과한다.
   패키지별로 나눈 어떤 중간 상태도 build되지 않는다.
 - **U1 안의 순서**: 의존성 위상 순서(Domain → Composition·Feature → App)로 작업한다.
-  [아키텍처 문서 3.1](../../docs/architecture.md)에서 Composition과 Feature는 Domain에, App은 셋
+  [아키텍처 문서 3.1(architecture.md)](../../docs/architecture.md)에서 Composition과 Feature는 Domain에, App은 셋
   모두에 의존한다. Composition과 Feature는 서로 의존하지 않으며 상대 순서는 `tasks.md`가 정한다.
   1. Domain: production 파일 이동, Domain 매니페스트와 scheme, Domain 소스와 테스트의 import
   2. Composition: 매니페스트의 Domain 선언, import와 모듈 한정 참조
@@ -107,7 +107,7 @@ Domain 패키지의 target 16개(관심사 production 8, 관심사 test 8)를 �
   4. App: 매니페스트의 Domain 선언, import
   5. 공용: `AllTestsScheme.swift`, `source-roots`
 - **U1의 통합 검증**: `make tuist` 뒤 build 실행기의 `build`, `compile`, `test`, 패키지 의존성 검사,
-  프로젝트 셸 회귀 테스트. 절차와 기대 결과는 [quickstart.md](./quickstart.md)에 있다.
+  프로젝트 셸 회귀 테스트. 절차와 기대 결과는 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 있다.
 - **제거 예외**: 적용하지 않는다. 이 변경은 공개 선언의 제거가 아니라 이동이다.
 - **패키지에 속하지 않는 파일**: `sources/Tuist/ProjectDescriptionHelpers/**`와
   `.tools/package-dependencies/config/source-roots`는 target 구성의 정본과 그 대응표이므로 U1이
@@ -119,9 +119,9 @@ Domain 패키지의 target 16개(관심사 production 8, 관심사 test 8)를 �
 
 1단계 설계 뒤 다시 점검했다. 판정은 위 표와 같다. 조사로 확인한 내용은 다음과 같다.
 
-- 명세의 전제 여섯 개가 기준 커밋에서 성립한다([research.md R-03](./research.md#r-03-명세-전제의-검증)).
+- 명세의 전제 여섯 개가 기준 커밋에서 성립한다([조사 문서 R-03(research.md)](./research.md#r-03-명세-전제의-검증)).
   Interface → Dependency 방향의 참조가 0건이어서 FR-005의 허용 의존대로 compile된다.
-- 여덟 test target을 하나로 합쳐도 테스트 선언 이름이 충돌하지 않는다([R-10](./research.md#r-10-여덟-test-target을-하나로-합칠-때의-이름-충돌)).
+- 여덟 test target을 하나로 합쳐도 테스트 선언 이름이 충돌하지 않는다([조사 문서 R-10(research.md)](./research.md#r-10-여덟-test-target을-하나로-합칠-때의-이름-충돌)).
 - 계획 중 발견한 컨벤션 충돌: 처음 규칙 문서에 적은 `DomainUseCaseTests` + `Tests/`는 이름에서
   `sourceDirectory`를 계산하는 규칙과 맞지 않았다. 사용자가 `DomainTests` + `Tests/`로 결정했고
   `2c3ca6e`가 규칙 문서와 명세 가정을 정정했다. 남은 충돌은 없다.
@@ -130,19 +130,19 @@ Domain 패키지의 target 16개(관심사 production 8, 관심사 test 8)를 �
 
 | 문서 | 이번 설계에 부과한 제약 |
 | --- | --- |
-| [docs/architecture.md](../../docs/architecture.md) §3.1, §7.1 | 패키지 간 허용 의존성 표를 바꾸지 않는다. Domain은 프로젝트 내부 패키지에 의존하지 않는다. U1 안의 작업 순서는 이 표의 위상 순서를 따른다 |
-| [docs/package-rules/domain.md](../../docs/package-rules/domain.md) | target 네 개의 이름, 소스 루트, 소유 선언과 허용 import의 정본이다. 식별자는 `UseCaseInterface/Identifier/`에 두고 그 폴더에 다른 선언을 두지 않는다. target 안의 최상위 타입 이름은 유일해야 한다 |
-| [docs/package-rules/composition.md](../../docs/package-rules/composition.md) | Composition target의 구성은 바꾸지 않는다. 다른 패키지 모듈 의존 수는 늘리지 않는다(아래 복잡성 추적) |
-| [docs/package-rules/feature.md](../../docs/package-rules/feature.md) | Feature는 Domain contract의 production 구현을 소유하거나 공개 표면에 포함하지 않는다. 이 설계에서 Feature는 `DomainUseCaseImplementation`을 선언하지 않는다 |
-| [docs/package-rules/app.md](../../docs/package-rules/app.md) | App은 Navigation과 조립에 필요한 Domain 타입만 직접 쓴다. 이 설계에서 App이 선언하는 Domain target은 `DomainUseCaseInterface`뿐이다 |
-| [docs/conventions/directory-file.md](../../docs/conventions/directory-file.md) §3, [concern-segment.md](../../docs/conventions/directory-file/concern-segment.md) | Domain의 소스 루트는 역할이고 관심사는 그 아래 한 단계 세그먼트다. 경로는 `Domain/<역할>/<관심사>/<형태>/[<타입 패밀리>/]`다 |
-| [docs/conventions/directory-file/path-structure.md](../../docs/conventions/directory-file/path-structure.md), [shape-rules.md](../../docs/conventions/directory-file/shape-rules.md) | 관심사 세그먼트 아래 폴더는 최대 2뎁스다. 형태 폴더는 파일이 하나뿐이어도 둔다 |
-| [docs/conventions/directory-file/tuist-manifest.md](../../docs/conventions/directory-file/tuist-manifest.md) | `sourceDirectory`는 target 이름에서 계산하고 문자열로 우회하지 않는다. 폴더 이동과 매니페스트 갱신은 같은 커밋에 담는다. source glob은 `/**` 하나로 유지한다 |
-| [docs/conventions/file-vocabulary/shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | 역할별 소스 루트가 쓸 수 있는 형태 폴더는 Interface `UseCases/`·`Models/`·`Errors/`, Dependency `Contracts/`, Implementation `UseCases/`다. 새 형태 폴더를 만들지 않는다 |
-| [docs/conventions/naming/target-source-folder.md](../../docs/conventions/naming/target-source-folder.md), [abbreviation.md](../../docs/conventions/naming/abbreviation.md) | target 이름은 패키지 문맥을 담고 폴더는 역할만 쓴다. `Impl` 같은 축약을 쓰지 않는다 |
-| [docs/conventions/test/test-folder-target.md](../../docs/conventions/test/test-folder-target.md) | 패키지 전체 test target은 `Tests`를 소스 루트로 쓸 수 있다. 빈 test target을 scheme에 연결하지 않는다 |
-| [docs/conventions/test/scheme.md](../../docs/conventions/test/scheme.md) | Domain 공유 scheme은 하나다. Build Action에 production 세 target, Test Action에 `DomainTests`를 연결한다 |
-| [.github/COMMIT_CONVENTION.md](../../.github/COMMIT_CONVENTION.md) | U1의 커밋은 `[Refactor]` 하나다. 대규모 파일 이동과 로직 변경을 섞지 않는다 — 이 단위에 로직 변경은 없다 |
+| [아키텍처 문서(architecture.md)](../../docs/architecture.md) §3.1, §7.1 | 패키지 간 허용 의존성 표를 바꾸지 않는다. Domain은 프로젝트 내부 패키지에 의존하지 않는다. U1 안의 작업 순서는 이 표의 위상 순서를 따른다 |
+| [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md) | target 네 개의 이름, 소스 루트, 소유 선언과 허용 import의 정본이다. 식별자는 `UseCaseInterface/Identifier/`에 두고 그 폴더에 다른 선언을 두지 않는다. target 안의 최상위 타입 이름은 유일해야 한다 |
+| [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md) | Composition target의 구성은 바꾸지 않는다. 다른 패키지 모듈 의존 수는 늘리지 않는다(아래 복잡성 추적) |
+| [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md) | Feature는 Domain contract의 production 구현을 소유하거나 공개 표면에 포함하지 않는다. 이 설계에서 Feature는 `DomainUseCaseImplementation`을 선언하지 않는다 |
+| [App 패키지 규칙(app.md)](../../docs/package-rules/app.md) | App은 Navigation과 조립에 필요한 Domain 타입만 직접 쓴다. 이 설계에서 App이 선언하는 Domain target은 `DomainUseCaseInterface`뿐이다 |
+| [디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md) §3, [디렉터리·파일 컨벤션의 관심사 세그먼트(concern-segment.md)](../../docs/conventions/directory-file/concern-segment.md) | Domain의 소스 루트는 역할이고 관심사는 그 아래 한 단계 세그먼트다. 경로는 `Domain/<역할>/<관심사>/<형태>/[<타입 패밀리>/]`다 |
+| [디렉터리·파일 컨벤션의 경로 구조(path-structure.md)](../../docs/conventions/directory-file/path-structure.md), [디렉터리·파일 컨벤션의 형태 규칙(shape-rules.md)](../../docs/conventions/directory-file/shape-rules.md) | 관심사 세그먼트 아래 폴더는 최대 2뎁스다. 형태 폴더는 파일이 하나뿐이어도 둔다 |
+| [디렉터리·파일 컨벤션의 Tuist 매니페스트와의 일치(tuist-manifest.md)](../../docs/conventions/directory-file/tuist-manifest.md) | `sourceDirectory`는 target 이름에서 계산하고 문자열로 우회하지 않는다. 폴더 이동과 매니페스트 갱신은 같은 커밋에 담는다. source glob은 `/**` 하나로 유지한다 |
+| [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | 역할별 소스 루트가 쓸 수 있는 형태 폴더는 Interface `UseCases/`·`Models/`·`Errors/`, Dependency `Contracts/`, Implementation `UseCases/`다. 새 형태 폴더를 만들지 않는다 |
+| [네이밍 컨벤션의 Target과 소스 폴더(target-source-folder.md)](../../docs/conventions/naming/target-source-folder.md), [네이밍 컨벤션의 축약과 약어(abbreviation.md)](../../docs/conventions/naming/abbreviation.md) | target 이름은 패키지 문맥을 담고 폴더는 역할만 쓴다. `Impl` 같은 축약을 쓰지 않는다 |
+| [테스트 컨벤션의 폴더와 test target 분리(test-folder-target.md)](../../docs/conventions/test/test-folder-target.md) | 패키지 전체 test target은 `Tests`를 소스 루트로 쓸 수 있다. 빈 test target을 scheme에 연결하지 않는다 |
+| [테스트 컨벤션의 scheme 연결(scheme.md)](../../docs/conventions/test/scheme.md) | Domain 공유 scheme은 하나다. Build Action에 production 세 target, Test Action에 `DomainTests`를 연결한다 |
+| [커밋 메시지 컨벤션(COMMIT_CONVENTION.md)](../../.github/COMMIT_CONVENTION.md) | U1의 커밋은 `[Refactor]` 하나다. 대규모 파일 이동과 로직 변경을 섞지 않는다 — 이 단위에 로직 변경은 없다 |
 
 TCA, View, UIComponent, 현지화, 추상화 컨벤션은 적용 대상이 아니다. 이 변경은 선언의 내용과
 Feature·UI 구현을 바꾸지 않는다.
@@ -189,7 +189,7 @@ sources/Projects/{Composition,Feature,App}/**   # import와 모듈 한정 참조
 
 **구조 결정**: 기존 Tuist 멀티 패키지 구조를 유지하고 Domain 패키지 안의 소스 루트만 관심사에서
 역할로 바꾼다. 관심사 아래의 형태·타입 패밀리 구조는 그대로 옮기므로 이동 규칙은
-[research.md R-02](./research.md#r-02-선언의-역할-배정)의 표 하나로 정해진다. 테스트는 옮기지 않는다.
+[조사 문서 R-02(research.md)](./research.md#r-02-선언의-역할-배정)의 표 하나로 정해진다. 테스트는 옮기지 않는다.
 `<관심사>`는 `Account`, `AppSetting`, `ExternalRepository`, `Identifier`, `Project`,
 `ProjectGeneration`, `QuizDetail`, `UserInfo`다.
 
@@ -197,5 +197,5 @@ sources/Projects/{Composition,Feature,App}/**   # import와 모듈 한정 참조
 
 | 위반 | 필요한 이유 | 더 단순한 대안을 기각한 이유 |
 |------|-------------|-------------------------------|
-| 다중 패키지 integration unit 1개(U1) | 옛 target 제거, 새 target 선언, import 갱신과 `source-roots` 갱신이 함께 있어야 build된다 | 패키지별 분할과 역할별 단계 이전은 중간 상태가 compile되지 않거나 규칙 문서가 설명하지 않는 혼합 구조를 만든다([research.md R-04](./research.md#r-04-실행-단위)) |
-| Composition target 셋의 다른 패키지 모듈 의존 수가 6을 넘는다(7, 9, 7) | 기준 커밋에서 이미 네 target이 넘는다(10, 7, 15, 9). 이 변경은 Domain 선언 수를 줄여 초과를 줄일 뿐이다 | 남는 초과는 Data 모듈 선언 수에서 오며 Composition target 구성을 바꿔야 해소된다. FR-016이 그 구성을 바꾸지 않도록 한다([research.md R-06](./research.md#r-06-소비-target의-domain-의존-선언)) |
+| 다중 패키지 integration unit 1개(U1) | 옛 target 제거, 새 target 선언, import 갱신과 `source-roots` 갱신이 함께 있어야 build된다 | 패키지별 분할과 역할별 단계 이전은 중간 상태가 compile되지 않거나 규칙 문서가 설명하지 않는 혼합 구조를 만든다([조사 문서 R-04(research.md)](./research.md#r-04-실행-단위)) |
+| Composition target 셋의 다른 패키지 모듈 의존 수가 6을 넘는다(7, 9, 7) | 기준 커밋에서 이미 네 target이 넘는다(10, 7, 15, 9). 이 변경은 Domain 선언 수를 줄여 초과를 줄일 뿐이다 | 남는 초과는 Data 모듈 선언 수에서 오며 Composition target 구성을 바꿔야 해소된다. FR-016이 그 구성을 바꾸지 않도록 한다([조사 문서 R-06(research.md)](./research.md#r-06-소비-target의-domain-의존-선언)) |

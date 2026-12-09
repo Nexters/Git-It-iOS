@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/guest-mode`
 
-**날짜**: 2026-09-19 | **명세**: [spec.md](spec.md)
+**날짜**: 2026-09-19 | **명세**: [기능 명세(spec.md)](spec.md)
 
 **입력**: `/specs/038-guest-mode/spec.md`의 기능 명세
 
@@ -15,7 +15,7 @@
 영역을 로그인 안내로 대체하고, 프로젝트·저장 탭을 비활성화하며, 마이 탭에 로그인 화면을 보여준다. 비로그인 상태의
 로그인은 메인 화면 위에서 약관 동의(필요 시)와 Apple 로그인을 진행하는 새 `GuestSignInFeature`가 맡는다. 직군·연차
 입력이 필요한 계정은 기존 온보딩 흐름을 재사용하되, 중단하면 튜토리얼이 아닌 비로그인 메인 화면으로 돌아온다.
-비로그인 선택은 저장하지 않으며 Domain·Data·Infrastructure는 변경하지 않는다. 결정 근거는 [research.md](research.md).
+비로그인 선택은 저장하지 않으며 Domain·Data·Infrastructure는 변경하지 않는다. 결정 근거는 [조사 문서(research.md)](research.md).
 
 ## 기술 맥락
 
@@ -46,7 +46,7 @@
 | --- | --- | --- |
 | 1. 명시적인 경계 | Feature는 Domain 계약(`AccountUseCase` 클로저 subset)과 UI 공개 API만 사용. App이 route를 결정하고 Feature는 delegate로 출력. Domain·Data·Infrastructure 변경 없음 | 통과 |
 | 2. 상태와 데이터 안전성 | 비로그인 선택 비저장, 비로그인 시 계정 요청 차단(R6), 로그인 결과는 `requestID`로 최신 응답만 반영 | 통과 |
-| 3. 검증 가능한 변경 | FR-003·FR-010을 제외한 FR을 Reducer·ViewModel 단위 테스트로 검증하고, FR-003(저장 코드 없음)·FR-010(View 분기)은 수동 검증으로 확인([quickstart.md](quickstart.md)). 실행기 미실행 예외와 아래 복잡성 추적의 컨벤션 예외는 PR에 기록 | 예외 기록 조건부 통과 |
+| 3. 검증 가능한 변경 | FR-003·FR-010을 제외한 FR을 Reducer·ViewModel 단위 테스트로 검증하고, FR-003(저장 코드 없음)·FR-010(View 분기)은 수동 검증으로 확인([빠른 시작 안내(quickstart.md)](quickstart.md)). 실행기 미실행 예외와 아래 복잡성 추적의 컨벤션 예외는 PR에 기록 | 예외 기록 조건부 통과 |
 | 4. 스킬별 수정 경로 | 이 명령은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 작성 | 통과 |
 | 5·6. Spec-Kit 범위·한국어 | 산출물 한국어, 식별자 원문 유지 | 통과 |
 | 7. 위험 기반 실행 단위 | UI → Feature → App 위상 순서, 단일 패키지 단위 기본(아래 "실행 단위") | 통과 |
@@ -54,7 +54,7 @@
 | 9. 세션 지식 기록 | 기록 조건 미충족(현재 없음) | 해당 없음 |
 | 10. 책임 기반 네이밍 | `MainShellAccess`(메인 화면 접근 수준), `GuestSignInFeature`(비로그인 상태의 로그인), `CurationExit`(직군·연차 중단 목적지), `guestAccessRequested`, `memberAccessGranted`, `curationAbandoned` — 공급자 용어 없음, 일괄 접두어 없음 | 통과 |
 
-**설계 후 재점검**: 1단계 설계([data-model.md](data-model.md), [contracts/](contracts/)) 이후 Constitution 위반 없음.
+**설계 후 재점검**: 1단계 설계([데이터 모델(data-model.md)](data-model.md), [계약 문서 폴더(contracts/)](contracts/)) 이후 Constitution 위반 없음.
 Figma 근거 부재는 AGENTS.md 규칙을 위반하지 않도록 새 레이아웃 값을 만들지 않는 방식으로 처리했다(R7).
 하위 컨벤션 예외 2건은 아래 복잡성 추적에 기록한다.
 
@@ -120,19 +120,19 @@ sources/Projects/
 ```
 
 **구조 결정**: 기존 Tuist 멀티 패키지 구조를 그대로 사용한다. 새 파일은
-[디렉터리·파일 컨벤션](../../docs/conventions/directory-file.md)(파일당 타입 1개, 중첩 타입은
+[디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md)(파일당 타입 1개, 중첩 타입은
 `{상위타입}+{중첩타입}.swift`, 화면 전용 서브뷰는 `SubViews/`)을 따른다. `GuestSignInFeature`는 화면이 없는 관심사
-Feature라 [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)의 화면 폴더를 만들 수 없으므로,
+Feature라 [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)의 화면 폴더를 만들 수 없으므로,
 `OnboardingExitFeature` 선례를 따라 조합하는 Router와 같은 `Feature/MainShell/Router/`에 둔다(research R3). 새 파일은 Tuist glob에 포함되므로 manifest 변경이 없다.
 
 ## 실행 단위(의존성 위상 순서)
 
-의존 방향: App → Feature → UI([아키텍처 문서](../../docs/architecture.md)). 모든 단위는 단일 패키지이며, 새 공개 API는
+의존 방향: App → Feature → UI([아키텍처 문서(architecture.md)](../../docs/architecture.md)). 모든 단위는 단일 패키지이며, 새 공개 API는
 기본값을 두어 상위 패키지가 다음 단위 전까지 그대로 컴파일된다(다중 패키지 integration unit 불필요).
 
 | 순서 | 단위 | 패키지 | 목적 | 검증 | 커밋 태그 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | TabShell 비활성 탭 | UI | [ui-tab-shell 계약](contracts/ui-tab-shell.md) | UI 단위 테스트, 기존 호출 컴파일 | `[Feat]` |
+| 1 | TabShell 비활성 탭 | UI | [ui-tab-shell 계약(ui-tab-shell.md)](contracts/ui-tab-shell.md) | UI 단위 테스트, 기존 호출 컴파일 | `[Feat]` |
 | 2 | 튜토리얼 비로그인 진입·직군 중단 목적지 | Feature | FR-001, FR-002, FR-012 중단 | Tutorial·OnboardingRouter 테스트 | `[Feat]` |
 | 3 | 홈 비로그인 표시 | Feature | FR-004~FR-008 | `HomeFeatureGuestAccessTests`, `HomeProjectSectionStateTests` + 기존 Home 테스트 | `[Feat]` |
 | 4 | 비로그인 로그인 흐름과 탭 제한 | Feature | FR-009~FR-011, FR-013, 탭 유지 | `GuestSignInFeatureTests`, `MainShellRouterFeatureGuestAccessTests` | `[Feat]` |
@@ -152,5 +152,5 @@ Feature라 [Feature 흐름 배치](../../docs/conventions/directory-file/feature
 
 | 예외 | 위반 규칙 | 이유 | 영향 | 기록 |
 | --- | --- | --- | --- | --- |
-| `GuestSignInFeature.State.legalAgreement`를 항상 보유 | [State 형태](../../docs/conventions/tca/state/shape.md) — 자식 수명은 optional·`@Presents`(순차 흐름 Router만 예외) | 판정(`checkingConsent`)과 표시(`agreeingToPolicies`)에 모두 쓰이고, 불러온 약관 문서를 다음 시도에서 재사용 | 표시 여부는 `phase`만으로 판단해야 함 | research R3, PR 본문 |
-| MainShell 테스트가 `AccountUseCase`를 구현한 기존 스텁을 승격·확장 | [Feature 패키지 규칙 제약조건](../../docs/package-rules/feature.md) — 테스트에서도 Domain UseCase 프로토콜 구현 금지 | `MainShellRouterFeature.init(account: any AccountUseCase)`가 기존 계약이며, 클로저 subset 전환은 App·Settings까지 넓히는 범위 확대 | 새 프로토콜 구현은 추가하지 않지만 기존 부채가 유지됨. 해소는 별도 명세 | research R9, PR 본문 |
+| `GuestSignInFeature.State.legalAgreement`를 항상 보유 | [State 형태(shape.md)](../../docs/conventions/tca/state/shape.md) — 자식 수명은 optional·`@Presents`(순차 흐름 Router만 예외) | 판정(`checkingConsent`)과 표시(`agreeingToPolicies`)에 모두 쓰이고, 불러온 약관 문서를 다음 시도에서 재사용 | 표시 여부는 `phase`만으로 판단해야 함 | research R3, PR 본문 |
+| MainShell 테스트가 `AccountUseCase`를 구현한 기존 스텁을 승격·확장 | [Feature 패키지 규칙 제약조건(feature.md)](../../docs/package-rules/feature.md) — 테스트에서도 Domain UseCase 프로토콜 구현 금지 | `MainShellRouterFeature.init(account: any AccountUseCase)`가 기존 계약이며, 클로저 subset 전환은 App·Settings까지 넓히는 범위 확대 | 새 프로토콜 구현은 추가하지 않지만 기존 부채가 유지됨. 해소는 별도 명세 | research R9, PR 본문 |

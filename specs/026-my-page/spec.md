@@ -160,8 +160,8 @@ https://www.figma.com/design/mCRt0ejmzI4EFW3UnC9Bzb/%EB%84%A5%ED%84%B0-Git-it--M
 
 ### 핵심 엔터티
 
-- **MemberProfile**: 사용자의 이름, 이메일, 직군(`MemberPosition?`), 연차(`CareerLevel?`), 학습 통계(`LearningStatistics`)를 표현하는 기존 도메인 모델. (참고: [MemberProfile.swift](../../sources/Projects/Domain/Member/Models/MemberProfile/MemberProfile.swift))
-- **LearningStatistics**: 이번 주 문제 수(`thisWeekSolvedCount`), 이번 달 문제 수(`thisMonthSolvedCount`), 연속 학습일(`streakDays`), 요일별 풀이 추이(`weeklyCounts`)를 표현하는 기존 도메인 모델. 서버 `GET /api/v1/members/me` 응답과 일치하도록 필드를 교정한다(가정 참고). (참고: [LearningStatistics.swift](../../sources/Projects/Domain/Member/Models/MemberProfile/LearningStatistics.swift))
+- **MemberProfile**: 사용자의 이름, 이메일, 직군(`MemberPosition?`), 연차(`CareerLevel?`), 학습 통계(`LearningStatistics`)를 표현하는 기존 도메인 모델. (참고: `MemberProfile.swift`)
+- **LearningStatistics**: 이번 주 문제 수(`thisWeekSolvedCount`), 이번 달 문제 수(`thisMonthSolvedCount`), 연속 학습일(`streakDays`), 요일별 풀이 추이(`weeklyCounts`)를 표현하는 기존 도메인 모델. 서버 `GET /api/v1/members/me` 응답과 일치하도록 필드를 교정한다(가정 참고). (참고: [LearningStatistics.swift:1](../../sources/Projects/Domain/UseCaseInterface/UserInfo/Models/LearningStatistics.swift#L1))
 
 ## 성공 기준 *(필수)*
 
@@ -175,7 +175,7 @@ https://www.figma.com/design/mCRt0ejmzI4EFW3UnC9Bzb/%EB%84%A5%ED%84%B0-Git-it--M
 
 ## 가정
 
-- 설정 화면의 계정 관리 기능(직군·연차 변경, 로그아웃, 계정 삭제)은 이미 구현된 [SettingsFeature](../../sources/Projects/Feature/Settings/Settings/SettingsFeature.swift)의 State·Action·Reducer를 재사용한다. 프로필 화면은 신규 Feature(예: `ProfileFeature`)가 필요하며, 두 화면을 연결하는 Router도 신규로 필요하다 — [TCA Navigation 컨벤션 §2.3](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)의 순차 흐름 패턴을 따른다.
+- 설정 화면의 계정 관리 기능(직군·연차 변경, 로그아웃, 계정 삭제)은 이미 구현된 [SettingsFeature](../../sources/Projects/Feature/Settings/Settings/SettingsFeature.swift)의 State·Action·Reducer를 재사용한다. 프로필 화면은 신규 Feature(예: `ProfileFeature`)가 필요하며, 두 화면을 연결하는 Router도 신규로 필요하다 — [TCA Navigation 컨벤션 §2.3(navigation.md)](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)의 순차 흐름 패턴을 따른다.
 - `LearningStatistics`의 필드를 서버 실측 응답(`thisWeekSolvedCount`/`thisMonthSolvedCount`/`streakDays`/`weeklyChart`)에 맞게 교정하는 것은 새 서버 계약을 요구하지 않는 기존 데이터 흐름의 버그 수정이며, Domain과 Composition(`MemberRepositoryAdapter`) 패키지가 이번 기능의 적용 대상에 포함된다.
 - 개발 분야·개발 수준 선택 화면은 온보딩의 [CareerSelectionScreen](../../sources/Projects/Feature/Onboarding/CareerSelection/CareerSelectionScreen.swift)·[PositionSelectionScreen](../../sources/Projects/Feature/Onboarding/PositionSelection/PositionSelectionScreen.swift)과 동일한 `SelectionCardList` 기반 시각 패턴을 참고하되, 설정 흐름 전용 화면으로 별도 구현한다(온보딩 화면을 직접 재사용하지 않는다).
 - 인증되지 않은 사용자는 마이 탭에 접근하기 전에 이미 로그인 절차를 거친 상태라고 가정한다 (기존 온보딩/로그인 플로우 재사용).

@@ -1,6 +1,6 @@
 # 재사용 판단
 
-[Git It iOS UIComponent 컨벤션](../ui-component.md)의 규칙 문서입니다.
+[Git It iOS UIComponent 컨벤션(ui-component.md)](../ui-component.md)의 규칙 문서입니다.
 
 재사용 가능성은 사용처의 수나 외형의 유사성이 아니라 공개 입력의 의미적 통일성으로
 판단합니다. 다음 질문에 모두 같은 답을 할 수 있을 때 하나의 컴포넌트를 재사용합니다.

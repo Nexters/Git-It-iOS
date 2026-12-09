@@ -63,7 +63,7 @@
   `unexpectedStatus`)를 반복하고, 도메인 전용 케이스(`projectUnavailable`,
   `questionUnavailable`, `learningSetUnavailable`, `generationRetryUnavailable`는
   LearningProject; `memberUnavailable`은 Member)만 해당 타입에 추가한다.
-- **근거**: [아키텍처 문서](../../docs/architecture.md) 3.1은 패키지 간 의존성 표에서
+- **근거**: [아키텍처 문서(architecture.md)](../../docs/architecture.md) 3.1은 패키지 간 의존성 표에서
   `Data | —`로 Data 패키지가 다른 최상위 패키지에 의존하지 않음을 명시하고, [Data 패키지
   규칙](../../docs/package-rules/data.md)은 "Data target은 독립적인 테스트 실행 단위를
   구성해야 합니다"를 요구한다. 참조 문서 3절도 Authentication/LearningProject/Member를

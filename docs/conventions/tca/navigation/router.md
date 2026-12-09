@@ -1,6 +1,6 @@
 # Router-Feature와 화면 전환 소유
 
-[Git It iOS TCA 컨벤션 — Navigation과 화면 연결](../navigation.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Navigation과 화면 연결(navigation.md)](../navigation.md)의 규칙 문서입니다.
 
 **화면 전환이 있는 흐름은 그 전환을 전담하는 Router-Feature를 둡니다.** 화면의
 Feature는 자신의 화면 상태만 소유하고 어떤 화면 다음에 어떤 화면이 오는지는 알지
@@ -10,8 +10,8 @@ Feature는 자신의 화면 상태만 소유하고 어떤 화면 다음에 어�
 Feature가 아니라 전환만 소유하는 Feature이며, 전환과 무관한 관심사(진입 준비, 결과
 판단, 흐름 공용 오류 표시)를 자신의 `State`에 담지 않고 별개 Feature로 조합합니다.
 Feature의 정의 단위가 화면이 아니라 관심사라는 근거는
-[Feature 컨벤션 — 정의 단위 — 관심사](../feature/definition-unit.md), Router 파일이 놓이는 자리는
-[디렉터리·파일 컨벤션 — Feature 패키지의 흐름 배치](../../directory-file/feature-layout.md)이
+[Feature 컨벤션 — 정의 단위 — 관심사(definition-unit.md)](../feature/definition-unit.md), Router 파일이 놓이는 자리는
+[디렉터리·파일 컨벤션 — Feature 패키지의 흐름 배치(feature-layout.md)](../../directory-file/feature-layout.md)이
 소유합니다.
 
 **Router의 정의 단위**
@@ -54,7 +54,7 @@ Router가 조합하는 화면의 관계에 따라 흐름을 두 종류로 나눕
   조합할 수 있습니다. 셸 Router가 다른 흐름의 진입 화면 Feature를 `Scope`로 조합하는
   경우가 여기에 해당합니다.
 - 따라서 자신의 화면을 하나도 갖지 않고 `Router/`만 있는 흐름이 존재할 수 있습니다
-  ([디렉터리·파일 컨벤션 — Feature 패키지의 흐름 배치](../../directory-file/feature-layout.md)).
+  ([디렉터리·파일 컨벤션 — Feature 패키지의 흐름 배치(feature-layout.md)](../../directory-file/feature-layout.md)).
 - 조합 대상이 다른 흐름이어도 경계는 같습니다. 자식은 `delegate`로만 상위 의도를
   알리고 Router가 그것을 해석하며, Router는 자식의 내부 상태를 직접 바꾸지 않습니다.
 - **형제 Router는 서로를 알지 않습니다.** Router가 조합할 수 있는 것은 자신이 소유한

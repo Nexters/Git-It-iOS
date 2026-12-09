@@ -6,18 +6,18 @@ description: "사용자 노출 문자열 현지화 적용 작업 목록"
 
 **입력**: `specs/043-string-localization/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
 선택한다.
 
-**테스트**: 명세 FR-014와 [research.md 결정 9](./research.md#결정-9-테스트)가 요구하므로 target마다
+**테스트**: 명세 FR-014와 [조사 문서 결정 9(research.md)](./research.md#결정-9-테스트)가 요구하므로 target마다
 `LocalizedTextTests`를 추가한다. 기존 한국어 기대값 테스트는 수정하지 않는다.
 
 **구성**: 실행 단위를 최상위 구조로 사용하고 변경 시나리오는 각 단위 안에서 추적한다. 순서는
-[plan.md “실행 단위”](./plan.md#실행-단위)를 따른다.
+[구현 계획 “실행 단위”(plan.md)](./plan.md#실행-단위)를 따른다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -30,12 +30,12 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 - 문서 경로는 `GIT_IT_DOCS_ROOT`(`docs`) 기준이다.
 - `project_build_runner`는 `./.tools/repository-paths/bin/repository-paths.sh GIT_IT_PROJECT_BUILD_RUNNER`의 결과다.
   단위 검증은 `GIT_IT_ONLY_SCHEME=<scheme> "$project_build_runner" compile`(필요 시 `test`)로 실행한다.
-- 새 내부 이름은 [research.md 결정 5·7](./research.md)과 [contracts/localized-text.md](./contracts/localized-text.md)를
+- 새 내부 이름은 [조사 문서 결정 5·7(research.md)](./research.md)과 [모듈별 문구 전용 타입 LocalizedText 계약(localized-text.md)](./contracts/localized-text.md)를
   따른다: 타입 `LocalizedText`, 중첩 enum은 `Feature`에서 흐름 이름·`UIComponent`에서 컴포넌트 이름·`GitIt`에서
   기능 이름이다. 멤버 이름은 카탈로그 키에서 중첩 enum 이름과 같은 첫 단어를 뗀 이름이며, 첫 단어가 다르면 키를
   그대로 쓴다(`webSheetCloseAccessibilityLabel` → `LocalizedText.WebSheet.closeAccessibilityLabel`).
-- 카탈로그 항목은 [contracts/string-catalog-entry.md](./contracts/string-catalog-entry.md), 키는
-  [contracts/localization-convention.md §C.4](./contracts/localization-convention.md#c4-localizationkeymd--키)를 따른다.
+- 카탈로그 항목은 [String Catalog 항목 계약(string-catalog-entry.md)](./contracts/string-catalog-entry.md), 키는
+  [현지화 컨벤션 문서 계약 §C.4(localization-convention.md)](./contracts/localization-convention.md#c4-localizationkeymd--키)를 따른다.
 
 ## 공통 작업 규칙
 
@@ -43,7 +43,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 1. `#Preview` 블록·프리뷰 전용 타입 밖의 한국어 문자열 리터럴 가운데 사용자 노출 문구를 찾는다.
    `Logger`·`fatalError`·`precondition` 메시지와 서버·사용자 입력 값은 건드리지 않는다
-   ([contracts/localization-convention.md §C.2](./contracts/localization-convention.md#c2-localizationexclusionmd--제외-대상)).
+   ([현지화 컨벤션 문서 계약 §C.2(localization-convention.md)](./contracts/localization-convention.md#c2-localizationexclusionmd--제외-대상)).
 2. 각 문구를 같은 실행 단위의 카탈로그 작업에서 만든 항목의 `LocalizedText.<중첩>.<멤버>`로 바꾼다. 보간 문구는
    인자를 넘기는 `static func`를 호출한다.
 3. View `Constant`의 문구 멤버를 제거하고 호출부가 `LocalizedText`를 직접 참조하게 한다. `Constant`의 다른 멤버는 유지한다.
@@ -80,7 +80,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **분리 불가 근거**: `ProjectName.swift`의 `Project.Options`와 `Target+Module.swift`의 `module(...)`은 7개 프로젝트가
 함께 쓰는 helper다. 개발 언어가 `ko`가 아닌 상태에서 카탈로그를 추가하면 영어 환경에서 키가 노출되므로 어느
-카탈로그보다 먼저 한 번에 적용해야 한다([plan.md](./plan.md#실행-단위)).
+카탈로그보다 먼저 한 번에 적용해야 한다([구현 계획(plan.md)](./plan.md#실행-단위)).
 
 **소유 경로**: `sources/Tuist/ProjectDescriptionHelpers/ProjectName.swift`,
 `sources/Tuist/ProjectDescriptionHelpers/Target+Module.swift`,
@@ -110,9 +110,9 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 **목표**: `Localization/` 폴더를 허용하는 컨벤션을 먼저 고치고, `UIComponent` 내부 고정 문구를 `UIComponent`
 카탈로그와 `LocalizedText`로 옮기며 생성 심볼 규칙(R1)을 확인한다.
 
-**분리 불가 근거**: [shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md)는 표에 없는 형태
+**분리 불가 근거**: [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md)는 표에 없는 형태
 폴더를 추가하면 표를 함께 갱신하라고 요구한다. `UI/Component/Localization/`을 처음 만드는 커밋이 그 폴더를 허용하는
-문서 변경을 함께 담아야 중간 커밋이 컨벤션에 없는 폴더를 갖지 않는다([plan.md](./plan.md#실행-단위)).
+문서 변경을 함께 담아야 중간 커밋이 컨벤션에 없는 폴더를 갖지 않는다([구현 계획(plan.md)](./plan.md#실행-단위)).
 
 **소유 경로**: `docs/conventions/file-vocabulary/shape-vocabulary.md`, `docs/conventions/ui-component/folder-file.md`,
 `sources/Projects/UI/Component/Resources/Localizable.xcstrings`,
@@ -125,12 +125,12 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ### 준비와 기반
 
-- [X] T006 [P] `docs/conventions/file-vocabulary/shape-vocabulary.md` 표에 `Feature/Shared/`(“모듈 문구 전용 타입 `LocalizedText`와 흐름별 확장”), `UI/Component/`, `App/GitIt/`(“모듈 문구 전용 타입 `LocalizedText`”)의 `Localization/` 행을 추가하고 `Feature/<흐름>/Resources/`, `UI/Component/Resources/`, `App/GitIt/Resources/` 설명에 “문구 카탈로그”를 추가한다. 링크는 실행 단위 3에서 연결한다. `최종 수정일`을 갱신한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정))
-- [X] T007 [P] `docs/conventions/ui-component/folder-file.md`의 `UI/Component/` 1뎁스 허용 목록에 `Localization/`(모듈 문구 전용 타입)을 추가하고 `최종 수정일`을 갱신한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정))
+- [X] T006 [P] `docs/conventions/file-vocabulary/shape-vocabulary.md` 표에 `Feature/Shared/`(“모듈 문구 전용 타입 `LocalizedText`와 흐름별 확장”), `UI/Component/`, `App/GitIt/`(“모듈 문구 전용 타입 `LocalizedText`”)의 `Localization/` 행을 추가하고 `Feature/<흐름>/Resources/`, `UI/Component/Resources/`, `App/GitIt/Resources/` 설명에 “문구 카탈로그”를 추가한다. 링크는 실행 단위 3에서 연결한다. `최종 수정일`을 갱신한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정))
+- [X] T007 [P] `docs/conventions/ui-component/folder-file.md`의 `UI/Component/` 1뎁스 허용 목록에 `Localization/`(모듈 문구 전용 타입)을 추가하고 `최종 수정일`을 갱신한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정))
 
 - [X] T008 [S1] `sources/Projects/UI/Component/Resources/Localizable.xcstrings`를 만들고 아래 문구 교체 대상 파일의 사용자 노출 문구를 수동 항목으로 등록한다. 보간 항목(`PageIndicator` 페이지 안내 값, `ProgressSegments` 진행 레이블, `ContinuousProgressBar` 퍼센트 값, `PolicyAgreementRow` 전문 보기, `HomeProjectCard`·`LearningSetRow`·`ProjectRow` 레이블)은 이름 있는 위치 지정자로 만든다
 - [X] T009 [no-write] `make tuist` 후 `GIT_IT_ONLY_SCHEME=UI "$project_build_runner" compile`을 실행하고, Xcode Attributes inspector 또는 생성 소스에서 고정 항목과 보간 항목의 생성 심볼 이름·인자 레이블이 키·위치 지정자 이름과 같은지 확인한다(R1). 다르면 이후 작업을 멈추고 결과를 보고해 `research.md` 결정 5·6과 계약 문서를 먼저 갱신한다
-- [X] T010 [S1] `sources/Projects/UI/Component/Localization/LocalizedText.swift`에 `internal enum LocalizedText`와 컴포넌트별 중첩 enum(`ChoiceResultRow`, `HomeProjectCard`, `LearningSetRow`, `ProjectRow`, `SavedQuestionCard`, `AppleSignInButton`, `ChoiceAnswerOption`, `LabeledTextField`, `PolicyAgreementRow`, `ScreenControlBar`, `ContinuousProgressBar`, `PageIndicator`, `ProgressSegments`, `WebSheet`)을 만들고 항목마다 멤버를 선언한다([contracts/localized-text.md](./contracts/localized-text.md))
+- [X] T010 [S1] `sources/Projects/UI/Component/Localization/LocalizedText.swift`에 `internal enum LocalizedText`와 컴포넌트별 중첩 enum(`ChoiceResultRow`, `HomeProjectCard`, `LearningSetRow`, `ProjectRow`, `SavedQuestionCard`, `AppleSignInButton`, `ChoiceAnswerOption`, `LabeledTextField`, `PolicyAgreementRow`, `ScreenControlBar`, `ContinuousProgressBar`, `PageIndicator`, `ProgressSegments`, `WebSheet`)을 만들고 항목마다 멤버를 선언한다([모듈별 문구 전용 타입 LocalizedText 계약(localized-text.md)](./contracts/localized-text.md))
 
 ### 테스트
 
@@ -163,7 +163,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ## 실행 단위 3: 현지화 컨벤션 문서 (문서 단위)
 
-**목표**: [contracts/localization-convention.md](./contracts/localization-convention.md)가 확정한 현지화 컨벤션을
+**목표**: [현지화 컨벤션 문서 계약(localization-convention.md)](./contracts/localization-convention.md)가 확정한 현지화 컨벤션을
 `docs/`에 반영한다(FR-010). 실행 단위 2에서 확인한 R1 결과와 실제 코드 형태를 그대로 적는다.
 
 **소유 경로**: 아래 각 작업의 `docs/` 파일
@@ -174,28 +174,28 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ### 구현
 
-- [X] T027 [S1] `docs/conventions/localization.md` 인덱스를 [계약 §B](./contracts/localization-convention.md#b-인덱스-docsconventionslocalizationmd)대로 작성한다
-- [X] T028 [P] [S1] `docs/conventions/localization/target-text.md`를 [계약 §C](./contracts/localization-convention.md#c1-localizationtarget-textmd--현지화-대상)의 규칙 본문으로 작성한다
-- [X] T029 [P] [S1] `docs/conventions/localization/exclusion.md`를 [계약 §C](./contracts/localization-convention.md#c2-localizationexclusionmd--제외-대상)의 규칙 본문으로 작성한다
-- [X] T030 [P] [S1] `docs/conventions/localization/string-catalog.md`를 [계약 §C](./contracts/localization-convention.md#c3-localizationstring-catalogmd--string-catalog)의 규칙 본문으로 작성한다
-- [X] T031 [P] [S1] `docs/conventions/localization/key.md`를 [계약 §C](./contracts/localization-convention.md#c4-localizationkeymd--키)의 규칙 본문으로 작성한다
-- [X] T032 [P] [S2] `docs/conventions/localization/entry-value.md`를 [계약 §C](./contracts/localization-convention.md#c5-localizationentry-valuemd--값과-주석)의 규칙 본문으로 작성한다
-- [X] T033 [P] [S1] `docs/conventions/localization/localized-text.md`를 [계약 §C](./contracts/localization-convention.md#c6-localizationlocalized-textmd--localizedtext)의 규칙 본문으로 작성한다
-- [X] T034 [P] [S1] `docs/conventions/localization/call-site.md`를 [계약 §C](./contracts/localization-convention.md#c7-localizationcall-sitemd--호출부)의 규칙 본문으로 작성한다
-- [X] T035 [P] [S1] `docs/conventions/localization/development-language.md`를 [계약 §C](./contracts/localization-convention.md#c8-localizationdevelopment-languagemd--개발-언어와-빌드-설정)의 규칙 본문으로 작성한다
-- [X] T036 [P] [S2] `docs/conventions/localization/adding-language.md`를 [계약 §C](./contracts/localization-convention.md#c9-localizationadding-languagemd--언어-추가)의 규칙 본문으로 작성한다
-- [X] T037 [P] [S1] `docs/conventions/localization/verification.md`를 [계약 §C](./contracts/localization-convention.md#c10-localizationverificationmd--검증)의 규칙 본문으로 작성한다
-- [X] T038 [P] [S1] `docs/conventions/README.md`의 표에 현지화 컨벤션 행을 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T039 [P] [S1] `docs/conventions/file-vocabulary/shape-vocabulary.md`의 세 `Localization/` 행에 현지화 컨벤션 §4.1(`../localization.md#41-localizedtext`) 링크를 연결한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정))
-- [X] T040 [P] [S1] `docs/conventions/directory-file/resources.md`의 String Catalog 소유 문장과 현지화 컨벤션 링크를 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T041 [P] [S1] `docs/conventions/directory-file/feature-layout.md`의 1뎁스 표 `Resources/` 설명을 “흐름이 소유하는 자산과 문구 카탈로그 (§6)”로 고친다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T042 [P] [S1] `docs/conventions/ui-component/folder-file.md`의 `Localization/` 항목에 현지화 컨벤션 §4.1 링크를 연결한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정))
-- [X] T043 [P] [S1] `docs/conventions/ui-component/asset.md`의 컴포넌트 고정 문구 카탈로그 소유 문장을 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T044 [P] [S1] `docs/conventions/view-declarations/constant.md`의 “사용자에게 보이지 않는 정적 문자열”로 고치고 사용자 노출 문구는 `LocalizedText`가 소유한다는 문장과 링크를 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T045 [P] [S1] `docs/conventions/view-declarations.md`의 §2.1 요약 문장을 `constant.md`와 같게 고친다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T046 [P] [S1] `docs/package-rules/ui.md`의 “구현 컨벤션”에 현지화 컨벤션 링크를 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T047 [P] [S1] `docs/package-rules/feature.md`의 “구현 컨벤션”에 현지화 컨벤션 링크를 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
-- [X] T048 [P] [S1] `docs/package-rules/app.md`의 “정책”에 현지화 컨벤션 링크를 추가한다([계약 §D](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T027 [S1] `docs/conventions/localization.md` 인덱스를 [계약 §B(localization-convention.md)](./contracts/localization-convention.md#b-인덱스-docsconventionslocalizationmd)대로 작성한다
+- [X] T028 [P] [S1] `docs/conventions/localization/target-text.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c1-localizationtarget-textmd--현지화-대상)의 규칙 본문으로 작성한다
+- [X] T029 [P] [S1] `docs/conventions/localization/exclusion.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c2-localizationexclusionmd--제외-대상)의 규칙 본문으로 작성한다
+- [X] T030 [P] [S1] `docs/conventions/localization/string-catalog.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c3-localizationstring-catalogmd--string-catalog)의 규칙 본문으로 작성한다
+- [X] T031 [P] [S1] `docs/conventions/localization/key.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c4-localizationkeymd--키)의 규칙 본문으로 작성한다
+- [X] T032 [P] [S2] `docs/conventions/localization/entry-value.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c5-localizationentry-valuemd--값과-주석)의 규칙 본문으로 작성한다
+- [X] T033 [P] [S1] `docs/conventions/localization/localized-text.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c6-localizationlocalized-textmd--localizedtext)의 규칙 본문으로 작성한다
+- [X] T034 [P] [S1] `docs/conventions/localization/call-site.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c7-localizationcall-sitemd--호출부)의 규칙 본문으로 작성한다
+- [X] T035 [P] [S1] `docs/conventions/localization/development-language.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c8-localizationdevelopment-languagemd--개발-언어와-빌드-설정)의 규칙 본문으로 작성한다
+- [X] T036 [P] [S2] `docs/conventions/localization/adding-language.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c9-localizationadding-languagemd--언어-추가)의 규칙 본문으로 작성한다
+- [X] T037 [P] [S1] `docs/conventions/localization/verification.md`를 [계약 §C(localization-convention.md)](./contracts/localization-convention.md#c10-localizationverificationmd--검증)의 규칙 본문으로 작성한다
+- [X] T038 [P] [S1] `docs/conventions/README.md`의 표에 현지화 컨벤션 행을 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T039 [P] [S1] `docs/conventions/file-vocabulary/shape-vocabulary.md`의 세 `Localization/` 행에 현지화 컨벤션 §4.1(`../localization.md#41-localizedtext`) 링크를 연결한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정))
+- [X] T040 [P] [S1] `docs/conventions/directory-file/resources.md`의 String Catalog 소유 문장과 현지화 컨벤션 링크를 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T041 [P] [S1] `docs/conventions/directory-file/feature-layout.md`의 1뎁스 표 `Resources/` 설명을 “흐름이 소유하는 자산과 문구 카탈로그 (§6)”로 고친다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T042 [P] [S1] `docs/conventions/ui-component/folder-file.md`의 `Localization/` 항목에 현지화 컨벤션 §4.1 링크를 연결한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정))
+- [X] T043 [P] [S1] `docs/conventions/ui-component/asset.md`의 컴포넌트 고정 문구 카탈로그 소유 문장을 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T044 [P] [S1] `docs/conventions/view-declarations/constant.md`의 “사용자에게 보이지 않는 정적 문자열”로 고치고 사용자 노출 문구는 `LocalizedText`가 소유한다는 문장과 링크를 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T045 [P] [S1] `docs/conventions/view-declarations.md`의 §2.1 요약 문장을 `constant.md`와 같게 고친다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T046 [P] [S1] `docs/package-rules/ui.md`의 “구현 컨벤션”에 현지화 컨벤션 링크를 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T047 [P] [S1] `docs/package-rules/feature.md`의 “구현 컨벤션”에 현지화 컨벤션 링크를 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
+- [X] T048 [P] [S1] `docs/package-rules/app.md`의 “정책”에 현지화 컨벤션 링크를 추가한다([계약 §D(localization-convention.md)](./contracts/localization-convention.md#d-기존-문서-수정)). `최종 수정일`을 갱신한다
 
 ### 정리와 단위 검증
 
@@ -453,7 +453,7 @@ commit하지 않은 상태여야 한다.
 
 - 순서: 실행 단위 1(공통 manifest) → 2(UIComponent) → 3(컨벤션 문서) → 4(Feature 기반) → 5(Feature 흐름별)
   → 6(GitIt) → 전체 완료 검증.
-- 근거: [architecture.md §3.1](../../docs/architecture.md)의 `App → Feature → UI` 의존에서 UI → Feature → App 순서를
+- 근거: [아키텍처 문서 §3.1(architecture.md)](../../docs/architecture.md)의 `App → Feature → UI` 의존에서 UI → Feature → App 순서를
   도출했다. 공통 manifest는 모든 카탈로그보다 먼저 필요하다. `Localization/` 폴더 허용 문서는 그 폴더를 처음 만드는
   단위 2의 첫 작업이고, 나머지 컨벤션 문서는 R1 확인(단위 2) 뒤, Feature 일괄 적용 전에 둔다. 변경하지 않는 `Composition`·`Domain`·`Data`·`Infrastructure`는 건너뛴다.
 - 실행 단위 5의 흐름 순서(MainShell → Saved → ProjectList → Home → Onboarding → ProjectDetail → ShareRegistration →

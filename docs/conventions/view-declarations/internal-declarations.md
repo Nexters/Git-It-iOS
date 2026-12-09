@@ -1,6 +1,6 @@
 # View 내부 선언
 
-[Git It iOS View 내부 선언 컨벤션](../view-declarations.md)의 규칙 문서입니다.
+[Git It iOS View 내부 선언 컨벤션(view-declarations.md)](../view-declarations.md)의 규칙 문서입니다.
 
 **View가 소유하는 선언은 언제나 그 View의 이름 아래에, 소유 View와 같은 파일에
 둡니다.** 파일 최상위로 꺼내지 않고, `{View}+{선언}.swift`처럼 별도 파일로도 나누지
@@ -22,7 +22,7 @@
 
 `Item`처럼 View가 소유하는 그 밖의 보조 타입도 같은 규칙으로 중첩합니다.
 Feature 화면에는 `Constant`와 화면 전용 렌더링 보조 선언만 둘 수 있으며, 상태·Action을
-다시 표현하는 보조 모델은 만들지 않습니다([View 컨벤션 — 공개 생성 경로](../view/display-value-binding-callback.md)).
+다시 표현하는 보조 모델은 만들지 않습니다([View 컨벤션 — 공개 생성 경로(display-value-binding-callback.md)](../view/display-value-binding-callback.md)).
 소유 View가 이름에 문맥을 제공하므로 타입 이름에 View 이름을 반복하지 않습니다.
 `ExampleButtonStyle`이 아니라 `ExampleButton.Style`, `ExampleListItem`이 아니라
 `ExampleList.Item`으로 부릅니다.
@@ -34,7 +34,7 @@ Feature 화면에는 `Constant`와 화면 전용 렌더링 보조 선언만 둘 
 형태로 받습니다. 식별자는 표시 값 개수에 세지 않으며, 표시 값이 1개 이하이면 모델을 두지
 않습니다. 상태·`Binding`·콜백·동작 설정은 `DisplayModel`에 넣지 않고 초기화 인자·상태 선언 메서드와
 저장 프로퍼티로 따로 둡니다. 인자 구분 기준은
-[View 컨벤션 — 표시 값, Binding과 콜백](../view/display-value-binding-callback.md)이
+[View 컨벤션 — 표시 값, Binding과 콜백(display-value-binding-callback.md)](../view/display-value-binding-callback.md)이
 소유합니다.
 
 ```swift
@@ -64,4 +64,4 @@ extension ExampleCard {
 ```
 
 프리뷰 전용 타입은 View의 계약이 아니므로 중첩 대상이 아니며
-[View 컨벤션 — 프리뷰](../view/preview.md)이 정한 자리에 둡니다.
+[View 컨벤션 — 프리뷰(preview.md)](../view/preview.md)이 정한 자리에 둡니다.

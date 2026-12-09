@@ -1,6 +1,6 @@
 # 빠른 시작: 검증 절차
 
-**기능**: [spec.md](./spec.md) · **계획**: [plan.md](./plan.md)
+**기능**: [기능 명세(spec.md)](./spec.md) · **계획**: [구현 계획(plan.md)](./plan.md)
 
 이 문서는 각 작업 단위와 최종 상태를 검증하는 방법이다. 구현 세부는 `tasks.md`와 구현 단계가
 소유한다.
@@ -29,8 +29,8 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 **기대 결과**
 
 - compile과 test가 모두 성공한다. 실패하면 구성·컴파일·테스트·Simulator 환경 중 어디서 실패했는지
-  구분해 기록한다([테스트 실행 기록](../../docs/conventions/test/execution-record.md)).
-- 테스트를 옮긴 단위는 [research.md §6](./research.md#6-단언-이관-대응표-sc-011)에 대응표 행을 채운다.
+  구분해 기록한다([테스트 실행 기록(execution-record.md)](../../docs/conventions/test/execution-record.md)).
+- 테스트를 옮긴 단위는 [조사 문서 §6(research.md)](./research.md#6-단언-이관-대응표-sc-011)에 대응표 행을 채운다.
   이관 전 `@Test` 하나마다 이관 뒤 위치가 있다.
 
 ## 2. 단위별 구조 점검 (리뷰 대조)
@@ -49,7 +49,7 @@ grep -rnE '@Shared|@Dependency' --include='*.swift' . | grep -v '/Derived/'
 
 **기대 결과**: 세 명령 모두 출력이 없다.
 
-화면 디렉터리 간 참조(SC-010)는 [research.md §3.7](./research.md#37-전체-분류-리팩토링-완료-후-예정-sc-007)의
+화면 디렉터리 간 참조(SC-010)는 [조사 문서 §3.7(research.md)](./research.md#37-전체-분류-리팩토링-완료-후-예정-sc-007)의
 분류표를 기준으로 리뷰어가 확인한다. 각 화면 폴더의 파일이 다른 화면 폴더의 타입을 참조하지
 않는지 본다.
 

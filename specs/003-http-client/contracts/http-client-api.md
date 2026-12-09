@@ -1,7 +1,7 @@
 # 계약: `CoreHTTP` 공개 API
 
-**날짜**: 2026-08-14 | **명세**: [spec.md](../spec.md) |
-**데이터 모델**: [data-model.md](../data-model.md) | **조사**: [research.md](../research.md)
+**날짜**: 2026-08-14 | **명세**: [기능 명세(spec.md)](../spec.md) |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) | **조사**: [조사 문서(research.md)](../research.md)
 
 `CoreHTTP` target이 Composition Adapter에게 제공하는 인터페이스입니다. 아래 서명은 구현
 지침이며, 타입의 필드 의미와 검증 규칙은 데이터 모델을 정본으로 합니다.

@@ -1,6 +1,6 @@
 # 데이터 모델: Git-It 학습 도메인 UseCase 요구사항
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 문서는 spec.md `핵심 엔터티`를 필드 단위로 확장한 **개념 모델**이다(research.md §2).
 필드명은 `Git-It-server-scheme.json`의 서버 응답 필드명을 정본으로 보존했으며, Swift

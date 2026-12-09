@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/registration-home-ux-fixes`
 
-**날짜**: 2026-09-01(초판), 2026-09-02(개정) | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-01(초판), 2026-09-02(개정) | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/023-registration-home-ux-fixes/spec.md`의 기능 명세
 
@@ -26,9 +26,9 @@
 항목 8(유저 프로필 이미지)은 현행 구현이 이미 요구를 충족하므로 코드를 바꾸지 않고 회귀
 확인만 한다(R-012).
 
-기술 판단의 근거와 기각한 대안은 [research.md](./research.md)에, 타입 정의는
-[data-model.md](./data-model.md)에, 패키지 경계를 넘는 공개 계약은
-[contracts/](./contracts/)에 있다. 검증 절차는 [quickstart.md](./quickstart.md)를 따른다.
+기술 판단의 근거와 기각한 대안은 [조사 문서(research.md)](./research.md)에, 타입 정의는
+[데이터 모델(data-model.md)](./data-model.md)에, 패키지 경계를 넘는 공개 계약은
+[계약 문서 폴더(contracts/)](./contracts/)에 있다. 검증 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md)를 따른다.
 
 ## 2026-09-02 개정
 
@@ -71,7 +71,7 @@ Infrastructure, UI).
 **제약 조건**:
 
 - Domain/Data는 프로젝트 내부 패키지에 의존하지 않는다. Data는 Domain 계약을 직접 구현할 수
-  없어 Composition 어댑터를 경유한다([아키텍처 3.1](../../docs/architecture.md)).
+  없어 Composition 어댑터를 경유한다([아키텍처 3.1(architecture.md)](../../docs/architecture.md)).
 - 의존성은 생성자 주입으로만 전달한다. `@Dependency` 키, Service Locator, 전역 mutable
   container를 production 경로에 쓰지 않는다.
 - 공유로 전달받은 URL은 검증 전 외부 입력이다. 기존 링크 검증 경로를 통과하기 전에는 어떤
@@ -279,7 +279,7 @@ U1~U4를 앞에 두려던 이 계획과 달리 `tasks.md`는 위상 순서를 �
   컴파일되지 않으므로 나눌 수 없다.
 - **의존 순서**: manifest·entitlements → 확장 소스 → 앱 소비 경로.
 - **통합 검증**: `tuist generate` 후 전체 build, 이어서 compile·test.
-  [quickstart.md](./quickstart.md)의 시나리오 6 수동 절차로 공유 시트 노출과 랜딩을 확인한다.
+  [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오 6 수동 절차로 공유 시트 노출과 랜딩을 확인한다.
 - 편의상 묶은 것이 아니다. 나머지 12개 단위는 모두 단일 패키지로 나뉘어 있다.
 
 ### 2026-09-02 개정 이후 남은 작업

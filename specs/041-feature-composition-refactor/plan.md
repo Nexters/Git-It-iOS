@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/feature-composition-refactor` (speckit-specify가 생성, 현재 HEAD에서 재사용 확인)
 
-**날짜**: 2026-09-21 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-21 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `specs/041-feature-composition-refactor/spec.md`의 기능 명세
 
@@ -15,7 +15,7 @@ Feature, 전환 계층 세 분류로 판정하고, 둘 이상의 Reducer에 선�
 하나로 추출한다. 추출한 기능 Feature는 그것을 쓰던 모든 상위 Feature가 `Scope`로 합성하도록 같은
 작업 단위 안에서 전환한다(명세 FR-013).
 
-조사 결과는 [research.md](./research.md)에 있다.
+조사 결과는 [조사 문서(research.md)](./research.md)에 있다.
 - 분해 기준(세 분류와 보조 규칙)을 정했다.
 - 판정: 중복 관심사 4건(I1~I4)은 통합하고 8건(E1~E8)은 제외한다.
 - 자식을 합성하게 되는 화면에서 그 화면만 쓰는 관심사 5건(I2′, S1~S4)을 분리한다(SC-008).
@@ -51,7 +51,7 @@ target). UI 자동화 테스트는 추가하지 않는다(명세 명확화 2026-
 
 **규모/범위**: `sources/Projects/Feature`의 비테스트 `@Reducer` 29개(완료 후 39개), 테스트 파일
 82개. 통합 4건, 화면 고유 분리 5건, 전환 계층 반납 5건, 경로 정리 3건, 제외 8건
-([research.md](./research.md) §3)
+([조사 문서(research.md)](./research.md) §3)
 
 ## 헌법 점검
 
@@ -60,22 +60,22 @@ target). UI 자동화 테스트는 추가하지 않는다(명세 명확화 2026-
 | 원칙 | 판정 | 근거 |
 | --- | --- | --- |
 | 1. 명시적인 경계 | 통과 | 패키지 경계와 Tuist 의존을 바꾸지 않는다. Feature 안의 공용 경계는 디렉터리로 표현하고 리뷰에서 대조한다(FR-022) |
-| 2. 상태와 데이터 안전성 | 통과 | 추출한 기능 Feature마다 상태 소유자가 하나다. 화면마다 독립 인스턴스를 두어 수명을 화면에 묶는다(FR-026). 요청 식별과 취소 경로는 정본 동작 선택에서 보존하거나 강화한다([research.md](./research.md) §4) |
+| 2. 상태와 데이터 안전성 | 통과 | 추출한 기능 Feature마다 상태 소유자가 하나다. 화면마다 독립 인스턴스를 두어 수명을 화면에 묶는다(FR-026). 요청 식별과 취소 경로는 정본 동작 선택에서 보존하거나 강화한다([조사 문서(research.md)](./research.md) §4) |
 | 3. 검증 가능한 변경 | 통과 | 단위마다 compile·test를 실행하고, 이관한 단언의 대응표를 `research.md`에 남긴다(SC-011). 동작 차이는 FR-008에 따라 기록한다 |
-| 4·5. 스킬별 수정 경로 | 통과(예외 1건 기록) | 이 계획은 `plan.md`·`research.md`·`data-model.md`·`quickstart.md`·`contracts/**`만 작성했다. **예외**: 계획 단계에서 FR-024와 [Composition 패키지 규칙](../../docs/package-rules/composition.md)의 충돌을 발견했고, 사용자 승인에 따라 `spec.md`의 FR-024·SC-013·가정 절과 명확화 기록을 함께 정정했다. PR에 기록한다 |
+| 4·5. 스킬별 수정 경로 | 통과(예외 1건 기록) | 이 계획은 `plan.md`·`research.md`·`data-model.md`·`quickstart.md`·`contracts/**`만 작성했다. **예외**: 계획 단계에서 FR-024와 [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)의 충돌을 발견했고, 사용자 승인에 따라 `spec.md`의 FR-024·SC-013·가정 절과 명확화 기록을 함께 정정했다. PR에 기록한다 |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 작성했다 |
 | 7. 위험 기반 실행 단위 | 통과 | 변경 패키지는 `Feature` 하나다. `App`은 최상위 Feature 생성자나 App이 직접 참조하는 Feature 상태 경로가 바뀌는 단위(U3·U8)에서만 불가분 integration unit으로 묶는다(아래 "실행 단위") |
 | 8. Git-flow 브랜치 | 통과 | `feature/feature-composition-refactor` 하나에서 한 PR로 닫는다(FR-021) |
 | 9. 세션 지식 기록 | 해당 없음 | 기록 조건을 충족하는 사건이 없다 |
-| 10. 책임 기반 네이밍 | 통과 | 기능 Feature와 화면 Feature에 구분 접두어·접미어를 두지 않는다(FR-025). 새 이름은 관심사 책임을 드러내며, 이동과 rename을 설계 변경과 섞지 않도록 단위를 나눈다([research.md](./research.md) §5) |
-| 11. 컨벤션 근거 | 통과(공백 1건 기록) | 아래 "적용 컨벤션"에 기록했다. 여러 흐름이 쓰는 Reducer의 배치 자리는 컨벤션에 없다. 결정과 근거를 [research.md](./research.md) §2에 남기고, 형태 어휘 표 갱신은 같은 PR의 작업으로 둔다 |
+| 10. 책임 기반 네이밍 | 통과 | 기능 Feature와 화면 Feature에 구분 접두어·접미어를 두지 않는다(FR-025). 새 이름은 관심사 책임을 드러내며, 이동과 rename을 설계 변경과 섞지 않도록 단위를 나눈다([조사 문서(research.md)](./research.md) §5) |
+| 11. 컨벤션 근거 | 통과(공백 1건 기록) | 아래 "적용 컨벤션"에 기록했다. 여러 흐름이 쓰는 Reducer의 배치 자리는 컨벤션에 없다. 결정과 근거를 [조사 문서(research.md)](./research.md) §2에 남기고, 형태 어휘 표 갱신은 같은 PR의 작업으로 둔다 |
 
 **설계 후 재점검(1단계 완료 시점)**: 판정이 바뀐 원칙은 없다.
 - 원칙 7: 모든 최상위 생성자 시그니처가 유지됨을 계약 문서에서 확인했다. 단, `AppRootFeature`가
   `mainShell.home.projectLoad`·`mainShell.projectList.projects`를, App 테스트가
   `projectDetail.projectDetail.loadStatus`를 직접 참조한다. 그래서 U3·U8은 Feature+App integration
   unit이다(tasks·분석 단계에서 확인).
-- 원칙 1: 공용 → 흐름 참조 금지를 [quickstart.md](./quickstart.md) §2의 리뷰 대조 절차로 고정했다.
+- 원칙 1: 공용 → 흐름 참조 금지를 [빠른 시작 안내(quickstart.md)](./quickstart.md) §2의 리뷰 대조 절차로 고정했다.
 - 원칙 11: 추가된 공백은 `ShareRegistration/` 흐름 루트 배치 편차 1건이며 복잡성 추적에 기록했다.
 
 **브랜치 네임스페이스**: 이 헌법 개정 후 생성된 `feature/` 브랜치다. `/speckit-specify`가
@@ -109,22 +109,22 @@ commit한다.
 
 | 문서 | 이번 설계에 부과한 제약 |
 | --- | --- |
-| [docs/architecture.md](../../docs/architecture.md) | Feature는 Domain·UI에만 의존한다. Feature→Composition 의존은 금지이며, App이 Composition의 dependency를 Feature 초기화 인자에 주입한다. 변경 패키지의 위상 순서는 Feature → App이다 |
-| [docs/package-rules/feature.md](../../docs/package-rules/feature.md) | `@Dependency`·Service Locator를 쓰지 않는다. 상위 Feature는 하위가 쓰는 **최소 subset** UseCase만 전달하고 구현을 교체하거나 새로 만들지 않는다(FR-024의 근거). Feature 공개 표면은 App이 생성하는 Reducer·화면과 delegate로 제한한다. Store 상태를 복제하는 ViewModel을 두지 않는다. Domain 계약을 Feature 안에서 구현하지 않는다(테스트는 Test Double을 `Tests/`에만 둔다) |
-| [docs/package-rules/composition.md](../../docs/package-rules/composition.md) | Composition은 Feature reducer·dependency 묶음을 생성하지 않고 Feature에 의존하지 않는다. 그래서 이번 변경 대상에서 제외한다 |
-| [docs/package-rules/app.md](../../docs/package-rules/app.md) | App은 각 Feature에 실제로 쓰는 UseCase만 주입하며 root Feature를 생성한다. App 호출부는 최상위 Feature 생성자나 App이 직접 참조하는 Feature 상태 경로가 바뀔 때만 함께 바꾼다 |
-| [docs/conventions/tca/feature.md](../../docs/conventions/tca/feature.md) 및 [feature/definition-unit.md](../../docs/conventions/tca/feature/definition-unit.md) | Feature의 정의 단위는 관심사이고 화면과 1:1이 아니다. 화면 없는 Feature도 정상 형태다. 관심사 판별 5항목과 "관심사가 아닌 것" 목록이 분해 기준(FR-001)의 판정 근거다 |
-| [docs/conventions/tca/feature/composition.md](../../docs/conventions/tca/feature/composition.md) | 상위는 하위 State를 프로퍼티로 보유하고 `Scope`로 연결한다. 하위는 `delegate`로만 결과를 알리고 상위는 `input`으로 조정 신호를 보낸다. 여러 곳에서 쓰는 관심사는 복제하지 않고 각 상위가 조합한다 |
-| [docs/conventions/tca/feature/test-validation.md](../../docs/conventions/tca/feature/test-validation.md) | 기능 Feature 테스트는 그 관심사의 Test Double만 주입한다. 화면 Feature 테스트의 종착점은 `delegate` 방출이다(FR-010의 합성 지점 검증 범위) |
-| [docs/conventions/tca/navigation/router.md](../../docs/conventions/tca/navigation/router.md) | Router는 전환 컨텍스트 하나의 전환 상태만 소유하고, 진입 준비·결과 판단은 별개 Feature로 조합한다. 다른 흐름의 진입 Feature를 조합할 수 있다(전환 계층의 참조 허용 근거). `@Shared`·`Binding`으로 상태를 공유하지 않는다(FR-026과 일치). 상위가 하위 내부 상태를 직접 바꾸지 않는다 |
-| [docs/conventions/tca/state.md](../../docs/conventions/tca/state.md) 및 하위 문서 | 배타 상태는 enum으로 둔다. 교체 가능한 요청은 request identity로 늦은 결과를 거부한다. 파생값을 저장하지 않는다. 통합 시 정본 동작은 이 규칙을 만족하는 쪽으로 고른다 |
-| [docs/conventions/tca/effect/dependency-injection.md](../../docs/conventions/tca/effect/dependency-injection.md) | dependency는 initializer로 받아 `private let`으로 보존하고, 테스트는 같은 initializer로 Test Double을 주입한다 |
-| [docs/conventions/directory-file.md](../../docs/conventions/directory-file.md) 및 [directory-file/feature-layout.md](../../docs/conventions/directory-file/feature-layout.md) | Feature 패키지 1뎁스는 흐름이다. 흐름 아래에는 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`만 둔다. `Shared/`는 여러 화면이 쓰는 선언만 담고 그 아래에서만 형태 폴더를 쓴다. 테스트는 `Tests/<흐름>/<화면>/`으로 미러링한다. 흐름 폴더를 옮겨도 manifest는 바꾸지 않는다 |
-| [docs/conventions/directory-file/concern-segment.md](../../docs/conventions/directory-file/concern-segment.md) · [shape-criteria.md](../../docs/conventions/directory-file/shape-criteria.md) · [shape-rules.md](../../docs/conventions/directory-file/shape-rules.md) | 여러 관심사가 함께 쓰는 선언은 `Shared` 세그먼트(`Feature/Shared/`)에 두고 그 아래는 형태 폴더다. 형태 어휘 표에 없는 폴더(`Reducers/`)를 쓰려면 같은 PR에서 표를 갱신한다 |
-| [docs/conventions/file-vocabulary.md](../../docs/conventions/file-vocabulary.md) 및 [file-vocabulary/shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | 파일 하나에 타입 하나. 중첩 타입 분할은 `{상위타입}+{중첩타입}.swift`. `Feature/Shared/`·`Feature/<흐름>/Shared/`에 `Reducers/`, `Tests/Shared/`에 미러링 행을 추가해야 한다 |
-| [docs/conventions/naming.md](../../docs/conventions/naming.md) (public-type, affixes, rename) | 기능 Feature 이름은 관심사 책임을 드러낸다. 분류 표시용 일괄 접미어를 쓰지 않는다(FR-025). 이동·rename은 동작 변경과 분리한다 |
-| [docs/conventions/test.md](../../docs/conventions/test.md) 및 [test/feature-tca.md](../../docs/conventions/test/feature-tca.md) | Swift Testing + `TestStore`를 쓰고, 테스트 이름은 한국어 동작 문장이다. Test Double은 initializer로 주입한다. 둘 이상의 파일이 쓰는 Test Double은 `TestDoubles/`에 둔다 |
-| [docs/conventions/view.md](../../docs/conventions/view.md) · [view/screen-subview.md](../../docs/conventions/view/screen-subview.md) | View는 화면 디렉터리에 남는다(FR-027). 자식 store 스코핑으로 분리하는 서브뷰는 화면 타입에 중첩한 서브뷰 규칙을 따른다. 레이아웃·토큰·컴포넌트는 바꾸지 않는다(FR-023) |
+| [아키텍처 문서(architecture.md)](../../docs/architecture.md) | Feature는 Domain·UI에만 의존한다. Feature→Composition 의존은 금지이며, App이 Composition의 dependency를 Feature 초기화 인자에 주입한다. 변경 패키지의 위상 순서는 Feature → App이다 |
+| [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md) | `@Dependency`·Service Locator를 쓰지 않는다. 상위 Feature는 하위가 쓰는 **최소 subset** UseCase만 전달하고 구현을 교체하거나 새로 만들지 않는다(FR-024의 근거). Feature 공개 표면은 App이 생성하는 Reducer·화면과 delegate로 제한한다. Store 상태를 복제하는 ViewModel을 두지 않는다. Domain 계약을 Feature 안에서 구현하지 않는다(테스트는 Test Double을 `Tests/`에만 둔다) |
+| [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md) | Composition은 Feature reducer·dependency 묶음을 생성하지 않고 Feature에 의존하지 않는다. 그래서 이번 변경 대상에서 제외한다 |
+| [App 패키지 규칙(app.md)](../../docs/package-rules/app.md) | App은 각 Feature에 실제로 쓰는 UseCase만 주입하며 root Feature를 생성한다. App 호출부는 최상위 Feature 생성자나 App이 직접 참조하는 Feature 상태 경로가 바뀔 때만 함께 바꾼다 |
+| [TCA Feature 분리 컨벤션(feature.md)](../../docs/conventions/tca/feature.md) 및 [TCA Feature 분리 컨벤션의 관심사 정의 단위(definition-unit.md)](../../docs/conventions/tca/feature/definition-unit.md) | Feature의 정의 단위는 관심사이고 화면과 1:1이 아니다. 화면 없는 Feature도 정상 형태다. 관심사 판별 5항목과 "관심사가 아닌 것" 목록이 분해 기준(FR-001)의 판정 근거다 |
+| [TCA Feature 분리 컨벤션의 Feature 조합(composition.md)](../../docs/conventions/tca/feature/composition.md) | 상위는 하위 State를 프로퍼티로 보유하고 `Scope`로 연결한다. 하위는 `delegate`로만 결과를 알리고 상위는 `input`으로 조정 신호를 보낸다. 여러 곳에서 쓰는 관심사는 복제하지 않고 각 상위가 조합한다 |
+| [TCA Feature 분리 컨벤션의 정의 단위 검증(test-validation.md)](../../docs/conventions/tca/feature/test-validation.md) | 기능 Feature 테스트는 그 관심사의 Test Double만 주입한다. 화면 Feature 테스트의 종착점은 `delegate` 방출이다(FR-010의 합성 지점 검증 범위) |
+| [TCA Navigation과 화면 연결 컨벤션의 Router-Feature와 화면 전환 소유(router.md)](../../docs/conventions/tca/navigation/router.md) | Router는 전환 컨텍스트 하나의 전환 상태만 소유하고, 진입 준비·결과 판단은 별개 Feature로 조합한다. 다른 흐름의 진입 Feature를 조합할 수 있다(전환 계층의 참조 허용 근거). `@Shared`·`Binding`으로 상태를 공유하지 않는다(FR-026과 일치). 상위가 하위 내부 상태를 직접 바꾸지 않는다 |
+| [TCA State 컨벤션(state.md)](../../docs/conventions/tca/state.md) 및 하위 문서 | 배타 상태는 enum으로 둔다. 교체 가능한 요청은 request identity로 늦은 결과를 거부한다. 파생값을 저장하지 않는다. 통합 시 정본 동작은 이 규칙을 만족하는 쪽으로 고른다 |
+| [TCA Reducer와 Effect 컨벤션의 의존성 주입(dependency-injection.md)](../../docs/conventions/tca/effect/dependency-injection.md) | dependency는 initializer로 받아 `private let`으로 보존하고, 테스트는 같은 initializer로 Test Double을 주입한다 |
+| [디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md) 및 [디렉터리·파일 컨벤션의 Feature 패키지의 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md) | Feature 패키지 1뎁스는 흐름이다. 흐름 아래에는 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`만 둔다. `Shared/`는 여러 화면이 쓰는 선언만 담고 그 아래에서만 형태 폴더를 쓴다. 테스트는 `Tests/<흐름>/<화면>/`으로 미러링한다. 흐름 폴더를 옮겨도 manifest는 바꾸지 않는다 |
+| [디렉터리·파일 컨벤션의 관심사 세그먼트(concern-segment.md)](../../docs/conventions/directory-file/concern-segment.md) · [디렉터리·파일 컨벤션의 형태 판단 기준(shape-criteria.md)](../../docs/conventions/directory-file/shape-criteria.md) · [디렉터리·파일 컨벤션의 형태 규칙(shape-rules.md)](../../docs/conventions/directory-file/shape-rules.md) | 여러 관심사가 함께 쓰는 선언은 `Shared` 세그먼트(`Feature/Shared/`)에 두고 그 아래는 형태 폴더다. 형태 어휘 표에 없는 폴더(`Reducers/`)를 쓰려면 같은 PR에서 표를 갱신한다 |
+| [파일·형태 어휘 컨벤션(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md) 및 [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | 파일 하나에 타입 하나. 중첩 타입 분할은 `{상위타입}+{중첩타입}.swift`. `Feature/Shared/`·`Feature/<흐름>/Shared/`에 `Reducers/`, `Tests/Shared/`에 미러링 행을 추가해야 한다 |
+| [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) (public-type, affixes, rename) | 기능 Feature 이름은 관심사 책임을 드러낸다. 분류 표시용 일괄 접미어를 쓰지 않는다(FR-025). 이동·rename은 동작 변경과 분리한다 |
+| [테스트 컨벤션(test.md)](../../docs/conventions/test.md) 및 [테스트 컨벤션의 Feature와 TCA 테스트(feature-tca.md)](../../docs/conventions/test/feature-tca.md) | Swift Testing + `TestStore`를 쓰고, 테스트 이름은 한국어 동작 문장이다. Test Double은 initializer로 주입한다. 둘 이상의 파일이 쓰는 Test Double은 `TestDoubles/`에 둔다 |
+| [View 컨벤션(view.md)](../../docs/conventions/view.md) · [View 컨벤션의 화면 전용 서브뷰(screen-subview.md)](../../docs/conventions/view/screen-subview.md) | View는 화면 디렉터리에 남는다(FR-027). 자식 store 스코핑으로 분리하는 서브뷰는 화면 타입에 중첩한 서브뷰 규칙을 따른다. 레이아웃·토큰·컴포넌트는 바꾸지 않는다(FR-023) |
 
 ## 프로젝트 구조
 
@@ -191,8 +191,8 @@ docs/conventions/tca/feature.md                        # U12: 분해 기준, 분
 docs/conventions/tca/feature/classification.md         # U12: 최종 분류·제외 사유·동작 차이
 ```
 
-추출 대상과 각 파일의 정확한 경로는 [research.md](./research.md) §3·§5, 상태 모델은
-[data-model.md](./data-model.md), 공개 표면은 [contracts](./contracts/feature-composition-contracts.md)가
+추출 대상과 각 파일의 정확한 경로는 [조사 문서(research.md)](./research.md) §3·§5, 상태 모델은
+[데이터 모델(data-model.md)](./data-model.md), 공개 표면은 [추출 기능 Feature의 공개 표면 계약(feature-composition-contracts.md)](./contracts/feature-composition-contracts.md)가
 정한다. 위 트리의 새 타입 이름은 이번 설계에서 확정한 공개 이름이다. 최상위 Feature 생성자는
 바뀌지 않는다. App에서는 상태 경로 변경을 따라가는 `App/GitIt/Reducers/AppRootFeature.swift`(U3)와
 `App/Tests/GitIt/Reducers/AppRootFeatureTests.swift`(U3·U8)만 수정한다. `App/ShareExtension/ShareViewController.swift`는
@@ -206,7 +206,7 @@ docs/conventions/tca/feature/classification.md         # U12: 최종 분류·제
 - 한 화면만 쓰면 그 화면 폴더, 한 전환 계층만 쓰면 그 흐름의 `Router/`에 둔다(FR-022, 선례
   `OnboardingExitFeature`).
 
-근거와 기각한 대안은 [research.md](./research.md) §2에 있다.
+근거와 기각한 대안은 [조사 문서(research.md)](./research.md) §2에 있다.
 
 ## 실행 단위
 
@@ -222,7 +222,7 @@ Feature 변경과 App 변경을 떼면 compile되지 않으므로 불가분 inte
 
 | 순서 | 단위 | 시나리오 | 포함 내용 | 선행 |
 | --- | --- | --- | --- | --- |
-| U0 | 식별 결과 확정 | 1 | [research.md](./research.md) §1·§3(이 계획 산출물로 충족). 소스 변경 없음 | 없음 |
+| U0 | 식별 결과 확정 | 1 | [조사 문서(research.md)](./research.md) §1·§3(이 계획 산출물로 충족). 소스 변경 없음 | 없음 |
 | U1 | 공용 경로 정리 | 2 | P1~P3 순수 이동과 참조·테스트 경로 갱신. 형태 어휘 표·feature-layout 갱신 | U0 |
 | U2 | 사용자 프로필 조회 | 2 | I1 추출. Home·Profile·Settings 합성 전환, SettingsRouter 직접 쓰기 제거(R3). 테스트 이관 | U1 |
 | U3 | 프로젝트 요약 목록 | 2 | I2 추출. Home·ProjectList 합성 전환. 테스트 이관 | U2 |
@@ -240,7 +240,7 @@ Feature 변경과 App 변경을 떼면 compile되지 않으므로 불가분 inte
   이어서 수정하는 U3→U4→U7·U8은 직렬로 둔다. U5·U10·U11은 다른 단위와 파일이 겹치지 않아 순서를
   바꿀 수 있다.
 - **단위 완료 조건**: 단위마다 `compile`을, 테스트를 옮긴 단위는 `test`까지 실행한다. 단위 완료
-  시점에 그 관심사의 중복 선언이 남지 않는다(FR-013). 절차는 [quickstart.md](./quickstart.md)에 있다.
+  시점에 그 관심사의 중복 선언이 남지 않는다(FR-013). 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 있다.
 - **범위 주의**: U6~U11은 명세 SC-008(화면 Feature가 관심사 상태를 직접 선언하지 않음)과 시나리오
   3-4(전환 계층의 기능 상태 반납)를 만족하기 위한 분리다. 사용자 관찰 동작 차이는 없다(research §4).
 
@@ -248,6 +248,6 @@ Feature 변경과 App 변경을 떼면 compile되지 않으므로 불가분 inte
 
 | 위반 | 필요한 이유 | 더 단순한 대안을 기각한 이유 |
 | --- | --- | --- |
-| 계획 스킬이 `spec.md`를 수정함(원칙 4·5 예외) | FR-024가 [Composition 패키지 규칙](../../docs/package-rules/composition.md)과 충돌해 원칙 11에 따라 계획을 생성할 수 없었다 | 계획을 중단하고 `/speckit-clarify`를 다시 실행하는 대안을 사용자에게 제시했다. 사용자가 즉시 정정을 선택하고 명세 수정을 승인했다 |
-| 형태 어휘 표에 없는 `Reducers/`를 Feature 패키지 `Shared/` 아래 도입 | 둘 이상 흐름이 쓰는 기능 Feature의 자리가 컨벤션에 없다. FR-022는 공용 디렉터리를 요구한다 | 흐름 하나를 골라 그 아래 화면 폴더로 두는 기존 관행(`ProjectDetail/SingleQuestionEntry`)은 화면 없는 Feature를 화면 폴더에 두어 feature-layout과 어긋나고, 공용 Feature가 흐름을 참조하게 만든다. [shape-rules](../../docs/conventions/directory-file/shape-rules.md)가 요구하는 대로 같은 PR에서 표를 갱신한다(U1) |
-| `ShareRegistration/` 흐름 루트에 새 Feature 파일 추가 | R2 분리 Feature의 자리가 필요하다. 사용자 결정에 따라 `ShareRegistrationFeature`의 이름·위치를 유지한다 | 흐름 루트에 파일을 두는 기존 편차를 이번에 `Router/`로 정리하면 이동·rename이 설계 변경과 섞인다([rename 분리](../../docs/conventions/naming/rename.md)). 배치 정리는 후속 과제로 남긴다 |
+| 계획 스킬이 `spec.md`를 수정함(원칙 4·5 예외) | FR-024가 [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)과 충돌해 원칙 11에 따라 계획을 생성할 수 없었다 | 계획을 중단하고 `/speckit-clarify`를 다시 실행하는 대안을 사용자에게 제시했다. 사용자가 즉시 정정을 선택하고 명세 수정을 승인했다 |
+| 형태 어휘 표에 없는 `Reducers/`를 Feature 패키지 `Shared/` 아래 도입 | 둘 이상 흐름이 쓰는 기능 Feature의 자리가 컨벤션에 없다. FR-022는 공용 디렉터리를 요구한다 | 흐름 하나를 골라 그 아래 화면 폴더로 두는 기존 관행(`ProjectDetail/SingleQuestionEntry`)은 화면 없는 Feature를 화면 폴더에 두어 feature-layout과 어긋나고, 공용 Feature가 흐름을 참조하게 만든다. [디렉터리·파일 컨벤션의 형태 규칙(shape-rules.md)](../../docs/conventions/directory-file/shape-rules.md)가 요구하는 대로 같은 PR에서 표를 갱신한다(U1) |
+| `ShareRegistration/` 흐름 루트에 새 Feature 파일 추가 | R2 분리 Feature의 자리가 필요하다. 사용자 결정에 따라 `ShareRegistrationFeature`의 이름·위치를 유지한다 | 흐름 루트에 파일을 두는 기존 편차를 이번에 `Router/`로 정리하면 이동·rename이 설계 변경과 섞인다([rename 분리(rename.md)](../../docs/conventions/naming/rename.md)). 배치 정리는 후속 과제로 남긴다 |

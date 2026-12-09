@@ -2,13 +2,13 @@
 
 **입력**: `/specs/032-composition-responsibility/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md)(필수), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/README.md](./contracts/README.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md)(필수), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md), [Composition 책임 경계 계약 변경(README.md)](./contracts/README.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를 실행 기준선으로 고정한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 필요한 경우에만 만든다.
 
-**테스트**: 명세 [spec.md](./spec.md)의 SC-007·SC-009·SC-010이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다. 특히 저장 키 보존은 이동과 무관한 고정 문자열로 확인한다([research.md](./research.md) 8절).
+**테스트**: 명세 [기능 명세(spec.md)](./spec.md)의 SC-007·SC-009·SC-010이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다. 특히 저장 키 보존은 이동과 무관한 고정 문자열로 확인한다([조사 문서(research.md)](./research.md) 8절).
 
-**구성**: [plan.md](./plan.md)의 실행 단위 I1~I6, U1을 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S4]` 라벨로 추적한다.
+**구성**: [구현 계획(plan.md)](./plan.md)의 실행 단위 I1~I6, U1을 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S4]` 라벨로 추적한다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -19,13 +19,13 @@
 ## 실행 단위 소유권 규칙
 
 - 파일 변경 작업은 책임 패키지 단계에 배치한다.
-- 위상 순서의 근거는 [아키텍처 3.1](../../docs/architecture.md)의 패키지 의존성 표다. `Infrastructure`가 가장 아래, `Data`는 그 뒤, `Domain`은 독립, `Composition`은 셋 뒤, `App`이 마지막이다.
-- 이 명세의 여섯 코드 단위는 모두 다중 패키지 integration unit이다. 근거는 [plan.md](./plan.md)의 각 "I{N}을 다중 패키지 단위로 두는 근거"에 있다.
+- 위상 순서의 근거는 [아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 패키지 의존성 표다. `Infrastructure`가 가장 아래, `Data`는 그 뒤, `Domain`은 독립, `Composition`은 셋 뒤, `App`이 마지막이다.
+- 이 명세의 여섯 코드 단위는 모두 다중 패키지 integration unit이다. 근거는 [구현 계획(plan.md)](./plan.md)의 각 "I{N}을 다중 패키지 단위로 두는 근거"에 있다.
 - U1(문서)은 이동 결과를 기록하므로 모든 코드 단위 뒤에 둔다.
 
 ## 저장 좌표 불변 규칙
 
-I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목록은 [data-model.md](./data-model.md) 2절에 있다. 이동 작업마다 원본 파일의 문자열을 복사해 넣고, 확인 테스트는 그 문자열을 테스트 파일에 직접 적어 비교한다.
+I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목록은 [데이터 모델(data-model.md)](./data-model.md) 2절에 있다. 이동 작업마다 원본 파일의 문자열을 복사해 넣고, 확인 테스트는 그 문자열을 테스트 파일에 직접 적어 비교한다.
 
 ---
 
@@ -43,7 +43,7 @@ I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목�
 
 ### 준비
 
-- [X] T001 [no-write] [S4] 적용 전 지표를 측정한다 — [quickstart.md](./quickstart.md)의 "기준선 측정" 네 명령을 실행하고 값을 이 파일의 "기준선 기록" 절에 적는다
+- [X] T001 [no-write] [S4] 적용 전 지표를 측정한다 — [빠른 시작 안내(quickstart.md)](./quickstart.md)의 "기준선 측정" 네 명령을 실행하고 값을 이 파일의 "기준선 기록" 절에 적는다
 
 ### 구현
 
@@ -80,8 +80,8 @@ I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목�
 
 ### 준비
 
-- [X] T010 [no-write] [S1] [data-model.md](./data-model.md) 2절의 저장 좌표 10개를 현재 소스에서 하나씩 확인하고, 값이 표와 다르면 표를 고치지 말고 차이를 이 파일의 "이동 기록" 절에 적는다
-  - **범위 보정**: [data-model.md](./data-model.md) 2절의 저장 좌표 10개는 이동 전 소스와 모두 일치했다. 표를 고칠 차이는 없었다. 다만 표에 없던 좌표 `com.nexters.hytime.gitit.generationProgress`(레거시 생성 진행 네임스페이스)가 `LearningProjectAssembly`에 남아 있어 같은 단위에서 `sources/Projects/Data/LearningProject/Stores/GenerationStateMigration.swift`로 함께 옮겼다
+- [X] T010 [no-write] [S1] [데이터 모델(data-model.md)](./data-model.md) 2절의 저장 좌표 10개를 현재 소스에서 하나씩 확인하고, 값이 표와 다르면 표를 고치지 말고 차이를 이 파일의 "이동 기록" 절에 적는다
+  - **범위 보정**: [데이터 모델(data-model.md)](./data-model.md) 2절의 저장 좌표 10개는 이동 전 소스와 모두 일치했다. 표를 고칠 차이는 없었다. 다만 표에 없던 좌표 `com.nexters.hytime.gitit.generationProgress`(레거시 생성 진행 네임스페이스)가 `LearningProjectAssembly`에 남아 있어 같은 단위에서 `sources/Projects/Data/LearningProject/Stores/GenerationStateMigration.swift`로 함께 옮겼다
 
 ### 테스트
 
@@ -99,7 +99,7 @@ I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목�
 - [X] T016 [P] [S1] `sources/Projects/Data/Authentication/Layouts/SessionKeychainLayout.swift`를 만들고 `sources/Projects/Composition/Adapter/Layouts/SessionKeychainLayout.swift`의 내용을 옮긴다. 공개 범위를 `DataAuthentication` 밖에서 필요한 만큼만 넓힌다
 - [X] T017 [P] [S1] `sources/Projects/Data/Authentication/Layouts/AppleIdentityKeychainLayout.swift`를 만들고 `sources/Projects/Composition/Adapter/Layouts/AppleIdentityKeychainLayout.swift`의 내용을 옮긴다
 - [X] T018 [S1] `sources/Projects/Data/Authentication/Codings/SessionRecordKeychainCoding.swift`를 만들고 `sources/Projects/Composition/Adapter/Codings/SessionRecordKeychainCoding.swift`의 내용을 옮긴다
-  - **범위 보정**: `Data`는 `Domain`에 의존할 수 없으므로([아키텍처 3.1](../../docs/architecture.md)) 저장 계약은 Domain `SessionRecord`를 다룰 수 없다. `sources/Projects/Data/Authentication/Models/StoredSessionRecord.swift`를 저장 전용 레코드로 새로 두고(와이어 필드 이름은 이동 전과 동일), Domain 타입과의 변환은 `sources/Projects/Composition/Adapter/Codings/SessionRecordCoding.swift`가 맡는다. 두 경로를 이 단위에 추가한다
+  - **범위 보정**: `Data`는 `Domain`에 의존할 수 없으므로([아키텍처 3.1(architecture.md)](../../docs/architecture.md)) 저장 계약은 Domain `SessionRecord`를 다룰 수 없다. `sources/Projects/Data/Authentication/Models/StoredSessionRecord.swift`를 저장 전용 레코드로 새로 두고(와이어 필드 이름은 이동 전과 동일), Domain 타입과의 변환은 `sources/Projects/Composition/Adapter/Codings/SessionRecordCoding.swift`가 맡는다. 두 경로를 이 단위에 추가한다
 - [X] T019 [S1] `sources/Projects/Data/Authentication/Codings/SharedSessionStateMarkerCoding.swift`를 만들고 `sources/Projects/Composition/Adapter/Codings/SharedSessionStateMarkerCoding.swift`의 내용을 옮긴다. 마커 키와 스키마 버전은 이 파일이 소유하고 네임스페이스는 T014가 공개한 값을 쓴다
 - [X] T020 [S1] `sources/Projects/Data/Authentication/Migrations/SessionKeychainMigration.swift`를 만들고 `sources/Projects/Composition/Adapter/Migrations/SessionKeychainMigration.swift`의 내용을 옮긴다
 - [X] T021 [S1] `sources/Projects/Data/LearningProject/Codings/PendingGenerationReminderCoding.swift`를 만들고 `sources/Projects/Composition/Adapter/Codings/PendingGenerationReminderCoding.swift`의 내용을 옮긴다. 대기 리마인드 키와 보관 한도는 이 파일이 소유한다
@@ -288,7 +288,7 @@ I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목�
 
 - [X] T075 [S4] `sources/Projects/App/GitIt/Launch/AppLaunchSequence.swift`를 만들어 기동 절차를 순서대로 실행하는 타입을 둔다
 - [X] T076 [S4] `sources/Projects/Composition/App/Assemblies/AppComposition.swift`에서 `bootstrap` 클로저를 제거하고 마커 저장·푸시 클라이언트 활성화·AppDelegate 구성·관측 시작을 순서 없는 개별 프로퍼티로 공개한다
-  - **범위 보정**: `App`은 `Infrastructure`에 의존할 수 없으므로([아키텍처 3.1](../../docs/architecture.md)) AppDelegate 구성은 `PushNotificationCallbacks`를 App에 노출하지 않고 `configureAppDelegate: @MainActor @Sendable (PushNotificationAppDelegate) -> Void`로 감싸 공개한다. 나머지 세 조각은 `recordSharedSessionState`, `activatePushClient`, `startObservingGenerationState`다
+  - **범위 보정**: `App`은 `Infrastructure`에 의존할 수 없으므로([아키텍처 3.1(architecture.md)](../../docs/architecture.md)) AppDelegate 구성은 `PushNotificationCallbacks`를 App에 노출하지 않고 `configureAppDelegate: @MainActor @Sendable (PushNotificationAppDelegate) -> Void`로 감싸 공개한다. 나머지 세 조각은 `recordSharedSessionState`, `activatePushClient`, `startObservingGenerationState`다
 - [X] T077 [S4] `sources/Projects/App/GitIt/GitItApp.swift`가 `composition.bootstrap(appDelegate)` 대신 T075의 타입을 호출하도록 바꾼다
   - **범위 보정**: `sources/Projects/App/Tests/GitIt/GitItCompositionLifetimeTests.swift`의 테스트 이름 2건이 사라진 `bootstrap`을 가리키고 있어 "기동 순서 실행 이전"으로 함께 고쳤다
 - [X] T078 [S4] `sources/Projects/Composition/Tests/App/Assemblies/AppCompositionPublicSurfaceTests.swift`의 공개 프로퍼티 기대 목록을 T076의 결과에 맞춰 갱신한다
@@ -315,7 +315,7 @@ I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목�
 
 ### 구현
 
-- [X] T081 [S1] [S2] [S3] [S4] `docs/package-rules/composition.md`에 이동 후 Composition에 남는 것(Adapter와 조립)과 남지 않는 것(저장 스키마·판정 규칙·표시 문구·기동 순서·외부 라이브러리 타입)을 적고, 조립 시점의 인스턴스 생성은 허용된다는 구분을 [아키텍처 3.5](../../docs/architecture.md) 근거와 함께 명시한다
+- [X] T081 [S1] [S2] [S3] [S4] `docs/package-rules/composition.md`에 이동 후 Composition에 남는 것(Adapter와 조립)과 남지 않는 것(저장 스키마·판정 규칙·표시 문구·기동 순서·외부 라이브러리 타입)을 적고, 조립 시점의 인스턴스 생성은 허용된다는 구분을 [아키텍처 3.5(architecture.md)](../../docs/architecture.md) 근거와 함께 명시한다
 
 ### 단위 검증
 
@@ -335,10 +335,10 @@ I2가 옮기는 문자열은 한 글자도 바뀌어서는 안 된다. 값 목�
   - **기록**: `make tuist` 실행 전후 `git status --short`가 동일했다. 추적 파일 변경 없음
 - [X] T084 [no-write] 전체 `build` → `compile` → `test`를 실행하고 결과를 기록한다. `Feature`와 `AppTests`의 기존 실패 목록이 늘지 않았는지로 판정한다
   - **기록**: `build` 9/9 성공, `compile` 7/7 성공, `test` 시도 7 중 성공 5 실패 2. 실패한 `Feature`와 `AppTests`는 명세 032 시작 전 기준선(`시도=7 성공=5 실패=2`)과 같다. `Feature`는 `AppEntryFeatureTests` 계열의 기존 실패, `AppTests`는 `AppRootFeature root 전환` suite의 기존 실패 19건이며 둘 다 이 명세가 건드리지 않은 파일이다
-- [X] T085 [no-write] [S1] [S2] [S3] [S4] [quickstart.md](./quickstart.md)의 시나리오별 검증과 기준선 재측정을 모두 확인하고 값을 이 파일의 "기준선 기록" 절에 적는다
-  - **기록**: 남은 저장 API 직접 사용 5건은 모두 조립 시점의 인스턴스 생성이며 네임스페이스는 Data·Infrastructure 상수를 참조한다. [아키텍처 3.5](../../docs/architecture.md)가 허용하는 범위다
+- [X] T085 [no-write] [S1] [S2] [S3] [S4] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 검증과 기준선 재측정을 모두 확인하고 값을 이 파일의 "기준선 기록" 절에 적는다
+  - **기록**: 남은 저장 API 직접 사용 5건은 모두 조립 시점의 인스턴스 생성이며 네임스페이스는 Data·Infrastructure 상수를 참조한다. [아키텍처 3.5(architecture.md)](../../docs/architecture.md)가 허용하는 범위다
 - [X] T086 [no-write] 이 파일의 "이동 기록"이 제거된 모든 테스트 파일의 이관처 또는 제거 근거를 담고 있는지 확인한다
-- [ ] T087 [no-write] [quickstart.md](./quickstart.md)의 수동 회귀 3종(로그인 유지, 공유 확장 세션 판정, 생성 완료 리마인드)을 기존 설치 상태를 지우지 않은 기기에서 확인하고 결과를 보고한다
+- [ ] T087 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 수동 회귀 3종(로그인 유지, 공유 확장 세션 판정, 생성 완료 리마인드)을 기존 설치 상태를 지우지 않은 기기에서 확인하고 결과를 보고한다
   - **미완료**: 기존 설치 상태를 유지한 기기에서만 확인할 수 있어 실행 주체를 확인해야 한다(이 파일 "승인이 필요한 지점" 참조). 저장 좌표가 바뀌지 않았다는 근거는 `sources/Projects/Data/Tests/Authentication/Layouts/SessionStorageCoordinateTests.swift`와 `sources/Projects/Data/Tests/LearningProject/Layouts/GenerationReminderStorageCoordinateTests.swift`가 고정 문자열로 확인한다
 
 ---
@@ -387,7 +387,7 @@ I1 (Infrastructure + Composition)   외부 라이브러리 은닉
 
 - I1을 먼저 두는 이유: 범위가 가장 작고 다른 단위가 만드는 파일에 의존하지 않는다.
 - I2를 I3~I5보다 먼저 두는 이유: 세 단위 모두 I2가 옮긴 저장 타입을 참조한다. 먼저 옮기지 않으면 중간에 Composition을 거쳐 참조하는 상태가 생긴다.
-- I3·I4·I5는 서로 독립이다. I2가 끝난 뒤 순서를 바꿔도 된다. 위 순서는 [plan.md](./plan.md)의 실행 단위 표를 따른다.
+- I3·I4·I5는 서로 독립이다. I2가 끝난 뒤 순서를 바꿔도 된다. 위 순서는 [구현 계획(plan.md)](./plan.md)의 실행 단위 표를 따른다.
 - I6을 마지막에 두는 이유: I1~I5가 조각을 정리한 뒤라야 `AppComposition`이 무엇을 공개할지 확정된다.
 
 ## 병렬 실행 기회
@@ -404,6 +404,6 @@ I1 (Infrastructure + Composition)   외부 라이브러리 은닉
 
 이 명세의 작업은 모두 이미 승인된 기능 범위 안에 있으므로 단위 사이에 승인 게이트를 두지 않는다. 다음 경우에만 멈추고 확인을 받는다.
 
-- T085에서 저장 좌표가 [data-model.md](./data-model.md) 2절과 다르게 바뀐 것이 발견된 경우. 기존 사용자의 로그인이 끊기는 변경이므로 되돌리기 전에 보고한다.
+- T085에서 저장 좌표가 [데이터 모델(data-model.md)](./data-model.md) 2절과 다르게 바뀐 것이 발견된 경우. 기존 사용자의 로그인이 끊기는 변경이므로 되돌리기 전에 보고한다.
 - T087의 수동 회귀는 기기 상태를 쓰는 검증이므로 실행 주체를 확인한 뒤 진행한다.
 - I2에서 `docs/architecture.md`나 `docs/package-rules/*.md`의 규칙 자체를 고쳐야 한다고 판단되는 경우. 규칙 변경은 이 명세의 범위 밖이다.

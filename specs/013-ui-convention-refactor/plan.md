@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/ui-convention-refactor`
 
-**날짜**: 2026-08-22 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-22 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/013-ui-convention-refactor/spec.md`의 기능 명세
 
@@ -106,7 +106,7 @@ sources/
 
 ## 설계 결정
 
-- 공개 계약 상세는 [UIComponent 공개 계약](./contracts/ui-component-public-contracts.md)을
+- 공개 계약 상세는 [UIComponent 공개 계약(ui-component-public-contracts.md)](./contracts/ui-component-public-contracts.md)을
   따른다. `ViewModel`·`State` wrapper 대신 직접 표시 값, `Binding`, 콜백을 사용한다.
 - `ActionButton`은 `StyledText` 자식 조합을 DesignSystem `Text` 적용 API로 바꿔 Leaf에
   유지한다. `Pressing`은 내부 `ButtonStyle`, `Disabled`는 `isEnabled`, `Error`는

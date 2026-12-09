@@ -1,6 +1,6 @@
 # 조사: 레거시 이관 코드 제거, 생성 대기 Repository, Infrastructure 의존의 Data 한정, Home 관찰 재개
 
-**기능**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md) | **날짜**: 2026-09-17
+**기능**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md) | **날짜**: 2026-09-17
 
 이 문서는 기술 맥락의 미확정 항목과 명세가 계획 단계로 넘긴 결정을 해소한다. 코드 근거의 경로는
 `sources/Projects/` 기준이다.
@@ -10,7 +10,7 @@
 - 결정: Domain `LearningProject/Contracts/PendingGenerationRepository.swift`에 의도 단위 연산을 가진
   계약 하나를 둔다. 연산은 생성 대기 상태 조회, 생성 시작(중복이면 `false`), 프로젝트 식별자 연결,
   생성 결과 반영, 대기 해제(URL·프로젝트 식별자), 상태 변화 관찰, 완료 알림 대기 기록, 완료 알림 대기
-  흡수다. 시그니처는 [contracts/pending-generation-repository.md](./contracts/pending-generation-repository.md)가
+  흡수다. 시그니처는 [생성 대기 Repository 계약(pending-generation-repository.md)](./contracts/pending-generation-repository.md)가
   정본이다.
 - 근거:
   - 현재 `CreateLearningProject`의 "중복 확인 후 기록"은 `GenerationStateCoordinator` actor가 직렬화한다
@@ -176,7 +176,7 @@
       Infrastructure `PushMessagingAppDelegate`를 두고 `UIApplicationDelegate` 콜백을 위임한다.
   - Apple 로그인 제공자(`AppleAuthorizationProvider`, `AppleCredentialStateProvider`)는 대체 주입 지점이 없어
     Protocol 없이 `DataAuthentication`의 concrete 타입(예: `AppleSignInRemote`) 내부로 옮긴다.
-  - 최종 이름은 [contracts/data-capability-contracts.md](./contracts/data-capability-contracts.md)가 정본이다.
+  - 최종 이름은 [Data 기술 능력 역할 Protocol과 생성 진입점 계약(data-capability-contracts.md)](./contracts/data-capability-contracts.md)가 정본이다.
 - 근거:
   - 명확화 답변 A(Q1·Q2): Data가 기술 이름 없는 역할 Protocol을 정의하고 Infrastructure를 감싼 실제 구현과
     공개 생성 진입점을 Data에 둔다.
@@ -257,6 +257,6 @@
 - 결정: 아키텍처 3.1 의존 표(`App → Feature, Composition, Domain`, `Composition → Domain, Data, Infrastructure`,
   `Feature → Domain, UI`, `Data → Infrastructure`)의 위상 순서 Infrastructure → Domain → Data → Composition →
   Feature → App을 따르되, 공개 API 이전이 함께 compile되어야 하는 단위는 integration unit으로 묶는다.
-  단위 구성은 [plan.md](./plan.md)의 "실행 단위"가 정본이다.
+  단위 구성은 [구현 계획(plan.md)](./plan.md)의 "실행 단위"가 정본이다.
 - 근거: Constitution 원칙 7. Data 공개 initializer 변경은 Composition 조립 코드와 함께 바뀌어야 compile되고,
   허용 의존성 설정은 아키텍처 3.1 표와 함께 바뀌어야 검사기가 통과한다.

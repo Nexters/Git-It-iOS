@@ -16,7 +16,7 @@
 
 ### 1.1 상위 문서와 충돌 해소
 
-→ [상위 문서와 충돌 해소](./document-priority.md)
+→ [상위 문서와 충돌 해소(document-priority.md)](./document-priority.md)
 
 ## 2. 문서 구조
 
@@ -26,15 +26,15 @@
 
 ### 2.1 추상 원칙과 구체 명시의 계층
 
-→ [추상 원칙과 구체 명시의 계층](./document-structure.md)
+→ [추상 원칙과 구체 명시의 계층(document-structure.md)](./document-structure.md)
 
 ### 2.2 문서 형식과 작성 순서
 
-→ [문서 형식과 작성 순서](./document-format.md)
+→ [문서 형식과 작성 순서(document-format.md)](./document-format.md)
 
 ### 2.3 구체 구현 배제
 
-→ [구체 구현 배제](./implementation-neutrality.md)
+→ [구체 구현 배제(implementation-neutrality.md)](./implementation-neutrality.md)
 
 ## 3. 문서 간 참조
 
@@ -43,13 +43,13 @@
 
 ### 3.1 소유 문서 표기와 중복 서술 금지
 
-→ [소유 문서 표기와 중복 서술 금지](./cross-reference.md)
+→ [소유 문서 표기와 중복 서술 금지(cross-reference.md)](./cross-reference.md)
 
 ## 관련 문서
 
-- [컨벤션 진입점](../README.md)
-- [아키텍처](../../architecture.md)
-- [패키지 규칙](../../package-rules)
+- [컨벤션 진입점(README.md)](../README.md)
+- [아키텍처(architecture.md)](../../architecture.md)
+- [패키지 규칙(package-rules/)](../../package-rules)
 
 ## 문서 변경 기준
 

@@ -1,6 +1,6 @@
 # 빠른 시작: UC01~UC20 전체 UseCase end-to-end 구현 검증
 
-이 문서는 각 패키지 단계(Domain → Infrastructure → Data → Composition → UI → Feature → App)의 구현이 실제로 동작하는지 확인하는 실행 가능한 검증 절차다. UC별 계약은 [contracts/usecase-catalog.md](./contracts/usecase-catalog.md), 엔터티·오류 정본은 [data-model.md](./data-model.md), 패키지 컨벤션은 [research.md](./research.md)를 참고한다. 구현 파일 목록과 세부 작업 순서는 `tasks.md`(2단계 산출물)가 정한다.
+이 문서는 각 패키지 단계(Domain → Infrastructure → Data → Composition → UI → Feature → App)의 구현이 실제로 동작하는지 확인하는 실행 가능한 검증 절차다. UC별 계약은 [UC01~UC20 정본 카탈로그(usecase-catalog.md)](./contracts/usecase-catalog.md), 엔터티·오류 정본은 [데이터 모델(data-model.md)](./data-model.md), 패키지 컨벤션은 [조사 문서(research.md)](./research.md)를 참고한다. 구현 파일 목록과 세부 작업 순서는 `tasks.md`(2단계 산출물)가 정한다.
 
 ## 사전 준비
 
@@ -117,4 +117,4 @@ CI에서 Swift lint, production build, unit test compile+execution, App root int
 
 ## 완료 판정
 
-UC가 "구현됨"으로 판정되려면 [spec.md](./spec.md) "구현 완료 정의"(성공 기준 SC-014-001~015)를 모두 충족해야 한다. UC12/UC14처럼 서버 capability가 없는 경우 "구조 완료 / production 차단"으로 구분 표시하고 완료로 보고하지 않는다.
+UC가 "구현됨"으로 판정되려면 [기능 명세(spec.md)](./spec.md) "구현 완료 정의"(성공 기준 SC-014-001~015)를 모두 충족해야 한다. UC12/UC14처럼 서버 capability가 없는 경우 "구조 완료 / production 차단"으로 구분 표시하고 완료로 보고하지 않는다.

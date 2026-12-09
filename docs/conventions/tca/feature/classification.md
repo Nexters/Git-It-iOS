@@ -1,6 +1,6 @@
 # Feature 분류 — 기능·화면 합성·전환 계층
 
-[Git It iOS TCA 컨벤션 — Feature 분리](../feature.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Feature 분리(feature.md)](../feature.md)의 규칙 문서입니다.
 
 **Feature 패키지의 모든 Reducer는 기능 Feature, 화면 합성 Feature, 전환 계층 중 정확히
 하나로 분류합니다.** 분류는 이름이 아니라 State·Action·`body`의 실제 내용으로 판정하고,
@@ -15,9 +15,9 @@ Reducer는 자식 합성 여부와 소유하는 상태의 성격으로 나눕니
 
 | 분류 | 판정 조건 | 소유할 수 있는 것 | 소유하지 않는 것 |
 | --- | --- | --- | --- |
-| **기능 Feature** | 자식 Feature를 합성하지 않거나 기능 Feature만 합성하고, State가 [관심사 하나](./definition-unit.md#관심사-판별)에 속한다 | 그 관심사의 상태 유형, 전이 규칙, Effect, delegate | View, 합성한 화면이나 상위를 식별하는 분기, 화면 전환 목적지 |
+| **기능 Feature** | 자식 Feature를 합성하지 않거나 기능 Feature만 합성하고, State가 [관심사 하나(definition-unit.md)](./definition-unit.md#관심사-판별)에 속한다 | 그 관심사의 상태 유형, 전이 규칙, Effect, delegate | View, 합성한 화면이나 상위를 식별하는 분기, 화면 전환 목적지 |
 | **화면 합성 Feature** | Screen 하나에 대응하고 기능 Feature를 하나 이상 자식으로 합성한다 | 표시 범위(표시 전용 플래그, alert 표시 여부), 자식 결과에 대한 화면 고유 후속 동작, 상위로 올리는 delegate | 기능 관심사의 상태 유형, 자식 내부 상태의 직접 변경 |
-| **전환 계층** | [Router-Feature](../navigation/router.md) 또는 Shell로서 전환 컨텍스트 하나를 소유한다 | 활성 화면 값, 이동 이벤트, 자식 State의 보유·생성, 자식 delegate 해석 | 기능 관심사의 상태 유형, 자식 내부 필드의 직접 변경 |
+| **전환 계층** | [TCA Navigation과 화면 연결 컨벤션의 Router-Feature와 화면 전환 소유(router.md)](../navigation/router.md) 또는 Shell로서 전환 컨텍스트 하나를 소유한다 | 활성 화면 값, 이동 이벤트, 자식 State의 보유·생성, 자식 delegate 해석 | 기능 관심사의 상태 유형, 자식 내부 필드의 직접 변경 |
 
 ### 판정 규칙
 
@@ -59,8 +59,8 @@ Reducer는 자식 합성 여부와 소유하는 상태의 성격으로 나눕니
 - 파일이 둘 이상인 기능 Feature는 타입 패밀리 폴더를 만듭니다
   (`Shared/Reducers/<Feature>/`).
 - 테스트는 같은 축으로 둡니다(`Tests/Shared/Reducers/<Feature>Tests.swift`).
-- 폴더 어휘는 [형태 어휘 표](../../file-vocabulary/shape-vocabulary.md)와
-  [Feature 레이아웃](../../directory-file/feature-layout.md)을 따릅니다.
+- 폴더 어휘는 [형태 어휘 표(shape-vocabulary.md)](../../file-vocabulary/shape-vocabulary.md)와
+  [Feature 레이아웃(feature-layout.md)](../../directory-file/feature-layout.md)을 따릅니다.
 - 같은 부모 아래 여러 번 합성되는 기능 Feature는 State에 인스턴스 식별자를 두고 취소 ID를
   인스턴스별로 만듭니다. `Scope`는 취소 ID의 범위를 나누지 않으므로, 식별자가 없으면 한
   인스턴스의 Effect가 다른 인스턴스의 Effect를 취소합니다. 식별자는 State 동등성 비교에서

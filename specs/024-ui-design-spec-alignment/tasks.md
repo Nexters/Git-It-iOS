@@ -2,8 +2,8 @@
 
 **입력**: `/specs/024-ui-design-spec-alignment/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -14,7 +14,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **구성**: 실행 단위를 최상위 구조로 사용하고 변경 시나리오는 각 단위 안의 `[S#]` 라벨로
 추적한다. 적용 패키지의 위상 순서는 `DesignSystem` → `UIComponent` → `Feature`이며 근거는
-[아키텍처 문서](../../docs/architecture.md)의 의존성 표와 `UIModuleName.swift`의 target
+[아키텍처 문서(architecture.md)](../../docs/architecture.md)의 의존성 표와 `UIModuleName.swift`의 target
 의존성이다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
@@ -30,7 +30,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ## 계획 대비 조정
 
-[plan.md](./plan.md)의 실행 단위 표는 12개였다. 이 tasks.md는 10개 단위로 재구성했고 그 근거를
+[구현 계획(plan.md)](./plan.md)의 실행 단위 표는 12개였다. 이 tasks.md는 10개 단위로 재구성했고 그 근거를
 남긴다. 순서와 소유권은 바꾸지 않았다.
 
 - **계획 단위 1(토큰 값)과 2(적용 확장)를 하나로 합쳤다.** `EffectToken`을 다중 레이어
@@ -59,7 +59,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ### 저장소 컨벤션이 요구하는 문서 갱신
 
-[파일·형태 어휘 컨벤션 §3](../../docs/conventions/file-vocabulary.md)은 "표에 없는 형태를
+[파일·형태 어휘 컨벤션 §3(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md)은 "표에 없는 형태를
 추가하려면 같은 PR에서 이 표를 갱신한다"고 규정한다. 이 기능은 표에 없는 형태 폴더 둘을
 만들므로 각각 만드는 단위에서 표를 함께 갱신한다.
 
@@ -68,7 +68,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 | `UI/DesignSystem/Layout/` | `docs/conventions/file-vocabulary.md` | 2 |
 | `Feature/<기능>/Views/` | `docs/conventions/file-vocabulary.md` | 8 |
 
-또한 [UIComponent 컨벤션 §3.4](../../docs/conventions/ui-component.md)의 "현재 컴포넌트 배치"
+또한 [UIComponent 컨벤션 §3.4(ui-component.md)](../../docs/conventions/ui-component.md)의 "현재 컴포넌트 배치"
 표가 컴포넌트 전체 목록을 담고 있어, 신설·이동·삭제가 일어나는 단위마다 갱신한다.
 
 ---
@@ -85,7 +85,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 **관련 변경 시나리오**: S1
 
 **독립 검증**: `DesignSystem` target이 빌드되고, 각 카테고리의 `all`이 규격 개수를 반환하며
-`validate()`가 빈 배열을 반환한다. 값은 [design-token-catalog.md](./contracts/design-token-catalog.md)와
+`validate()`가 빈 배열을 반환한다. 값은 [디자인 토큰 카탈로그 계약(design-token-catalog.md)](./contracts/design-token-catalog.md)와
 대조한다.
 
 ### 구현
@@ -159,7 +159,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 **관련 변경 시나리오**: S2
 
 **독립 검증**: `DesignSystem` target이 빌드되고, `LayoutMetrics`가 `SwiftUI`를 import하지
-않으며 파생값 계산이 [layout-metrics.md](./contracts/layout-metrics.md)의 계산식과 일치한다.
+않으며 파생값 계산이 [런타임 레이아웃 변수 계약(layout-metrics.md)](./contracts/layout-metrics.md)의 계산식과 일치한다.
 
 ### 구현
 
@@ -232,7 +232,7 @@ manifest)과 그 target의 테스트 소스는 분리할 수 없다. manifest만
       `EffectToken.sheetElevation.layers` 2개, `design-token-catalog.md`가 나열한 이름 전부
       존재 (SC-002 · SC-003)
 - [X] T023 [P] [S2] `sources/Projects/UI/Tests/DesignSystem/Unit/Layout/LayoutMetricsTests.swift`를
-      새로 만들어 [quickstart.md](./quickstart.md) §2의 지원 기기 9종 입력 표를 그대로 넣고
+      새로 만들어 [빠른 시작 안내(quickstart.md)](./quickstart.md) §2의 지원 기기 9종 입력 표를 그대로 넣고
       레이아웃 변수 13종이 규격 min–max 범위 안인지 검증한다 — `LayoutMetrics`가 소유하는
       입력 4와 파생 8, 그리고 `LayoutMetrics.HeaderStyle`이 소유하는 `headerHeight` 1이다.
       양 끝을 명시적으로 단정한다 — SE(375×667, 20/0)에서 `contentWidth` 335 ·
@@ -269,7 +269,7 @@ manifest)과 그 target의 테스트 소스는 분리할 수 없다. manifest만
 **관련 변경 시나리오**: S2
 
 **독립 검증**: `UIComponentTests`가 통과하고 골격 컴포넌트에 103·154·34·127·53 리터럴이 남지
-않는다. 크기·정렬은 [layout-metrics.md](./contracts/layout-metrics.md)의 골격 계층 표와
+않는다. 크기·정렬은 [런타임 레이아웃 변수 계약(layout-metrics.md)](./contracts/layout-metrics.md)의 골격 계층 표와
 대조한다.
 
 ### 구현
@@ -343,7 +343,7 @@ manifest)과 그 target의 테스트 소스는 분리할 수 없다. manifest만
 
 **독립 검증**: 신설 4종의 공개 생성 경로와 상태별 표현을 검사하는 계약 테스트가 통과하고,
 넷 모두 `@State`를 갖지 않는다. 값은
-[component-public-api.md](./contracts/component-public-api.md)와 대조한다.
+[컴포넌트 공개 API 계약(component-public-api.md)](./contracts/component-public-api.md)와 대조한다.
 
 ### 구현
 
@@ -538,7 +538,7 @@ manifest)과 그 target의 테스트 소스는 분리할 수 없다. manifest만
       `sources/Projects/UI/Component/Displays/SplashView.swift`의 `@State` 5개는 표시 상태
       보관 금지(FR-026)에 걸리므로 상위로 올리고 값과 콜백으로만 받게 바꾼다 (T064 의존)
 - [X] T066 [no-write] [S4] T064 표의 15종을
-      [UIComponent 컨벤션 §3.2](../../docs/conventions/ui-component.md)의 판정 순서와 다시
+      [UIComponent 컨벤션 §3.2(ui-component.md)](../../docs/conventions/ui-component.md)의 판정 순서와 다시
       대조해, 계획 시점 조사와 같이 역할 폴더 이동 대상이 0건인지 확인한다. 이동 필요 항목이
       발견되면 placeholder 경로로 옮기지 않고 이 작업을 미완료로 두며, `/speckit-tasks`로
       정확한 출발·도착 파일 경로 작업을 추가한 뒤 재개한다 (T064 의존)
@@ -677,7 +677,7 @@ Component 계층의 소유 규칙을 회복한다.
 **독립 검증**: 검사기가 현재 저장소에서 종료 코드 0을 반환하고, 위반 fixture에서 실패한다.
 `tools/script-tests/bin/run.sh`와 `tools/script-verification/bin/run.sh`가 통과한다.
 
-**작성 기준**: [write-project-scripts 스킬](../../.agents/skills/write-project-scripts)의
+**작성 기준**: [프로젝트 스크립트 작성 스킬(write-project-scripts/)](../../.agents/skills/write-project-scripts)의
 아키텍처·컨벤션과 `tools/script-verification/tests/test-architecture-boundaries.sh`의 선례를
 따른다(R-04). 검사에는 `rg`를 사용한다.
 
@@ -778,7 +778,7 @@ commit한다. 이미 파일 변경 단위가 모두 commit된 단순 재개에�
       역할 폴더 배치(SC-007), S4는 `Component/`에 상태
       보관·화면 여백·햅틱 0곳, S5는 44pt 히트 영역과 접근성 라벨 계약 및 고정 pt 유지·
       Dynamic Type 연동 API 0곳(FR-037). 판정 절차는
-      [quickstart.md](./quickstart.md)를 따른다
+      [빠른 시작 안내(quickstart.md)](./quickstart.md)를 따른다
 - [X] T102 [no-write] PR 본문에 넣을 두 표를 확정한다 — (1) 규격 적용으로 표시가 달라진 항목의
       화면·값·변경 전후 표. 최소 `TextField` 높이 56→52, 홈 2열 카드 154→`gridColumn2`, 상단
       스크림 103→`topScrimHeight` 세 건을 포함한다(SC-015). (2) 규격 밖 15종의 유지·이동·삭제

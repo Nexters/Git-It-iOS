@@ -14,8 +14,8 @@
 
 ## 배경
 
-[명세 035](../035-domain-data-infra-design-review/spec.md)의 점검 결과
-([`docs/review/domain-data-infra-design-review.md`](../../docs/review/domain-data-infra-design-review.md))는
+[명세 035(spec.md)](../035-domain-data-infra-design-review/spec.md)의 점검 결과
+([Domain·Data·Infrastructure 설계 점검 결과(domain-data-infra-design-review.md)](../../docs/review/domain-data-infra-design-review.md))는
 이름 교정 뒤에도 남은 설계 과제를 기록했습니다. 이 기능은 그중 다음 네 가지를 다룹니다.
 명세 작성 시점에 관찰한 근거는 다음과 같습니다.
 
@@ -45,7 +45,7 @@
   Composition(프로덕션 target과 테스트 target)입니다. Composition은 `HTTPTransport`·`HTTPClient`,
   `KeychainStore`·`AppGroupKeychainStore`, `UserDefaultsStore`·`AppGroupUserDefaults`,
   `LocalNotificationAuthorizationClient`, 푸시 메시징 등을 직접 생성하거나 공개 인자로 받습니다.
-  [허용 의존성 설정](../../tools/package-dependencies/config/allowed-dependencies)도
+  [허용 의존성 설정](../../.tools/package-dependencies/config/allowed-dependencies)도
   `Composition: Domain Data Infrastructure`를 허용합니다. Data 저장 타입(`PendingGenerationReminderCoding`,
   `SharedSessionStateMarkerCoding`, `LocalGenerationStateStore`, `LocalPolicyConsentStore`)은 Foundation
   `UserDefaults`나 Infrastructure `UserDefaultsStore<Value>`를 공개 initializer 인자로 그대로 받습니다.

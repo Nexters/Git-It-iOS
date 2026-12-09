@@ -12,7 +12,7 @@ Infrastructure는 네트워크, 저장소, 로깅, 분석과 같은 범용 기�
 
 ## 정책
 
-- 공개 이름은 [네이밍 컨벤션](../conventions/naming.md)을 따르며 Infrastructure가 직접 감싸는 외부 고정 명칭은 보존하되 Domain·Data 의미를 프로젝트의 범용 기술 API에 노출해서는 안 됩니다. Domain·Data·Infrastructure 사이의 관심사 경계와 판정 기준은 [아키텍처 결정 기록 D-ARCH-004](../architecture.md#9-아키텍처-결정-기록)가 소유합니다.
+- 공개 이름은 [네이밍 컨벤션(naming.md)](../conventions/naming.md)을 따르며 Infrastructure가 직접 감싸는 외부 고정 명칭은 보존하되 Domain·Data 의미를 프로젝트의 범용 기술 API에 노출해서는 안 됩니다. Domain·Data·Infrastructure 사이의 관심사 경계와 판정 기준은 [아키텍처 결정 기록 D-ARCH-004(architecture.md)](../architecture.md#9-아키텍처-결정-기록)가 소유합니다.
 - 모든 내부 target은 하나의 범용 기술 기능을 프로젝트 내부 API로 제공해야 합니다.
 - 외부 라이브러리, 플랫폼 기능과 기술 오류는 Infrastructure가 소유한 타입과 오류 뒤에 격리해야 합니다.
 - 외부 의존성은 해당 기술 기능을 구현하는 데 필요한 범위로 한정해야 합니다.
@@ -20,7 +20,7 @@ Infrastructure는 네트워크, 저장소, 로깅, 분석과 같은 범용 기�
 
 ## 제약조건
 
-- 프로젝트 내부 패키지 의존성은 [아키텍처 문서 3.1](../architecture.md)이 정한 허용 목록(Infrastructure: 없음)을 벗어나서는 안 됩니다.
+- 프로젝트 내부 패키지 의존성은 [아키텍처 문서 3.1(architecture.md)](../architecture.md)이 정한 허용 목록(Infrastructure: 없음)을 벗어나서는 안 됩니다.
 - 외부 기술의 구체 타입이나 오류를 Infrastructure 밖으로 노출해서는 안 됩니다.
 - Domain 모델과 비즈니스 규칙을 정의해서는 안 됩니다.
 - Data DTO, 서버 API 또는 서비스 고유 데이터 형식을 소유해서는 안 됩니다.

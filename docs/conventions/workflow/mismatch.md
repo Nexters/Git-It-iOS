@@ -1,6 +1,6 @@
 # 어긋남
 
-[Git It iOS 작업 흐름 컨벤션](../workflow.md)의 규칙 문서입니다.
+[Git It iOS 작업 흐름 컨벤션(workflow.md)](../workflow.md)의 규칙 문서입니다.
 
 **규칙을 정한 뒤에도 지금 코드·문서가 다르면 그 자리에서 바로 고치지 않고 어긋남 issue의 완료 조건에
 항목으로 적습니다.** 어긋남 issue는 `type: mismatch` 라벨을 달고 열린 것은 하나만 둡니다.

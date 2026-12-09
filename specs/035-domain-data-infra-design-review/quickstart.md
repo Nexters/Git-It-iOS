@@ -1,8 +1,8 @@
 # 빠른 검증: Domain·Data·Infrastructure 설계 점검과 문서·네이밍 교정
 
-모든 명령은 저장소 루트에서 실행한다. 항목 구조는 [data-model.md](./data-model.md), 문서 형식은
-[contracts/review-record.md](./contracts/review-record.md), 실측 목록은
-[research.md](./research.md)를 참고한다.
+모든 명령은 저장소 루트에서 실행한다. 항목 구조는 [데이터 모델(data-model.md)](./data-model.md), 문서 형식은
+[설계 점검 결과 문서 계약(review-record.md)](./contracts/review-record.md), 실측 목록은
+[조사 문서(research.md)](./research.md)를 참고한다.
 
 ## 준비
 

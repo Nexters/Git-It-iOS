@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/home-screen`
 
-**날짜**: 2026-08-30 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-30 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/018-home-screen/spec.md`의 기능 명세
 

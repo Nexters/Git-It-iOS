@@ -1,6 +1,6 @@
 # Reducer 책임
 
-[Git It iOS TCA 컨벤션 — Reducer와 Effect](../effect.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Reducer와 Effect(effect.md)](../effect.md)의 규칙 문서입니다.
 
 - Reducer는 현재 State와 Action을 해석해 State를 동기적으로 전이하고 실행할 Effect를
   반환합니다.

@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/onboarding-login-tutorial-app-integration`
 
-**날짜**: 2026-08-25 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-25 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/016-onboarding-login-tutorial-app-integration/spec.md`의 기능 명세
 
@@ -49,7 +49,7 @@ production composition graph 생성 1회, route 전환 중 stale 응답 반영 0
 
 **규모/범위**: 7개 패키지 Domain·Infrastructure·Data·Composition·UI·Feature·App 전체. 정책
 동의 저장 수명 검증 결과 기존 Infrastructure 저장 API로 FR-041을 충족하지 못해 Infrastructure가
-적용 대상에 추가됐다([research.md §3.1](./research.md)). root 4상태, onboarding 6단계, tutorial
+적용 대상에 추가됐다([조사 문서 §3.1(research.md)](./research.md)). root 4상태, onboarding 6단계, tutorial
 3페이지, 필수 정책 2개, curation 선택 2종, Figma 지정 상태 7종
 
 ## 헌법 점검
@@ -163,7 +163,7 @@ Infrastructure가 먼저 완료돼야 하므로 Data 직전에 배치했고, 이
    타입을 반환하도록 계약과 구현(`SignIn.swift` 등)을 분리한다.
 2. **Infrastructure**: `UserDefaultsStore` 범용 기술 API를 신설한다. `InMemoryCache`와 같은
    제네릭 key-value 형태로 `UserDefaults` 위에 Codable 값을 저장·조회·삭제하는 프로젝트 내부
-   기술 타입만 제공하며 Domain·Data 의미는 노출하지 않는다([research.md §3.1](./research.md)).
+   기술 타입만 제공하며 Domain·Data 의미는 노출하지 않는다([조사 문서 §3.1(research.md)](./research.md)).
 3. **Data**: Member DTO의 null 보존과 unknown raw value 구분을 검증하고, 계정 식별자가 없는
    설치 단위 정책 동의 record의 serialization과 `UserDefaultsStore` 기반 local store를 구현한다.
 4. **Composition**: Domain↔Data adapter, 정책 동의 저장 수명, 404 후 명시적 세션 정리, member

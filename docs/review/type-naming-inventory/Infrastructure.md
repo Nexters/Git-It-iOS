@@ -1,6 +1,6 @@
 # Infrastructure 패키지 타입 목록
 
-[인덱스로 돌아가기](README.md) · [단어 사전](glossary.md)
+[인덱스로 돌아가기(README.md)](README.md) · [단어 사전(glossary.md)](glossary.md)
 
 타입 52개, 관심사 폴더 21개. 항목은 파일 경로와 선언 줄 순서다. 각 항목은 `이름` 종류 · 접근 수준 · 파일 링크, 한 줄 설명, 그리고 이름을 이루는 단어와 정의로 구성된다.
 
@@ -110,7 +110,7 @@
 
 ## LocalNotification/Models
 
-- **`LocalNotificationRequest`** `struct` · public · [LocalNotificationRequest.swift:3](../../../sources/Projects/Infrastructure/LocalNotification/Models/LocalNotificationRequest.swift#L3) · 채택: Sendable, Equatable  
+- **`LocalNotificationRequest`** `struct` · public · `LocalNotificationRequest.swift:3` · 채택: Sendable, Equatable  
   로컬 알림 하나를 기술하는 값 객체로 identifier·title·body 세 문자열을 보유한다. LocalNotificationAuthorizationClient가 UNMutableNotificationContent와 UNNotificationRequest로 변환해 발송·예약한다.  
   단어: `Local` 로컬·기기 내. 여기서는 앱이 직접 만드는 로컬 알림. · `Notification` 알림. 여기서는 사용자에게 표시할 알림. · `Request` 요청. 여기서는 식별자·제목·본문을 담은 알림 발송 요청 데이터.
 - **`NotificationAuthorizationSetting`** `enum` · public · [NotificationAuthorizationSetting.swift:3](../../../sources/Projects/Infrastructure/LocalNotification/Models/NotificationAuthorizationSetting.swift#L3) · 채택: Sendable, Equatable  

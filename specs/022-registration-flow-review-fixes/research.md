@@ -4,7 +4,7 @@
 
 **날짜**: 2026-09-01
 
-**입력**: [spec.md](./spec.md)
+**입력**: [기능 명세(spec.md)](./spec.md)
 
 이 문서는 명세의 요구사항을 구현 가능한 결정으로 옮기기 위한 조사 결과다. 각 항목은 저장소의
 현재 코드와 컨벤션 문서를 근거로 한다.
@@ -157,7 +157,7 @@
 
 **결정**: 명확화 세션의 결정(Domain = `GenerationOutcome`, Data = `QuizGeneration*`)을 적용하고,
 Data의 프로세스 내 소스를 `Remotes/`에서 새 형태 폴더 `Sources/`로 옮긴다. 같은 작업 단위에서
-[`docs/conventions/file-vocabulary.md`](../../docs/conventions/file-vocabulary.md) §3의 `Data/<관심사>/`
+[파일·형태 어휘 컨벤션(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md) §3의 `Data/<관심사>/`
 행에 `Sources/`(외부에서 주입되는 프로세스 내 데이터 소스 구현)를 추가한다.
 
 **근거**: `file-vocabulary.md` §3이 형태 폴더 어휘의 정본이며 `Remotes/`를 "네트워크 계약 구현"으로
@@ -179,7 +179,7 @@ Data의 프로세스 내 소스를 `Remotes/`에서 새 형태 폴더 `Sources/`
 **결정**: `HomeFeature.Action.View.reloadRequested`를 `Action.Input.learningProjectsReloadRequested`로
 옮긴다. `HomeFeature.Action`에 `input(Input)` 분류를 새로 추가한다.
 
-**근거**: [`docs/conventions/tca/action.md`](../../docs/conventions/tca/action.md) §2가 "부모 Feature 또는
+**근거**: [TCA Action 컨벤션(action.md)](../../docs/conventions/tca/action.md) §2가 "부모 Feature 또는
 App"이 보내는 외부 조정 신호를 `input`으로 규정한다. 현재는 `AppRootFeature`가
 `.mainShell(.home(.view(.reloadRequested)))`로 View Action을 직접 보내 출처 분류를 위반한다.
 
@@ -209,7 +209,7 @@ MainShell이 변환한다.
 
 **결정**: 이 명세 작성 시점에는 재검증하지 않았다. 구현 첫 단위 전에 현재 HEAD에서
 `test-without-building`을 1회 실행해 재현 여부를 확인하고, 재현되면 원인을 분리한 뒤
-[`docs/spec-kit`](../../docs/spec-kit) 기록 여부를 판단한다.
+[Spec Kit 세션 기록 폴더(spec-kit/)](../../docs/spec-kit) 기록 여부를 판단한다.
 
 **근거**: 리포트는 `7bbc8d2` 기준이고 이후 브랜치 2개가 병합됐다. 재현하지 않는 실패를 작업으로
 만들면 범위가 부정확해진다.

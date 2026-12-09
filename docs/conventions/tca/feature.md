@@ -10,12 +10,12 @@
 
 이 문서는 TCA(The Composable Architecture) Feature를 어떤 단위로 정의하고, 나눈
 Feature를 어떻게 조합하며, Feature가 공개하는 표면을 어디까지로 제한할지를 정의합니다.
-`State`·`Action` 설계는 [State 컨벤션](./state.md)·[Action 컨벤션](./action.md),
-Reducer·Effect 작성은 [Effect 컨벤션](./effect.md), Navigation 출력은
-[Navigation 컨벤션](./navigation.md)이 소유합니다.
+`State`·`Action` 설계는 [State 컨벤션(state.md)](./state.md)·[Action 컨벤션(action.md)](./action.md),
+Reducer·Effect 작성은 [Effect 컨벤션(effect.md)](./effect.md), Navigation 출력은
+[Navigation 컨벤션(navigation.md)](./navigation.md)이 소유합니다.
 
 문서 우선순위, 문서 구조와 문서 간 참조 규칙은
-[컨벤션 공통 원칙](../common/README.md)이 소유합니다.
+[컨벤션 공통 원칙(README.md)](../common/README.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -29,7 +29,7 @@ Reducer·Effect 작성은 [Effect 컨벤션](./effect.md), Navigation 출력은
 
 Feature 하나의 정의 단위는 하나의 관심사입니다.
 
-→ [정의 단위 — 관심사](./feature/definition-unit.md)
+→ [정의 단위 — 관심사(definition-unit.md)](./feature/definition-unit.md)
 
 Feature 패키지의 모든 Reducer는 관심사를 소유하는 기능 Feature, 기능 Feature를 합성해 화면
 하나의 표시 범위를 소유하는 화면 합성 Feature, 전환 컨텍스트를 소유하는 전환 계층 중 정확히
@@ -38,30 +38,30 @@ Feature 패키지의 모든 Reducer는 관심사를 소유하는 기능 Feature,
 
 ### 2.1 Feature 분류
 
-→ [Feature 분류 — 기능·화면 합성·전환 계층](./feature/classification.md)
+→ [Feature 분류 — 기능·화면 합성·전환 계층(classification.md)](./feature/classification.md)
 
 ### 2.2 화면 전환 목적지
 
 Router가 전환 단위로 삼는 목적지는 그 상태를 소유하는 Feature 또는 Feature 조합을 가져야 합니다.
 
-→ [화면 전환 목적지](./feature/transition-destination.md)
+→ [화면 전환 목적지(transition-destination.md)](./feature/transition-destination.md)
 
 ## 3. Feature 조합
 
 관심사로 나눈 Feature는 상위 Feature가 조합합니다.
 
-→ [Feature 조합](./feature/composition.md)
+→ [Feature 조합(composition.md)](./feature/composition.md)
 
 ## 4. 정의 단위의 검증 — 단위 테스트
 
 §2가 관심사 판단이라면 이 절은 그 판단의 검증입니다.
 
-→ [정의 단위의 검증 — 단위 테스트](./feature/test-validation.md)
+→ [정의 단위의 검증 — 단위 테스트(test-validation.md)](./feature/test-validation.md)
 
 ## 5. 공개 표면
 
 Feature의 공개 표면은 App이 생성하는 Reducer·화면과 App이 해석할 delegate로 제한되며,
-그 제약의 정본은 [Feature 패키지 규칙](../../package-rules/feature.md#공개-계약과-의존성)입니다.
+그 제약의 정본은 [Feature 패키지 규칙(feature.md)](../../package-rules/feature.md#공개-계약과-의존성)입니다.
 
 ## 6. 검토 체크리스트
 
@@ -86,22 +86,22 @@ Feature의 공개 표면은 App이 생성하는 Reducer·화면과 App이 해석
 
 ## 관련 문서
 
-- [아키텍처](../../architecture.md)
-- [TCA 컨벤션](./README.md)
-- [State 컨벤션](./state.md)
-- [Action 컨벤션](./action.md)
-- [Effect 컨벤션](./effect.md)
-- [Navigation 컨벤션](./navigation.md)
-- [View 컨벤션](../view.md)
-- [UIComponent 컨벤션](../ui-component.md)
-- [테스트 컨벤션](../test.md)
-- [Feature 패키지 규칙](../../package-rules/feature.md)
+- [아키텍처(architecture.md)](../../architecture.md)
+- [TCA 컨벤션(README.md)](./README.md)
+- [State 컨벤션(state.md)](./state.md)
+- [Action 컨벤션(action.md)](./action.md)
+- [Effect 컨벤션(effect.md)](./effect.md)
+- [Navigation 컨벤션(navigation.md)](./navigation.md)
+- [View 컨벤션(view.md)](../view.md)
+- [UIComponent 컨벤션(ui-component.md)](../ui-component.md)
+- [테스트 컨벤션(test.md)](../test.md)
+- [Feature 패키지 규칙(feature.md)](../../package-rules/feature.md)
 
 ## 문서 변경 기준
 
 Feature의 정의 단위, 관심사 판별 기준, 조합 규칙, 단위 테스트 검증 기준 또는 공개 표면
 제약이 바뀔 때 수정합니다. `State`·`Action` 설계가 바뀌면 이 문서가 아니라
-[State 컨벤션](./state.md)·[Action 컨벤션](./action.md)을, Reducer·Effect 작성 방식이
-바뀌면 [Effect 컨벤션](./effect.md)을, Router의 전환 관심사 범위가 바뀌면
-[Navigation 컨벤션](./navigation.md)을 갱신합니다. Feature 패키지의 책임이나 의존
+[State 컨벤션(state.md)](./state.md)·[Action 컨벤션(action.md)](./action.md)을, Reducer·Effect 작성 방식이
+바뀌면 [Effect 컨벤션(effect.md)](./effect.md)을, Router의 전환 관심사 범위가 바뀌면
+[Navigation 컨벤션(navigation.md)](./navigation.md)을 갱신합니다. Feature 패키지의 책임이나 의존
 방향이 바뀌면 이 문서보다 아키텍처와 Feature 패키지 규칙을 먼저 갱신합니다.

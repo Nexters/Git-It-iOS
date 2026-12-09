@@ -1,6 +1,6 @@
 # 계약: Data 기술 능력 역할 Protocol과 생성 진입점
 
-**요구사항**: FR-014~FR-023, SC-005·SC-007·SC-009~SC-011 | **결정**: [research.md](../research.md) R8~R10
+**요구사항**: FR-014~FR-023, SC-005·SC-007·SC-009~SC-011 | **결정**: [조사 문서(research.md)](../research.md) R8~R10
 
 Infrastructure에 의존할 수 있는 프로젝트 target을 Data로 한정하면서, Composition·앱·테스트가 기술 구현을
 바꿔 끼우는 지점을 Data 소유 계약으로 옮긴다. 이름에는 HTTP, Keychain, UserDefaults, URLSession, Firebase,
@@ -182,7 +182,7 @@ public enum NotificationFactory {
   `NotificationAuthorizationAdapter.swift`, `AppComposition.swift:52-86·211-230`)와 대조해 확정한다.
 - `NotificationAppDelegate`는 Infrastructure `PushMessagingAppDelegate`를 내부에 두고 콜백을 위임한다.
   Data가 `UIKit`을 import하는 것은 플랫폼 앱 델리게이트 타입을 소유하기 위한 예외로 기록한다
-  ([plan.md](../plan.md) 복잡성 추적).
+  ([구현 계획(plan.md)](../plan.md) 복잡성 추적).
 - Composition `App/Factories/PushNotificationAppDelegate.swift` typealias는 `NotificationAppDelegate`를
   가리키도록 바뀐다. App의 `@UIApplicationDelegateAdaptor(PushNotificationAppDelegate.self)`는 그대로 둔다.
 
@@ -198,7 +198,7 @@ public enum NotificationFactory {
 | `LocalPendingGenerationStore`(신규) | — | `storage: any KeyValueStorage` |
 | `AppleIdentityStorageLayout.namespace`, `SessionStorageLayout.namespace`, `LocalDeviceIdentifierStore.namespace` | `KeychainNamespace` | `String` |
 
-- 저장 좌표(namespace·key)와 값 형식은 바꾸지 않는다([data-model.md](../data-model.md)).
+- 저장 좌표(namespace·key)와 값 형식은 바꾸지 않는다([데이터 모델(data-model.md)](../data-model.md)).
 - Apple 로그인은 Protocol 없이 `DataAuthentication` concrete 타입이 `AppleAuthorizationProvider`·
   `AppleCredentialStateProvider`를 내부에서 만든다. Composition `AuthenticationRepositoryAdapter`는 이 타입과
   Data 오류만 사용한다.

@@ -1,6 +1,6 @@
 # 화면 계약: ProfileScreen / SettingsScreen(+선택·확인 서브뷰)
 
-**입력**: [spec.md](../spec.md)의 기능 요구사항, [data-model.md](../data-model.md)
+**입력**: [기능 명세(spec.md)](../spec.md)의 기능 요구사항, [데이터 모델(data-model.md)](../data-model.md)
 
 ## 1. ProfileFeature / ProfileScreen (신규)
 

@@ -1,6 +1,6 @@
 # 계약: 디자인 토큰 적용 API
 
-**입력**: [data-model.md](../data-model.md), [research.md](../research.md)
+**입력**: [데이터 모델(data-model.md)](../data-model.md), [조사 문서(research.md)](../research.md)
 
 이 기능은 서버·클라이언트 API가 아닌 Swift 라이브러리이므로, 계약은 `DesignSystem`
 타겟이 다른 패키지(주로 Feature)에 공개하는 Swift 공개 API 서명입니다. 이 서명은

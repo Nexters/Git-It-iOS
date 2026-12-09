@@ -1,6 +1,6 @@
 # 계약: 앱 생명주기·생성 결과 계기에 따른 목록 새로고침
 
-**명세**: [../spec.md](../spec.md) FR-001~FR-008 | **데이터 모델**: [../data-model.md](../data-model.md#3-계기-판정-상태--approotfeature-gitit) | **조사**: [../research.md](../research.md) L4~L6
+**명세**: [기능 명세(spec.md)](../spec.md) FR-001~FR-008 | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md#3-계기-판정-상태--approotfeature-gitit) | **조사**: [조사 문서(research.md)](../research.md) L4~L6
 
 App `GitIt` target 내부 계약이다. `AppRootFeature`는 모듈 내부 타입이므로 공개 API 변경은 없다.
 

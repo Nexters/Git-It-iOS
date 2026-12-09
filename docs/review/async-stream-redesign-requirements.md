@@ -85,7 +85,7 @@ PushQuizGenerationOutcomeSource (Data)
 
 ### FR-5 중간 재래핑 계층 축소
 
-- `ObserveGenerationOutcomes`처럼 저장소 호출을 그대로 반환하는 위임 전용 UseCase를 남기지 않는다. (구체 통합 방침은 [UseCase 통합 요구사항](./usecase-consolidation-requirements.md)을 따른다.)
+- `ObserveGenerationOutcomes`처럼 저장소 호출을 그대로 반환하는 위임 전용 UseCase를 남기지 않는다. (구체 통합 방침은 [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md)을 따른다.)
 - 스트림이 패키지 경계를 넘을 때 값 변환이 필요 없는 구간에서는 `AsyncStream`을 다시 감싸지 않는다.
 
 ### FR-6 구독 해제 보장
@@ -97,7 +97,7 @@ PushQuizGenerationOutcomeSource (Data)
 
 - Domain↔Data Adapter 경계 구조 변경 (현행 유지)
 - 푸시 페이로드 스키마 변경
-- 로컬 알림 문구·정책 변경 (→ [Composition 책임 정리 요구사항](./composition-responsibility-requirements.md))
+- 로컬 알림 문구·정책 변경 (→ [Composition 책임 정리 요구사항(composition-responsibility-requirements.md)](./composition-responsibility-requirements.md))
 
 ## 5. 수용 기준
 
@@ -130,7 +130,7 @@ PushQuizGenerationOutcomeSource (Data)
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [UseCase 통합 요구사항](./usecase-consolidation-requirements.md)
-- [Composition 책임 정리 요구사항](./composition-responsibility-requirements.md)
-- [TCA 컨벤션](../conventions/tca/README.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md)
+- [Composition 책임 정리 요구사항(composition-responsibility-requirements.md)](./composition-responsibility-requirements.md)
+- [TCA 컨벤션(README.md)](../conventions/tca/README.md)

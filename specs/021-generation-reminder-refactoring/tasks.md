@@ -7,8 +7,8 @@ description: "생성 리마인드 명명·경계 리팩터링 작업 목록"
 
 **입력**: `/specs/021-generation-reminder-refactoring/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -74,7 +74,7 @@ T003이 두 hunk를 함께 커밋하며, 이 예외와 이유를 PR에 기록한
 - [ ] T001 미커밋 소스 14건을 이 기능의 기준선 커밋으로 소비해도 되는지 사용자에게 확인한다.
       이 변경은 `feature/local-reminder-notification` 작업의 결과로 사용자가 소유하며,
       Constitution 원칙 7이 "사용자 소유 변경의 소비"를 명시적 승인 대상으로 규정한다.
-      승인하지 않으면 [research.md](./research.md) R-008의 대안(커밋된 HEAD 기준)으로 전환하고
+      승인하지 않으면 [조사 문서(research.md)](./research.md) R-008의 대안(커밋된 HEAD 기준)으로 전환하고
       U1부터 진행한다.
 
 ### 구현
@@ -136,25 +136,25 @@ Composition의 스케줄러·게이트웨이 어댑터가 같은 변경에서 �
 
 **관련 변경 시나리오**: S1
 
-**독립 검증**: `build` 통과 + [quickstart.md](./quickstart.md) 시나리오 1의 두 grep이 0줄.
+**독립 검증**: `build` 통과 + [빠른 시작 안내(quickstart.md)](./quickstart.md) 시나리오 1의 두 grep이 0줄.
 
 ### 구현 — Infrastructure
 
 - [X] T009 [S1] `sources/Projects/Infrastructure/PushMessaging/Local/Models/LocalNotificationRequest.swift`를
       생성하고 `identifier`·`title`·`body`를 갖는 `public struct LocalNotificationRequest`를
-      선언한다([contracts/infrastructure-push-messaging.md](./contracts/infrastructure-push-messaging.md) §1).
+      선언한다([InfrastructurePushMessaging 공개 API 계약(infrastructure-push-messaging.md)](./contracts/infrastructure-push-messaging.md) §1).
 - [X] T010 [S1] `sources/Projects/Infrastructure/PushMessaging/Clients/LocalNotificationClient.swift`를
       `sources/Projects/Infrastructure/PushMessaging/Local/Clients/LocalNotificationClient.swift`로
       옮기고, `presentGenerationCompletedNotification(projectID:)`를
       `present(_ request: LocalNotificationRequest)`로 바꾼다
-      ([contracts/infrastructure-push-messaging.md](./contracts/infrastructure-push-messaging.md) §1).
+      ([InfrastructurePushMessaging 공개 API 계약(infrastructure-push-messaging.md)](./contracts/infrastructure-push-messaging.md) §1).
 - [X] T011 [S1] `LocalNotificationAuthorizationOutcome` 열거형을 기존 위치(현재
       `sources/Projects/Infrastructure/PushMessaging/Clients/LocalNotificationClient.swift` 안)에서
       `sources/Projects/Infrastructure/PushMessaging/Local/Models/LocalNotificationAuthorizationOutcome.swift`로
       옮긴다. 이름은 바꾸지 않는다. Swift는 protocol 내부에 타입을 중첩할 수 없어(언어 제약,
-      [research.md](./research.md) R-010) 프로토콜과 한 파일에 있던 이 열거형을 별도 파일로
+      [조사 문서(research.md)](./research.md) R-010) 프로토콜과 한 파일에 있던 이 열거형을 별도 파일로
       분리해야 "파일 하나에 타입 하나" 규칙(FR-003)을 지킬 수 있다
-      ([file-vocabulary.md §2.4](../../docs/conventions/file-vocabulary.md#24-중첩할-수-없는-타입)).
+      ([파일·형태 어휘 컨벤션 §2.4(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md#24-중첩할-수-없는-타입)).
 - [X] T012 [S1] `sources/Projects/Infrastructure/PushMessaging/Clients/UserNotificationCenterLocalClient.swift`를
       `sources/Projects/Infrastructure/PushMessaging/Local/Clients/UserNotificationCenterLocalClient.swift`로
       옮기고, 하드코딩된 `"세트 생성 완료"`·`"학습 세트 생성이 완료됐어요. 지금 확인해보세요."`와
@@ -272,7 +272,7 @@ Composition(변환), Feature(Action payload), App(주입)이 모두 이름으로
       `sources/Projects/Composition/Adapter/Adapters/GenerationOutcomeRepositoryAdapter.swift`로
       옮기고 타입 이름을 바꾼다. 동시에 `dto.status` `switch`의 `@unknown default` 분기를
       제거해 전수 분기로 만들고 변환 결과를 `Optional`이 아니게 한다(FR-019,
-      [contracts/domain-generation-outcome.md](./contracts/domain-generation-outcome.md) §6).
+      [Domain·Data 생성 결과 표면 계약(domain-generation-outcome.md)](./contracts/domain-generation-outcome.md) §6).
 - [ ] T032 [S2] `sources/Projects/Composition/Adapter/Assemblies/LearningProjectAssembly.swift`가
       새 타입 이름을 참조하도록 바꾼다.
 - [ ] T033 [S2] `sources/Projects/Composition/Adapter/Factories/GenerationCompletionReminderCoordinator.swift`가
@@ -439,7 +439,7 @@ API로 승격하던 typealias를 Composition 소유 클래스로 대체한다.
       생성하고, `UIApplicationDelegate` 콜백을 내부 `FirebaseMessagingAppDelegate`에 위임하는
       `public final class`를 작성한다. Infrastructure 구체 타입이 이 파일 밖으로 노출되지
       않아야 한다(FR-011,
-      [contracts/composition-public-surface.md](./contracts/composition-public-surface.md) §2).
+      [CompositionAdapter 공개 표면 계약(composition-public-surface.md)](./contracts/composition-public-surface.md) §2).
 - [ ] T062 [S3] `sources/Projects/Composition/Adapter/Factories/PushNotificationAppDelegate.swift`
       (typealias)를 삭제한다.
 - [ ] T063 [S3] `sources/Projects/Composition/Adapter/Assemblies/AppComposition.swift`에서
@@ -489,7 +489,7 @@ API로 승격하던 typealias를 Composition 소유 클래스로 대체한다.
 
 - [ ] T069 [S4] `sources/Projects/UI/Component/Controls/TextField.swift`를 삭제한다.
       저장소 전체에서 production 참조가 0이며 남은 참조는 자기 파일의 `#Preview` 3건과
-      아래 테스트뿐이다([research.md](./research.md) R-007).
+      아래 테스트뿐이다([조사 문서(research.md)](./research.md) R-007).
 - [ ] T070 [S4] `sources/Projects/UI/Tests/Component/Unit/Controls/TextFieldTests.swift`를 삭제한다.
 
 ### 단위 검증
@@ -648,7 +648,7 @@ Tuist manifest는 패키지에 속하지 않는 파일이며 이 단위가 최�
 - [ ] T092 [no-write] `/tmp/gitit-baseline-tests.log`(T008)와 현재 테스트 결과를 비교해 변경 전
       통과하던 테스트가 모두 통과하고 새로 실패하는 테스트가 0건임을 확인한다(SC-003).
       이름이 바뀐 테스트는 대응 관계를 보고에 기록한다.
-- [ ] T093 [no-write] [quickstart.md](./quickstart.md)의 시나리오별 grep 검증 5개를 모두
+- [ ] T093 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 grep 검증 5개를 모두
       실행해 SC-001·SC-002·SC-004·SC-005·SC-006을 확인한다.
 - [ ] T094 [no-write] SC-007을 확인한다.
       `sources/Projects/Composition/Adapter/Adapters/NotificationAuthorizationGatewayAdapter.swift`의
@@ -659,7 +659,7 @@ Tuist manifest는 패키지에 속하지 않는 파일이며 이 단위가 최�
 - [ ] T096 마지막 커밋 단위를 stage하기 전에 포맷 훅을 실행하고, 허용된 포맷 결과를 같은
       단위에 포함한다. 훅을 우회하지 않는다(`--no-verify` 금지).
 
-**완료 보고**: 전체 검증 결과와 [research.md](./research.md) R-006·R-009에 기록한 범위 밖
+**완료 보고**: 전체 검증 결과와 [조사 문서(research.md)](./research.md) R-006·R-009에 기록한 범위 밖
 항목(리마인드 정책의 Composition 유지, Home 갱신 경로 2개 유지, 인증 결과 계열 제외,
 target 분리 보류, 저장소 전반 `@unknown default`)을 이유·영향·미검증 범위와 함께 PR에 남긴다
 (Constitution 원칙 3).

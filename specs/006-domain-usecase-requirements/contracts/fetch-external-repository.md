@@ -1,7 +1,7 @@
 # 계약: FetchExternalRepository
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-001~004 |
-**데이터 모델**: [data-model.md](../data-model.md) `ExternalRepository` |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-001~004 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `ExternalRepository` |
 
 사용자가 입력한 GitHub Repository URL이 등록 가능한 Public Repository인지 확인한다.
 

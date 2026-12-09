@@ -56,10 +56,10 @@ public struct LocalNotificationRequest: Sendable, Equatable {
 ```
 
 **타입 분리**: Swift는 protocol 내부에 타입을 중첩할 수 없다(언어 제약,
-[research.md](../research.md) R-010). `LocalNotificationAuthorizationOutcome`은 이름을
+[조사 문서(research.md)](../research.md) R-010). `LocalNotificationAuthorizationOutcome`은 이름을
 바꾸지 않고 최상위 타입으로 유지하되, "파일 하나에 타입 하나" 규칙(FR-003)을 지키기 위해
 `LocalNotificationClient`와 별도 파일로 분리한다
-([file-vocabulary.md §2.4](../../../docs/conventions/file-vocabulary.md#24-중첩할-수-없는-타입)).
+([파일·형태 어휘 컨벤션 §2.4(file-vocabulary.md)](../../../docs/conventions/file-vocabulary.md#24-중첩할-수-없는-타입)).
 
 **계약 의미**
 
@@ -97,7 +97,7 @@ public protocol PushMessagingClient: Sendable {
 ## 3. 플랫폼 생명주기 delegate
 
 `FirebaseMessagingAppDelegate`는 이 target에 계속 존재하되, **Composition 밖으로 재노출되지
-않는다**. Composition이 자신의 타입으로 감싼다([composition-public-surface.md](./composition-public-surface.md) 참조).
+않는다**. Composition이 자신의 타입으로 감싼다([CompositionAdapter 공개 표면 계약(composition-public-surface.md)](./composition-public-surface.md) 참조).
 
 `PushNotificationHandlers`는 이름을 `PushNotificationCallbacks`로 바꾼다. 필드 구성과
 `configure(_:)` 동작은 변경하지 않는다.

@@ -58,7 +58,7 @@ Feature
 
 ### FR-1 프로토콜 생성 기준 확정과 문서화
 
-- 프로젝트가 소유한 타입에 프로토콜을 두는 근거를 다음 둘로 한정하고 [공통 컨벤션](../conventions/README.md)에 기록한다.
+- 프로젝트가 소유한 타입에 프로토콜을 두는 근거를 다음 둘로 한정하고 [공통 컨벤션(README.md)](../conventions/README.md)에 기록한다.
   1. 패키지 경계를 넘는 계약이다.
   2. 그 경계를 넘지 않더라도 구현을 교체하는 지점이 프로덕션에 실재한다.
 - 테스트 더블 제공만을 근거로 프로토콜을 두지 않는다. 테스트는 그 타입이 의존하는 **경계 계약**에 더블을 주입한다.
@@ -67,12 +67,12 @@ Feature
 
 - `Data/**/Contracts/` 아래 Remote·Store 계약 중 프로덕션 구현이 하나뿐이고 패키지 경계를 넘지 않는 것을 제거하고, Composition Adapter가 구체 타입을 직접 받도록 한다.
 - 대상: `AuthenticationRemote`, `ExternalRepositoryRemote`, `AnswerRemote`, `BookmarkRemote`, `LearningSetRemote`, `ProjectRemote`, `MemberRemote`, `GenerationProgressStore`, `PolicyConsentStore`.
-- `QuizGenerationOutcomeSource`는 [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md) FR-4의 결과에 따라 처리한다. 그 전에는 제거하지 않는다.
+- `QuizGenerationOutcomeSource`는 [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md) FR-4의 결과에 따라 처리한다. 그 전에는 제거하지 않는다.
 - 제거로 삭제되는 `*Contracts/*ContractTests.swift`가 보장하던 동작은 대응하는 `HTTP*RemoteTests`로 이관한다. **보장 항목이 줄어들면 안 된다.**
 
 ### FR-3 위임 전용 UseCase 계층 제거
 
-- 저장소 호출을 그대로 반환하는 UseCase는 두지 않는다. 구체 방침과 대상 목록은 [UseCase 통합 요구사항](./usecase-consolidation-requirements.md)이 소유하며, 이 문서는 중복 정의하지 않는다.
+- 저장소 호출을 그대로 반환하는 UseCase는 두지 않는다. 구체 방침과 대상 목록은 [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md)이 소유하며, 이 문서는 중복 정의하지 않는다.
 
 ### FR-4 오류 타입 중복 정리
 
@@ -93,7 +93,7 @@ Feature
 
 ## 5. 수용 기준
 
-- [ ] [공통 컨벤션](../conventions/README.md)에 FR-1의 프로토콜 생성 기준이 기록되어 있다.
+- [ ] [공통 컨벤션(README.md)](../conventions/README.md)에 FR-1의 프로토콜 생성 기준이 기록되어 있다.
 - [ ] `find sources/Projects/Data -path "*Contracts*" -name "*.swift" -not -path "*/Tests/*"` 결과에 FR-2 대상 9개가 없다.
 - [ ] Data 테스트의 총 검증 항목 수가 FR-2 적용 전보다 줄지 않았다.
 - [ ] Composition Adapter가 주입받는 Data 타입이 구체 타입이며, Adapter 테스트는 `HTTPTransport` 스텁으로 구성된다.
@@ -117,11 +117,11 @@ Feature
 3. FR-2 — 계약 제거. 모듈 단위(Authentication → ExternalRepository → Member → LearningProject)로 나눠 진행합니다.
 4. FR-5 — 기준선 기록.
 
-FR-3은 [UseCase 통합 요구사항](./usecase-consolidation-requirements.md)의 일정에 따릅니다.
+FR-3은 [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md)의 일정에 따릅니다.
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [Data 패키지 규칙](../package-rules/data.md)
-- [UseCase 통합 요구사항](./usecase-consolidation-requirements.md)
-- [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [Data 패키지 규칙(data.md)](../package-rules/data.md)
+- [UseCase 통합 요구사항(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md)
+- [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md)

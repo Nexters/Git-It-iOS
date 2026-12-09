@@ -8,9 +8,9 @@ description: "InMemoryCache 구현 작업 목록"
 
 **입력**: `/specs/004-in-memory-cache/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/in-memory-cache-api.md](./contracts/in-memory-cache-api.md),
-[quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [InfrastructureCache 공개 API 계약(in-memory-cache-api.md)](./contracts/in-memory-cache-api.md),
+[빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **테스트**: 포함한다. 사용자 스토리 1~3이 각각 "독립 테스트"로 자동 검증 방법을 명시하고,
 SC-005가 화면·네트워크·디스크 접근 없이 100% 검증 가능해야 한다고 요구하므로 테스트 작업은

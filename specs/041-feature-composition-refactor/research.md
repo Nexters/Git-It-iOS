@@ -1,6 +1,6 @@
 # 조사: 기능·상태 단위 Feature 분해와 화면 Feature 합성
 
-**기능**: [spec.md](./spec.md) · **계획**: [plan.md](./plan.md)
+**기능**: [기능 명세(spec.md)](./spec.md) · **계획**: [구현 계획(plan.md)](./plan.md)
 
 **기준 커밋**: `feature/feature-composition-refactor` HEAD (`bb6f073` 이후 작업 트리)
 
@@ -21,15 +21,15 @@ State·Action·`body`의 실제 내용으로 한다.
 
 | 분류 | 판정 조건 | 소유할 수 있는 것 | 소유하지 않는 것 |
 | --- | --- | --- | --- |
-| **기능 Feature** | 자식 Feature를 합성하지 않거나 기능 Feature만 합성하고, State가 하나의 관심사([관심사 판별](../../docs/conventions/tca/feature/definition-unit.md#관심사-판별))에 속한다 | 그 관심사의 상태 유형·전이 규칙·Effect·delegate | View(FR-027), 합성한 화면에 따른 분기(FR-005), 화면 전환 목적지 |
+| **기능 Feature** | 자식 Feature를 합성하지 않거나 기능 Feature만 합성하고, State가 하나의 관심사([관심사 판별(definition-unit.md)](../../docs/conventions/tca/feature/definition-unit.md#관심사-판별))에 속한다 | 그 관심사의 상태 유형·전이 규칙·Effect·delegate | View(FR-027), 합성한 화면에 따른 분기(FR-005), 화면 전환 목적지 |
 | **화면 합성 Feature** | 하나의 Screen에 대응하고 기능 Feature를 하나 이상 자식으로 합성한다 | 표시 범위(표시 전용 플래그·alert 표시 여부), 자식 결과에 대한 화면 고유 후속 동작, 상위로 올리는 delegate | 기능 관심사의 상태 유형(SC-008), 자식 내부 상태의 직접 변경(FR-006) |
-| **전환 계층** | [Router-Feature](../../docs/conventions/tca/navigation/router.md) 또는 Shell로서 전환 컨텍스트 하나를 소유한다 | 활성 화면 값, 이동 이벤트, 자식 State 보유·생성, 자식 delegate 해석 | 기능 관심사의 상태 유형(시나리오 3-4), 자식 내부 필드의 직접 변경 |
+| **전환 계층** | [TCA Navigation과 화면 연결 컨벤션의 Router-Feature와 화면 전환 소유(router.md)](../../docs/conventions/tca/navigation/router.md) 또는 Shell로서 전환 컨텍스트 하나를 소유한다 | 활성 화면 값, 이동 이벤트, 자식 State 보유·생성, 자식 delegate 해석 | 기능 관심사의 상태 유형(시나리오 3-4), 자식 내부 필드의 직접 변경 |
 
 보조 규칙은 다음과 같다.
 
 1. **관심사 하나만 가진 화면의 Feature는 기능 Feature다.** 화면이 그 Feature의 store를 직접
    관찰한다. 감싸기만 하는 화면 합성 Feature를 새로 만들지 않는다(조합 깊이 자체가 목적이
-   아니다, [Feature 조합](../../docs/conventions/tca/feature/composition.md)).
+   아니다, [Feature 조합(composition.md)](../../docs/conventions/tca/feature/composition.md)).
 2. **자식을 합성하는 순간 그 Feature는 화면 합성 Feature나 전환 계층이다.** 이때 자기 화면만
    쓰는 관심사를 함께 들고 있으면, 그 관심사를 같은 화면 폴더의 기능 Feature로 분리한다(SC-008).
 3. **화면 고유 후속 동작은 관심사가 아니다.** 자식의 결과를 받아 실행하는 한 번의 후속
@@ -42,11 +42,11 @@ State·Action·`body`의 실제 내용으로 한다.
 
 ### 근거
 
-- [TCA 컨벤션 — 정의 단위](../../docs/conventions/tca/feature/definition-unit.md)가 이미 관심사를
+- [TCA 컨벤션 — 정의 단위(definition-unit.md)](../../docs/conventions/tca/feature/definition-unit.md)가 이미 관심사를
   정의 단위로 정했고, 화면 없는 Feature와 Router-Feature를 정상 형태로 인정한다. 이 기준은 그
   규칙을 "어느 쪽으로 분류되는가"라는 판정 질문으로 바꾼 것이다.
 - 보조 규칙 1이 없으면, 관심사 하나짜리 화면(예: `CareerSelectionFeature`)마다 빈 래퍼
-  Feature가 생긴다. 이는 [테스트 검증 기준](../../docs/conventions/tca/feature/test-validation.md)의
+  Feature가 생긴다. 이는 [테스트 검증 기준(test-validation.md)](../../docs/conventions/tca/feature/test-validation.md)의
   "테스트가 성립하지 않는 분리" 신호에 해당한다.
 - 명세 명확화에 따라 분류는 이름이 아니라 컨벤션 문서와 디렉터리 위치로 표현한다(FR-025).
 
@@ -78,23 +78,23 @@ State·Action·`body`의 실제 내용으로 한다.
   `LegalAgreementScreen`은 `Onboarding/LegalAgreement/`에 남고, `MainShellRouter` View는 전환
   계층이므로 이를 참조할 수 있다.
 - 한 파일을 넘는 기능 Feature는 타입 패밀리 폴더를 만든다(`Feature/Shared/Reducers/SignInFeature/`,
-  [타입 패밀리 규칙](../../docs/conventions/directory-file/type-family-rules.md)).
+  [타입 패밀리 규칙(type-family-rules.md)](../../docs/conventions/directory-file/type-family-rules.md)).
 - 테스트는 같은 축으로 미러링한다: `Tests/Shared/Reducers/<Feature>Tests.swift`.
-- `Reducers/`는 [형태 어휘 표](../../docs/conventions/file-vocabulary/shape-vocabulary.md)에 Feature
-  패키지용으로 없다. [shape-rules](../../docs/conventions/directory-file/shape-rules.md)에 따라 같은
+- `Reducers/`는 [형태 어휘 표(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md)에 Feature
+  패키지용으로 없다. [디렉터리·파일 컨벤션의 형태 규칙(shape-rules.md)](../../docs/conventions/directory-file/shape-rules.md)에 따라 같은
   PR에서 표에 `Feature/Shared/` 행(`Views/`·`Models/`·`Reducers/`)과 `Feature/<흐름>/Shared/`의
-  `Reducers/`를 추가하고, [feature-layout](../../docs/conventions/directory-file/feature-layout.md)에
+  `Reducers/`를 추가하고, [디렉터리·파일 컨벤션의 Feature 패키지의 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)에
   배치 규칙을 추가한다(단위 U1).
 
 ### 근거
 
-- `Feature/Shared/`는 [관심사 세그먼트](../../docs/conventions/directory-file/concern-segment.md)
+- `Feature/Shared/`는 [관심사 세그먼트(concern-segment.md)](../../docs/conventions/directory-file/concern-segment.md)
   자리로 이미 허용되어 있고(`Feature/Shared/Views/FeedbackActionButton.swift` 선례), 그 아래는
   형태 폴더다. Reducer는 "선언이 코드에서 맡는 종류"로 판정되는 형태이며, App 패키지가 이미
   `Reducers/` 어휘를 쓴다.
 - 기존 관행인 "한 흐름의 화면 폴더에 두고 다른 흐름이 참조"(`ProjectDetail/SingleQuestionEntry`를
   `MainShellRouterFeature`가 참조)는 화면 없는 Feature를 화면 폴더에 둔다는 점에서
-  [feature-layout](../../docs/conventions/directory-file/feature-layout.md)의 "화면 폴더는 Screen
+  [디렉터리·파일 컨벤션의 Feature 패키지의 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)의 "화면 폴더는 Screen
   하나와 그 Feature"와 어긋난다.
 
 ### 검토한 대안
@@ -215,8 +215,8 @@ ProjectDetail 3, ProjectRegistration 6, Quiz 4, ShareRegistration 1이다. 최�
 
 관심사별로 누적한다. "의도한 차이"는 SC-002가 허용하는 유일한 동작 변경이며, 통합이 끝나면
 `docs/conventions/tca/feature/classification.md`에 확정본을 옮긴다. 각 Feature의 공개 입력과
-delegate는 [contracts](./contracts/feature-composition-contracts.md)에, 상태 모델은
-[data-model.md](./data-model.md)에 있다.
+delegate는 [추출 기능 Feature의 공개 표면 계약(feature-composition-contracts.md)](./contracts/feature-composition-contracts.md)에, 상태 모델은
+[데이터 모델(data-model.md)](./data-model.md)에 있다.
 
 ### I1 사용자 프로필 조회
 
@@ -234,7 +234,7 @@ delegate는 [contracts](./contracts/feature-composition-contracts.md)에, 상태
   모든 결과는 request identity로 검증하고 `cancelInFlight`로 취소한다.
 - **근거**: 세 곳의 차이는 "언제 조회를 시작하는가"라는 화면 정책이다. 전이 규칙은 `load`/`reload`
   두 입력으로 모두 표현된다. 요청 식별은
-  [요청 식별 규칙](../../docs/conventions/tca/state/request-identity.md)이 요구한다.
+  [요청 식별 규칙(request-identity.md)](../../docs/conventions/tca/state/request-identity.md)이 요구한다.
 - **검토한 대안**: Profile의 "task 한 번으로 분기" 규칙을 기능 Feature 안에 두는 것은 화면 정책을
   기능 Feature로 끌어들여(FR-005) 기각했다.
 - **의도한 차이**
@@ -251,7 +251,7 @@ delegate는 [contracts](./contracts/feature-composition-contracts.md)에, 상태
   `listUpdated(ProjectList)` delegate를 보내, 페이지네이션 재설정과 빈 목록의 삭제 모드 종료를
   화면이 처리하게 한다.
 - **근거**: ProjectList의 `projects.isEmpty` 조건은 "로드됐지만 비어 있음"과 "아직 로드되지 않음"을
-  구분하지 못한다. [상태 형태 규칙](../../docs/conventions/tca/state/shape.md)에 맞는 쪽은 조회
+  구분하지 못한다. [상태 형태 규칙(shape.md)](../../docs/conventions/tca/state/shape.md)에 맞는 쪽은 조회
   상태 기반 조건이다.
 - **의도한 차이**
   1. ProjectList에서 이미 로드된 빈 목록을 새로고침하면 전체 로딩 표시가 다시 나타나지 않는다.
@@ -267,7 +267,7 @@ delegate는 [contracts](./contracts/feature-composition-contracts.md)에, 상태
   - 성공 시 `deleted(projectID:)` delegate를 보낸다.
 - **근거**: `.notFound`는 목표 상태(프로젝트 없음)가 이미 달성됐다는 뜻이다. `failed`에서 빠져나갈
   수 없는 ProjectList의 현재 규칙은 복구 경로를 보존하라는
-  [상태 형태 규칙](../../docs/conventions/tca/state/shape.md)에 어긋난다.
+  [상태 형태 규칙(shape.md)](../../docs/conventions/tca/state/shape.md)에 어긋난다.
 - **의도한 차이**
   1. ProjectDetail에서 이미 삭제된 프로젝트를 삭제하면 실패 대신 삭제 완료로 처리되어 상세
      화면이 닫힌다.
@@ -296,7 +296,7 @@ delegate는 [contracts](./contracts/feature-composition-contracts.md)에, 상태
       Tutorial이 `withdraw`를 소유한다(FR-004: MainShell에 `withdraw`를 강제하지 않는다).
 - **근거**: 두 흐름의 상태 전이는 같은 순서의 같은 Use Case 호출이다. 차이는 표시와 시작 시점이다.
   동의 화면은 로그인 흐름 수명 안에서 완결되는 오버레이이므로
-  [Navigation 경계](../../docs/conventions/tca/navigation/boundary.md)에 따라 기능 Feature가
+  [Navigation 경계(boundary.md)](../../docs/conventions/tca/navigation/boundary.md)에 따라 기능 Feature가
   소유하고, Router의 활성 화면 값에서 뺀다.
 - **의도한 차이**
   1. Onboarding에서 동의 상태 적재가 끝나기 전에 로그인을 누르면, 적재 완료를 기다린 뒤 판단한다.
@@ -338,7 +338,7 @@ delegate는 [contracts](./contracts/feature-composition-contracts.md)에, 상태
   `App/Tests/GitIt/Reducers/AppRootFeatureTests.swift`(U3·U8)이다.
   `App/ShareExtension/ShareViewController.swift`는 변경하지 않는다.
 - 기존 흐름 루트에 파일을 두는 `ShareRegistration/`의 배치는
-  [feature-layout](../../docs/conventions/directory-file/feature-layout.md)과 다른 기존 편차다. 이번에는
+  [디렉터리·파일 컨벤션의 Feature 패키지의 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)과 다른 기존 편차다. 이번에는
   바꾸지 않고, U11의 새 파일도 같은 자리에 둔다. 배치 정리는 rename·이동 전용 후속 과제로 남긴다.
 
 ---

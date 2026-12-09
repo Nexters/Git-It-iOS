@@ -4,7 +4,7 @@
 
 **날짜**: 2026-09-02
 
-**명세**: [spec.md](./spec.md) · **조사**: [research.md](./research.md)
+**명세**: [기능 명세(spec.md)](./spec.md) · **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능의 "데이터"는 저장소에 보관하는 레코드가 아니라 UI 계층이 소유하는 값 모델이다.
 아래 엔터티는 모두 `DesignSystem` 또는 `UIComponent` target의 공개 타입이며 영속성이 없다.
@@ -166,7 +166,7 @@ Responsive Layout Spec §07이 확정한 `tabBarBottomInset`·`sheetMaximumHeigh
 ## 6. 역할 폴더
 
 컴포넌트가 화면에서 맡는 역할에 따른 분류 6종. 공개 계약으로 판정하며 판정 순서가 곧
-우선순위다. 기준은 [UIComponent 컨벤션](../../docs/conventions/ui-component.md)이 소유한다.
+우선순위다. 기준은 [UIComponent 컨벤션(ui-component.md)](../../docs/conventions/ui-component.md)이 소유한다.
 
 | 순서 | 폴더 | 현재 개수 | 테스트 |
 | --- | --- | --- | --- |

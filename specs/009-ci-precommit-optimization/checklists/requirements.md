@@ -2,7 +2,7 @@
 
 **목적**: 계획 단계로 진행하기 전 명세의 완전성과 품질을 검증
 **생성일**: 2026-08-20
-**기능**: [spec.md](file:///Users/jerry/Desktop/Git-It-iOS/specs/009-ci-precommit-optimization/spec.md)
+**기능**: [기능 명세(spec.md)](../spec.md)
 
 ## 내용 품질
 

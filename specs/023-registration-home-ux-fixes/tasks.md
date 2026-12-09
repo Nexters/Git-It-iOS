@@ -7,8 +7,8 @@ description: "등록 흐름·홈 화면 UX 결함 해소 구현 작업 목록"
 
 **입력**: `/specs/023-registration-home-ux-fixes/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -23,7 +23,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
 - **[P]**: 현재 실행 단위 안에서만 병렬 실행 가능(서로 다른 파일, 미완료 의존성 없음)
-- **[S#]**: [spec.md](./spec.md)의 변경 시나리오 번호
+- **[S#]**: [기능 명세(spec.md)](./spec.md)의 변경 시나리오 번호
   - S1 링크 입력 키보드 · S2 홈 진행 중 표시 · S3 알림·화면 대기 게이트
   - S4 카드 로딩 표시 · S5 첫 카드 기울기 · S6 공유 진입
 - **[no-write]**: 추적 대상 소스·문서와 Git index를 직접 변경하지 않는 명령 실행 또는 수동
@@ -82,7 +82,7 @@ staging이 사용자 소유 변경을 의도치 않게 소비하지 않게 한�
 
 - [X] T003 `GenerationWaitPolicy.retentionLimit` 값을 확정받는다. 제안값은 86400초(24시간)이며,
       정상적으로 느린 생성을 끊지 않으면서 멈춘 상태가 하루 안에 해소되는 값이다. 명세는 상한의
-      존재만 요구하고 값을 정하지 않았다([data-model.md](./data-model.md) 2절). 확정 전에는
+      존재만 요구하고 값을 정하지 않았다([데이터 모델(data-model.md)](./data-model.md) 2절). 확정 전에는
       T009를 시작하지 않는다.
 
 ### 준비와 기반
@@ -145,7 +145,7 @@ scheme build만으로 확인한다. 예약 시각 계산의 동작 검증은 가
 - [X] T014 [S3] `sources/Projects/Infrastructure/PushMessaging/Local/Clients/UserNotificationCenterLocalClient.swift`에
       `UNTimeIntervalNotificationTrigger`와 `removePendingNotificationRequests(withIdentifiers:)`로
       두 메서드를 구현한다. 이미 지난 시각이면 추가 지연 없이 즉시 발송하고, 같은 식별자로 다시
-      예약하면 1건만 남게 한다([contracts/infrastructure-local-notification.md](./contracts/infrastructure-local-notification.md)).
+      예약하면 1건만 남게 한다([Infrastructure 로컬 알림 예약 계약(infrastructure-local-notification.md)](./contracts/infrastructure-local-notification.md)).
 
 ### 정리와 패키지 검증
 
@@ -363,7 +363,7 @@ scheme 테스트만으로 확인할 수 있다.
 **관련 변경 시나리오**: S2, S3, S6
 
 **독립 검증**: App scheme 테스트로 진행 상태 수명과 공유 링크 소비 규칙을 검증하고, 공유 시트
-노출과 랜딩은 [quickstart.md](./quickstart.md) 시나리오 6 절차로 확인한다.
+노출과 랜딩은 [빠른 시작 안내(quickstart.md)](./quickstart.md) 시나리오 6 절차로 확인한다.
 
 ### 승인 필요
 
@@ -405,7 +405,7 @@ scheme 테스트만으로 확인할 수 있다.
 - [X] T048 [S6] `sources/Projects/App/ShareExtension/` 아래에 확장 소스와 `Info.plist`를
       추가한다. `NSExtensionActivationRule`을 URL 항목이 있는 공유로 한정하고(FR-024), 전달받은
       첫 번째 URL만 App Group 컨테이너에 기록한 뒤 커스텀 URL 스킴으로 컨테이너 앱을 연다.
-      확장은 URL을 검증하지 않는다(FR-028, [contracts/share-entry.md](./contracts/share-entry.md)).
+      확장은 URL을 검증하지 않는다(FR-028, [App과 시스템 경계의 공유 시트 진입 계약(share-entry.md)](./contracts/share-entry.md)).
 - [X] T049 [S6] `sources/Projects/App/GitIt/Models/SharedRepositoryLink.swift`에 공유 URL 1건을
       나타내는 값 타입을 추가한다.
 - [X] T050 [S6] `sources/Projects/App/GitIt/GitItApp.swift`에 URL 스킴 수신 경로를 추가하고,
@@ -443,7 +443,7 @@ scheme 테스트만으로 확인할 수 있다.
       `sources/DerivedData/PreCommit`을 공유하므로 병렬 실행하지 않는다.
       `project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_PROJECT_BUILD_RUNNER)`
       실행 후 `build` → `compile` → `test`.
-- [ ] T056 [no-write] [S1] [S2] [S3] [S4] [S5] [S6] [quickstart.md](./quickstart.md)의 수동 검증
+- [ ] T056 [no-write] [S1] [S2] [S3] [S4] [S5] [S6] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 수동 검증
       절차로 시나리오 1~6의 독립 수용 기준을 확인한다. 시간 의존 항목은 짧은
       `GenerationWaitPolicy`를 주입한 구성으로 확인한 뒤 기본값으로 1회 재확인한다.
 - [X] T057 [no-write] 홈 프로필 영역이 프로필 데이터와 무관하게 기존 고정 기본 아바타를
@@ -453,7 +453,7 @@ scheme 테스트만으로 확인할 수 있다.
 
 ### 실행 단위 순서와 근거
 
-채택한 순서는 [아키텍처 문서 3.1](../../docs/architecture.md)의 의존성 표에서 도출한 위상
+채택한 순서는 [아키텍처 문서 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표에서 도출한 위상
 순서다. `A → B`는 A가 B를 빌드 의존성으로 참조한다는 뜻이며, 피의존 패키지를 먼저 구현한다.
 
 ```text
@@ -648,7 +648,7 @@ Infrastructure·Data를 앞에 두었기 때문에 패키지 5에 도달해야 �
 - [ ] T065 [no-write] `project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_PROJECT_BUILD_RUNNER)`
       실행 후 `build` → `compile` → `test`를 순차 실행하고 결과를 기록한다. 세 명령은
       `sources/DerivedData/PreCommit`을 공유하므로 병렬 실행하지 않는다.
-- [ ] T066 [no-write] [S6] [quickstart.md](./quickstart.md) 시나리오 6의 수동 절차로 (1) 공유
+- [ ] T066 [no-write] [S6] [빠른 시작 안내(quickstart.md)](./quickstart.md) 시나리오 6의 수동 절차로 (1) 공유
       선택 후 추가 조작 없이 "다음"이 1회 자동 실행되는지, (2) 뒤로 돌아와도 재실행되지
       않는지, (3) 일반 웹페이지 URL 공유 시 링크 입력 화면에 검증 실패 안내가 표시되는지를
       확인한다. per FR-025a, FR-028, FR-029, SC-008

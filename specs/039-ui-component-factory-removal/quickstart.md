@@ -1,6 +1,6 @@
 # 검증 가이드: UIComponent 정적 팩토리 제거
 
-**기능**: [spec.md](./spec.md) | **계약**: [contracts/component-creation-api.md](./contracts/component-creation-api.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **계약**: [UIComponent 공개 생성 API 계약(component-creation-api.md)](./contracts/component-creation-api.md)
 
 각 작업 단위가 끝날 때와 기능 전체가 끝날 때 무엇을 실행해 무엇을 확인하는지 정리한다.
 
@@ -47,7 +47,7 @@ grep -rnE "<컴포넌트>\.(팩토리이름1|팩토리이름2)\b" sources/Projec
 
 `UIComponentPreviewApp` target으로 전환한 컴포넌트의 프리뷰를 열어 변형·크기·상태별 렌더링이
 전환 전과 같은지 확인한다. 프리뷰는 모든 시각 변형을 포함해야 한다
-([View 컨벤션 — 프리뷰](../../docs/conventions/view/preview.md)).
+([View 컨벤션 — 프리뷰(preview.md)](../../docs/conventions/view/preview.md)).
 
 **기대**: 색·크기·간격·타이포그래피가 전환 전과 동일(FR-005, SC-003). `StyledText`는 자간·
 행간·폰트·정렬까지 확인한다.
@@ -94,7 +94,7 @@ grep -rn "팩토리" docs/conventions/
 
 **기대**: 팩토리 정의를 요구하거나 전제하는 문장이 남지 않는다(FR-004b, SC-006). 남는 언급은
 `component-init.md`의 금지 서술 한 건뿐이다. 개정 대상 문서와 삭제 대상
-`view/factory-criteria.md`는 [spec.md](./spec.md)의 FR-004a가 열거한다.
+`view/factory-criteria.md`는 [기능 명세(spec.md)](./spec.md)의 FR-004a가 열거한다.
 
 ```sh
 grep -rn "factory-criteria" docs/

@@ -29,7 +29,7 @@ UI+Feature integration unit이다.
   검증. `make tuist`의 파생 workspace·project·심볼릭 링크·cache 갱신은 허용하되 실행 전후
   `git status --porcelain`을 비교하고 추적 파일 변경이 생기면 완료로 처리하지 않는다.
 - 경로는 저장소 루트 기준이다. 공개 이름과 시그니처는
-  [contracts/component-init-contracts.md](./contracts/component-init-contracts.md)가 정본이다.
+  [UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md)가 정본이다.
 
 ## 공통 전환 규칙(모든 호출부 전환 작업에 적용)
 
@@ -41,7 +41,7 @@ UI+Feature integration unit이다.
   - `color:`·`tintColor:`·`valueColor:` → `.foregroundColorToken(_)`
   - `backgroundColor:`·`background:`·`screenBackground:` → `.backgroundColorToken(_)`
   - trailing closure가 있는 호출은 closure 뒤에 붙인다.
-- **기본값 생략**: 전환 뒤 기본값([data-model.md](./data-model.md) §2)과 같은 값이면 메서드를
+- **기본값 생략**: 전환 뒤 기본값([데이터 모델(data-model.md)](./data-model.md) §2)과 같은 값이면 메서드를
   생략한다(FR-009).
   - 새 기본값: `StyledText` `.body1`, `LabeledCard` `.neutral`, `HomeProjectCard` `.purple`
   - 기존 기본값: `.grey100`, `.primary`, `.large`, `.neutral`, `.regular`, `.small`, `.row`, `.white`,
@@ -51,7 +51,7 @@ UI+Feature integration unit이다.
 - **표시 값 → 모델**: 표시 값 인자를 `displayModel: .init(...)` 하나로 옮긴다. 필드 순서는
   계약 문서 §3을 따른다. 상태·동작 설정·`accessibilityLabel`·`Binding`·콜백·자식 View 인자는
   원래 이름으로 뒤에 남긴다.
-- **상태 → `Binding`**(FR-017, [research.md](./research.md) §9): 컴포넌트가 스스로 바꾸는 상태는
+- **상태 → `Binding`**(FR-017, [조사 문서(research.md)](./research.md) §9): 컴포넌트가 스스로 바꾸는 상태는
   기본값 없는 `Binding` 인자로 받고 `@Binding private var`에 저장한다. 짝이던 변경 콜백은 제거한다.
   상호작용은 `wrappedValue`를 쓴다(Bool은 `toggle()`, `ModalOverlay`는 `false`, `SelectionCardList`는 항목
   `id`). 컴포넌트 `#Preview`와 UI 테스트는 `.constant(...)`를 넘긴다.
@@ -69,7 +69,7 @@ UI+Feature integration unit이다.
 
 - UI 패키지(`sources/Projects/UI/**`) 파일은 UI가, Feature 패키지(`sources/Projects/Feature/**`)
   파일은 Feature가 소유한다. 두 패키지를 함께 바꾸는 단위는 integration unit으로 표시한다.
-- App·Composition은 `UIComponent`를 쓰지 않아 변경하지 않는다([research.md](./research.md) §1.1).
+- App·Composition은 `UIComponent`를 쓰지 않아 변경하지 않는다([조사 문서(research.md)](./research.md) §1.1).
 - 문서(`docs/**`, `.agents/skills/implement-figma-ui/references/component-index.md`)는 규칙을
   정한 패키지(UI·Feature)의 문서 실행 단위(U10)가 소유한다.
 - `docs/spec-kit/<feature>/trouble-shooting.md`와 `tacit-knowledge.md`는 작업으로 만들지 않는다.
@@ -90,7 +90,7 @@ UI+Feature integration unit이다.
 
 **관련 변경 시나리오**: S1, S2
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.1의 `StyledText` 패턴 0줄,
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1의 `StyledText` 패턴 0줄,
 §3 정렬 대조
 
 ### 준비와 기반
@@ -128,7 +128,7 @@ UI+Feature integration unit이다.
   - 파일 하단 `#Preview`를 새 방식으로 바꾼다.
 - [X] T010 [no-write] [S1] 정렬 인자 없이 호출하던 `StyledText` 호출부 중, 상위 View에 `.multilineTextAlignment`가 걸린 곳을 T011~T026 대상 파일에서 조회한다.
   - 조회 명령: `rg -n 'multilineTextAlignment' sources/Projects/UI/Component sources/Projects/Feature`로 찾은 컨테이너 안의 `StyledText(`를 확인한다.
-  - 결과 목록(파일:줄)을 단위 보고에 남긴다. 해당 호출부는 T011~T026에서 `.multilineTextAlignment(.leading)`을 붙인다([research.md](./research.md) §4.2).
+  - 결과 목록(파일:줄)을 단위 보고에 남긴다. 해당 호출부는 T011~T026에서 `.multilineTextAlignment(.leading)`을 붙인다([조사 문서(research.md)](./research.md) §4.2).
 - [X] T011 [P] [S1] UI CollectionItems의 `StyledText` 호출부를 공통 전환 규칙으로 바꾼다.
   - `sources/Projects/UI/Component/CollectionItems/ChoiceResultRow.swift`
   - `sources/Projects/UI/Component/CollectionItems/HomeProjectCard/HomeProjectCard.swift`
@@ -228,7 +228,7 @@ UI+Feature integration unit이다.
 ### 정리와 단위 검증
 
 - [X] T027 [no-write] [S1] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. `StyledText(` 초기화 인자 안에 `style:`·`color:`·`alignment:`가 0곳인지 확인한다. 괄호 균형 검색을 쓰므로 여러 줄 호출도 잡고, 다른 컴포넌트의 인자는 잡지 않는다: `rg -U --pcre2 -c 'StyledText\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*?\b(style|color|alignment):' sources/Projects --glob '*.swift'`(전환 전 기준선 170곳, 기대값 0곳).
-- [X] T028 [no-write] [S1] [quickstart.md](./quickstart.md) §3 대조를 수행한다.
+- [X] T028 [no-write] [S1] [빠른 시작 안내(quickstart.md)](./quickstart.md) §3 대조를 수행한다.
   - `alignment: .center` 55곳이 `.multilineTextAlignment(.center)`로 옮겨졌는지 확인한다.
   - T010 목록의 `.leading` 보존을 확인한다.
   - 전경색 `.grey100`·텍스트 스타일 `.body1` 명시가 생략되고 다른 값은 보존됐는지 diff로 확인한다.
@@ -252,7 +252,7 @@ UI+Feature integration unit이다.
 
 **관련 변경 시나리오**: S1, S2
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.1의 해당 패턴 0줄
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1의 해당 패턴 0줄
 
 ### 테스트
 
@@ -288,7 +288,7 @@ UI+Feature integration unit이다.
   - 두 초기화 메서드에서 `style`·`size`를 제거한다.
   - `private var style: ActionButton.Style = .primary`, `private var size: ActionButton.Size = .large`를 둔다.
   - `StyleConfigurable`·`SizeConfigurable`을 채택한다.
-  - `body`의 안쪽 `ActionButton`에 `.style(style).size(size)`로 전달한다([research.md](./research.md) §4.4).
+  - `body`의 안쪽 `ActionButton`에 `.style(style).size(size)`로 전달한다([조사 문서(research.md)](./research.md) §4.4).
 - [X] T036 [P] [S1] UI 컴포넌트 내부 호출부를 공통 전환 규칙으로 바꾼다.
   - `sources/Projects/UI/Component/Overlays/ConfirmationSheet.swift`: `ActionButton` ×2
   - `sources/Projects/UI/Component/CollectionItems/ProjectRow/ProjectRow.swift`: `TagBadge`, `IconGlassButton`
@@ -343,7 +343,7 @@ UI+Feature integration unit이다.
 ### 정리와 단위 검증
 
 - [X] T043 [no-write] [S1] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행하고 두 가지를 확인한다.
-  - [quickstart.md](./quickstart.md) §2.1의 `ActionButton|FeedbackActionButton|TagBadge|IconGlassButton`·`ContinuousProgressBar` 패턴이 0줄이다.
+  - [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1의 `ActionButton|FeedbackActionButton|TagBadge|IconGlassButton`·`ContinuousProgressBar` 패턴이 0줄이다.
   - diff에서 명시 값이 보존됐다. `FeedbackActionButton` `.primary` 19곳과 `IconGlassButton` `.small` 1곳 등 기본값과 같은 명시는 생략됐고, 그 밖의 값은 메서드로 옮겨졌다.
   - `ActionButton(styledText:)` 경로(명세 예외·경계 사례)가 전달받은 `StyledText`의 텍스트 스타일·전경색을 그대로 그린다. 확인 대상은 `ActionButton.swift` `#Preview`와 `styledText:`를 쓰는 `FeedbackActionButton` 호출부 1곳이다. `ActionButton`이 안쪽 `StyledText`에 시각 속성 메서드를 다시 적용하지 않는지 코드로도 확인한다.
 
@@ -357,13 +357,13 @@ UI+Feature integration unit이다.
 **목표**: `IconPlainButton`, `ScreenContainer`, `OverlayContainer`의 색을 메서드로 선언하게 한다.
 
 **패키지 근거**: 세 컴포넌트의 색 인자에는 기본값이 있고, 명시 호출부는 UI 안(`IconPlainButton`
-프리뷰, UI 테스트 2곳)에만 있다. 그래서 Feature 호출부는 바뀌지 않는다([research.md](./research.md) §1.2).
+프리뷰, UI 테스트 2곳)에만 있다. 그래서 Feature 호출부는 바뀌지 않는다([조사 문서(research.md)](./research.md) §1.2).
 
 **소유 경로**: 아래 작업에 적은 UI 파일
 
 **관련 변경 시나리오**: S1, S2
 
-**독립 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.1의 해당 패턴 0줄
+**독립 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1의 해당 패턴 0줄
 
 ### 테스트
 
@@ -387,14 +387,14 @@ UI+Feature integration unit이다.
 - [X] T048 [P] [S1] `sources/Projects/UI/Component/Scaffolds/OverlayContainer.swift`를 전환한다.
   - `where Background == EmptyView` 초기화 메서드와 비공개 공통 초기화 메서드에서 `screenBackground` 인자를 제거한다.
   - `private var screenBackground: ColorToken = .grey700`을 둔다.
-  - 타입 전체에서 `BackgroundColorConfigurable`을 채택한다([research.md](./research.md) §4.5).
+  - 타입 전체에서 `BackgroundColorConfigurable`을 채택한다([조사 문서(research.md)](./research.md) §4.5).
 - [X] T049 [P] [S1] UI 테스트 호출부를 공통 전환 규칙으로 바꾼다. 기존 단언은 유지한다.
   - `sources/Projects/UI/Tests/Component/Unit/Scaffolds/ScreenContainerContractTests.swift`
   - `sources/Projects/UI/Tests/Component/Unit/Scaffolds/OverlayContainerContractTests.swift`
 
 ### 정리와 단위 검증
 
-- [X] T050 [no-write] [S1] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [quickstart.md](./quickstart.md) §2.1의 `IconPlainButton`·`ScreenContainer`·`OverlayContainer` 패턴이 0줄인지 확인한다. Feature 화면 프리뷰의 배경이 `.grey700`으로 유지되는지 확인한다.
+- [X] T050 [no-write] [S1] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1의 `IconPlainButton`·`ScreenContainer`·`OverlayContainer` 패턴이 0줄인지 확인한다. Feature 화면 프리뷰의 배경이 `.grey700`으로 유지되는지 확인한다.
 
 **진행 점검**: T044~T050의 변경 파일과 검증 결과를 보고하고 같은 기능 범위의 다음 실행
 단위로 진행한다. 새 범위나 권한이 필요하면 여기서 중단하고 명시적 승인을 요청한다.
@@ -404,7 +404,7 @@ UI+Feature integration unit이다.
 ## 실행 단위 4: `HomeProjectCard.Variant` 이름 변경 (integration unit: UI, Feature)
 
 **목표**: 순수 이름 변경으로 `HomeProjectCard.Variant`를 `HomeProjectCard.Style`로 바꾼다. case와
-`init(index:)`는 유지한다([research.md](./research.md) §4.3). 동작·시그니처 형태는 바꾸지 않는다.
+`init(index:)`는 유지한다([조사 문서(research.md)](./research.md) §4.3). 동작·시그니처 형태는 바꾸지 않는다.
 
 **분리 불가 근거**: Feature `HomeProjectDisplay`가 `HomeProjectCard.Variant` 타입을 참조한다. 이름만
 바꿔도 Feature가 함께 바뀌어야 compile된다.
@@ -447,7 +447,7 @@ compile된다.
 
 **관련 변경 시나리오**: S1, S2, S4
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.1·§2.2 조회 0줄과 §2.4의
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1·§2.2 조회 0줄과 §2.4의
 `SelectionCardList` 패턴 0줄, `SelectionCardList` `.compact` 프리뷰 확인
 
 ### 테스트
@@ -475,7 +475,7 @@ compile된다.
   - `DisplayModel { title, supportingText = nil, badgeText = nil }`를 둔다.
   - 두 생성 경로를 `init(displayModel:isSelected:thumbnail:)`·`init(displayModel:isSelected:)`로 바꾼다.
   - `private var style: SelectionCardStyle = .detailed`를 두고, EmptyView 경로에서는 `.compact`를 대입한다.
-  - `StyleConfigurable`을 채택하고 `#Preview`를 전환한다([research.md](./research.md) §4.6).
+  - `StyleConfigurable`을 채택하고 `#Preview`를 전환한다([조사 문서(research.md)](./research.md) §4.6).
 - [X] T060 [S4] `sources/Projects/UI/Component/Controls/SelectionCardList/SelectionCardList+Item.swift`를 전환한다.
   - `Item.DisplayModel { title, supportingText = nil, illust = nil }`을 같은 파일에 둔다.
   - 초기화 메서드를 `init(id:displayModel:)`로 바꾸고 `isSelected` 저장 프로퍼티를 제거한다(FR-017).
@@ -509,10 +509,10 @@ compile된다.
 ### 정리와 단위 검증
 
 - [X] T069 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행하고 다음을 확인한다.
-  - [quickstart.md](./quickstart.md) §2.1(`LabeledCard`·`LabeledProgressBar`·`SelectionCard(List)`·`HomeProjectCard` 패턴)과 §2.2(Feature State·Reducer·`ViewModels/`의 `DisplayModel` 참조) 조회가 0줄이다.
+  - [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1(`LabeledCard`·`LabeledProgressBar`·`SelectionCard(List)`·`HomeProjectCard` 패턴)과 §2.2(Feature State·Reducer·`ViewModels/`의 `DisplayModel` 참조) 조회가 0줄이다.
   - `LabeledCard` `.neutral` 5곳, `HomeProjectCard` `.purple` 명시가 생략되고 다른 값은 보존됐다.
   - `SelectionCardList` `.compact` 목록(PositionSelection) 프리뷰가 전환 전과 같다.
-  - [quickstart.md](./quickstart.md) §2.4의 `SelectionCardList` `onSelect:` 패턴이 0줄이다. `git diff --stat`에서 Feature `*Feature.swift`와 `Feature/Tests/**`의 변경이 0줄이다.
+  - [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.4의 `SelectionCardList` `onSelect:` 패턴이 0줄이다. `git diff --stat`에서 Feature `*Feature.swift`와 `Feature/Tests/**`의 변경이 0줄이다.
   - 다섯 선택 화면에서 카드 탭 setter가 전환 전 `onSelect`와 같은 View Action을 보내는지 diff로 대조한다.
 
 **진행 점검**: T055~T069의 변경 파일과 검증 결과를 보고하고 같은 기능 범위의 다음 실행
@@ -533,7 +533,7 @@ Saved)가 함께 바뀌어야 compile된다.
 
 **관련 변경 시나리오**: S4
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.2 조회 0줄과 §2.4의
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.2 조회 0줄과 §2.4의
 `ChoiceResultRow`·`SavedQuestionCard` 패턴 0줄
 
 ### 구현
@@ -549,7 +549,7 @@ Saved)가 함께 바뀌어야 compile된다.
   - `isBookmarked: Binding<Bool>`은 기본값(`= true`) 없이 받아 `@Binding private var`에 저장한다. `onBookmarkTap`을 제거하고 북마크 버튼 탭은 `isBookmarked.toggle()`을 실행한다. `onActionTap`은 유지한다.
   - `#Preview`를 `isBookmarked: .constant(true)`로 전환한다.
 - [X] T074 [P] [S4] UI 테스트 호출부를 공통 전환 규칙으로 바꾼다.
-  - `sources/Projects/UI/Tests/Component/Unit/CollectionItems/ChoiceResultRowTests.swift`: 호출부를 `displayModel:`·`isExpanded: .constant(...)`로 바꾼다. "상태를 스스로 보관하지 않는다" 단언의 필터를 `_` 접두에서 `String(describing: type(of: $0.value)).hasPrefix("State<")`로 바꾼다. `_isExpanded`가 `Binding<Bool>`임을 확인하는 단언을 더하고, 테스트 이름에 `Binding`으로 받는다는 사실을 반영한다([research.md](./research.md) §9.4).
+  - `sources/Projects/UI/Tests/Component/Unit/CollectionItems/ChoiceResultRowTests.swift`: 호출부를 `displayModel:`·`isExpanded: .constant(...)`로 바꾼다. "상태를 스스로 보관하지 않는다" 단언의 필터를 `_` 접두에서 `String(describing: type(of: $0.value)).hasPrefix("State<")`로 바꾼다. `_isExpanded`가 `Binding<Bool>`임을 확인하는 단언을 더하고, 테스트 이름에 `Binding`으로 받는다는 사실을 반영한다([조사 문서(research.md)](./research.md) §9.4).
   - `sources/Projects/UI/Tests/Component/Unit/CollectionItems/LearningSetRowTests.swift`: 호출부만 바꾸고 기존 단언은 유지한다.
 - [X] T075 [P] [S4] `sources/Projects/Feature/ProjectDetail/SubViews/ProjectDetailScreen+SetListSection.swift`의 `LearningSetRow` 호출에서 호출 지점에 `LearningSetRow.DisplayModel`을 만들도록 바꾼다
 - [X] T076 [P] [S4] `sources/Projects/Feature/ProjectList/ProjectListScreen.swift`의 `ProjectRow` 호출에서 호출 지점에 `ProjectRow.DisplayModel`을 만들도록 바꾼다
@@ -557,7 +557,7 @@ Saved)가 함께 바뀌어야 compile된다.
 
 ### 정리와 단위 검증
 
-- [X] T078 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [quickstart.md](./quickstart.md) §2.2 조회가 0줄인지, 네 컴포넌트의 `public init` 첫 인자가 `displayModel`인지 확인한다. §2.4의 `ChoiceResultRow`·`SavedQuestionCard` 패턴이 0줄이고 `SavedScreen` 북마크 setter가 전환 전과 같은 View Action을 보내는지 diff로 대조한다. `ProjectListScreen`·`SavedScreen` 프리뷰가 전환 전과 같은지 확인한다.
+- [X] T078 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.2 조회가 0줄인지, 네 컴포넌트의 `public init` 첫 인자가 `displayModel`인지 확인한다. §2.4의 `ChoiceResultRow`·`SavedQuestionCard` 패턴이 0줄이고 `SavedScreen` 북마크 setter가 전환 전과 같은 View Action을 보내는지 diff로 대조한다. `ProjectListScreen`·`SavedScreen` 프리뷰가 전환 전과 같은지 확인한다.
 
 **진행 점검**: T070~T078의 변경 파일과 검증 결과를 보고하고 같은 기능 범위의 다음 실행
 단위로 진행한다. 새 범위나 권한이 필요하면 여기서 중단하고 명시적 승인을 요청한다.
@@ -578,7 +578,7 @@ compile된다.
 
 **관련 변경 시나리오**: S4
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.2 조회 0줄과 §2.4의
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.2 조회 0줄과 §2.4의
 `PolicyAgreementRow`·`onToggleExpand` 패턴 0줄
 
 ### 구현
@@ -609,7 +609,7 @@ compile된다.
 
 ### 정리와 단위 검증
 
-- [X] T089 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [quickstart.md](./quickstart.md) §2.2 조회가 0줄이고 `rg -n 'ScreenControlBar\([^)]*\b(leading|trailing):' sources/Projects`가 0줄인지 확인한다. §2.4의 `PolicyAgreementRow` `onToggle:`·`onToggleExpand` 패턴이 0줄이고, 약관 동의와 선택지 펼침 setter가 전환 전과 같은 동작을 실행하는지 diff로 대조한다.
+- [X] T089 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.2 조회가 0줄이고 `rg -n 'ScreenControlBar\([^)]*\b(leading|trailing):' sources/Projects`가 0줄인지 확인한다. §2.4의 `PolicyAgreementRow` `onToggle:`·`onToggleExpand` 패턴이 0줄이고, 약관 동의와 선택지 펼침 setter가 전환 전과 같은 동작을 실행하는지 diff로 대조한다.
 
 **진행 점검**: T079~T089의 변경 파일과 검증 결과를 보고하고 같은 기능 범위의 다음 실행
 단위로 진행한다. 새 범위나 권한이 필요하면 여기서 중단하고 명시적 승인을 요청한다.
@@ -628,7 +628,7 @@ ProjectDetail, Tutorial, MainShell·Onboarding Router)가 함께 바뀌어야 co
 
 **관련 변경 시나리오**: S4
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.2 조회 0줄
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.2 조회 0줄
 
 ### 구현
 
@@ -667,7 +667,7 @@ ProjectDetail, Tutorial, MainShell·Onboarding Router)가 함께 바뀌어야 co
 
 ### 정리와 단위 검증
 
-- [X] T104 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [quickstart.md](./quickstart.md) §2.2 조회가 0줄인지, 일곱 컴포넌트의 `public init` 첫 인자가 `displayModel`인지 확인한다. `ProjectListScreen`·`SettingsScreen` 프리뷰가 전환 전과 같은지 확인한다.
+- [X] T104 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행한다. [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.2 조회가 0줄인지, 일곱 컴포넌트의 `public init` 첫 인자가 `displayModel`인지 확인한다. `ProjectListScreen`·`SettingsScreen` 프리뷰가 전환 전과 같은지 확인한다.
 
 **진행 점검**: T090~T104의 변경 파일과 검증 결과를 보고하고 같은 기능 범위의 다음 실행
 단위로 진행한다. 새 범위나 권한이 필요하면 여기서 중단하고 명시적 승인을 요청한다.
@@ -686,10 +686,10 @@ ProjectDetail, Tutorial, MainShell·Onboarding Router)가 함께 바뀌어야 co
 
 **관련 변경 시나리오**: S4(수용 시나리오 4번)
 
-**통합 검증**: `compile`·`test` 통과, [quickstart.md](./quickstart.md) §2.4 조회 0줄, Feature Action·
+**통합 검증**: `compile`·`test` 통과, [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.4 조회 0줄, Feature Action·
 Reducer·Reducer 테스트 diff 0줄
 
-**설계 문서와의 차이**: [plan.md](./plan.md)의 U9 행은 `SavedQuestionCard`의 내부 `BookmarkButton` 호출
+**설계 문서와의 차이**: [구현 계획(plan.md)](./plan.md)의 U9 행은 `SavedQuestionCard`의 내부 `BookmarkButton` 호출
 변경을 포함한다. 실측 결과 `SavedQuestionCard`는 `BookmarkButton`을 쓰지 않고 자체 `Button`을 쓴다.
 그래서 그 작업을 만들지 않는다. `SavedQuestionCard`의 북마크 상태는 U6의 T073이 전환한다.
 
@@ -698,7 +698,7 @@ Reducer·Reducer 테스트 diff 0줄
 - [X] T105 [P] [S4] `sources/Projects/UI/Tests/Component/Unit/Controls/ChipTests.swift`를 전환한다.
   - 호출부를 `Chip(label:isSelected: .constant(...))`로 바꾼다.
   - "선택 여부를 스스로 보관하지 않는다" 단언의 필터를 `_` 접두에서 `String(describing: type(of: $0.value)).hasPrefix("State<")`로 바꾼다.
-  - `_isSelected`가 `Binding<Bool>`임을 확인하는 단언을 더하고, 테스트 이름에 `Binding`으로 받는다는 사실을 반영한다([research.md](./research.md) §9.4).
+  - `_isSelected`가 `Binding<Bool>`임을 확인하는 단언을 더하고, 테스트 이름에 `Binding`으로 받는다는 사실을 반영한다([조사 문서(research.md)](./research.md) §9.4).
 - [X] T106 [P] [S4] `BookmarkButton` 테스트 호출부를 전환한다.
   - `sources/Projects/UI/Tests/Component/Unit/Controls/BookmarkButtonTests.swift`: `BookmarkButton(isSaved: .constant(...), accessibilityLabel:)`로 바꾸고, T105와 같은 방식으로 "저장 여부를 스스로 보관하지 않는다" 단언을 `State` 필터와 `_isSaved`의 `Binding<Bool>` 확인으로 바꾼다.
   - `sources/Projects/UI/Tests/Component/Unit/Controls/AccessibilityContractTests.swift`: `BookmarkButton` 호출부만 바꾸고 기존 단언은 유지한다.
@@ -735,8 +735,8 @@ Reducer·Reducer 테스트 diff 0줄
 ### 정리와 단위 검증
 
 - [X] T115 [no-write] [S4] `"$project_build_runner" compile`과 `"$project_build_runner" test`를 순차 실행하고 다음을 확인한다.
-  - [quickstart.md](./quickstart.md) §2.4의 세 조회가 모두 0줄이다.
-  - 네 컴포넌트의 `public init`이 [contracts/component-init-contracts.md](./contracts/component-init-contracts.md) §3.1과 같다.
+  - [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.4의 세 조회가 모두 0줄이다.
+  - 네 컴포넌트의 `public init`이 [UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md) §3.1과 같다.
   - `git diff --stat`에서 Feature `*Feature.swift`와 `Feature/Tests/**` 변경이 0줄이다.
   - T112~T114의 setter가 전환 전 콜백과 같은 View Action을 보내는지 diff로 대조한다.
   - `ModalOverlay`·`Chip` 프리뷰, `SavedScreen`·`ProjectListScreen` 프리뷰가 전환 전과 같다.
@@ -749,7 +749,7 @@ Reducer·Reducer 테스트 diff 0줄
 ## 실행 단위 10: 컨벤션·패키지 규칙 문서 개정 (문서 단위: UI·Feature 규칙 문서)
 
 **목표**: 명세 규칙(FR-003·FR-004·FR-007·FR-012·FR-015)을 문서에 반영한다. 반영 대상은 명세
-FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
+FR-016 목록과 [조사 문서(research.md)](./research.md) §7의 추가 문서다(SC-006).
 
 **소유 근거**: 문서는 UIComponent·Feature의 규칙을 정하며, 코드 변경(U1~U10)이 모두 끝난 뒤 최종
 형태를 서술한다. 문서 루트는 `GIT_IT_DOCS_ROOT` 판독 결과인 `docs`다.
@@ -758,7 +758,7 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
 
 **관련 변경 시나리오**: S3
 
-**독립 검증**: [quickstart.md](./quickstart.md) §5 조회 0줄, 문서만 읽고 새 컴포넌트의 선언 방식을
+**독립 검증**: [빠른 시작 안내(quickstart.md)](./quickstart.md) §5 조회 0줄, 문서만 읽고 새 컴포넌트의 선언 방식을
 판정할 수 있는지 검토
 
 ### 구현
@@ -774,7 +774,7 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
 - [X] T117 [P] [S3] `docs/conventions/view/display-value-binding-callback.md`(책임: UI)를 개정한다.
   - 표시 상태 wrapper 금지 문장을 삭제한다.
   - 표시 값 모델 규칙을 서술한다. 인자를 표시 값·상태·동작 설정·화면에 보이지 않는 문구로 구분하고, 식별자는 세지 않는다.
-  - 상태는 모델에 넣지 않고 개별 인자로 둔다고 쓴다. 컴포넌트가 스스로 바꾸는 상태는 짝 콜백 없이 기본값 없는 `Binding`으로, 읽기 전용 상태는 값으로, 상태 변경과 무관한 동작은 콜백으로 받는다고 쓴다(FR-017, [research.md](./research.md) §9).
+  - 상태는 모델에 넣지 않고 개별 인자로 둔다고 쓴다. 컴포넌트가 스스로 바꾸는 상태는 짝 콜백 없이 기본값 없는 `Binding`으로, 읽기 전용 상태는 값으로, 상태 변경과 무관한 동작은 콜백으로 받는다고 쓴다(FR-017, [조사 문서(research.md)](./research.md) §9).
 - [X] T118 [P] [S3] `docs/conventions/view.md`(책임: UI·Feature)를 개정한다.
   - §3 요약을 새 초기화 계약에 맞춘다.
   - §6 체크리스트의 wrapper 금지 항목을 두 항목으로 바꾼다: "시각 속성을 초기화 인자로 받지 않고 계약 메서드로 선언하는가", "표시 값 2개 이상을 `DisplayModel`로 받는가".
@@ -786,7 +786,7 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
   - "표시 값과 `Binding`은 별도 타입으로 감싸지 않고" 문장을 표시 값 모델 규칙으로 바꾼다.
   - 선언 표에 `struct DisplayModel` 행(정의 조건: 표시 값 2개 이상, 접근 수준: `public`)을 추가한다.
 - [X] T123 [P] [S3] `docs/conventions/view-declarations.md`(책임: UI)의 §2.3 요약과 체크리스트를 T121·T122 규칙에 맞춰 갱신하고 최종 수정일을 갱신한다
-- [X] T124 [P] [S3] `docs/conventions/view-declarations/binding.md`(책임: UI)에서 "별도 상태 wrapper에 외부 값을 복제하지 않습니다" 문장을 삭제한다. 나머지 `Binding` 보존 규칙은 유지하고, 컴포넌트가 받은 상태를 `@Binding private var`로 보존한다는 예시를 보강한다([research.md](./research.md) §9.6)
+- [X] T124 [P] [S3] `docs/conventions/view-declarations/binding.md`(책임: UI)에서 "별도 상태 wrapper에 외부 값을 복제하지 않습니다" 문장을 삭제한다. 나머지 `Binding` 보존 규칙은 유지하고, 컴포넌트가 받은 상태를 `@Binding private var`로 보존한다는 예시를 보강한다([조사 문서(research.md)](./research.md) §9.6)
 - [X] T125 [P] [S3] `docs/conventions/view/preview.md`(책임: UI)에 한 가지를 보강한다. 컴포넌트 프리뷰가 시각 변형을 계약 메서드로 나열한다는 문장이다
 - [X] T126 [P] [S3] `docs/package-rules/feature.md`(책임: Feature)에 두 가지를 추가한다.
   - Feature View가 컴포넌트 호출 지점에서 State·업무 모델을 표시 값 모델로 매핑한다.
@@ -795,7 +795,7 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
   - 최종 수정일을 갱신한다.
 - [X] T127 [P] [S3] `docs/conventions/ui-component/folder-file.md`(책임: UI)의 "1뎁스는 §3.2의 역할 폴더와 `Resources/`뿐" 문장에 시각 속성 계약을 두는 `Contracts/`를 추가한다
 - [X] T128 [P] [S3] `docs/conventions/file-vocabulary/shape-vocabulary.md`(책임: UI)의 `UI/Component/` 행에 `Contracts/`(여러 역할 폴더가 채택하는 시각 속성 계약 프로토콜)를 추가한다
-- [X] T129 [P] [S3] `docs/conventions/abstraction.md`(책임: UI)의 §1 "다루지 않습니다" 목록에 항목을 추가한다. 추가할 항목은 "여러 컴포넌트가 같은 이름·형태의 공개 메서드를 제공하도록 강제하는 UI 시각 속성 계약"이다([research.md](./research.md) §6)
+- [X] T129 [P] [S3] `docs/conventions/abstraction.md`(책임: UI)의 §1 "다루지 않습니다" 목록에 항목을 추가한다. 추가할 항목은 "여러 컴포넌트가 같은 이름·형태의 공개 메서드를 제공하도록 강제하는 UI 시각 속성 계약"이다([조사 문서(research.md)](./research.md) §6)
 - [X] T130 [S3] `docs/conventions/abstraction/structure-baseline.md`(책임: UI)를 갱신한다.
   - §2 명령으로 프로덕션 Swift 파일 수·프로토콜 수를 다시 재 §1 표에 "명세 042 후" 열을 추가한다.
   - §3에 "UI 시각 속성 계약(5개)" 분류로 `StyleConfigurable`·`SizeConfigurable`·`TextStyleConfigurable`·`ForegroundColorConfigurable`·`BackgroundColorConfigurable`을 등재한다.
@@ -806,7 +806,7 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
 
 ### 정리와 단위 검증
 
-- [X] T132 [no-write] [S3] [quickstart.md](./quickstart.md) §5 조회(`rg -n '표시 상태를 묶는|상태 wrapper|시각 변형은 .*초기화 인자' docs .agents/skills/implement-figma-ui/references`)가 0줄인지 확인한다. T116~T131 문서의 상호 링크가 유효한지도 확인한다. 확인 명령은 `rg -o '\]\(([^)#]+)' -r '$1'`로 추출한 상대경로의 존재 확인이다.
+- [X] T132 [no-write] [S3] [빠른 시작 안내(quickstart.md)](./quickstart.md) §5 조회(`rg -n '표시 상태를 묶는|상태 wrapper|시각 변형은 .*초기화 인자' docs .agents/skills/implement-figma-ui/references`)가 0줄인지 확인한다. T116~T131 문서의 상호 링크가 유효한지도 확인한다. 확인 명령은 `rg -o '\]\(([^)#]+)' -r '$1'`로 추출한 상대경로의 존재 확인이다.
 
 **진행 점검**: T116~T132의 변경 파일과 검증 결과를 보고한 뒤 전체 완료 검증으로 진행한다. 이
 단위가 마지막 적용 단위이므로 전체 완료 검증과 필수 `after_implement` 훅이 끝날 때까지 이 단위의
@@ -824,12 +824,12 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
 단순 재개에서는 `tasks.md` 완료 표시를 위한 별도 최종 검증 단위를 둔다.
 
 - [X] T133 [no-write] `"$project_build_runner" build`, `"$project_build_runner" compile`, `"$project_build_runner" test`를 순차 실행하고 결과를 기록한다(SC-003)
-- [X] T134 [no-write] [S1] [S2] [S4] [quickstart.md](./quickstart.md) §2.1·§2.2·§2.3·§2.4 조회를 전체 저장소에 실행한다. 각 대상 컴포넌트의 `public init`을 [contracts/component-init-contracts.md](./contracts/component-init-contracts.md) §2·§3·§3.1과 대조해 기록한다(SC-001·SC-002·SC-008·SC-009). `git diff fc9dcee --stat -- 'sources/Projects/Feature/**/*Feature.swift' sources/Projects/Feature/Tests`가 0줄인지 확인한다.
+- [X] T134 [no-write] [S1] [S2] [S4] [빠른 시작 안내(quickstart.md)](./quickstart.md) §2.1·§2.2·§2.3·§2.4 조회를 전체 저장소에 실행한다. 각 대상 컴포넌트의 `public init`을 [UIComponent 공개 초기화 계약과 시각 속성 계약(component-init-contracts.md)](./contracts/component-init-contracts.md) §2·§3·§3.1과 대조해 기록한다(SC-001·SC-002·SC-008·SC-009). `git diff fc9dcee --stat -- 'sources/Projects/Feature/**/*Feature.swift' sources/Projects/Feature/Tests`가 0줄인지 확인한다.
   - SC-005: 메서드 이름 `style`·`size`·`textStyle`·`foregroundColorToken`·`backgroundColorToken`이 SwiftUI `View` 인스턴스 메서드와 겹치지 않는지 Apple 개발자 문서(`DocumentationSearch` 또는 SwiftUI 인터페이스)에서 조회한다.
   - 대표 호출부(예: `StyledText(text:).textStyle(.body2)`, `ActionButton(title:).style(.secondary)`)에서 Xcode의 Jump to Definition이나 `swiftc -typecheck` 진단으로 계약 메서드가 선택되는지 확인해 기록한다.
-- [X] T135 [no-write] [S1] [quickstart.md](./quickstart.md) §3 렌더링 동일성 대조 결과를 기록한다(SC-004). 호출부 값 대조 요약, 확인한 프리뷰 목록과 자동 비교 미검증 범위를 적는다
+- [X] T135 [no-write] [S1] [빠른 시작 안내(quickstart.md)](./quickstart.md) §3 렌더링 동일성 대조 결과를 기록한다(SC-004). 호출부 값 대조 요약, 확인한 프리뷰 목록과 자동 비교 미검증 범위를 적는다
 - [X] T136 [no-write] [S3] 개정 문서만 읽고 가상의 새 컴포넌트를 판정한다. 가정은 "표시 값 3개, 스타일 변형 2개, 탭으로 바뀌는 선택 상태 1개, 읽기 전용 활성 상태 1개"다. 판정할 항목은 시각 속성 선언 방식, 기본값·호출 순서 제약, `DisplayModel` 적용과 인자 구분, 상태를 `Binding`으로 받을지 값으로 받을지이며, 판정 결과를 기록한다(SC-006)
-- [X] T137 [no-write] 변경 시나리오 S1~S4의 수용 시나리오를 [spec.md](./spec.md) 기준으로 하나씩 대조해 충족 근거를 기록한다
+- [X] T137 [no-write] 변경 시나리오 S1~S4의 수용 시나리오를 [기능 명세(spec.md)](./spec.md) 기준으로 하나씩 대조해 충족 근거를 기록한다
 
 ## 의존성과 실행 순서
 
@@ -837,12 +837,12 @@ FR-016 목록과 [research.md](./research.md) §7의 추가 문서다(SC-006).
 
 - **채택한 순서**: U1 → U2 → U3 → U4 → U5 → U6 → U7 → U8 → U9 → U10 → 전체 완료 검증
 - **근거**:
-  - 패키지 위상 순서는 UI → Feature이며([docs/architecture.md](../../docs/architecture.md)), 각
+  - 패키지 위상 순서는 UI → Feature이며([아키텍처 문서(architecture.md)](../../docs/architecture.md)), 각
     단위는 UI 변경과 그에 의존하는 Feature 호출부를 함께 담는다.
   - U1은 계약과 가장 많이 쓰이는 `StyledText`를 먼저 전환해, 이후 단위의 컴포넌트 본문이 새
     `StyledText` 방식을 쓰게 한다.
   - U2·U3은 U5~U8의 컴포넌트가 안에서 쓰는 컴포넌트를 먼저 전환한다
-    ([research.md](./research.md) §1.4). 예를 들어 `ProjectRow`는 `TagBadge`·`IconGlassButton`·
+    ([조사 문서(research.md)](./research.md) §1.4). 예를 들어 `ProjectRow`는 `TagBadge`·`IconGlassButton`·
     `IconPlainButton`·`ContinuousProgressBar`를, `ConfirmationSheet`는 `ActionButton`을,
     `ScreenControlBar`는 `IconGlassButton`을, `SelectionCard`는 `TagBadge`를 쓴다.
   - U4 순수 이름 변경은 U5의 설계 변경과 분리한다.

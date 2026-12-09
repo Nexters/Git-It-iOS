@@ -1,6 +1,6 @@
 # Typography
 
-[Git It iOS View 토큰 컨벤션](../view-tokens.md)의 규칙 문서입니다.
+[Git It iOS View 토큰 컨벤션(view-tokens.md)](../view-tokens.md)의 규칙 문서입니다.
 
 문자열 렌더링은 `Text`를 직접 구성하지 않고 공용 텍스트 컴포넌트에 타이포그래피 토큰을
 지정해 그립니다. 타이포그래피 토큰은 자간·행간·언어별 폰트 선택을 함께 결정하므로

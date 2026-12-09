@@ -1,6 +1,6 @@
 # 조사: GitHub Public Repository Data 계약
 
-**날짜**: 2026-08-21 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-21 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 ## 결정 1: 명세가 고정한 GitHub Repository endpoint와 API version을 명시적으로 보존한다
 

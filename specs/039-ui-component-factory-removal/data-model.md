@@ -1,6 +1,6 @@
 # 데이터 모델: UIComponent 변형 축
 
-**기능**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 이 기능은 저장 데이터를 다루지 않는다. 여기서 모델링하는 대상은 각 컴포넌트가 공개하는
 **변형 축 enum**과 그 축을 받는 **공개 생성 경로**다.
@@ -9,7 +9,7 @@
 
 변형 축은 한 컴포넌트가 가질 수 있는 시각 변형의 집합을 나타내는 `enum`이다. 소유 컴포넌트에
 중첩하고 이름에 컴포넌트 이름을 반복하지 않는다
-([View 내부 선언](../../docs/conventions/view-declarations/internal-declarations.md)).
+([View 내부 선언(internal-declarations.md)](../../docs/conventions/view-declarations/internal-declarations.md)).
 
 | 컴포넌트 | 축 | case | 전환 전 접근 수준 | 전환 후 접근 수준 |
 | --- | --- | --- | --- | --- |
@@ -32,8 +32,8 @@
 - case: `top`, `bottom`
 - 책임: case마다 대응하는 `GradientToken`(`.topEdgeScrim`, `.bottomEdgeScrim`)을 소유한다.
   View는 `edge.gradientToken`처럼 결과만 읽고 `body`에서 `switch`하지 않는다
-  ([`Style`](../../docs/conventions/view-declarations/style.md)).
-- 이름 근거: [research.md §3](./research.md)
+  ([View 내부 선언 컨벤션의 Style(style.md)](../../docs/conventions/view-declarations/style.md)).
+- 이름 근거: [조사 문서 §3(research.md)](./research.md)
 
 ### 1.2 `LabeledCard.Style` (접근 수준 승격)
 
@@ -55,7 +55,7 @@
 | `StyledText` | `init(text:style:color:alignment:)` | 기존 유지 |
 
 `ActionButton`의 두 초기화 메서드는 시각 변형이 아니라 레이블 입력 형태가 다르므로 둘 다
-유지한다([research.md §5](./research.md)).
+유지한다([조사 문서 §5(research.md)](./research.md)).
 
 ## 3. 기본값
 

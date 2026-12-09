@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/generation-reminder-refactoring`
 
-**날짜**: 2026-09-01 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-01 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/021-generation-reminder-refactoring/spec.md`의 기능 명세
 
@@ -26,7 +26,7 @@
 
 조사 과정에서 코드 리뷰 리포트의 권고안 하나가 **실행 불가**임을 확인했다. AppDelegate를
 App 패키지로 옮기는 안은 App → Infrastructure 의존을 만들어 `docs/architecture.md:69`의 허용
-의존성 표를 위반한다. 대신 Composition이 자신의 타입으로 감싼다([research.md](./research.md) R-001).
+의존성 표를 위반한다. 대신 Composition이 자신의 타입으로 감싼다([조사 문서(research.md)](./research.md) R-001).
 
 ## 기술 맥락
 
@@ -67,14 +67,14 @@ UserNotifications, Synchronization(`Mutex`), Lottie
 | --- | --- | --- |
 | 1. 명시적인 경계 | ✅ | 새 패키지 의존성을 만들지 않는다. Composition → Infrastructure, App → Composition은 기존 허용 방향이다. 오히려 App이 Infrastructure 타입을 이름으로 다루던 경로를 제거한다. |
 | 2. 상태와 데이터 안전성 | ✅ | `start()`가 취소 가능한 핸들을 반환해 현재 취소 수단이 없는 관찰 Task에 소유자와 수명을 부여한다. |
-| 3. 검증 가능한 변경 | ✅ | 변경 전 테스트 로그를 기준선으로 고정하고 변경 후와 비교한다([quickstart.md](./quickstart.md)). R-006·R-009의 예외는 이유·영향·미검증 범위를 PR에 남긴다. |
+| 3. 검증 가능한 변경 | ✅ | 변경 전 테스트 로그를 기준선으로 고정하고 변경 후와 비교한다([빠른 시작 안내(quickstart.md)](./quickstart.md)). R-006·R-009의 예외는 이유·영향·미검증 범위를 PR에 남긴다. |
 | 4. 스킬별 수정 경로 | ✅ | 이 스킬은 자신의 산출물만 쓴다. `docs/conventions/file-vocabulary.md`는 `tasks.md`에 정확한 저장소 상대경로로 파일 단위 배정한다. |
 | 5. Spec-Kit 범위 | ✅ | `plan.md`·`research.md`·`data-model.md`·`quickstart.md`·`contracts/**`만 생성했다. |
 | 6. 한국어 산출물 | ✅ | 모든 산출물이 한국어이며 코드 식별자·경로·명령어는 원문을 유지했다. |
 | 7. 위험 기반 실행 단위 | ⚠ | 단일 패키지 단위가 기본이나 이 기능은 다중 패키지 integration unit 6개를 사용한다. 근거는 [복잡성 추적](#복잡성-추적)에 기록했다. |
 | 8. Git-flow 브랜치 | ✅ | `/speckit-specify`가 `feature/generation-reminder-refactoring`을 HEAD `a515aac`에서 생성하고 검증했다. |
 | 9. 세션 지식 기록 | ⚠ | R-001(리포트 권고안이 의존성 표와 충돌해 실행 불가)은 여러 문서 근거를 종합한 판단이므로 `$speckit-tacit-knowledge` 대상이다. 계획 산출물이나 구현 작업으로 만들지 않고 별도 스킬로 기록한다. |
-| 10. 책임 기반 네이밍 | ✅ | 이 기능의 핵심이다. 표면적 통일이 아니라 `docs/conventions/naming.md` §2.2·§3.2·§3.3·§4의 개별 기준을 각 이름에 적용했다([research.md](./research.md) R-004). |
+| 10. 책임 기반 네이밍 | ✅ | 이 기능의 핵심이다. 표면적 통일이 아니라 `docs/conventions/naming.md` §2.2·§3.2·§3.3·§4의 개별 기준을 각 이름에 적용했다([조사 문서(research.md)](./research.md) R-004). |
 
 **브랜치 네임스페이스**: `feature/` 사용. `/speckit-specify`가 명세 산출물 생성 전에 브랜치를
 직접 생성하고 검증했으며, `before_specify` 훅은 등록되어 있지 않다.
@@ -93,7 +93,7 @@ UserNotifications, Synchronization(`Mutex`), Lottie
 **커밋 단위 구현**: 아래 [실행 단위](#실행-단위)가 순서·목적·파일·검증을 정의한다. 각 단위는
 독립적으로 리뷰·되돌리기가 가능하다.
 
-**책임 기반 네이밍**: [data-model.md §6](./data-model.md)의 이름 변경 표가 각 이름의 근거를
+**책임 기반 네이밍**: [데이터 모델 §6(data-model.md)](./data-model.md)의 이름 변경 표가 각 이름의 근거를
 `docs/conventions/naming.md` 조항과 함께 기록한다.
 
 **실행 단위 진행**: 패키지 위상 순서와 integration unit 근거를 아래에 기록했다.
@@ -227,7 +227,7 @@ Tuist manifest(`sources/Tuist/**`)와 공용 문서(`docs/**`)는 패키지에 �
 **검증**: `build` 통과. 이후 `test`로 기준선 로그를 저장한다.
 
 **대안**: 사용자가 승인하지 않으면 커밋된 HEAD를 기준선으로 삼고 U1 이후를 진행하되,
-클라이언트 개명이 중복 작업이 됨을 감수한다([research.md](./research.md) R-008).
+클라이언트 개명이 중복 작업이 됨을 감수한다([조사 문서(research.md)](./research.md) R-008).
 
 ---
 
@@ -261,7 +261,7 @@ Composition의 스케줄러·게이트웨이 어댑터가 같은 커밋에서 �
 Data(DTO 대응), Composition(변환), Feature(Action payload), App(주입)이 모두 이름으로 참조한다.
 한 패키지만 바꾸면 나머지가 컴파일되지 않는다.
 
-**파일**: [data-model.md §6](./data-model.md)의 1~6번 항목에 해당하는 Domain·Data 파일과,
+**파일**: [데이터 모델 §6(data-model.md)](./data-model.md)의 1~6번 항목에 해당하는 Domain·Data 파일과,
 그 이름을 참조하는 Composition·Feature·App 파일 및 각 테스트.
 
 **검증**: `build`, `compile`, `test`. quickstart 시나리오 2의 옛 어휘 grep이 0줄.

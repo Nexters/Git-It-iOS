@@ -1,6 +1,6 @@
 # 계약: 모듈별 문구 전용 타입 `LocalizedText`
 
-**기능**: [spec.md](../spec.md) | **데이터 모델**: [data-model.md](../data-model.md)
+**기능**: [기능 명세(spec.md)](../spec.md) | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 
 모듈 내부 계약이다. `internal`이므로 다른 모듈의 공개 API에는 나타나지 않는다.
 
@@ -22,7 +22,7 @@ extension LocalizedText {
 ```
 
 위 코드는 선언 형태를 보여 주는 예시이며 키 이름은 실제 문구에 맞춰 정한다. 생성 심볼의 정확한
-이름·인자 레이블은 [research.md R1](../research.md#위험과-확인-절차) 확인 결과를 따른다.
+이름·인자 레이블은 [조사 문서 R1(research.md)](../research.md#위험과-확인-절차) 확인 결과를 따른다.
 
 ## 규칙
 

@@ -1,6 +1,6 @@
 # 조사: UIComponent 정적 팩토리 제거
 
-**기능**: [spec.md](./spec.md) | **브랜치**: `feature/ui-component-factory-removal`
+**기능**: [기능 명세(spec.md)](./spec.md) | **브랜치**: `feature/ui-component-factory-removal`
 
 **기준선**: `2b994f2` | **작성일**: 2026-09-20
 
@@ -72,13 +72,13 @@ Feature·App 호출부 수정"을 한 단위로 묶으라고 했으나, App은 �
 `public init(edge: Edge, height: CGFloat)`를 공개한다.
 
 **근거**:
-- [View 내부 선언 컨벤션 — View 내부 선언](../../docs/conventions/view-declarations/internal-declarations.md)이
+- [View 내부 선언 컨벤션 — View 내부 선언(internal-declarations.md)](../../docs/conventions/view-declarations/internal-declarations.md)이
   View가 소유하는 보조 선언을 소유 View 이름 아래 같은 파일에 두고, 타입 이름에 View 이름을
   반복하지 않도록 정한다(`ScreenEdgeScrimEdge`가 아니라 `ScreenEdgeScrim.Edge`).
 - 두 변형의 차이는 `GradientToken`(`.topEdgeScrim` / `.bottomEdgeScrim`) 하나이며 호출부는
   높이만 따로 전달한다. 축 하나로 충분하다.
 - 이름은 화면 가장자리라는 책임을 그대로 드러낸다.
-  [네이밍 컨벤션](../../docs/conventions/naming.md)의 책임 우선 원칙에 맞는다.
+  [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)의 책임 우선 원칙에 맞는다.
 
 **검토한 대안**:
 - `Style`: 다른 다섯 컴포넌트와 이름을 맞추는 이점이 있으나, 이 변형은 시각 스타일이 아니라
@@ -97,7 +97,7 @@ Feature·App 호출부 수정"을 한 단위로 묶으라고 했으나, App은 �
 **근거**:
 - 명세의 FR-011이 변경 범위를 팩토리 제거와 컨벤션 문서로 한정한다. 레이블 변경은 그룹 A
   컴포넌트의 기존 공개 계약을 추가로 바꾸는 일이라 범위를 넘는다.
-- [View 내부 선언 컨벤션 — `Style`](../../docs/conventions/view-declarations/style.md)의 예시가
+- [View 내부 선언 컨벤션 — Style(style.md)](../../docs/conventions/view-declarations/style.md)의 예시가
   이미 `ActionButton(title:style:isEnabled:action:)` 형태를 정본으로 보여준다. 개정 대상이 아닌
   이 예시와 코드가 어긋나지 않는다.
 - 전환을 기계적 치환으로 유지해 228곳의 검토 부담을 낮춘다.
@@ -144,9 +144,9 @@ Feature·App 호출부 수정"을 한 단위로 묶으라고 했으나, App은 �
 
 **결정**: 이번 기능에서 고치지 않고 기록만 남긴다.
 
-**내용**: [View 내부 선언 컨벤션 — 선언 소유 판단](../../docs/conventions/view-declarations/ownership.md)은
+**내용**: [View 내부 선언 컨벤션 — 선언 소유 판단(ownership.md)](../../docs/conventions/view-declarations/ownership.md)은
 "View가 소유하는 선언은 예외 없이 `private`입니다"라고 규정하지만,
-[View 내부 선언](../../docs/conventions/view-declarations/internal-declarations.md)의 표는
+[View 내부 선언(internal-declarations.md)](../../docs/conventions/view-declarations/internal-declarations.md)의 표는
 `enum Style`의 접근 수준을 "필요한 최소 수준"으로 적는다. 기준선의 `ActionButton`,
 `IconGlassButton`, `TagBadge`는 이미 `public enum Style`을 갖고 있어 후자를 따른다.
 

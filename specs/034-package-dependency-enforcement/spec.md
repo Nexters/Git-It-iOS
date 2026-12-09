@@ -16,7 +16,7 @@
 
 ### 시나리오 1 - 허용되지 않는 의존성이 머지되지 못한다 (우선순위: P1)
 
-개발자가 [아키텍처 3.1](../../docs/architecture.md)이 허용하지 않는 패키지 의존성을
+개발자가 [아키텍처 3.1(architecture.md)](../../docs/architecture.md)이 허용하지 않는 패키지 의존성을
 manifest나 Swift `import`로 들여오면, 사람이 코드 리뷰에서 찾아내기 전에 자동 검사가
 그 조합과 위치를 지목하고 실패한다.
 
@@ -47,7 +47,7 @@ manifest나 Swift `import`로 들여오면, 사람이 코드 리뷰에서 찾아
 ### 시나리오 2 - 규칙 정본이 하나이고 문서와 어긋나지 않는다 (우선순위: P1)
 
 패키지별 허용 의존성이 기계가 읽는 설정 파일 하나에 있고, 그 내용이
-[아키텍처 3.1](../../docs/architecture.md)의 표와 어긋나면 검사가 실패한다. 규칙을 바꾸려면
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 표와 어긋나면 검사가 실패한다. 규칙을 바꾸려면
 표와 설정을 함께 고쳐야 한다.
 
 **주요 행위자**: 아키텍처 의존 방향을 바꾸려는 개발자
@@ -142,7 +142,7 @@ scheme Debug 빌드가 성공하는지 확인한다.
 
 - **FR-001**: 패키지별 허용 의존성을 기계가 읽을 수 있는 설정 파일 하나에 둔다. 설정은
   패키지 단위로 표현하며 target 단위 예외를 허용하지 않는다.
-- **FR-002**: 설정 파일의 내용과 [아키텍처 3.1](../../docs/architecture.md) 표가 1:1로
+- **FR-002**: 설정 파일의 내용과 [아키텍처 3.1(architecture.md)](../../docs/architecture.md) 표가 1:1로
   대응하는지 검사하고, 어긋나면 실패한다.
 - **FR-003**: `sources/Tuist/ProjectDescriptionHelpers/Projects/*ModuleName.swift`가 선언하는
   `.from<패키지>(...)` 의존성이 FR-001 설정에 없는 조합이면 실패한다. 프로덕션 target과
@@ -157,7 +157,7 @@ scheme Debug 빌드가 성공하는지 확인한다.
   이유를 포함한다.
 - **FR-007**: 검사 도구는 `tools/` 아래에 `bin/` `core/` `config/` `tests/` 구조의 독립
   도구로 둔다. 구조와 의존 방향은
-  [셸 스크립트 아키텍처](../../.agents/skills/write-project-scripts/references/architecture.md)를
+  [셸 스크립트 아키텍처(architecture.md)](../../.agents/skills/write-project-scripts/references/architecture.md)를
   따른다.
 - **FR-008**: 공개 진입점 경로를 `tools/repository-paths/repository-paths.json`에 등록하고
   호출부는 하드코딩 경로를 쓰지 않는다.
@@ -239,8 +239,8 @@ InfrastructureStorage, InfrastructureLocalNotification
 ## 범위 밖
 
 - Feature target 분할. 단일 target을 유지한다.
-- App이 Domain 타입을 직접 사용하는 것. [아키텍처 3.1](../../docs/architecture.md)과
-  [app.md](../../docs/package-rules/app.md)가 명시적으로 허용한다.
+- App이 Domain 타입을 직접 사용하는 것. [아키텍처 3.1(architecture.md)](../../docs/architecture.md)과
+  [App 패키지 규칙(app.md)](../../docs/package-rules/app.md)가 명시적으로 허용한다.
 - 외부 라이브러리 의존성 정책.
 - Domain↔Data 경계 구조 변경.
 - pre-commit 단계를 다시 활성화하는 결정. 이 명세는 단계를 등록만 하고, 켜는 시점은

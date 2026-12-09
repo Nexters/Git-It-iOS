@@ -1,6 +1,6 @@
 # 1단계 데이터 모델: Onboarding Router 리팩토링
 
-이 문서는 [research.md](./research.md)의 결정을 바탕으로 각 Feature의 State·전이를
+이 문서는 [조사 문서(research.md)](./research.md)의 결정을 바탕으로 각 Feature의 State·전이를
 정리한다. 여기 나온 타입 이름·필드는 구현 시 확정할 설계 초안이며, 정확한 Swift
 선언은 구현 단계(`/speckit-tasks` → `/speckit-implement`)에서 완성한다.
 

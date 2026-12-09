@@ -12,9 +12,9 @@
 issue 하나로 정의하고 그 issue에서 리뷰할 수 있는 크기의 브랜치와 PR을 내어, 무엇을 왜 바꾸는지와
 어디까지 끝났는지를 저장소 밖 기억 없이 추적할 수 있게 합니다.
 
-커밋 메시지는 [커밋 컨벤션](../../.github/COMMIT_CONVENTION.md)이, Git-flow 네임스페이스와 기능 식별은
-[Constitution](../../.specify/memory/constitution.md) 원칙 8이, 문서 우선순위와 구조는
-[컨벤션 공통 원칙](./common/README.md)이 소유합니다.
+커밋 메시지는 [커밋 컨벤션(COMMIT_CONVENTION.md)](../../.github/COMMIT_CONVENTION.md)이, Git-flow 네임스페이스와 기능 식별은
+[프로젝트 헌법(constitution.md)](../../.specify/memory/constitution.md) 원칙 8이, 문서 우선순위와 구조는
+[컨벤션 공통 원칙(README.md)](./common/README.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -32,15 +32,15 @@ issue는 작업의 시작점이자 진행 상황의 정본입니다. 레인이�
 
 ### 2.1 issue 작성
 
-→ [issue 작성](./workflow/issue.md)
+→ [issue 작성(issue.md)](./workflow/issue.md)
 
 ### 2.2 라벨
 
-→ [라벨](./workflow/label.md)
+→ [라벨(label.md)](./workflow/label.md)
 
 ### 2.3 어긋남
 
-→ [어긋남](./workflow/mismatch.md)
+→ [어긋남(mismatch.md)](./workflow/mismatch.md)
 
 ## 3. 브랜치
 
@@ -49,11 +49,11 @@ issue는 작업의 시작점이자 진행 상황의 정본입니다. 레인이�
 
 ### 3.1 브랜치 이름
 
-→ [브랜치 이름](./workflow/branch.md)
+→ [브랜치 이름(branch.md)](./workflow/branch.md)
 
 ### 3.2 레인
 
-→ [레인](./workflow/lane.md)
+→ [레인(lane.md)](./workflow/lane.md)
 
 ## 4. PR
 
@@ -62,7 +62,7 @@ PR은 issue의 항목 일부를 맡아 끝내는 단위입니다. 실제로 수�
 
 ### 4.1 PR 작성과 머지
 
-→ [PR 작성과 머지](./workflow/pull-request.md)
+→ [PR 작성과 머지(pull-request.md)](./workflow/pull-request.md)
 
 ## 5. Spec Kit
 
@@ -71,7 +71,7 @@ Spec Kit은 issue가 정한 결과를 구현으로 옮기는 실행 체계입니
 
 ### 5.1 Spec Kit 연결
 
-→ [Spec Kit 연결](./workflow/spec-kit.md)
+→ [Spec Kit 연결(spec-kit.md)](./workflow/spec-kit.md)
 
 ## 6. 도구
 
@@ -79,7 +79,7 @@ Spec Kit은 issue가 정한 결과를 구현으로 옮기는 실행 체계입니
 
 ### 6.1 작업 흐름 도구
 
-→ [작업 흐름 도구](./workflow/tooling.md)
+→ [작업 흐름 도구(tooling.md)](./workflow/tooling.md)
 
 ## 7. 검토 체크리스트
 
@@ -96,10 +96,10 @@ Spec Kit은 issue가 정한 결과를 구현으로 옮기는 실행 체계입니
 
 ## 관련 문서
 
-- [Constitution](../../.specify/memory/constitution.md)
-- [커밋 컨벤션](../../.github/COMMIT_CONVENTION.md)
-- [PR 템플릿](../../.github/PULL_REQUEST_TEMPLATE.md)
-- [아키텍처](../architecture.md)
+- [프로젝트 헌법(constitution.md)](../../.specify/memory/constitution.md)
+- [커밋 컨벤션(COMMIT_CONVENTION.md)](../../.github/COMMIT_CONVENTION.md)
+- [PR 템플릿(PULL_REQUEST_TEMPLATE.md)](../../.github/PULL_REQUEST_TEMPLATE.md)
+- [아키텍처(architecture.md)](../architecture.md)
 
 ## 문서 변경 기준
 

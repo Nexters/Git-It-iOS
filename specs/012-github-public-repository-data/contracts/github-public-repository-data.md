@@ -1,6 +1,6 @@
 # 계약: GitHub Public Repository Data
 
-**명세**: [spec.md](../spec.md) | **데이터 모델**: [data-model.md](../data-model.md)
+**명세**: [기능 명세(spec.md)](../spec.md) | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 
 ## 공개 Swift 계약
 

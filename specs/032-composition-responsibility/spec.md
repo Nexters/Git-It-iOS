@@ -22,7 +22,7 @@ Composition은 만들어진 저장 타입을 조립 인자로만 받게 합니�
 
 **주요 행위자**: 저장 형식을 바꾸는 개발자
 
-**우선순위 이유**: [Composition 패키지 규칙](../../docs/package-rules/composition.md)이 금지한 세
+**우선순위 이유**: [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)이 금지한 세
 가지 중 저장 정책 위반이 가장 넓게 퍼져 있고(`Codings/` 3개, `Layouts/` 3개, `Migrations/`
 1개), 나머지 시나리오가 이 타입들을 참조하므로 먼저 정리해야 뒤가 풀립니다.
 

@@ -37,7 +37,7 @@ grep -n '분해 기준' docs/package-rules/domain.md
 git ls-files 'sources/Projects/Domain/**/UseCases/**/*.swift' | xargs grep -l '^public protocol'
 ```
 
-**기대 결과**: 목록의 모든 항목이 [data-model.md](./data-model.md) 2.1의 독립 유지 목록
+**기대 결과**: 목록의 모든 항목이 [데이터 모델(data-model.md)](./data-model.md) 2.1의 독립 유지 목록
 또는 신설 통합 계약 둘 중 하나다.
 
 ### 시나리오 2 — 변경 연산의 순서 보장이 계약 안에 있다
@@ -70,7 +70,7 @@ grep -rn 'LearningLibraryUseCase\|MemberAccountUseCase' sources/Projects/Feature
 ```
 
 **기대 결과**: 결과가 없다. 통합 계약은 Router까지만 쓰고 말단 화면 Feature에는 전달하지
-않는다([research.md](./research.md) 8절).
+않는다([조사 문서(research.md)](./research.md) 8절).
 
 ### 시나리오 4 — 사라진 타입의 흔적이 없다
 

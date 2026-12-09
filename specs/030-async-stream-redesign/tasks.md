@@ -2,13 +2,13 @@
 
 **입력**: `/specs/030-async-stream-redesign/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md)(필수), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/README.md](./contracts/README.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md)(필수), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md), [생성 상태 관측 단일화와 무효 스트림 제거 계약(README.md)](./contracts/README.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를 실행 기준선으로 고정한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 필요한 경우에만 만든다.
 
-**테스트**: 명세 [spec.md](./spec.md)의 SC-001·SC-005·SC-006이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다.
+**테스트**: 명세 [기능 명세(spec.md)](./spec.md)의 SC-001·SC-005·SC-006이 자동화 테스트 증명을 요구하므로 테스트 작업을 포함한다.
 
-**구성**: [plan.md](./plan.md)의 실행 단위 U1~U5와 I1을 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S3]` 라벨로 추적한다.
+**구성**: [구현 계획(plan.md)](./plan.md)의 실행 단위 U1~U5와 I1을 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S3]` 라벨로 추적한다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -19,8 +19,8 @@
 ## 실행 단위 소유권 규칙
 
 - 파일 변경 작업은 책임 패키지 단계에 배치한다.
-- 위상 순서의 근거는 [아키텍처 3.1](../../docs/architecture.md)의 패키지 의존성 표다. `Infrastructure`·`Domain`은 무의존, `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤, `Feature`는 `Domain` 뒤, `App`은 전부의 뒤에 온다.
-- U4·U5가 Domain 공개 계약을 제거하면 Composition·Feature·App이 동시에 컴파일 실패하므로 그 사용처 교체는 불가분한 integration unit I1로 묶는다. 근거는 [plan.md](./plan.md)의 "I1을 다중 패키지 단위로 두는 근거"에 있다.
+- 위상 순서의 근거는 [아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 패키지 의존성 표다. `Infrastructure`·`Domain`은 무의존, `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤, `Feature`는 `Domain` 뒤, `App`은 전부의 뒤에 온다.
+- U4·U5가 Domain 공개 계약을 제거하면 Composition·Feature·App이 동시에 컴파일 실패하므로 그 사용처 교체는 불가분한 integration unit I1로 묶는다. 근거는 [구현 계획(plan.md)](./plan.md)의 "I1을 다중 패키지 단위로 두는 근거"에 있다.
 
 ## 명세 편차 (구현 전 확인 필요)
 
@@ -78,7 +78,7 @@ FR-008의 문자 그대로의 형태(콜백)를 유지해야 한다면 T003을 �
 
 ### 테스트
 
-- [X] T006 [P] [S1] `sources/Projects/Domain/Tests/LearningProject/Models/LearningProject/GenerationStateTests.swift`에 [data-model.md](./data-model.md) 2절의 불변식과 조회 규칙 테스트를 작성한다 — 같은 프로젝트 식별자 기록 1개, 같은 정규화 URL의 진행 중 기록 1개, 만료 기록 제외
+- [X] T006 [P] [S1] `sources/Projects/Domain/Tests/LearningProject/Models/LearningProject/GenerationStateTests.swift`에 [데이터 모델(data-model.md)](./data-model.md) 2절의 불변식과 조회 규칙 테스트를 작성한다 — 같은 프로젝트 식별자 기록 1개, 같은 정규화 URL의 진행 중 기록 1개, 만료 기록 제외
 - [X] T007 [P] [S1] `sources/Projects/Domain/Tests/LearningProject/Models/LearningProject/GenerationRecordTests.swift`에 상태 전이와 URL 정규화 규칙 테스트를 작성한다
 
 ### 구현
@@ -108,7 +108,7 @@ FR-008의 문자 그대로의 형태(콜백)를 유지해야 한다면 T003을 �
 ### 테스트
 
 - [X] T012 [P] [S1] `sources/Projects/Data/Tests/LearningProject/Stores/LocalGenerationStateStoreTests.swift`에 저장·불러오기 왕복과 만료 정리 테스트를 작성한다
-- [X] T013 [S1] `sources/Projects/Data/Tests/LearningProject/Stores/GenerationStateMigrationTests.swift`에 [data-model.md](./data-model.md) 5절의 병합 규칙 이관 테스트를 작성한다 — 기존 진행 정보만 있는 경우, 기존 등록 상태만 있는 경우, 둘 다 있고 프로젝트 식별자가 겹치는 경우
+- [X] T013 [S1] `sources/Projects/Data/Tests/LearningProject/Stores/GenerationStateMigrationTests.swift`에 [데이터 모델(data-model.md)](./data-model.md) 5절의 병합 규칙 이관 테스트를 작성한다 — 기존 진행 정보만 있는 경우, 기존 등록 상태만 있는 경우, 둘 다 있고 프로젝트 식별자가 겹치는 경우
 
 ### 구현
 
@@ -146,7 +146,7 @@ FR-008의 문자 그대로의 형태(콜백)를 유지해야 한다면 T003을 �
 
 ### 구현
 
-- [X] T025 [S1] `sources/Projects/Domain/LearningProject/UseCases/TrackGeneration/TrackGenerationUseCase.swift`에 [contracts/README.md](./contracts/README.md) 1.1의 연산 계약을 정의한다
+- [X] T025 [S1] `sources/Projects/Domain/LearningProject/UseCases/TrackGeneration/TrackGenerationUseCase.swift`에 [생성 상태 관측 단일화와 무효 스트림 제거 계약(README.md)](./contracts/README.md) 1.1의 연산 계약을 정의한다
 - [X] T026 [S1] `sources/Projects/Domain/LearningProject/UseCases/TrackGeneration/GenerationStateCoordinator.swift`에 상태 정본을 보유하는 actor를 구현한다 — 보존 계약에서 복원, 생성 결과 수신 반영, 만료 정리
 - [X] T027 [S1] `sources/Projects/Domain/LearningProject/UseCases/TrackGeneration/TrackGeneration.swift`에 관측 시작 시 현재 상태를 먼저 전달하는 구현과 관측 해제 처리를 구현한다
 - [X] T028 [S1] `sources/Projects/Domain/LearningProject/UseCases/CreateLearningProject/CreateLearningProject.swift`가 등록 상태 저장소 대신 생성 추적을 사용하도록 바꾼다. 외부 시그니처는 유지한다
@@ -181,7 +181,7 @@ FR-008의 문자 그대로의 형태(콜백)를 유지해야 한다면 T003을 �
 
 ### 구현
 
-- [X] T037 [P] [S2] `sources/Projects/Domain/Authentication/UseCases/VerifyAuthorization/VerifyAuthorizationUseCase.swift`에 [contracts/README.md](./contracts/README.md) 1.2의 계약을 정의한다
+- [X] T037 [P] [S2] `sources/Projects/Domain/Authentication/UseCases/VerifyAuthorization/VerifyAuthorizationUseCase.swift`에 [생성 상태 관측 단일화와 무효 스트림 제거 계약(README.md)](./contracts/README.md) 1.2의 계약을 정의한다
 - [X] T038 [S2] `sources/Projects/Domain/Authentication/UseCases/VerifyAuthorization/VerifyAuthorization.swift`에 구현을 작성한다. 기존 `AuthenticationOutcomes`의 무효 세션 정리 절차를 재사용하되 세션 복원은 수행하지 않는다
 - [X] T039 [S2] `sources/Projects/Domain/Authentication/Contracts/AuthenticationRepository.swift`에서 `authorizationChanges()`를 제거한다
 - [X] T040 [S2] `sources/Projects/Domain/Authentication/UseCases/AuthenticationOutcomes/AuthenticationOutcomesUseCase.swift`, `sources/Projects/Domain/Authentication/UseCases/AuthenticationOutcomes/AuthenticationOutcomes.swift`와 인증 결과 값 타입을 제거한다
@@ -197,7 +197,7 @@ FR-008의 문자 그대로의 형태(콜백)를 유지해야 한다면 T003을 �
 
 ## 통합 단위 1 (I1): Composition + Feature + App
 
-**분리 불가 근거**: U1이 제거하는 Infrastructure 자격 증명 변경 전달과 U4·U5가 제거하는 Domain 공개 계약은 모두 Composition 조립, Feature 초기화 인자, App 주입을 동시에 컴파일 실패시킨다. Feature의 초기화 인자는 App이 채우고 그 값은 Composition이 만들므로 어느 한 패키지만 바꾼 중간 상태가 존재할 수 없다. 상세 근거는 [plan.md](./plan.md)에 있다.
+**분리 불가 근거**: U1이 제거하는 Infrastructure 자격 증명 변경 전달과 U4·U5가 제거하는 Domain 공개 계약은 모두 Composition 조립, Feature 초기화 인자, App 주입을 동시에 컴파일 실패시킨다. Feature의 초기화 인자는 App이 채우고 그 값은 Composition이 만들므로 어느 한 패키지만 바꾼 중간 상태가 존재할 수 없다. 상세 근거는 [구현 계획(plan.md)](./plan.md)에 있다.
 
 **목표**: 제거된 계약의 사용처를 세 패키지에서 동시에 교체한다.
 
@@ -256,7 +256,7 @@ FR-008의 문자 그대로의 형태(콜백)를 유지해야 한다면 T003을 �
 **커밋 경계**: 아래 `[no-write]` 작업은 I1의 마지막 커밋 단위에 배정한다.
 
 - [ ] T068 [no-write] 전체 `build`·`compile`·`test`를 실행하고 결과를 기록한다
-- [ ] T069 [no-write] [S1] [S2] [S3] [quickstart.md](./quickstart.md)의 시나리오별 검증 표를 모두 확인한다
+- [ ] T069 [no-write] [S1] [S2] [S3] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 검증 표를 모두 확인한다
 - [ ] T070 [no-write] 이 파일의 "보장 항목 대조표"가 제거된 모든 테스트의 이관처 또는 제거 근거를 담고 있는지 확인한다
 
 ---
@@ -315,7 +315,7 @@ U2 (Domain 추가)   ─┴─> U3 (Data) ─> U4 (Domain 교체) ─> U5 (Domai
 | S2 자격 증명 관측 경로 제거 | T001, T035~T042, T048~T050, T052, T059, T060, T062, T063, T065 (T002는 I1) |
 | S3 기기 토큰 갱신 신호 정정 | T003, T004, T050, T059, T062, T065 |
 
-각 시나리오의 독립 수용 기준은 [quickstart.md](./quickstart.md)의 시나리오별 검증 표가 소유한다.
+각 시나리오의 독립 수용 기준은 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시나리오별 검증 표가 소유한다.
 
 ### 실행 단위 내부 병렬 실행
 
@@ -332,5 +332,5 @@ U2 (Domain 추가)   ─┴─> U3 (Data) ─> U4 (Domain 교체) ─> U5 (Domai
 
 ## 참고
 
-- 근거 문서: [docs/review/async-stream-redesign-requirements.md](../../docs/review/async-stream-redesign-requirements.md)
+- 근거 문서: [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](../../docs/review/async-stream-redesign-requirements.md)
 - 후속 명세: Composition 책임 정리가 T046의 리마인드 정책 이동을 이어받는다

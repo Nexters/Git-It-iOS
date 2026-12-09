@@ -4,7 +4,7 @@
 
 **브랜치**: `미생성 (예정: feature/all-usecases-implementation)`
 
-**날짜**: 2026-08-22 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-22 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/014-all-usecases-implementation/spec.md`의 기능 명세
 
@@ -12,7 +12,7 @@
 
 ## 요약
 
-현재 저장소는 UC01~UC05 일부의 Domain·Data·Composition 기반만 갖췄고 Feature production 구현과 App root 연결이 없어 사용자가 호출 가능한 UseCase가 없다. 이 계획은 `private/CONVENTION-BASELINE.md`(커밋 사본: [research.md](./research.md))가 고정한 패키지 책임·의존 방향·객체 수명 규칙을 그대로 적용해, UC01~UC20 Domain 계약(Protocol·모델·오류) → Infrastructure 범용 기술 API → Data concrete Remote → CompositionAdapter live graph → U01~U08 Feature → App root 순으로 [아키텍처 문서](../../docs/architecture.md) 3.1의 의존성 위상을 따라 단계적으로 구현한다. UC12(refresh)·UC14(revoke)는 서버 capability 미확보(`INT-API-001`)로 "구조 완료 / production 차단"으로 분리 표시하고, 임의 endpoint·DTO를 만들지 않는다.
+현재 저장소는 UC01~UC05 일부의 Domain·Data·Composition 기반만 갖췄고 Feature production 구현과 App root 연결이 없어 사용자가 호출 가능한 UseCase가 없다. 이 계획은 `private/CONVENTION-BASELINE.md`(커밋 사본: [조사 문서(research.md)](./research.md))가 고정한 패키지 책임·의존 방향·객체 수명 규칙을 그대로 적용해, UC01~UC20 Domain 계약(Protocol·모델·오류) → Infrastructure 범용 기술 API → Data concrete Remote → CompositionAdapter live graph → U01~U08 Feature → App root 순으로 [아키텍처 문서(architecture.md)](../../docs/architecture.md) 3.1의 의존성 위상을 따라 단계적으로 구현한다. UC12(refresh)·UC14(revoke)는 서버 capability 미확보(`INT-API-001`)로 "구조 완료 / production 차단"으로 분리 표시하고, 임의 endpoint·DTO를 만들지 않는다.
 
 ## 기술 맥락
 
@@ -38,7 +38,7 @@
 
 *게이트: 0단계 조사 전에 통과해야 하며 1단계 설계 후 다시 점검한다.*
 
-- **원칙 1(명시적 경계)**: 통과 — 패키지 의존은 [아키텍처 문서](../../docs/architecture.md) 3.1의 표를 그대로 따르며 새 의존 방향을 발명하지 않는다.
+- **원칙 1(명시적 경계)**: 통과 — 패키지 의존은 [아키텍처 문서(architecture.md)](../../docs/architecture.md) 3.1의 표를 그대로 따르며 새 의존 방향을 발명하지 않는다.
 - **원칙 3(검증 가능한 변경)**: 통과 — 각 패키지 단계는 실제 build/test 실행 결과를 사용자에게 보고한 뒤에만 다음 단계로 진행한다(아래 "패키지 진행" 참고).
 - **원칙 4(스킬별 수정 경로)**: 통과 — 이 계획은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 수정한다. 구현 파일 경로는 `tasks.md`에서 확정한다.
 - **원칙 5(Spec-Kit 범위)**: 통과 — 표에 정의된 스킬별 허용 경로를 그대로 따른다.
@@ -123,7 +123,7 @@ sources/
 
 ### 패키지 진행 순서
 
-[아키텍처 문서](../../docs/architecture.md) 3.1의 의존성 표(`App→Feature,Composition,Domain`,
+[아키텍처 문서(architecture.md)](../../docs/architecture.md) 3.1의 의존성 표(`App→Feature,Composition,Domain`,
 `Composition→Domain,Data,Infrastructure`, `Feature→Domain,UI`, `Domain→—`, `Data→Infrastructure`,
 `Infrastructure→—`, `UI→—`)를 위상 정렬하면 다음과 같다.
 

@@ -2,7 +2,7 @@
 
 이 기능은 019와 동일한 형태로 Domain에 명시적 UseCase·계약·모델을 추가한다(Feature가
 Infrastructure 결과 타입을 직접 참조하지 않고, 이미 허용된 Domain 의존성만으로 필요한 정보를
-받도록 하기 위해서다. 근거는 [research.md](./research.md) 3절 참고). 영속 저장 스키마는
+받도록 하기 위해서다. 근거는 [조사 문서(research.md)](./research.md) 3절 참고). 영속 저장 스키마는
 추가하지 않는다.
 
 ## NotificationAuthorizationOutcome (Domain 모델, 신규)

@@ -1,6 +1,6 @@
 # 계약: Domain 공개 API
 
-**명세**: [../spec.md](../spec.md) | **데이터 모델**: [../data-model.md](../data-model.md) | **조사**: [../research.md](../research.md)
+**명세**: [기능 명세(spec.md)](../spec.md) | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) | **조사**: [조사 문서(research.md)](../research.md)
 
 이 문서는 시그니처와 동작 보장만 정의한다. 구현 본문은 다루지 않는다. "구현됨"은 045 이관 결정으로 이미 코드에 반영된
 항목이고, "**추가**"가 이번 목록 자동 갱신에서 새로 구현할 항목이다.
@@ -56,7 +56,7 @@
 - `sources/Projects/Feature/Tests/ShareRegistration/TestDoubles/ProjectGenerationUseCaseSpy.swift`
 
 `sources/Projects/Feature/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift`의 프리뷰 적합 타입은 갱신하지 않고
-제거한다([research L9](../research.md#l9-컨벤션과-기존-관행의-충돌)).
+제거한다([조사 문서 L9(research.md)](../research.md#l9-컨벤션과-기존-관행의-충돌)).
 
 ### 외부 기능 계약(구현됨, 변경 없음)
 

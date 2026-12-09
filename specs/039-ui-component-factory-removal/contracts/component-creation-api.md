@@ -1,6 +1,6 @@
 # 계약: UIComponent 공개 생성 API
 
-**기능**: [spec.md](./../spec.md) | **데이터 모델**: [data-model.md](./../data-model.md)
+**기능**: [기능 명세(spec.md)](./../spec.md) | **데이터 모델**: [데이터 모델(data-model.md)](./../data-model.md)
 
 UI 패키지가 Feature에 공개하는 인터페이스 계약이다. 전환 전후의 공개 표면을 대조해
 무엇이 사라지고 무엇이 남는지 확정한다.
@@ -87,6 +87,6 @@ public enum Edge { case top, bottom }
 ## 5. 의존 방향
 
 이 계약은 `Feature → UIComponent → DesignSystem` 사용 방향을 바꾸지 않는다
-([UI 패키지 규칙](./../../../docs/package-rules/ui.md)). UIComponent는 Feature·Domain·Data·
+([UI 패키지 규칙(ui.md)](./../../../docs/package-rules/ui.md)). UIComponent는 Feature·Domain·Data·
 Composition 타입을 참조하지 않으며, 이번 변경은 UIComponent가 이미 공개하던 타입의 노출
 방식만 바꾼다.

@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/ci-refactor`
 
-**날짜**: 2026-08-20 | **명세**: [spec.md](file:///Users/jerry/Desktop/Git-It-iOS/specs/009-ci-precommit-optimization/spec.md)
+**날짜**: 2026-08-20 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/009-ci-precommit-optimization/spec.md`의 기능 명세
 

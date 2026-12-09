@@ -4,7 +4,7 @@
 
 **작성일**: 2026-09-03
 
-**입력**: [spec.md](./spec.md) (FR 98 · SC 22), 프로젝트 컨벤션, 저장소 현재 구현
+**입력**: [기능 명세(spec.md)](./spec.md) (FR 98 · SC 22), 프로젝트 컨벤션, 저장소 현재 구현
 
 이 문서는 계획이 내린 설계 결정과 근거를 기록한다. 명세가 이미 확정한 제품 결정은
 반복하지 않고, **어떤 구조로 구현할지**만 다룬다.
@@ -16,7 +16,7 @@
 
 **근거**: FR-031이 "화면이 둘 이상인 흐름"에 Router를 요구하고, 명확화 이후 두 흐름 모두
 화면이 둘 이상이 되었다. `Quiz`는 세트 시작·문제·완료 3화면, `ProjectDetail`은 상세·저장한
-문제 목록·단일 문제 3화면이다. [Navigation 컨벤션 §2.3](../../docs/conventions/tca/navigation.md)의
+문제 목록·단일 문제 3화면이다. [Navigation 컨벤션 §2.3(navigation.md)](../../docs/conventions/tca/navigation.md)의
 순차 흐름 정의(정해진 순서로 이어지는 여정, `ScreenContainer` 골격, 흐름 차원 뒤로가기 있음,
 이동 이벤트 기록)에 두 흐름 모두 부합한다.
 
@@ -46,7 +46,7 @@ Router를 품게 되어 §2.3의 "Router는 화면 Feature들의 조합과 전�
 **근거**: FR-045a가 복제를 금지하고 한 흐름만 소유하도록 요구한다. Navigation 컨벤션 §2.3의
 "Router는 **다른 target의 흐름 진입 Feature도 조합할 수 있습니다**"가 근거이며, 같은 target
 안의 다른 흐름은 더 약한 조건이다. 배치는
-[디렉터리·파일 컨벤션 §4.3](../../docs/conventions/directory-file.md)의 "화면 폴더는 Screen
+[디렉터리·파일 컨벤션 §4.3(directory-file.md)](../../docs/conventions/directory-file.md)의 "화면 폴더는 Screen
 하나와 Feature 하나를 1:1로 담습니다"를 그대로 지킨다.
 
 **검토한 대안**: `Shared/`로 승격 — `Shared/`는 "여러 화면이 함께 쓰는 선언"을 담는 자리이고
@@ -89,7 +89,7 @@ Action을 식별하는 흐름별 enum으로 둔다.
 
 **근거**: FR-034와 Navigation 컨벤션 §2.3이 "전환 이전 화면, 전환 이후 화면과 **전환을 유발한
 Action을 식별할 수 있는 값**"을 함께 요구한다. Action 자체를 담으면 State가 Action을 보관하게
-되어 [State 컨벤션 §2](../../docs/conventions/tca/state.md)의 저장 금지 목록에 가까워지므로
+되어 [State 컨벤션 §2(state.md)](../../docs/conventions/tca/state.md)의 저장 금지 목록에 가까워지므로
 식별 enum으로 축약한다.
 
 ## D-007 — 조회 상태를 operation별로 분리하고 요청 식별을 보존한다
@@ -109,7 +109,7 @@ FR-032c(대체 가능한 요청의 식별)와 State 컨벤션 §3·§4가 같은
 넘긴다. 선택지는 기존 `ChoiceOptionDisplay`, 세트 항목은 `ProjectDetailSetDisplay`,
 저장한 문제 항목은 `SavedQuestionDisplay`가 같은 역할을 한다.
 
-**근거**: [View 컨벤션 §4.3](../../docs/conventions/view.md)은 서브뷰가 `SwiftUI`·
+**근거**: [View 컨벤션 §4.3(view.md)](../../docs/conventions/view.md)은 서브뷰가 `SwiftUI`·
 `DesignSystem`·`UIComponent`·`Foundation`만 import할 수 있고 Domain 모델을 입력으로 쓸 수
 없다고 규정하며 이를 기계적 확인 기준으로 삼는다. 디렉터리 컨벤션 §4.3의 `ViewModels/`가
 "화면이 Feature `State`에서 파생해 서브뷰에 넘기는 표시 모델"의 자리다.
@@ -122,7 +122,7 @@ FR-032c(대체 가능한 요청의 식별)와 State 컨벤션 §3·§4가 같은
 `CollectionItems/`를 유지한다.
 
 **근거**: FR-042·042a·042b가 렌더(`s01`)를 정본으로 요구한다. FR-050a와
-[UIComponent 컨벤션 §3.2](../../docs/conventions/ui-component.md)의 판정 순서를 다시 적용한
+[UIComponent 컨벤션 §3.2(ui-component.md)](../../docs/conventions/ui-component.md)의 판정 순서를 다시 적용한
 결과, 표시 값(라벨·제목·진행)을 모두 지우면 카드가 남지 않고 버튼만 남으므로 이 컴포넌트는
 `AccountActionRow`형(조작 중심)이 아니라 `SettingRow`형(정보 표시 중심)이다. 따라서 순서 3
 `Controls/`가 아니라 순서 4 `CollectionItems/`가 맞다. 현재 사용처가 UI 테스트뿐이어서 계약
@@ -137,7 +137,7 @@ FR-032c(대체 가능한 요청의 식별)와 State 컨벤션 §3·§4가 같은
 `SavedScreen+QuestionRow` 서브뷰로 둔다.
 
 **근거**: UIComponent 컨벤션 §4는 재사용을 사용처 수가 아니라 공개 입력의 의미적 통일성으로
-판정하되, [View 컨벤션 §4.3](../../docs/conventions/view.md)은 "재사용 가능한 표현이면 서브뷰로
+판정하되, [View 컨벤션 §4.3(view.md)](../../docs/conventions/view.md)은 "재사용 가능한 표현이면 서브뷰로
 만들지 않고 컴포넌트로 옮긴다"고 한다. 이번 범위에서 이 행을 쓰는 화면은 하나이고 MainShell
 `saved` 탭 화면은 범위 밖이므로, 두 번째 사용처가 생기는 시점을 승격 기준으로 남긴다.
 
@@ -188,7 +188,7 @@ FR-032c(대체 가능한 요청의 식별)와 State 컨벤션 §3·§4가 같은
 
 **결정**: Domain+Composition → UI → Feature → App 순으로 구현한다.
 
-**근거**: [아키텍처 §3.1](../../docs/architecture.md)의 허용 의존성이 `Feature → Domain, UI`,
+**근거**: [아키텍처 §3.1(architecture.md)](../../docs/architecture.md)의 허용 의존성이 `Feature → Domain, UI`,
 `Composition → Domain`, `App → Feature·Composition·Domain`이다. UI는 Domain에 의존하지 않으므로
 Domain+Composition 단위와 독립이지만 Feature보다 먼저 와야 한다(D-009의 계약 변경을 Feature가
 사용한다).

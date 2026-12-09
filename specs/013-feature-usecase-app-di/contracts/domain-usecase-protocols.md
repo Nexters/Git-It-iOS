@@ -36,7 +36,7 @@ conform한다. 구현 본문과 동작은 바꾸지 않는다.
 
 `ObserveAuthorizationChanges` → `ObserveAuthenticationOutcomes` rename은 이름과 그 참조만
 바꾸는 순수 rename이다. 상세는
-[naming-and-signatures.md](./naming-and-signatures.md) §4.2를 따른다.
+[네이밍과 시그니처 계약(naming-and-signatures.md)](./naming-and-signatures.md) §4.2를 따른다.
 
 ## 금지 사항
 

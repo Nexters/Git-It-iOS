@@ -1,6 +1,6 @@
 # 데이터 모델: 프로젝트 목록 자동 갱신과 생성 상태 고착 해결
 
-**명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md) | **계약**: [contracts/](./contracts/)
+**명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md) | **계약**: [계약 문서 폴더(contracts/)](./contracts/)
 
 이 기능은 영속 데이터 형식을 바꾸지 않는다. 아래는 상태 소유자별 메모리 상태와 전이 규칙이다. 생성 기록·생성 결과·보존
 중인 결과(045 이관, 구현됨)는 끝의 "이관 모델"에 요약한다.
@@ -36,7 +36,7 @@
 
 "대체됨"은 기다리던 요청의 세대가 현재 `epoch`와 다르고, 그 원인이 `refreshReplacingInFlightRequest()`인 경우다.
 로그아웃 초기화로 세대가 바뀐 경우는 기존처럼 기다리던 요청의 결과를 그대로 받는다. 판정은 오류 종류가 아니라 요청 세대로
-한다([research L3](./research.md#l3-대체된-요청과-호출자의-처리)).
+한다([조사 문서 L3(research.md)](./research.md#l3-대체된-요청과-호출자의-처리)).
 
 ### 불변식
 
@@ -65,7 +65,7 @@
   실행되는 경우 목록은 화면 시작 시 최초 로드로 받는다(명세 경계 사례).
 - 같은 결과가 여러 경로로 오면 도착 알림은 한 번만 방출된다. 따라서 생성 결과 원격 알림 하나로 목록 요청은 한 번만
   시작된다(FR-005, SC-005). 같은 프로젝트라도 상태가 다르면 다른 결과로 방출한다
-  ([research L1](./research.md#l1-생성-결과-도착-알림의-소유자)).
+  ([조사 문서 L1(research.md)](./research.md#l1-생성-결과-도착-알림의-소유자)).
 
 ## 3. 계기 판정 상태 — `AppRootFeature` (`GitIt`)
 
@@ -76,7 +76,7 @@
 | `isInBackground` | `Bool` | **추가** | 마지막 활성화 이후 앱이 백그라운드에 들어갔는지. 초기값 `false` |
 
 "메인 화면 흐름"은 `route == .mainShell`이다. 그 위에 상세·풀이·등록 흐름이 표시되어 있어도 포함한다(명세 FR-001, 등록
-흐름 포함 여부는 [research L5](./research.md#l5-백그라운드-경유와-포그라운드-판정)에서 포함으로 정리).
+흐름 포함 여부는 [조사 문서 L5(research.md)](./research.md#l5-백그라운드-경유와-포그라운드-판정)에서 포함으로 정리).
 
 ### 전이 규칙
 
@@ -89,7 +89,7 @@
 | 로그아웃·로그인 무효화 | 기존 초기화. `isInBackground`는 유지 | 없음 |
 
 목록 새로고침 Effect는 `CancelID.learningProjectsRefresh`, `cancelInFlight: true`로 `refreshReplacingInFlightRequest()`를
-호출하고 결과를 `learningProjectsRefreshFinished(error:)`로 돌려받되 State를 바꾸지 않는다([contracts/app-lifecycle-refresh.md](./contracts/app-lifecycle-refresh.md)).
+호출하고 결과를 `learningProjectsRefreshFinished(error:)`로 돌려받되 State를 바꾸지 않는다([앱 생명주기·생성 결과 계기에 따른 목록 새로고침 계약(app-lifecycle-refresh.md)](./contracts/app-lifecycle-refresh.md)).
 
 ## 4. 이관 모델(045, 구현됨)
 

@@ -1,6 +1,6 @@
 # 검증
 
-[Git It iOS UIComponent 컨벤션](../ui-component.md)의 규칙 문서입니다.
+[Git It iOS UIComponent 컨벤션(ui-component.md)](../ui-component.md)의 규칙 문서입니다.
 
 - 공개 입력·`Binding`, 상태별 표현과 레이아웃 계약을 단위 테스트 또는
   UI 자동화 테스트로 검증합니다.

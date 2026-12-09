@@ -2,7 +2,7 @@
 
 **목적**: 계획 단계로 진행하기 전 명세의 완전성과 품질을 검증
 **생성일**: 2026-09-02
-**기능**: [spec.md](../spec.md)
+**기능**: [기능 명세(spec.md)](../spec.md)
 
 ## 내용 품질
 
@@ -84,7 +84,7 @@
 - **검증 항목 재확인**: "요구사항이 검증 가능하고 모호하지 않다"는 판정 대상이 명시적으로
   열거되어 이전보다 강화되었다. 나머지 15개 항목은 이 델타의 영향을 받지 않는다.
 
-**후속 정합성 필요**: [tasks.md](../tasks.md)의 T064 판정 대상 표가 11개 파일 집합이라 4종을
+**후속 정합성 필요**: [작업 목록(tasks.md)](../tasks.md)의 T064 판정 대상 표가 11개 파일 집합이라 4종을
 추가해야 한다. 이 스킬은 `spec.md`와 이 체크리스트만 수정할 수 있으므로 `/speckit-tasks`가
 처리한다.
 
@@ -108,8 +108,8 @@
   명시적으로 분리해, 규격 준수 판정 시 예외임을 남겼다.
 
 **계획 산출물과의 정합성**: 이 스킬은 `spec.md`와 이 체크리스트만 수정할 수 있다. 타이포
-범위 축소로 [data-model.md](../data-model.md)의 `TextStyleToken` 행("값 대조")과
-[contracts/design-token-catalog.md](../contracts/design-token-catalog.md)의 관련 서술이
+범위 축소로 [데이터 모델(data-model.md)](../data-model.md)의 `TextStyleToken` 행("값 대조")과
+[디자인 토큰 카탈로그 계약(design-token-catalog.md)](../contracts/design-token-catalog.md)의 관련 서술이
 현재 명세보다 넓다. 계획 산출물 갱신이 필요하다.
 
 ### 3차 검증 (2026-09-02) — `/speckit-clarify` 후

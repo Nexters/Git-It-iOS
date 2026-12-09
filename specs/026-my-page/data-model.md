@@ -1,6 +1,6 @@
 # 데이터 모델: 마이페이지 구현
 
-**입력**: [spec.md](./spec.md)의 핵심 엔터티, [research.md](./research.md)의 결정
+**입력**: [기능 명세(spec.md)](./spec.md)의 핵심 엔터티, [조사 문서(research.md)](./research.md)의 결정
 
 ## 1. Domain 모델 교정 (Domain 패키지)
 
@@ -27,7 +27,7 @@
 ### MemberProfile (변경 없음)
 
 `name`, `email`, `position: MemberPosition?`, `careerLevel: CareerLevel?`,
-`statistics: LearningStatistics`. (참고: [MemberProfile.swift](../../sources/Projects/Domain/Member/Models/MemberProfile/MemberProfile.swift))
+`statistics: LearningStatistics`. (참고: `MemberProfile.swift`)
 
 ### 서버 계약 (참고, 변경 없음)
 
@@ -91,7 +91,7 @@ enum SettingsStep: Equatable {
 }
 ```
 
-[TCA Navigation 컨벤션 §2.3](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)에
+[TCA Navigation 컨벤션 §2.3(navigation.md)](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)에
 따라 `profile`·`settings` child state는 항상 함께 보유하며(뒤로가기 시 재생성하지
 않음), `activeScreen`만 전환한다. `ActiveScreen`에 "완료"를 뜻하는 case를 두지 않는다
 — 로그아웃/계정 삭제 완료는 `SettingsFeature.Action.Delegate`를 Router가 그대로 상위로
@@ -123,7 +123,7 @@ enum SettingsStep: Equatable {
 설정 화면은 별도 표시 모델 없이 `SettingsFeature.State.profile?.position`/`careerLevel`을
 직접 문구로 변환한다(직군·연차 미설정 시 "선택 안 함" — FR-006a). 매핑 함수는
 `SettingsScreen` 파일 안에 `private static func`로 둔다(온보딩·`HomeProfileDisplay`와
-마찬가지로 화면별 독립 매핑 — [research.md §5](./research.md#5-직군연차-선택-화면--selectioncardlist-재사용) 참고).
+마찬가지로 화면별 독립 매핑 — [조사 문서 §5(research.md)](./research.md#5-직군연차-선택-화면--selectioncardlist-재사용) 참고).
 
 ### 개발 분야·개발 수준 선택 화면 표시 값
 

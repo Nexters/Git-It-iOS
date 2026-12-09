@@ -1,8 +1,8 @@
 # 빠른 시작: 생성 완료 리마인드 알림 검증
 
 이 문서는 구현 완료 후 spec의 수용 시나리오를 실제로 확인하는 절차다. 세부 계약은
-[contracts/notification-permission-contracts.md](./contracts/notification-permission-contracts.md),
-데이터 표현은 [data-model.md](./data-model.md)를 참고한다.
+[알림 권한 확인·요청과 리마인드 대상 등록 계약(notification-permission-contracts.md)](./contracts/notification-permission-contracts.md),
+데이터 표현은 [데이터 모델(data-model.md)](./data-model.md)를 참고한다.
 
 ## 사전 준비
 

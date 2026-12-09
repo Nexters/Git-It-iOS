@@ -1,6 +1,6 @@
 # Feature 패키지의 흐름 배치
 
-[Git It iOS 디렉터리·파일 컨벤션](../directory-file.md)의 규칙 문서입니다.
+[Git It iOS 디렉터리·파일 컨벤션(directory-file.md)](../directory-file.md)의 규칙 문서입니다.
 
 **Feature 패키지는 흐름을 §3.2의 관심사 세그먼트로 두고, 그 아래 1뎁스는 형태가 아니라
 흐름을 이루는 *단위*입니다.** Feature 패키지는 target 하나가 모든 흐름을 담으므로
@@ -42,7 +42,7 @@ sources/Projects/Feature/Example/
 
 - **화면 폴더는 Screen 하나와 그 화면이 조합하는 Feature를 담습니다.** 화면과 Feature는
   1:1이 아니며, Feature의 정의 단위가 관심사라는 근거는
-  [TCA Feature 컨벤션 — 정의 단위 — 관심사](../tca/feature/definition-unit.md)가 소유합니다.
+  [TCA Feature 컨벤션 — 정의 단위 — 관심사(definition-unit.md)](../tca/feature/definition-unit.md)가 소유합니다.
 - 폴더 이름은 화면 이름에서 `Screen`·`Feature` 접미어를 뗀 이름입니다
   (`ExampleDetailScreen` → `ExampleDetail/`).
 - **화면 폴더와 `Router/`의 루트에는 그 화면의 View·Feature와 그들이 직접 소유하는 값
@@ -52,7 +52,7 @@ sources/Projects/Feature/Example/
 
   | 역할 폴더 | 담는 것 |
   | --- | --- |
-  | `SubViews/` | `{화면}+{서브뷰}.swift` — 화면 전용 서브뷰 ([View 컨벤션 — 화면 전용 서브뷰](../view/screen-subview.md)) |
+  | `SubViews/` | `{화면}+{서브뷰}.swift` — 화면 전용 서브뷰 ([View 컨벤션 — 화면 전용 서브뷰(screen-subview.md)](../view/screen-subview.md)) |
   | `ViewModels/` | 화면이 Feature `State`에서 파생해 서브뷰에 넘기는 표시 모델과 그 계산 타입 |
   | `Previews/` | 그 화면의 프리뷰 |
 
@@ -60,7 +60,7 @@ sources/Projects/Feature/Example/
   다시 나누지 않습니다.
 - **화면이 둘 이상인 흐름에는 `Router/`가 있습니다.** Router를 언제 두는지, 흐름의
   두 종류와 그 구성 규칙은
-  [TCA Navigation 컨벤션 — Router-Feature와 화면 전환 소유](../tca/navigation/router.md)이
+  [TCA Navigation 컨벤션 — Router-Feature와 화면 전환 소유(router.md)](../tca/navigation/router.md)이
   소유합니다. 이 문서는 그 파일이 놓이는 자리만 정합니다.
 - **자신의 화면을 갖지 않고 `Router/`만 있는 흐름이 있을 수 있습니다.** Router가 다른
   target의 흐름을 조합하는 경우(예: 여러 흐름을 탭으로 묶는 셸 흐름)이며, 이때 흐름
@@ -78,7 +78,7 @@ sources/Projects/Feature/Example/
   폴더 루트, 한 전환 계층(Router·Shell)만 합성하면 그 흐름의 `Router/`, 같은 흐름의 둘 이상
   화면이 합성하면 `<흐름>/Shared/Reducers/`, 둘 이상 흐름이 합성하면 `Feature/Shared/Reducers/`에
   둡니다. 둘 이상 흐름이 쓰는 값 타입은 `Feature/Shared/Models/`에 둡니다. 한 파일을 넘는 기능
-  Feature는 [타입 패밀리 규칙](./type-family-rules.md)에 따라 타입 패밀리 폴더를 만듭니다.
+  Feature는 [타입 패밀리 규칙(type-family-rules.md)](./type-family-rules.md)에 따라 타입 패밀리 폴더를 만듭니다.
 
   | 합성 범위 | 자리 |
   | --- | --- |
@@ -98,7 +98,7 @@ sources/Projects/Feature/Example/
   `Previews/`에, 여러 화면의 프리뷰가 함께 쓰는 프리뷰 전용 지원 타입은 흐름 1뎁스의
   `Previews/`에 둡니다. 프리뷰는 구현이 아니라 검토용 산출물이고 화면 하나가 상태
   조합마다 여러 프리뷰를 가지므로 구현 파일과 섞지 않습니다
-  ([View 컨벤션 — 프리뷰](../view/preview.md)).
+  ([View 컨벤션 — 프리뷰(preview.md)](../view/preview.md)).
 - test 소스 루트도 같은 축을 미러링합니다 — `Tests/<흐름>/<화면>/`. 역할 폴더는 검증 대상이 있는 것만
   만듭니다(`Tests/<흐름>/<화면>/ViewModels/`).
 

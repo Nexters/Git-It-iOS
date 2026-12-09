@@ -1,6 +1,6 @@
 # UI 패키지 타입 목록
 
-[인덱스로 돌아가기](README.md) · [단어 사전](glossary.md)
+[인덱스로 돌아가기(README.md)](README.md) · [단어 사전(glossary.md)](glossary.md)
 
 타입 139개, 관심사 폴더 24개. 항목은 파일 경로와 선언 줄 순서다. 각 항목은 `이름` 종류 · 접근 수준 · 파일 링크, 한 줄 설명, 그리고 이름을 이루는 단어와 정의로 구성된다.
 
@@ -37,43 +37,43 @@
 
 ## Component/CollectionItems/HomeProjectCard
 
-- **`HomeProjectCard`** `struct` · public · [HomeProjectCard.swift:6](../../../sources/Projects/UI/Component/CollectionItems/HomeProjectCard/HomeProjectCard.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`HomeProjectCard`** `struct` · public · [HomeProjectCard.swift:6](../../../sources/Projects/UI/Component/CollectionItems/HomeProjectCard.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   홈 화면에서 프로젝트 하나를 154x192 크기 카드로 보여주는 컴포넌트. 제목·기술 스택·진행률 바·현재 세트 배지·세트 제목을 표시하고, 카드 탭(onSelect)과 학습 시작 재생 버튼(onStart)을 제공하며 Variant로 색 조합을 정한다.  
   단어: `Home` 홈·시작 화면. 여기서는 앱 홈 탭 화면 · `Project` 프로젝트. 여기서는 사용자가 등록한 GitHub 학습 프로젝트 · `Card` 카드. 여기서는 모서리가 둥근 고정 크기 카드형 UI 컴포넌트
-- **`HomeProjectCard.Constant`** `enum` · fileprivate · [HomeProjectCard.swift:181](../../../sources/Projects/UI/Component/CollectionItems/HomeProjectCard/HomeProjectCard.swift#L181)  
+- **`HomeProjectCard.Constant`** `enum` · fileprivate · [HomeProjectCard.swift:184](../../../sources/Projects/UI/Component/CollectionItems/HomeProjectCard.swift#L184)  
   HomeProjectCard의 레이아웃 상수 네임스페이스로 extension 안에 선언된다. 카드 높이, 헤더·푸터 패딩, 진행률 바 높이, 세트 배지 크기, 시작 버튼의 시각·터치 크기와 파생 패딩, 제목 TextStyleToken을 보유한다.  
   단어(단일): `Constant` 상수. 여기서는 HomeProjectCard의 고정 레이아웃 수치와 제목 텍스트 스타일 모음
-- **`HomeProjectCard.Variant`** `enum` · public · [HomeProjectCard.swift:220](../../../sources/Projects/UI/Component/CollectionItems/HomeProjectCard/HomeProjectCard.swift#L220) · 채택: Sendable, Equatable  
+- **`HomeProjectCard.Variant`** `enum` · public · [HomeProjectCard.swift:220](../../../sources/Projects/UI/Component/CollectionItems/HomeProjectCard.swift#L220) · 채택: Sendable, Equatable  
   HomeProjectCard의 색 조합 변형으로 purple·lightBlue·darkBlue 세 케이스를 가지며 init(index:)로 index % 3에 따라 순환 선택된다. 케이스별 카드·제목·기술·트랙·진행률·세트 제목 ColorToken을 제공한다.  
   단어(단일): `Variant` 변형·변종. 여기서는 같은 카드 레이아웃의 색상 테마 변형
 
 ## Component/CollectionItems/ProjectRow
 
-- **`ProjectRow`** `struct` · public · [ProjectRow.swift:6](../../../sources/Projects/UI/Component/CollectionItems/ProjectRow/ProjectRow.swift#L6) · 채택: View  
+- **`ProjectRow`** `struct` · public · [ProjectRow.swift:6](../../../sources/Projects/UI/Component/CollectionItems/ProjectRow.swift#L6) · 채택: View  
   프로젝트 목록의 한 행을 그리는 제네릭(Thumbnail: View) 컴포넌트. 썸네일·이름·보조 텍스트와 ContinuousProgressBar, 현재 세트 TagBadge·세트 제목을 표시하고, isDeleting이면 진행률 영역을 숨기고 삭제 IconGlassButton을, 아니면 학습 시작 IconPlainButton을 액세서리로 보여준다.  
   단어: `Project` 프로젝트. 여기서는 사용자가 등록한 GitHub 학습 프로젝트 · `Row` 행·줄. 여기서는 프로젝트 목록에 세로로 쌓이는 한 줄짜리 UI 컴포넌트
-- **`ProjectRow.Constant`** `enum` · private · [ProjectRow.swift:73](../../../sources/Projects/UI/Component/CollectionItems/ProjectRow/ProjectRow.swift#L73)  
+- **`ProjectRow.Constant`** `enum` · private · [ProjectRow.swift:83](../../../sources/Projects/UI/Component/CollectionItems/ProjectRow.swift#L83)  
   ProjectRow의 레이아웃 상수 네임스페이스. 썸네일 크기·간격, 제목 간격, 텍스트 열 상단 패딩, 상하좌우 패딩, 기본 최소 높이(150)와 삭제 모드 최소 높이(94)를 static 계산 프로퍼티로 보유한다.  
   단어(단일): `Constant` 상수. 여기서는 ProjectRow의 고정 레이아웃 수치 모음
 
 ## Component/CollectionItems/SavedQuestionCard
 
-- **`SavedQuestionCard`** `struct` · public · [SavedQuestionCard.swift:6](../../../sources/Projects/UI/Component/CollectionItems/SavedQuestionCard/SavedQuestionCard.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`SavedQuestionCard`** `struct` · public · [SavedQuestionCard.swift:6](../../../sources/Projects/UI/Component/CollectionItems/SavedQuestionCard.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   저장(북마크)한 문제 하나를 카드로 보여주는 컴포넌트. 메타데이터·문제 지문을 표시하고, isBookmarked에 따라 아이콘·색·접근성 레이블이 바뀌는 북마크 토글 버튼(onBookmarkTap)과 actionTitle을 가진 액션 버튼(onActionTap)을 제공한다.  
   단어: `Saved` 저장된. 여기서는 사용자가 북마크해 보관한 상태 · `Question` 문제·질문. 여기서는 퀴즈의 개별 문제 · `Card` 카드. 여기서는 모서리가 둥근 카드형 UI 컴포넌트
-- **`SavedQuestionCard.Constant`** `enum` · fileprivate · [SavedQuestionCard.swift:96](../../../sources/Projects/UI/Component/CollectionItems/SavedQuestionCard/SavedQuestionCard.swift#L96)  
+- **`SavedQuestionCard.Constant`** `enum` · fileprivate · [SavedQuestionCard.swift:105](../../../sources/Projects/UI/Component/CollectionItems/SavedQuestionCard.swift#L105)  
   SavedQuestionCard의 레이아웃 상수 네임스페이스로 extension 안에 선언된다. 콘텐츠 패딩, 지문 상단 패딩, 액션 행 간격·세로 패딩, 북마크 아이콘 크기, 액션 버튼 높이·최대 너비를 보유한다.  
   단어(단일): `Constant` 상수. 여기서는 SavedQuestionCard의 고정 레이아웃 수치 모음
 
 ## Component/CollectionItems/SelectionCard
 
-- **`SelectionCard`** `struct` · public · [SelectionCard.swift:6](../../../sources/Projects/UI/Component/CollectionItems/SelectionCard/SelectionCard.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`SelectionCard`** `struct` · public · [SelectionCard.swift:6](../../../sources/Projects/UI/Component/CollectionItems/SelectionCard.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   선택 가능한 항목을 카드로 보여주는 제네릭(Thumbnail: View) 컴포넌트. 제목·보조 텍스트·TagBadge를 표시하고 isSelected면 highlight 테두리와 isSelected 접근성 트레이트를 더하며, SelectionCardStyle로 썸네일 노출과 최소 높이를 정한다. Thumbnail == EmptyView 전용 init은 compact 스타일을 사용한다.  
   단어: `Selection` 선택. 여기서는 온보딩 등에서 사용자가 항목을 고르는 행위 · `Card` 카드. 여기서는 모서리가 둥근 카드형 UI 컴포넌트
-- **`SelectionCard.Constant`** `enum` · private · [SelectionCard.swift:68](../../../sources/Projects/UI/Component/CollectionItems/SelectionCard/SelectionCard.swift#L68)  
+- **`SelectionCard.Constant`** `enum` · private · [SelectionCard.swift:75](../../../sources/Projects/UI/Component/CollectionItems/SelectionCard.swift#L75)  
   SelectionCard의 레이아웃 상수 네임스페이스. 썸네일 크기·간격, 제목 간격, 배지 간격, 콘텐츠 패딩, 테두리 두께를 static 계산 프로퍼티로 보유한다.  
   단어(단일): `Constant` 상수. 여기서는 SelectionCard의 고정 레이아웃 수치 모음
-- **`SelectionCardStyle`** `enum` · public · [SelectionCardStyle.swift:4](../../../sources/Projects/UI/Component/CollectionItems/SelectionCard/SelectionCardStyle.swift#L4) · 채택: Sendable, Equatable  
+- **`SelectionCardStyle`** `enum` · public · `SelectionCardStyle.swift:4` · 채택: Sendable, Equatable  
   SelectionCard의 표시 형태를 정하는 열거형으로 detailed·compact 두 케이스를 가진다. 케이스별 최소 높이(80/52)와 썸네일 표시 여부(detailed만 true)를 제공한다.  
   단어: `Selection` 선택. 여기서는 SelectionCard가 다루는 항목 선택 · `Card` 카드. 여기서는 SelectionCard 컴포넌트 · `Style` 스타일·형태. 여기서는 카드의 상세/간결 표시 형태
 
@@ -139,64 +139,64 @@
 
 ## Component/Controls/Chip
 
-- **`Chip`** `struct` · public · [Chip.swift:6](../../../sources/Projects/UI/Component/Controls/Chip/Chip.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`Chip`** `struct` · public · [Chip.swift:6](../../../sources/Projects/UI/Component/Controls/Chip.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   label 문자열을 한 줄로 표시하는 선택형 칩 버튼 View. isSelected에 따라 배경(blue100/grey600)과 글자색(grey700/grey100)을 바꾸고 onTap을 호출하며 최소 터치 크기를 보장한다.  
   단어(단일): `Chip` 작은 조각·칩 UI. 여기서는 필터·태그를 고르는 작은 알약형 선택 버튼
-- **`Chip.Constant`** `enum` · internal · [Chip.swift:56](../../../sources/Projects/UI/Component/Controls/Chip/Chip.swift#L56)  
+- **`Chip.Constant`** `enum` · internal · [Chip.swift:60](../../../sources/Projects/UI/Component/Controls/Chip.swift#L60)  
   Chip의 height(36), horizontalPadding(8), labelLineLimit(1) 상수를 모아 둔 extension 안의 네임스페이스 열거형.  
   단어(단일): `Constant` 상수·불변값. 여기서는 해당 컴포넌트의 레이아웃 치수(높이·간격·크기)를 모아 둔 네임스페이스
 
 ## Component/Controls/LabeledTextField
 
-- **`LabeledTextField`** `struct` · public · [LabeledTextField.swift:6](../../../sources/Projects/UI/Component/Controls/LabeledTextField/LabeledTextField.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`LabeledTextField`** `struct` · public · [LabeledTextField.swift:6](../../../sources/Projects/UI/Component/Controls/LabeledTextField.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   앞에 label 텍스트를 붙인 밑줄형 텍스트 입력 View. text Binding, placeholder, supportingText, isError, 키보드 옵션, 외부 FocusState Binding을 받고 입력값이 있으면 '입력 지우기' 버튼을 보여주며 에러 시 밑줄·라벨·보조문을 error 색으로 바꾼다.  
   단어: `Labeled` 라벨이 붙은. 여기서는 입력 필드 앞에 이름 라벨이 표시됨 · `TextField` 외부 고정 명칭(SwiftUI TextField). 여기서는 문자열을 입력받는 텍스트 필드 컴포넌트
-- **`LabeledTextField.Constant`** `enum` · private · [LabeledTextField.swift:108](../../../sources/Projects/UI/Component/Controls/LabeledTextField/LabeledTextField.swift#L108)  
+- **`LabeledTextField.Constant`** `enum` · private · [LabeledTextField.swift:129](../../../sources/Projects/UI/Component/Controls/LabeledTextField.swift#L129)  
   LabeledTextField의 fieldHeight(56), underlineHeight(1), contentSpacing, trailingIconSpacing, clearIconSize, clearButtonTouchSize(44), supportingText 패딩 상수를 모아 둔 extension 안의 private 네임스페이스 열거형.  
   단어(단일): `Constant` 상수·불변값. 여기서는 해당 컴포넌트의 레이아웃 치수(높이·간격·크기)를 모아 둔 네임스페이스
 
 ## Component/Controls/PolicyAgreementRow
 
-- **`PolicyAgreementRow`** `struct` · public · [PolicyAgreementRow.swift:6](../../../sources/Projects/UI/Component/Controls/PolicyAgreementRow/PolicyAgreementRow.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`PolicyAgreementRow`** `struct` · public · [PolicyAgreementRow.swift:6](../../../sources/Projects/UI/Component/Controls/PolicyAgreementRow.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   약관 동의 행 하나를 그리는 View. title, isRequired, isSelected를 받아 체크 아이콘+제목 토글 버튼(onToggle)과 우측 chevron 링크 버튼(onOpenLink)을 배치하고 '필수/선택, 제목' 접근성 라벨과 accessibilityIdentifier를 부여한다.  
   단어: `Policy` 정책·약관. 여기서는 개인정보 처리방침·이용약관 같은 정책 문서 · `Agreement` 동의. 여기서는 약관에 대한 사용자 동의 여부 · `Row` 행·줄. 여기서는 목록의 한 줄 UI
-- **`PolicyAgreementRow.Constant`** `enum` · fileprivate · [PolicyAgreementRow.swift:89](../../../sources/Projects/UI/Component/Controls/PolicyAgreementRow/PolicyAgreementRow.swift#L89)  
+- **`PolicyAgreementRow.Constant`** `enum` · fileprivate · [PolicyAgreementRow.swift:79](../../../sources/Projects/UI/Component/Controls/PolicyAgreementRow.swift#L79)  
   PolicyAgreementRow의 checkSize(24), linkSurfaceSize(36), checkboxSpacing(8), minimumTouchSize(44) 상수를 모아 둔 extension 안의 fileprivate 네임스페이스 열거형.  
   단어(단일): `Constant` 상수·불변값. 여기서는 해당 컴포넌트의 레이아웃 치수(높이·간격·크기)를 모아 둔 네임스페이스
 
 ## Component/Controls/ScreenControlBar
 
-- **`ScreenControlBar.Control`** `struct` · public · [ScreenControlBar+Control.swift:5](../../../sources/Projects/UI/Component/Controls/ScreenControlBar/ScreenControlBar+Control.swift#L5) · 채택: Sendable, Equatable  
+- **`ScreenControlBar.Control`** `struct` · public · [ScreenControlBar.swift:89](../../../sources/Projects/UI/Component/Controls/ScreenControlBar.swift#L89) · 채택: Sendable, Equatable  
   ScreenControlBar의 좌·우 버튼 하나를 기술하는 값 타입으로 icon과 접근성 label을 가진다. back(chevronLeftWhite, '뒤로 가기')과 close(close, '닫기') 정적 프리셋을 제공한다.  
   단어(단일): `Control` 제어 요소·컨트롤. 여기서는 화면 상단 바에 놓이는 버튼 하나의 아이콘·라벨 정의
-- **`ScreenControlBar.Control.Icon`** `typealias` · public · [ScreenControlBar+Control.swift:19](../../../sources/Projects/UI/Component/Controls/ScreenControlBar/ScreenControlBar+Control.swift#L19) · 그래프 미수집(grep 보강)  
+- **`ScreenControlBar.Control.Icon`** `typealias` · public · `ScreenControlBar+Control.swift:19` · 그래프 미수집(grep 보강)  
   ResourceImage.Asset.Icon에 대한 typealias로, Control의 icon 프로퍼티 타입을 짧게 지칭한다.  
   단어(단일): `Icon` 아이콘·기호 이미지. 여기서는 디자인 시스템 리소스 아이콘 에셋 열거형의 별칭
-- **`ScreenControlBar`** `struct` · public · [ScreenControlBar.swift:6](../../../sources/Projects/UI/Component/Controls/ScreenControlBar/ScreenControlBar.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`ScreenControlBar`** `struct` · public · [ScreenControlBar.swift:6](../../../sources/Projects/UI/Component/Controls/ScreenControlBar.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   화면 상단에 leading(기본 .back)·trailing Control을 IconGlassButton.neutral(medium)로 좌우 배치하는 내비게이션 바 View. onLeadingTap·onTrailingTap 클로저를 받고 높이 40에 하단 패딩 10을 둔다.  
   단어: `Screen` 화면. 여기서는 앱의 한 화면 단위 · `Control` 제어 요소·컨트롤. 여기서는 뒤로 가기·닫기 같은 화면 제어 버튼 · `Bar` 막대·바 UI. 여기서는 화면 상단에 가로로 놓인 버튼 바
-- **`ScreenControlBar.Constant`** `enum` · fileprivate · [ScreenControlBar.swift:62](../../../sources/Projects/UI/Component/Controls/ScreenControlBar/ScreenControlBar.swift#L62)  
+- **`ScreenControlBar.Constant`** `enum` · fileprivate · [ScreenControlBar.swift:80](../../../sources/Projects/UI/Component/Controls/ScreenControlBar.swift#L80)  
   ScreenControlBar의 controlRowHeight(40), bottomPadding(10) 상수를 모아 둔 extension 안의 fileprivate 네임스페이스 열거형.  
   단어(단일): `Constant` 상수·불변값. 여기서는 해당 컴포넌트의 레이아웃 치수(높이·간격·크기)를 모아 둔 네임스페이스
 
 ## Component/Controls/SelectableSettingRow
 
-- **`SelectableSettingRow`** `struct` · public · [SelectableSettingRow.swift:6](../../../sources/Projects/UI/Component/Controls/SelectableSettingRow/SelectableSettingRow.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`SelectableSettingRow`** `struct` · public · [SelectableSettingRow.swift:6](../../../sources/Projects/UI/Component/Controls/SelectableSettingRow.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   설정 목록의 선택 가능한 행 View. title을 body1로 표시하고 isSelected일 때 우측에 checkmark를 보여주며 행 전체가 onTap 버튼이고 isSelected 접근성 트레이트를 추가한다.  
   단어: `Selectable` 선택 가능한. 여기서는 탭으로 고를 수 있는 행 · `Setting` 설정. 여기서는 설정 화면의 옵션 항목 · `Row` 행·줄. 여기서는 목록의 한 줄 UI
-- **`SelectableSettingRow.Constant`** `enum` · fileprivate · [SelectableSettingRow.swift:54](../../../sources/Projects/UI/Component/Controls/SelectableSettingRow/SelectableSettingRow.swift#L54)  
+- **`SelectableSettingRow.Constant`** `enum` · fileprivate · [SelectableSettingRow.swift:60](../../../sources/Projects/UI/Component/Controls/SelectableSettingRow.swift#L60)  
   SelectableSettingRow의 horizontalPadding(18), minimumHeight(52), minimumTrailingSpacing(4) 상수를 모아 둔 extension 안의 fileprivate 네임스페이스 열거형.  
   단어(단일): `Constant` 상수·불변값. 여기서는 해당 컴포넌트의 레이아웃 치수(높이·간격·크기)를 모아 둔 네임스페이스
 
 ## Component/Controls/SelectionCardList
 
-- **`SelectionCardList.Item`** `struct` · public · [SelectionCardList+Item.swift:5](../../../sources/Projects/UI/Component/Controls/SelectionCardList/SelectionCardList+Item.swift#L5) · 채택: Identifiable, Sendable, Equatable  
+- **`SelectionCardList.Item`** `struct` · public · `SelectionCardList+Item.swift:5` · 채택: Identifiable, Sendable, Equatable  
   SelectionCardList가 그릴 카드 하나의 데이터로 id, title, supportingText, illust(ResourceImage.Asset.Illust), isSelected를 가진다.  
   단어(단일): `Item` 항목. 여기서는 선택 카드 목록의 카드 하나를 나타내는 데이터
-- **`SelectionCardList`** `struct` · public · [SelectionCardList.swift:6](../../../sources/Projects/UI/Component/Controls/SelectionCardList/SelectionCardList.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`SelectionCardList`** `struct` · public · [SelectionCardList.swift:6](../../../sources/Projects/UI/Component/Controls/SelectionCardList.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   Item 배열을 세로로 나열해 각 항목을 SelectionCard로 그리는 선택 카드 목록 View. SelectionCardStyle(기본 detailed)의 showsThumbnail에 따라 illust 썸네일에 gradient3 오버레이를 얹고 탭 시 onSelect(item.id)를 호출한다.  
   단어: `Selection` 선택. 여기서는 여러 카드 중 하나를 고르는 동작 · `Card` 카드 UI. 여기서는 제목·보조문·이미지를 담은 카드형 항목 · `List` 목록. 여기서는 카드들을 세로로 나열한 컬렉션
-- **`SelectionCardList.Constant`** `enum` · fileprivate · [SelectionCardList.swift:77](../../../sources/Projects/UI/Component/Controls/SelectionCardList/SelectionCardList.swift#L77)  
+- **`SelectionCardList.Constant`** `enum` · fileprivate · [SelectionCardList.swift:114](../../../sources/Projects/UI/Component/Controls/SelectionCardList.swift#L114)  
   SelectionCardList의 itemSpacing(8), thumbnailOverlayOpacity(0.2) 상수를 모아 둔 extension 안의 fileprivate 네임스페이스 열거형.  
   단어(단일): `Constant` 상수·불변값. 여기서는 해당 컴포넌트의 레이아웃 치수(높이·간격·크기)를 모아 둔 네임스페이스
 
@@ -274,19 +274,19 @@
 
 ## Component/Displays/OnboardingMockup
 
-- **`OnboardingMockup`** `struct` · public · [OnboardingMockup.swift:6](../../../sources/Projects/UI/Component/Displays/OnboardingMockup/OnboardingMockup.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`OnboardingMockup`** `struct` · public · [OnboardingMockup.swift:6](../../../sources/Projects/UI/Component/Displays/OnboardingMockup.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   page 번호(1, 2, 그 외)에 따라 온보딩 목업 이미지 애셋(mockup1~3)을 골라 fill 모드 ResourceImage로 전체 크기에 표시하는 View.  
   단어: `Onboarding` 탑승·적응 절차. 여기서는 앱 최초 진입 시 안내하는 온보딩 화면 · `Mockup` 실물 모형·시안. 여기서는 온보딩 화면에 보여 주는 앱 화면 목업 이미지
-- **`OnboardingMockup.Constant`** `enum` · fileprivate · [OnboardingMockup.swift:38](../../../sources/Projects/UI/Component/Displays/OnboardingMockup/OnboardingMockup.swift#L38)  
+- **`OnboardingMockup.Constant`** `enum` · fileprivate · [OnboardingMockup.swift:44](../../../sources/Projects/UI/Component/Displays/OnboardingMockup.swift#L44)  
   OnboardingMockup의 확장에 선언된 상수 enum으로 bezelWidth(8) 하나를 가진다. 현재 본문에서는 참조되지 않는다.  
   단어(단일): `Constant` 상수·고정값. 여기서는 부모 View의 레이아웃 치수·색·시간 등 고정 수치를 모아 둔 네임스페이스 enum
 
 ## Component/Displays/RubricView
 
-- **`RubricView`** `struct` · public · [RubricView.swift:6](../../../sources/Projects/UI/Component/Displays/RubricView/RubricView.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`RubricView`** `struct` · public · [RubricView.swift:6](../../../sources/Projects/UI/Component/Displays/RubricView.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   선택적 overallFeedback 본문과 criteria 문자열 목록을 checkmark.circle 아이콘과 함께 나열해 회색 카드로 보여 주는 View. 채점 기준 표시에 쓰인다.  
   단어: `Rubric` 평가 기준표·루브릭. 여기서는 답안 평가 기준 항목과 총평 · `View` SwiftUI 화면 요소. 여기서는 루브릭을 렌더링하는 View 타입
-- **`RubricView.Constant`** `enum` · fileprivate · [RubricView.swift:53](../../../sources/Projects/UI/Component/Displays/RubricView/RubricView.swift#L53)  
+- **`RubricView.Constant`** `enum` · fileprivate · [RubricView.swift:81](../../../sources/Projects/UI/Component/Displays/RubricView.swift#L81)  
   RubricView의 확장에 선언된 상수 enum으로 contentPadding(18)을 가진다.  
   단어(단일): `Constant` 상수·고정값. 여기서는 부모 View의 레이아웃 치수·색·시간 등 고정 수치를 모아 둔 네임스페이스 enum
 
@@ -322,25 +322,25 @@
 
 ## Component/Indicators/EmptyState
 
-- **`EmptyState`** `struct` · public · [EmptyState.swift:6](../../../sources/Projects/UI/Component/Indicators/EmptyState/EmptyState.swift#L6) · 채택: View  
+- **`EmptyState`** `struct` · public · [EmptyState.swift:6](../../../sources/Projects/UI/Component/Indicators/EmptyState.swift#L6) · 채택: View  
   제네릭 Illustration View를 128pt로 그리고 그 아래 title(subtitle1)·message(body2)를 가운데 정렬로 보여 주는 빈 상태 안내 View. title·message·illustration을 보유한다.  
   단어: `Empty` 비어 있는. 여기서는 표시할 데이터가 없는 상태 · `State` 상태. 여기서는 목록이 비었을 때 화면이 보여 주는 안내 상태
-- **`EmptyState.Constant`** `enum` · private · [EmptyState.swift:52](../../../sources/Projects/UI/Component/Indicators/EmptyState/EmptyState.swift#L52)  
+- **`EmptyState.Constant`** `enum` · private · [EmptyState.swift:45](../../../sources/Projects/UI/Component/Indicators/EmptyState.swift#L45)  
   EmptyState의 illustrationSize(128)·illustrationSpacing(16)·textSpacing(8)·textMaxWidth(320)를 계산 프로퍼티로 담는 네임스페이스 enum.  
   단어(단일): `Constant` 상수·고정값. 여기서는 부모 View의 레이아웃 치수·색·시간 등 고정 수치를 모아 둔 네임스페이스 enum
 
 ## Component/Overlays/ActionMenu
 
-- **`ActionMenu.Item`** `struct` · public · [ActionMenu+Item.swift:5](../../../sources/Projects/UI/Component/Overlays/ActionMenu/ActionMenu+Item.swift#L5) · 채택: Identifiable, Sendable, Equatable  
+- **`ActionMenu.Item`** `struct` · public · `ActionMenu+Item.swift:5` · 채택: Identifiable, Sendable, Equatable  
   ActionMenu의 한 행을 표현하는 값 타입. id·title·role·accessibilityLabel을 보유하며 선택 시 id가 onSelect 콜백으로 전달된다.  
   단어(단일): `Item` 항목. 여기서는 ActionMenu에 나열되는 선택 가능한 메뉴 행 하나
-- **`ActionMenu.Item.Role`** `enum` · public · [ActionMenu+Item.swift:23](../../../sources/Projects/UI/Component/Overlays/ActionMenu/ActionMenu+Item.swift#L23) · 채택: Sendable, Equatable  
+- **`ActionMenu.Item.Role`** `enum` · public · [ActionMenu.swift:113](../../../sources/Projects/UI/Component/Overlays/ActionMenu.swift#L113) · 채택: Sendable, Equatable  
   메뉴 행의 성격(normal, destructive)을 나타내는 enum. case별로 제목 글자색 ColorToken(grey100, error)을 titleColor로 제공한다.  
   단어(단일): `Role` 역할. 여기서는 메뉴 행이 일반 동작인지 파괴적 동작인지 구분하는 의미 분류
-- **`ActionMenu`** `struct` · public · [ActionMenu.swift:6](../../../sources/Projects/UI/Component/Overlays/ActionMenu/ActionMenu.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
+- **`ActionMenu`** `struct` · public · [ActionMenu.swift:6](../../../sources/Projects/UI/Component/Overlays/ActionMenu.swift#L6) · 채택: View · 그래프 미수집(grep 보강)  
   Item 목록을 세로로 나열하고 행 탭 시 onSelect(Item.ID)를 호출하는 글래스 효과 팝업 메뉴 View. 폭 160의 고정 너비로 그려지며 destructive 행은 error 색 제목으로 표시된다.  
   단어: `Action` 동작·행위. 여기서는 사용자가 선택해 실행하는 삭제·이동 같은 명령 · `Menu` 메뉴. 여기서는 동작 항목들을 세로로 나열한 선택 목록 View
-- **`ActionMenu.Constant`** `enum` · fileprivate · [ActionMenu.swift:78](../../../sources/Projects/UI/Component/Overlays/ActionMenu/ActionMenu.swift#L78)  
+- **`ActionMenu.Constant`** `enum` · fileprivate · [ActionMenu.swift:83](../../../sources/Projects/UI/Component/Overlays/ActionMenu.swift#L83)  
   ActionMenu의 menuWidth(160)·containerPadding(4)·행 좌우/상하 패딩 상수를 담는 네임스페이스 enum. ActionMenu의 internal static 프로퍼티로 테스트에 노출된다.  
   단어(단일): `Constant` 상수·고정값. 여기서는 부모 View의 레이아웃 치수·시간 등 고정 수치를 모아 둔 네임스페이스 enum
 
@@ -376,13 +376,13 @@
 
 ## Component/Overlays/SheetSurface
 
-- **`SheetSurface`** `struct` · public · [SheetSurface.swift:6](../../../sources/Projects/UI/Component/Overlays/SheetSurface/SheetSurface.swift#L6) · 채택: View  
+- **`SheetSurface`** `struct` · public · [SheetSurface.swift:6](../../../sources/Projects/UI/Component/Overlays/SheetSurface.swift#L6) · 채택: View  
   상단 그래버 캡슐, 콘텐츠, 선택적 footer를 grey600 배경·상단 extraLarge 모서리·sheetElevation 그림자 위에 그리는 시트 바탕 View. isScrollable이면 콘텐츠 높이만큼만 커지는 ScrollView로 감싼다.  
   단어: `Sheet` 시트. 여기서는 화면 하단에서 올라오는 모달 패널 · `Surface` 표면·바탕. 여기서는 시트 콘텐츠를 얹는 배경·모서리·그림자가 적용된 판
-- **`SheetSurface.Constant`** `enum` · private · [SheetSurface.swift:64](../../../sources/Projects/UI/Component/Overlays/SheetSurface/SheetSurface.swift#L64)  
+- **`SheetSurface.Constant`** `enum` · private · [SheetSurface.swift:69](../../../sources/Projects/UI/Component/Overlays/SheetSurface.swift#L69)  
   SheetSurface의 그래버 크기(58×4)·그래버 상하 패딩·bottomPadding(24) 상수를 담는 네임스페이스 enum.  
   단어(단일): `Constant` 상수·고정값. 여기서는 부모 View의 레이아웃 치수·시간 등 고정 수치를 모아 둔 네임스페이스 enum
-- **`ContentHeightPreferenceKey`** `struct` · private · [SheetSurface.swift:96](../../../sources/Projects/UI/Component/Overlays/SheetSurface/SheetSurface.swift#L96) · 채택: PreferenceKey  
+- **`ContentHeightPreferenceKey`** `struct` · private · [SheetSurface.swift:111](../../../sources/Projects/UI/Component/Overlays/SheetSurface.swift#L111) · 채택: PreferenceKey  
   SheetSurface의 스크롤 콘텐츠 높이(CGFloat?)를 GeometryReader에서 상위로 전달하는 PreferenceKey. reduce는 nil이 아닌 최신 값을 택한다.  
   단어: `Content` 내용물. 여기서는 SheetSurface 안의 스크롤 콘텐츠 · `Height` 높이. 여기서는 측정된 콘텐츠의 세로 크기 · `PreferenceKey` SwiftUI 프로토콜 이름(외부 고정 명칭). 하위 View 값을 상위로 전달하는 키
 
@@ -406,13 +406,13 @@
 
 ## Component/Scaffolds/TabShell
 
-- **`TabShell`** `struct` · public · [TabShell.swift:5](../../../sources/Projects/UI/Component/Scaffolds/TabShell/TabShell.swift#L5) · 채택: View  
+- **`TabShell`** `struct` · public · [TabShell.swift:7](../../../sources/Projects/UI/Component/Scaffolds/TabShell.swift#L7) · 채택: View  
   TabShellItem의 모든 case로 TabView를 구성하고 선택 상태를 Binding으로 받아 각 탭 콘텐츠·아이콘·제목을 그리는 제네릭 탭 컨테이너 View. 탭 색은 blue100 tint로 지정한다.  
   단어: `Tab` 탭. 여기서는 하단 탭 바의 탭 · `Shell` 껍데기. 여기서는 탭별 화면을 담는 최상위 틀 View
-- **`TabShellItem`** `protocol` · public · [TabShellItem.swift:5](../../../sources/Projects/UI/Component/Scaffolds/TabShell/TabShellItem.swift#L5) · 채택: CaseIterable, Hashable, Identifiable, Sendable · 그래프 미수집(grep 보강)  
+- **`TabShellItem`** `protocol` · public · [TabShell.swift:71](../../../sources/Projects/UI/Component/Scaffolds/TabShell.swift#L71) · 채택: CaseIterable, Hashable, Identifiable, Sendable · 그래프 미수집(grep 보강)  
   TabShell에 들어갈 탭 종류가 채택하는 프로토콜. tabTitle·tabSystemImage를 요구하고 선택 여부에 따른 tabColor(isSelected:) 기본 구현을 제공한다.  
   단어: `Tab` 탭. 여기서는 하단 탭 바의 탭 · `Shell` 껍데기. 여기서는 TabShell 틀 · `Item` 항목. 여기서는 TabShell에 나열되는 탭 하나를 나타내는 타입
-- **`TabShellPreviewItem`** `enum` · internal · [TabShellPreviewItem.swift:1](../../../sources/Projects/UI/Component/Scaffolds/TabShell/TabShellPreviewItem.swift#L1) · 채택: String, TabShellItem  
+- **`TabShellPreviewItem`** `enum` · internal · [TabShell.swift:86](../../../sources/Projects/UI/Component/Scaffolds/TabShell.swift#L86) · 채택: String, TabShellItem  
   TabShell 프리뷰용 탭 enum(home, project, saved, profile). case마다 한국어 탭 제목과 아이콘 이미지 이름을 제공한다.  
   단어: `Tab` 탭. 여기서는 하단 탭 바의 탭 · `Shell` 껍데기. 여기서는 TabShell 틀 · `Preview` 미리보기. 여기서는 Xcode #Preview에서만 쓰는 용도 · `Item` 항목. 여기서는 TabShell에 나열되는 탭 하나
 

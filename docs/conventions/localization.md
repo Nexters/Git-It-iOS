@@ -12,9 +12,9 @@
 조회하도록 하고, 카탈로그 배치·키·주석·조회 진입점·제외 대상과 검증 방식을 통일합니다.
 
 패키지 책임은 `docs/package-rules/`의 패키지 규칙이, `Resources/`·`Localization/` 폴더 목록은
-[형태 어휘 표](./file-vocabulary/shape-vocabulary.md)가, View `Constant`는
-[View 내부 선언 컨벤션](./view-declarations.md)이 소유합니다. 문서 우선순위, 문서 구조와 문서 간
-참조 규칙은 [컨벤션 공통 원칙](./common/README.md)이 소유합니다.
+[형태 어휘 표(shape-vocabulary.md)](./file-vocabulary/shape-vocabulary.md)가, View `Constant`는
+[View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)이 소유합니다. 문서 우선순위, 문서 구조와 문서 간
+참조 규칙은 [컨벤션 공통 원칙(README.md)](./common/README.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -35,11 +35,11 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ### 2.1 현지화 대상
 
-→ [현지화 대상](./localization/target-text.md)
+→ [현지화 대상(target-text.md)](./localization/target-text.md)
 
 ### 2.2 제외 대상
 
-→ [제외 대상](./localization/exclusion.md)
+→ [제외 대상(exclusion.md)](./localization/exclusion.md)
 
 ## 3. 문구 리소스
 
@@ -48,15 +48,15 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ### 3.1 String Catalog
 
-→ [String Catalog](./localization/string-catalog.md)
+→ [현지화 컨벤션의 String Catalog(string-catalog.md)](./localization/string-catalog.md)
 
 ### 3.2 키
 
-→ [키](./localization/key.md)
+→ [키(key.md)](./localization/key.md)
 
 ### 3.3 값과 주석
 
-→ [값과 주석](./localization/entry-value.md)
+→ [값과 주석(entry-value.md)](./localization/entry-value.md)
 
 ## 4. 조회 진입점
 
@@ -65,11 +65,11 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ### 4.1 `LocalizedText`
 
-→ [`LocalizedText`](./localization/localized-text.md)
+→ [현지화 컨벤션의 LocalizedText(localized-text.md)](./localization/localized-text.md)
 
 ### 4.2 호출부
 
-→ [호출부](./localization/call-site.md)
+→ [호출부(call-site.md)](./localization/call-site.md)
 
 ## 5. 개발 언어와 빌드 설정
 
@@ -77,7 +77,7 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ### 5.1 개발 언어와 빌드 설정
 
-→ [개발 언어와 빌드 설정](./localization/development-language.md)
+→ [개발 언어와 빌드 설정(development-language.md)](./localization/development-language.md)
 
 ## 6. 언어 추가
 
@@ -86,7 +86,7 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ### 6.1 언어 추가 절차
 
-→ [언어 추가](./localization/adding-language.md)
+→ [언어 추가(adding-language.md)](./localization/adding-language.md)
 
 ## 7. 검증
 
@@ -94,7 +94,7 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ### 7.1 검증
 
-→ [검증](./localization/verification.md)
+→ [검증(verification.md)](./localization/verification.md)
 
 ## 8. 검토 체크리스트
 
@@ -111,20 +111,20 @@ Domain·Data·Infrastructure·Composition은 사용자 노출 문구를 소유�
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [UI 패키지 규칙](../package-rules/ui.md)
-- [Feature 패키지 규칙](../package-rules/feature.md)
-- [App 패키지 규칙](../package-rules/app.md)
-- [디렉터리·파일 컨벤션](./directory-file.md)
-- [파일·형태 어휘 컨벤션](./file-vocabulary.md)
-- [View 내부 선언 컨벤션](./view-declarations.md)
-- [UIComponent 컨벤션](./ui-component.md)
-- [네이밍 컨벤션](./naming.md)
-- [테스트 컨벤션](./test.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [UI 패키지 규칙(ui.md)](../package-rules/ui.md)
+- [Feature 패키지 규칙(feature.md)](../package-rules/feature.md)
+- [App 패키지 규칙(app.md)](../package-rules/app.md)
+- [디렉터리·파일 컨벤션(directory-file.md)](./directory-file.md)
+- [파일·형태 어휘 컨벤션(file-vocabulary.md)](./file-vocabulary.md)
+- [View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)
+- [UIComponent 컨벤션(ui-component.md)](./ui-component.md)
+- [네이밍 컨벤션(naming.md)](./naming.md)
+- [테스트 컨벤션(test.md)](./test.md)
 
 ## 문서 변경 기준
 
 현지화 대상·제외 기준, 카탈로그 배치·형식, 키·주석 규칙, 조회 진입점 형태, 개발 언어·지원 언어,
 빌드 설정 또는 검증 방식이 바뀌면 수정합니다. `Localization/`·`Resources/` 폴더 자리가 바뀌면 이
-문서보다 [형태 어휘 표](./file-vocabulary/shape-vocabulary.md)를 먼저 갱신합니다. `Constant`의 일반
-규칙이 바뀌면 [View 내부 선언 컨벤션](./view-declarations.md)을 갱신합니다.
+문서보다 [형태 어휘 표(shape-vocabulary.md)](./file-vocabulary/shape-vocabulary.md)를 먼저 갱신합니다. `Constant`의 일반
+규칙이 바뀌면 [View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)을 갱신합니다.

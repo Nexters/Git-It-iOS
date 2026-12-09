@@ -9,7 +9,7 @@
 > **현재 상태 (2026-09-17)** — 점검 도중 기준 브랜치가 `feature/pending-repository-legacy-cleanup` @ `760e1e3`으로 바뀌었고, 명세 `033-usecase-consolidation` 적용으로 UseCase 프로토콜이 **26개 → 20개**가 되었습니다. 이후 논의에서 UseCase 전체를 다시 설계하기로 했으므로 이 문서의 역할을 다음과 같이 나눕니다.
 >
 > - **이 문서** — 지금까지의 판정·결정·미결 사항의 기록 (아래 [리뷰 진행 기록](#리뷰-진행-기록))
-> - **[UseCase 재설계 문서](domain-usecase-redesign.md)** — 현재 20개 인벤토리, 결정에서 도출한 설계 원칙, 모듈별 목표 구성안과 판정 대기 질문
+> - **[UseCase 재설계 문서(domain-usecase-redesign.md)](domain-usecase-redesign.md)** — 현재 20개 인벤토리, 결정에서 도출한 설계 원칙, 모듈별 목표 구성안과 판정 대기 질문
 >
 > 개별 섹션 1–26과 테스트 보강 갭 1·2는 `bee2388` 구조 기준이라 현재 코드와 대상 타입이 다릅니다. 새 판정은 재설계 문서에서 진행합니다.
 
@@ -21,7 +21,7 @@
 | 2026-09-17 | 유형 A 부수 점검 | 불일치 4건 — A-1 `리팩터링`, A-4 `기록수정`, A-2·A-3 **판정 대기** | [A](#a-위임-9개) |
 | 2026-09-17 | H. Generation 책임 | **개발자 결정 D1–D8** — `QuizGenerationUseCase` 단일화, 알림 권한 분리, 알림 항상 등록, `states()` 단일화, 초기화 시 만료 정리, 확장 앱 동일 구현, `QuizGenerationReceipt`, `NotificationAuthorizationOutcome` 교정 | [H](#h-quizgeneration-책임-단일화--개발자-결정) |
 | 2026-09-17 | H 불일치 도출 | 14건 (P1 1건: 권한 허용 시에만 알림 등록) · 미결 H-Q5–Q9 · 교정안 승인 대기 | [H](#h-quizgeneration-책임-단일화--개발자-결정) |
-| 2026-09-17 | 전체 재설계 착수 | D1의 "비즈니스 개념 단위 단일 UseCase" 결정을 다른 모듈에도 적용할지 판정하기 위해 재설계 문서 작성 | [재설계 문서](domain-usecase-redesign.md) |
+| 2026-09-17 | 전체 재설계 착수 | D1의 "비즈니스 개념 단위 단일 UseCase" 결정을 다른 모듈에도 적용할지 판정하기 위해 재설계 문서 작성 | [재설계 문서(domain-usecase-redesign.md)](domain-usecase-redesign.md) |
 
 ### 판정 대기 목록
 
@@ -784,7 +784,7 @@
 
 - [ ] 변환도 검증도 없는 위임 UseCase를 **전부 유지**한다 — 이유:
 - [ ] **전부 걷어내고** 호출부가 Repository 계약을 직접 쓴다 — 영향 범위:
-- [o] 기준을 세워 일부만 남긴다 — 기준: [domain.md「UseCase 분해 기준」](../package-rules/domain.md#usecase-분해-기준) (명세 `033-usecase-consolidation`)
+- [o] 기준을 세워 일부만 남긴다 — 기준: [Domain 패키지 규칙「UseCase 분해 기준」(domain.md)](../package-rules/domain.md#usecase-분해-기준) (명세 `033-usecase-consolidation`)
 
 **결정** (점검일 2026-09-17, 기준 브랜치 `feature/pending-repository-legacy-cleanup` @ `760e1e3`):
 판단·조율·보상·동시성 제어가 없고 계약 하나만 호출하는 위임은 독립 UseCase로 두지 않고, 같은 모듈의 **능력 단위 통합 계약**에 메서드로 흡수한다. 이 결정은 이미 명세 033으로 구현되어 있다.

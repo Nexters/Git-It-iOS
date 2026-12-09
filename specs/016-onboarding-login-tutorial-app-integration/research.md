@@ -47,7 +47,7 @@
   유지"를 만족한다. 정책 동의 기록은 회원·Apple 계정 식별자를 포함하지 않는 비민감 데이터(문서
   ID·version·시각)이므로 Keychain 수준의 암호화 저장이 필요하지 않다. `Data/LegalConsent/
   Stores/LocalPolicyConsentStore.swift`는 `KeychainStore`와 같은 패턴으로 이 신규 Infrastructure
-  API 위에서 concrete 구현을 소유한다([Data ↔ Infrastructure 경계](../../docs/architecture.md)).
+  API 위에서 concrete 구현을 소유한다([Data ↔ Infrastructure 경계(architecture.md)](../../docs/architecture.md)).
 - **근거**: `docs/architecture.md` 3.1은 `Data → Infrastructure`를 허용하고, Infrastructure
   패키지 규칙은 "네트워크, 저장소, 로깅, 분석과 같은 범용 기술 기능"을 명시적으로 포함한다.
   `InMemoryCache`가 이미 이 패턴(제네릭 key-value 범용 API)을 따르므로 같은 스타일의 영속

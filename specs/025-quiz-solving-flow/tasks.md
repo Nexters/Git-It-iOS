@@ -2,8 +2,8 @@
 
 **입력**: `specs/025-quiz-solving-flow/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -30,7 +30,7 @@ SC-020·SC-022가 테스트 존재와 통과를 성공 기준으로 지정했다
 - 파일 변경 작업은 책임 패키지 단계에 둔다.
 - 패키지 1만 다중 패키지 integration unit이며 분리 불가 근거를 해당 단계에 기록한다.
 - 공유 Test Double은 둘 이상의 테스트 파일이 쓰는 것만 `TestDoubles/`에 둔다
-  ([파일 어휘 컨벤션](../../docs/conventions/file-vocabulary.md)). 한 파일에서만 쓰는 Double은
+  ([파일 어휘 컨벤션(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md)). 한 파일에서만 쓰는 Double은
   그 테스트 파일 안에 `private`으로 둔다. 흐름 fixture는 저장소 선례
   (`Feature/Tests/Home/TestDoubles/HomeTestFixture.swift`)를 따라 같은 폴더에 둔다.
 
@@ -44,7 +44,7 @@ index·정답 여부)을 Domain 모델과 Adapter 매핑에서 복원한다(FR-0
 **분리 불가 근거**: `LearningSet`·`Question`·`QuestionSource`의 이니셜라이저 시그니처가
 바뀌면 유일한 호출부인 `LearningSetRepositoryAdapter`를 함께 바꾸지 않는 한 Composition이
 compile되지 않는다. 두 변경은 하나의 목적을 가지며 독립적으로 되돌릴 수 없다
-(Constitution 원칙 7, [plan.md](./plan.md) §실행 단위).
+(Constitution 원칙 7, [구현 계획(plan.md)](./plan.md) §실행 단위).
 
 **소유 경로**:
 `sources/Projects/Domain/LearningProject/Models/Quiz/`,
@@ -65,11 +65,11 @@ DTO → Domain 매핑만으로 복원 결과를 확인한다. UI·Feature·App �
 
 ### 구현
 
-- [X] T004 [S1] [S4] `sources/Projects/Domain/LearningProject/Models/Quiz/SubmittedAnswer.swift`에 `selectedIndex`, `text`, `correct`를 가진 `SubmittedAnswer` 모델을 신설한다 ([data-model.md §1.4](./data-model.md))
+- [X] T004 [S1] [S4] `sources/Projects/Domain/LearningProject/Models/Quiz/SubmittedAnswer.swift`에 `selectedIndex`, `text`, `correct`를 가진 `SubmittedAnswer` 모델을 신설한다 ([데이터 모델 §1.4(data-model.md)](./data-model.md))
 - [X] T005 [P] [S5] `sources/Projects/Domain/LearningProject/Models/Quiz/QuestionSource.swift`에 `startLine`, `endLine`, `symbol`, `summary`를 optional로 추가한다
 - [X] T006 [P] [S3] `sources/Projects/Domain/LearningProject/Models/Quiz/LearningSet.swift`에 `description`을 추가한다
 - [X] T007 [S1] [S5] `sources/Projects/Domain/LearningProject/Models/Quiz/Question.swift`의 `source: QuestionSource`를 `sources: [QuestionSource]`로 바꾸고 `myAnswer`를 `SubmittedAnswer?`로 바꾼다
-- [X] T008 [S3] [S5] `sources/Projects/Composition/Adapter/Adapters/LearningSetRepositoryAdapter.swift`의 매핑을 [data-model.md §1.5](./data-model.md)의 표대로 복원하고 배열을 재정렬하지 않는다
+- [X] T008 [S3] [S5] `sources/Projects/Composition/Adapter/Adapters/LearningSetRepositoryAdapter.swift`의 매핑을 [데이터 모델 §1.5(data-model.md)](./data-model.md)의 표대로 복원하고 배열을 재정렬하지 않는다
 
 ### 정리와 패키지 검증
 
@@ -98,7 +98,7 @@ DTO → Domain 매핑만으로 복원 결과를 확인한다. UI·Feature·App �
 
 ### 구현
 
-- [X] T011 [S6] `sources/Projects/UI/Component/CollectionItems/LearningSetRow/LearningSetRow.swift`를 [data-model.md §2.1](./data-model.md)의 계약으로 개편한다. 카드 전체를 감싼 `Button`을 제거하고 우측 시작 버튼만 조작 단위로 두며, 진행 표시를 `ProgressSegments(completed:total:)`로 바꾸고 `문제 N개` 캡션과 `완료` 배지를 제거한다. 역할 폴더는 `CollectionItems/`를 유지한다 (D-009, FR-050a)
+- [X] T011 [S6] `sources/Projects/UI/Component/CollectionItems/LearningSetRow/LearningSetRow.swift`를 [데이터 모델 §2.1(data-model.md)](./data-model.md)의 계약으로 개편한다. 카드 전체를 감싼 `Button`을 제거하고 우측 시작 버튼만 조작 단위로 두며, 진행 표시를 `ProgressSegments(completed:total:)`로 바꾸고 `문제 N개` 캡션과 `완료` 배지를 제거한다. 역할 폴더는 `CollectionItems/`를 유지한다 (D-009, FR-050a)
 
 ### 정리와 패키지 검증
 
@@ -154,8 +154,8 @@ DTO → Domain 매핑만으로 복원 결과를 확인한다. UI·Feature·App �
 
 ### 구현 — 흐름 모델과 Reducer
 
-- [X] T033 [S3] [S4] `sources/Projects/Feature/Quiz/Shared/Models/LearningSetResumption.swift`에 `startIndex`, `choiceQuestionCount`, `skippedCorrectChoiceCount`를 계산하는 값 타입을 추가한다 ([data-model.md §4.1](./data-model.md))
-- [X] T034 [S3] `sources/Projects/Feature/Quiz/LearningSetIntro/LearningSetIntroFeature.swift`에 [contracts/feature-reducers.md §7](./contracts/feature-reducers.md)의 계약대로 Reducer를 구현하고 `FetchLearningSetUseCase`·`FetchBookmarkedQuestionsUseCase`를 생성자 주입으로 받는다
+- [X] T033 [S3] [S4] `sources/Projects/Feature/Quiz/Shared/Models/LearningSetResumption.swift`에 `startIndex`, `choiceQuestionCount`, `skippedCorrectChoiceCount`를 계산하는 값 타입을 추가한다 ([데이터 모델 §4.1(data-model.md)](./data-model.md))
+- [X] T034 [S3] `sources/Projects/Feature/Quiz/LearningSetIntro/LearningSetIntroFeature.swift`에 [Feature Reducer와 주입 UseCase 계약 §7(feature-reducers.md)](./contracts/feature-reducers.md)의 계약대로 Reducer를 구현하고 `FetchLearningSetUseCase`·`FetchBookmarkedQuestionsUseCase`를 생성자 주입으로 받는다
 - [X] T035 [S1] [S2] [S5] [S7] `sources/Projects/Feature/Quiz/QuestionSolving/QuestionSolvingFeature.swift`에 §8의 계약대로 Reducer를 구현하고 `SubmitChoiceAnswerUseCase`·`SubmitEssayAnswerUseCase`·`SetQuestionBookmarkUseCase`를 생성자 주입으로 받는다. 진행 입력은 흐름과 무관하게 `advanceRequested` 하나만 보낸다 (D-004, FR-045b)
 - [X] T036 [S4] `sources/Projects/Feature/Quiz/LearningCompletion/LearningCompletionFeature.swift`에 §9의 계약대로 Reducer를 구현한다
 - [X] T037 [S3] [S4] `sources/Projects/Feature/Quiz/Router/QuizRouterFeature.swift`에 §6의 계약대로 `ActiveScreen`, `ScreenTransition`(`from`·`to`·`cause`), child State와 전환 규칙을 구현하고 UseCase 5종을 자식 생성용으로만 전달한다
@@ -215,7 +215,7 @@ DTO → Domain 매핑만으로 복원 결과를 확인한다. UI·Feature·App �
 ## 작업 패키지 4: App
 
 **목표**: 두 흐름을 앱 Navigation에 연결하고 외부 URL 열기의 단일 경로를 만든다
-(FR-001, FR-010c, FR-043, FR-044b, [contracts/app-navigation.md](./contracts/app-navigation.md)).
+(FR-001, FR-010c, FR-043, FR-044b, [App 진입과 표시 계약(app-navigation.md)](./contracts/app-navigation.md)).
 
 **소유 경로**: `sources/Projects/App/GitIt/`, `sources/Projects/App/Tests/GitIt/`
 
@@ -231,7 +231,7 @@ DTO → Domain 매핑만으로 복원 결과를 확인한다. UI·Feature·App �
 
 ### 구현
 
-- [X] T075 [S3] [S4] [S6] [S8] `sources/Projects/App/GitIt/Reducers/AppRootFeature.swift`에 `@Presents` 상세 흐름·풀이 흐름 상태와 [contracts/app-navigation.md §2](./contracts/app-navigation.md)의 delegate 해석을 추가하고, `fetchLearningProjectDetail`·`fetchLearningSet`·`submitChoiceAnswer`·`submitEssayAnswer`·`setQuestionBookmark`와 `openExternalURL`을 생성자 주입으로 받는다
+- [X] T075 [S3] [S4] [S6] [S8] `sources/Projects/App/GitIt/Reducers/AppRootFeature.swift`에 `@Presents` 상세 흐름·풀이 흐름 상태와 [App 진입과 표시 계약 §2(app-navigation.md)](./contracts/app-navigation.md)의 delegate 해석을 추가하고, `fetchLearningProjectDetail`·`fetchLearningSet`·`submitChoiceAnswer`·`submitEssayAnswer`·`setQuestionBookmark`와 `openExternalURL`을 생성자 주입으로 받는다
 - [X] T076 [S6] `sources/Projects/App/GitIt/Screens/AppRootView.swift`에 프로젝트 상세 흐름과 그 위의 풀이 흐름 표시를 추가하고 프리뷰 지원의 Noop UseCase를 보강한다
 - [X] T077 [S6] `sources/Projects/App/GitIt/GitItApp.swift`에서 `AppComposition`이 공개하는 UseCase 5종과 `UIApplication.shared.open`을 감싼 `openExternalURL` 클로저를 `AppRootFeature`에 전달한다 (D-011)
 
@@ -253,9 +253,9 @@ DTO → Domain 매핑만으로 복원 결과를 확인한다. UI·Feature·App �
 검증은 반복 승인 없이 같은 실행에서 이어서 수행한다.
 
 - [ ] T079 [no-write] `GIT_IT_PROJECT_BUILD_RUNNER`의 `build`·`compile`·`test`를 순서대로 실행하고 결과를 기록한다 (SC-015)
-- [X] T080 [no-write] [quickstart.md §4](./quickstart.md)의 정적 검사 8항목을 확인한다 — 흐름 코드의 `NavigationStack`·`StackState` 0건, 변경 파일 중 `sources/Projects/Data/` 0건, UIComponent 인자의 `Store`·Feature `State`·Domain 모델 0건, `SubViews/` 파일의 `ComposableArchitecture`·Domain import 0건, 새 raw RGB·hex 색상과 임의 Typography 0건, 화면·Feature의 직접 URL 열기 0건, 아키텍처 §3.1 허용 방향 밖 import 0건, 버튼·링크·선택지 hit area 44pt 이상 (SC-003, SC-009, SC-010, SC-011, SC-021, FR-051, FR-056)
-- [ ] T081 [no-write] 변경 시나리오 S1~S8의 독립 수용 기준을 [quickstart.md §3·§5](./quickstart.md)로 검증하고, Preview 이름이 `s01`~`s13`과 1:1로 대응하는지, 전부 답변된 세트를 재풀이한 뒤 프로젝트·세트 진행 표시가 감소하거나 초기화되지 않는지, Simulator에서 두 경로(세트 풀이·저장한 문제 단일 풀이)를 확인한다 (SC-001, SC-002, FR-004c)
-- [X] T082 [no-write] [contracts/feature-reducers.md §1](./contracts/feature-reducers.md)의 Reducer별 주입 UseCase 표와 구현된 각 Reducer의 생성자 인자가 일치하는지 대조한다 (SC-013)
+- [X] T080 [no-write] [빠른 시작 안내 §4(quickstart.md)](./quickstart.md)의 정적 검사 8항목을 확인한다 — 흐름 코드의 `NavigationStack`·`StackState` 0건, 변경 파일 중 `sources/Projects/Data/` 0건, UIComponent 인자의 `Store`·Feature `State`·Domain 모델 0건, `SubViews/` 파일의 `ComposableArchitecture`·Domain import 0건, 새 raw RGB·hex 색상과 임의 Typography 0건, 화면·Feature의 직접 URL 열기 0건, 아키텍처 §3.1 허용 방향 밖 import 0건, 버튼·링크·선택지 hit area 44pt 이상 (SC-003, SC-009, SC-010, SC-011, SC-021, FR-051, FR-056)
+- [ ] T081 [no-write] 변경 시나리오 S1~S8의 독립 수용 기준을 [빠른 시작 안내 §3·§5(quickstart.md)](./quickstart.md)로 검증하고, Preview 이름이 `s01`~`s13`과 1:1로 대응하는지, 전부 답변된 세트를 재풀이한 뒤 프로젝트·세트 진행 표시가 감소하거나 초기화되지 않는지, Simulator에서 두 경로(세트 풀이·저장한 문제 단일 풀이)를 확인한다 (SC-001, SC-002, FR-004c)
+- [X] T082 [no-write] [Feature Reducer와 주입 UseCase 계약 §1(feature-reducers.md)](./contracts/feature-reducers.md)의 Reducer별 주입 UseCase 표와 구현된 각 Reducer의 생성자 인자가 일치하는지 대조한다 (SC-013)
 
 ## 의존성과 실행 순서
 

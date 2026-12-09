@@ -7,8 +7,8 @@ description: "관심사별 Domain UseCase 재설계와 호출부 전환 작업 �
 
 **입력**: `/specs/037-domain-usecase-redesign/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md),
-[contracts/domain-api.md](./contracts/domain-api.md), [contracts/integration-surface.md](./contracts/integration-surface.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md),
+[Domain 공개 API 계약(domain-api.md)](./contracts/domain-api.md), [Infrastructure·Data·Composition·App 연결 표면 계약(integration-surface.md)](./contracts/integration-surface.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를 snapshot한다. 별도 기준선 commit은
 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만 선택한다.
@@ -24,8 +24,8 @@ description: "관심사별 Domain UseCase 재설계와 호출부 전환 작업 �
 - **[no-write]**: 추적 대상 소스·문서와 Git index를 직접 변경하지 않는 검증. `make tuist`의 파생 workspace·project·심볼릭
   링크·cache 갱신은 허용하되 실행 전후 `git status --porcelain`을 비교하고 추적 파일 변경이 생기면 완료로 처리하지 않는다.
 - 모든 경로는 저장소 루트 기준이다. 새 Swift 파일은 파일당 타입 1개, 주석은 `// MARK:`만 쓴다.
-- 선언 모양은 [domain-api.md](./contracts/domain-api.md)·[integration-surface.md](./contracts/integration-surface.md), 동작 규칙은
-  [data-model.md](./data-model.md)가 정본이다. 작업 설명은 그 정본을 따르는 대상 파일만 지정한다.
+- 선언 모양은 [Domain 공개 API 계약(domain-api.md)](./contracts/domain-api.md)·[Infrastructure·Data·Composition·App 연결 표면 계약(integration-surface.md)](./contracts/integration-surface.md), 동작 규칙은
+  [데이터 모델(data-model.md)](./data-model.md)가 정본이다. 작업 설명은 그 정본을 따르는 대상 파일만 지정한다.
 - 프로젝트 `build`·`compile`·`test` 실행기는 사용자 지시에 따라 에이전트가 실행하지 않는다. 각 단위 검증은 정적 검사로
   수행하고, 실행기 검증은 사용자 확인 항목으로 보고한다.
 
@@ -281,7 +281,7 @@ import하지 않는다.
 - [X] T124 [S1] 남은 Composition 테스트를 새 표면에 맞춘다: `sources/Projects/Composition/Tests/App/Assemblies/AppCompositionPublicSurfaceTests.swift`, `sources/Projects/Composition/Tests/App/Assemblies/AppCompositionTests.swift`, `sources/Projects/Composition/Tests/App/Assemblies/AppCompositionSharedLifetimeTests.swift`, `sources/Projects/Composition/Tests/App/SharedLifetimeTests.swift`, `sources/Projects/Composition/Tests/Authentication/Assemblies/AuthenticationAssemblyTests.swift`, `sources/Projects/Composition/Tests/LearningProject/Assemblies/LearningProjectAssemblyTests.swift`, `sources/Projects/Composition/Tests/LearningProject/Assemblies/ExternalRepositoryAssemblyTests.swift`, `sources/Projects/Composition/Tests/ShareExtension/ShareExtensionCompositionTests.swift`
 - [X] T125 [S1] 옛 이름 접미사로 만든 새 어댑터 이름을 정리한다: `sources/Projects/Composition/Authentication/Adapters/AccountAuthenticationRepositoryAdapter.swift` → `sources/Projects/Composition/Authentication/Adapters/AuthenticationRepositoryAdapter.swift`, `sources/Projects/Composition/Authentication/Adapters/AccountPolicyConsentRepositoryAdapter.swift` → `sources/Projects/Composition/Authentication/Adapters/PolicyConsentRepositoryAdapter.swift`, `sources/Projects/Composition/Member/Adapters/AppSettingDeviceIdentifierRepositoryAdapter.swift` → `sources/Projects/Composition/Member/Adapters/DeviceIdentifierRepositoryAdapter.swift`, `sources/Projects/Composition/LearningProject/Adapters/AppSettingNotificationAuthorizationAdapter.swift` → `sources/Projects/Composition/LearningProject/Adapters/NotificationAuthorizationAdapter.swift`, `sources/Projects/Composition/LearningProject/Adapters/ResolverExternalRepositoryLocatorAdapter.swift` → `sources/Projects/Composition/LearningProject/Adapters/ExternalRepositoryLocatorAdapter.swift`, `sources/Projects/Composition/LearningProject/Adapters/ResolverExternalRepositoryLookupAdapter.swift` → `sources/Projects/Composition/LearningProject/Adapters/ExternalRepositoryLookupAdapter.swift`, `sources/Projects/Composition/LearningProject/Adapters/ProjectGenerationOutcomeRepositoryAdapter.swift` → `sources/Projects/Composition/LearningProject/Adapters/GenerationOutcomeRepositoryAdapter.swift`, `sources/Projects/Composition/LearningProject/Adapters/ProjectGenerationReminderSchedulerAdapter.swift` → `sources/Projects/Composition/LearningProject/Adapters/GenerationReminderSchedulerAdapter.swift`, `sources/Projects/Composition/LearningProject/Adapters/ProjectGenerationPendingRepositoryAdapter.swift` → `sources/Projects/Composition/LearningProject/Adapters/PendingGenerationRepositoryAdapter.swift` 및 대응 테스트 `sources/Projects/Composition/Tests/LearningProject/Adapters/ResolverExternalRepositoryLookupAdapterTests.swift` → `sources/Projects/Composition/Tests/LearningProject/Adapters/ExternalRepositoryLookupAdapterTests.swift`, `sources/Projects/Composition/Tests/LearningProject/Adapters/ProjectGenerationOutcomeRepositoryAdapterTests.swift` → `sources/Projects/Composition/Tests/LearningProject/Adapters/GenerationOutcomeRepositoryAdapterTests.swift`, `sources/Projects/Composition/Tests/LearningProject/Adapters/ProjectGenerationPendingRepositoryAdapterTests.swift` → `sources/Projects/Composition/Tests/LearningProject/Adapters/PendingGenerationRepositoryAdapterTests.swift` (타입 이름 포함, 동작 변경 없음)
 - [X] T126 [S1] `sources/Projects/Domain/Authentication/README.md`를 삭제한다(T116 디렉터리 정리)
-- [X] T127 [no-write] [quickstart.md](./quickstart.md) 1절의 구조 검증 명령 5개가 모두 기대 결과를 내고 `./tools/package-dependencies/bin/run.sh`가 통과함을 확인한 뒤 변경 파일과 전체 테스트 실행을 사용자 확인 항목으로 보고한다
+- [X] T127 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) 1절의 구조 검증 명령 5개가 모두 기대 결과를 내고 `./tools/package-dependencies/bin/run.sh`가 통과함을 확인한 뒤 변경 파일과 전체 테스트 실행을 사용자 확인 항목으로 보고한다
 
 ---
 
@@ -299,7 +299,7 @@ import하지 않는다.
 ## 전체 검증
 
 - [X] T132 [no-write] `make tuist` 전후 `git status --porcelain`을 비교해 추적 파일 변경이 없음을 확인한다
-- [X] T133 [no-write] [quickstart.md](./quickstart.md) 1절 구조 검증 전체를 다시 실행해 SC-001·002·004·007을 확인한다
+- [X] T133 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) 1절 구조 검증 전체를 다시 실행해 SC-001·002·004·007을 확인한다
 - [X] T134 [no-write] 명세 수용 시나리오 S2–S4 각각에 대응하는 테스트 파일(T014, T015, T037, T044, T057, T063, T096, T114)이 존재함을 확인해 SC-005 추적표를 보고한다
 - [X] T135 [no-write] 프로젝트 `build`·`compile`·`test` 실행기와 quickstart 4절 수동 확인을 사용자 확인 항목으로 보고한다(SC-006)
 
@@ -367,7 +367,7 @@ import하지 않는다.
 ## 단계 9: 수렴
 
 **목표**: 옛 Domain UseCase 어휘로 남은 Feature·App 테스트 대역 파일과 타입 이름을 새 관심사 어휘로 바꿔
-[quickstart.md](./quickstart.md) 1절 마지막 구조 검증(SC-007)을 통과시킨다.
+[빠른 시작 안내(quickstart.md)](./quickstart.md) 1절 마지막 구조 검증(SC-007)을 통과시킨다.
 
 **분리 불가 근거**: 파일 이름과 타입 이름, 참조 테스트가 같은 커밋에서 함께 바뀌어야 테스트 타깃이 compile된다.
 
@@ -387,4 +387,4 @@ import하지 않는다.
 
 ### 전체 수렴 완료 검증
 
-- [X] T159 [no-write] [quickstart.md](./quickstart.md) 1절 구조 검증 5개를 다시 실행해 Domain UseCase 옛 이름이 `sources/Projects/Feature`·`sources/Projects/App`·`sources/Projects/Composition`·`sources/Tuist`에 남지 않음을 확인하고, Data 계층 wire DTO 이름은 이 기능의 rename 범위가 아님을 근거와 함께 보고한다
+- [X] T159 [no-write] [빠른 시작 안내(quickstart.md)](./quickstart.md) 1절 구조 검증 5개를 다시 실행해 Domain UseCase 옛 이름이 `sources/Projects/Feature`·`sources/Projects/App`·`sources/Projects/Composition`·`sources/Tuist`에 남지 않음을 확인하고, Data 계층 wire DTO 이름은 이 기능의 rename 범위가 아님을 근거와 함께 보고한다

@@ -1,6 +1,6 @@
 # 빠른 시작: Git-It 학습 도메인 UseCase 요구사항 검증
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 이 기능은 실행 가능한 코드를 만들지 않는다(spec.md `범위 밖`). 아래 절차는 이 계획이
 산출한 `data-model.md`·`contracts/`가 근거 자료(`Git-It-server-scheme.json`,
@@ -10,9 +10,9 @@
 
 ## 사전 준비
 
-- [spec.md](./spec.md) — 기능 요구사항(FR-001~042)과 명확화 이력
-- [data-model.md](./data-model.md) — 엔터티 정의
-- [contracts/](./contracts/) — UseCase별 계약 10개
+- [기능 명세(spec.md)](./spec.md) — 기능 요구사항(FR-001~042)과 명확화 이력
+- [데이터 모델(data-model.md)](./data-model.md) — 엔터티 정의
+- [계약 문서 폴더(contracts/)](./contracts/) — UseCase별 계약 10개
 - `docs/Git-It-server-scheme.json` — Git-It 서버 OpenAPI 스키마
 
 ## 시나리오 A — UseCase ↔ 계약 파일 1:1 대응 확인 (SC-001)

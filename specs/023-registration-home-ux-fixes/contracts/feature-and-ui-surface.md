@@ -69,7 +69,7 @@ case task
 
 - 화면은 `task`만 보내고 자동 실행 여부를 판단하지 않는다. 판단은 Feature 상태가 소유한다.
 - App이나 부모 Feature가 `view` Action을 직접 보내지 않는다
-  ([TCA Action 컨벤션](../../../docs/conventions/tca/action.md)).
+  ([TCA Action 컨벤션(action.md)](../../../docs/conventions/tca/action.md)).
 
 ```swift
 public init(

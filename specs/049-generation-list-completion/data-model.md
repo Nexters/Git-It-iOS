@@ -1,6 +1,6 @@
 # 데이터 모델: 서버 프로젝트 목록에서 확인된 생성 중 프로젝트를 완료로 반영
 
-**날짜**: 2026-10-01 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-10-01 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 이 기능은 새 모델을 만들지 않는다. 기존 모델과 그 사이의 새 흐름만 적는다.
 
@@ -17,7 +17,7 @@
 | `finishedAt` | `Date?` | 목록 확인 시 로드 성공 시각(`now()`)으로 채움 |
 
 전이 규칙 `finishing(status:at:)`: `status == .inProgress`일 때만 바뀌고 그 외에는 자신을 돌려준다.
-이 규칙이 FR-004·FR-005를 보장한다([research R3](./research.md#r3-중복-반영과-결과-뒤집힘-방지fr-004-fr-005)).
+이 규칙이 FR-004·FR-005를 보장한다([조사 문서 R3(research.md)](./research.md#r3-중복-반영과-결과-뒤집힘-방지fr-004-fr-005)).
 
 ### 프로젝트 목록 항목 — `ProjectSummary` (Domain `Project`)
 
@@ -29,7 +29,7 @@
 ### 생성 결과 — `GenerationOutcome`
 
 원격 알림 경로의 입력이다. 목록 확인 경로는 이 값을 만들지 않는다. 도착 알림·중복 제거(`recentArrivals`)
-는 원격 알림 경로 전용으로 남는다([R4](./research.md#r4-목록-확인이-목록-갱신-계기가-되지-않게fr-006)).
+는 원격 알림 경로 전용으로 남는다([조사 문서 R4(research.md)](./research.md#r4-목록-확인이-목록-갱신-계기가-되지-않게fr-006)).
 
 ## 새 흐름: 목록 확인 결과
 
@@ -58,7 +58,7 @@ Project(actor)                              Composition                ProjectGe
 
 ### `confirmCompletion(of:)` 판정
 
-[contracts/list-confirmed-completion.md](./contracts/list-confirmed-completion.md)의 판정표를 정본으로
+[목록 확인으로 생성 완료 반영 계약(list-confirmed-completion.md)](./contracts/list-confirmed-completion.md)의 판정표를 정본으로
 한다.
 
 ## 상태 전이 요약

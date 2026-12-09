@@ -1,6 +1,6 @@
 # 의존성 격리와 Test Double
 
-[Git It iOS 테스트 컨벤션](../test.md)의 규칙 문서입니다.
+[Git It iOS 테스트 컨벤션(test.md)](../test.md)의 규칙 문서입니다.
 
 - Domain Use Case, Repository와 외부 기술 기능은 소유 패키지의 Protocol을 구현한
   Test Double로 대체하고 initializer로 주입합니다.

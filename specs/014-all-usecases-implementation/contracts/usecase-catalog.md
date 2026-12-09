@@ -1,6 +1,6 @@
 # UC01~UC20 정본 카탈로그
 
-**출처**: `private/spec.md`(Spec-Kit ID `014-all-usecases-implementation`) 7장의 커밋 사본이다. `private/**`는 `.gitignore`로 커밋되지 않으므로([명확화 세션 2026-08-22](../spec.md#명확화) 참고) 이 문서를 UC01~UC20의 Protocol·입출력·요구사항·검증 계약 정본으로 사용한다. 패키지 컨벤션·오류 정본은 [research.md](../research.md), [data-model.md](../data-model.md)를 참고한다.
+**출처**: `private/spec.md`(Spec-Kit ID `014-all-usecases-implementation`) 7장의 커밋 사본이다. `private/**`는 `.gitignore`로 커밋되지 않으므로([명확화 세션 2026-08-22(spec.md)](../spec.md#명확화) 참고) 이 문서를 UC01~UC20의 Protocol·입출력·요구사항·검증 계약 정본으로 사용한다. 패키지 컨벤션·오류 정본은 [조사 문서(research.md)](../research.md), [데이터 모델(data-model.md)](../data-model.md)를 참고한다.
 
 ---
 

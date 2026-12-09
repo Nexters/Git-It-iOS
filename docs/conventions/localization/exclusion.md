@@ -1,6 +1,6 @@
 # 제외 대상
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 다음은 카탈로그 항목으로 만들지 않고, 조회 없이 받은 값 그대로 쓰거나 리터럴로 남깁니다.
 

@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/registration-flow-review-fixes`
 
-**날짜**: 2026-09-01 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-01 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/022-registration-flow-review-fixes/spec.md`의 기능 명세
 
@@ -60,12 +60,12 @@ Infrastructure / UI)
 | --- | --- | --- | --- |
 | 브랜치 네임스페이스 | 통과 | 통과 | `feature/registration-flow-review-fixes`를 `/speckit-specify`가 HEAD `b5070bb`에서 생성 |
 | 허용 수정 경로 | 통과 | 통과 | 이 실행은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 작성 |
-| 명시적인 경계(원칙 1) | 통과 | 통과 | 모든 신규 경계 값이 아키텍처 §3.1 방향 안에 있다. [contracts/push-lifecycle.md](./contracts/push-lifecycle.md) §2 참고 |
+| 명시적인 경계(원칙 1) | 통과 | 통과 | 모든 신규 경계 값이 아키텍처 §3.1 방향 안에 있다. [푸시 수명과 기기 등록 경계 계약(push-lifecycle.md)](./contracts/push-lifecycle.md) §2 참고 |
 | 상태와 데이터 안전성(원칙 2) | 주의 | 통과 | 조립 시점 unstructured `Task` 2개를 제거하고 소유자·취소 경로를 명시하는 것이 이 기능의 목표 중 하나다 |
-| 검증 가능한 변경(원칙 3) | 통과 | 통과 | [quickstart.md](./quickstart.md) §3이 자동화 게이트와 14개 회귀 시나리오를 정의 |
+| 검증 가능한 변경(원칙 3) | 통과 | 통과 | [빠른 시작 안내(quickstart.md)](./quickstart.md) §3이 자동화 게이트와 14개 회귀 시나리오를 정의 |
 | Git 실행 직렬화 | 통과 | 통과 | 구현 단계에서 단일 변경 체인만 실행 |
 | 커밋 단위 구현(원칙 7) | 통과 | 통과 | 아래 §실행 단위에 단일 패키지 단위와 불가분한 integration unit을 분리 기록 |
-| 책임 기반 네이밍(원칙 10) | 주의 | 통과 | 경계별 어휘 규칙과 전체 매핑을 [contracts/naming-map.md](./contracts/naming-map.md)에 확정 |
+| 책임 기반 네이밍(원칙 10) | 주의 | 통과 | 경계별 어휘 규칙과 전체 매핑을 [공개 이름 변경 매핑 계약(naming-map.md)](./contracts/naming-map.md)에 확정 |
 | 세션 지식 기록(원칙 9) | 해당 없음 | 조건부 | R3의 SwiftUI 초기화 순서와 R12의 runner 종료가 재현·재사용 가능하면 전용 기록 스킬로 남긴다 |
 
 **위반 없음.** 복잡성 추적 표는 작성하지 않는다.
@@ -163,7 +163,7 @@ Feature는 Domain에만 의존하므로 Data·Composition과 순서 제약이 �
 | U14 | **통합** | Infrastructure + Composition + App | `ingestPushPayload` → `ingestGenerationOutcomePayload` rename(FR-025) | Infrastructure 콜백과 Composition 공개 경계, App 주입부가 함께 바뀌어야 compile된다 |
 | U15 | 마무리 | — | 전체 `[no-write]` 검증과 SC-010 심볼 검색, formatter 훅 | 원칙 7의 최종 단위 |
 
-`U5`~`U11`, `U13`, `U14`의 rename 대상 전체 목록은 [contracts/naming-map.md](./contracts/naming-map.md)가
+`U5`~`U11`, `U13`, `U14`의 rename 대상 전체 목록은 [공개 이름 변경 매핑 계약(naming-map.md)](./contracts/naming-map.md)가
 정본이다.
 
 ### 순서 제약
@@ -192,7 +192,7 @@ Feature는 Domain에만 의존하므로 Data·Composition과 순서 제약이 �
 - 각 단위 완료 시: 해당 패키지 test target의 `compile` + `test`
 - `U6`, `U7`, `U8` 완료 시: App production build까지 포함한 통합 검증(중간 상태에서 조립 경로가
   끊길 수 있는 단위)
-- `U15`: [quickstart.md](./quickstart.md) §3 전체 + §4 수동 항목
+- `U15`: [빠른 시작 안내(quickstart.md)](./quickstart.md) §3 전체 + §4 수동 항목
 
 ## 승인이 필요한 지점
 

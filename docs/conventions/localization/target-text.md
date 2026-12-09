@@ -1,6 +1,6 @@
 # 현지화 대상
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 다음 고정 문구는 카탈로그 항목이어야 합니다.
 
@@ -11,4 +11,4 @@
 - 로컬 알림 제목·본문
 - Reducer가 State에 담는 사용자 노출 사유 문구(예: 공유 등록 실패 사유)
 - 고정 문구와 동적 값이 합쳐진 문장. 동적 값은 보간 인자로 받습니다
-  ([값과 주석](./entry-value.md)).
+  ([값과 주석(entry-value.md)](./entry-value.md)).

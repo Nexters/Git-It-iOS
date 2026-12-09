@@ -24,7 +24,7 @@
 - 질문: 선행 기능이 끝날 때까지 041는 어디까지 진행하는가 → 답변: A — 시나리오 1(기준 확립과 전수 식별)은 지금 진행하고, 시나리오 2·3(추출과 합성)은 선행 기능 완료 후 시작한다.
 - 질문: 시나리오 4의 "기준 이탈이 확인 가능한 형태로 드러난다"는 무엇을 뜻하는가 → 답변: B — 분해 기준과 분류 결과를 컨벤션 문서로 남기고 리뷰에서 대조한다. 자동 검사는 도입하지 않는다.
 - 질문: 시나리오 1의 전수 식별 결과는 어디에 남는가 → 답변: A — `specs/041-feature-composition-refactor/research.md`에 남기고, 통합 완료 후 최종 분류를 컨벤션 문서로 옮긴다.
-- 질문: UIComponent 팩토리 제거([리뷰 문서](../../docs/review/ui-component-factory-removal-requirements.md))를 041와 어떤 관계로 둘 것인가 → 답변: C — 선행 기능으로 둔다. 인증 토큰 건과 함께 먼저 완료하고, 041의 시나리오 2·3은 그 뒤에 시작한다.
+- 질문: UIComponent 팩토리 제거([리뷰 문서(ui-component-factory-removal-requirements.md)](../../docs/review/ui-component-factory-removal-requirements.md))를 041와 어떤 관계로 둘 것인가 → 답변: C — 선행 기능으로 둔다. 인증 토큰 건과 함께 먼저 완료하고, 041의 시나리오 2·3은 그 뒤에 시작한다.
 - 질문: 선행 기능들을 어느 브랜치에서 진행하는가 → 답변: C — 이미 커밋된 UIComponent 작업은 기준선으로 인정해 041 브랜치에 두고, 앞으로의 두 선행 기능만 각각 별도 브랜치로 진행한다.
 
 > 위 세션의 인증 토큰 선행 기능·브랜치 분리 항목(1·2·5·6번)은 세션 2026-09-21의 결정으로 대체되었다. 현재 유효한 규정은 FR-019·FR-021이다.
@@ -46,7 +46,7 @@
 - 질문: 기능 Feature가 View까지 함께 소유하는가 → 답변: A — 기능 Feature는 Reducer(상태·전이)만 소유한다. View는 화면 디렉터리에 남아 스코핑된 자식 store를 받아 렌더링한다.
 - 질문: "관찰되는 동작 불변"(SC-002)을 무엇으로 확인하는가 → 답변: A — 단위 테스트만으로 판정한다. 이관 전후 단언 대응(SC-011)과 전체 테스트 통과로 충분하며, Simulator 수동 확인이나 UI 자동화 테스트 추가는 요구하지 않는다.
 - 질문: Router·Shell 디렉터리는 FR-022의 "화면 디렉터리 간 참조 금지"에서 어떻게 취급하는가 → 답변: A — "전환 계층"으로 별도 분류해 여러 화면 디렉터리 참조를 허용한다. 방향은 전환 계층 → 화면 → 공용의 단방향이며, 화면·공용이 전환 계층을 참조하는 것은 금지한다.
-- 질문: FR-024의 자식 의존성 조립 주체가 Composition 패키지 규칙(Feature reducer 생성 금지)과 충돌하면 어떻게 정정하는가 → 답변: 상위 Feature가 조립 — 계획 단계에서 발견된 충돌이다. 위 "자식 Reducer 인스턴스를 생성자로 받는다" 결정을 대체하며, 상위 Feature가 하위가 쓰는 최소 subset 의존성만 받아 자식 기능 Feature를 직접 생성하는 기존 [Feature 패키지 규칙](../../docs/package-rules/feature.md#제약조건)을 유지한다.
+- 질문: FR-024의 자식 의존성 조립 주체가 Composition 패키지 규칙(Feature reducer 생성 금지)과 충돌하면 어떻게 정정하는가 → 답변: 상위 Feature가 조립 — 계획 단계에서 발견된 충돌이다. 위 "자식 Reducer 인스턴스를 생성자로 받는다" 결정을 대체하며, 상위 Feature가 하위가 쓰는 최소 subset 의존성만 받아 자식 기능 Feature를 직접 생성하는 기존 [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md#제약조건)을 유지한다.
 - 질문: 관심사가 하나뿐인 화면의 Feature도 FR-002의 합성 구성 대상인가(분석 단계 지적) → 답변: 아니다 — 관심사가 둘 이상인 화면만 합성 Feature로 구성하고, 관심사가 하나뿐인 화면은 기능 Feature를 직접 관찰한다. 또한 App이 직접 참조하는 Feature 상태 경로가 바뀌는 단위도 Feature+App integration unit으로 둔다.
 
 ## 변경 시나리오와 테스트 *(필수)*
@@ -280,7 +280,7 @@
   받아 그대로 전달하며, 구현을 교체하거나 새로 만들지 않는다. Composition 패키지는 Feature
   Reducer를 생성하지 않고, 최상위 Feature의 의존성 주입은 App이 담당한다.
 - **FR-025**: 기능 Feature와 화면 Feature를 이름으로 구분하는 일괄 접두어·접미어 규칙을
-  도입하지 않아야 한다. 이름은 [네이밍 컨벤션](../../docs/conventions/naming.md)을 그대로 따르며,
+  도입하지 않아야 한다. 이름은 [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)을 그대로 따르며,
   분류는 FR-020의 컨벤션 문서와 FR-022의 디렉터리 위치로 표현한다.
 - **FR-026**: 기능 Feature 추출로 공유되는 것은 상태 유형과 전이 규칙의 선언뿐이어야 한다. 같은
   기능 Feature를 합성한 화면들은 각자 독립 인스턴스를 보유하며, 한 화면 인스턴스의 상태 변화가
@@ -378,7 +378,7 @@
 - 인증 토큰 전달 방식 교체(UseCase Request 모델이 토큰을 입력받고 Feature가 이를 중재하는 변경)는
   이 기능의 선행 조건이 아니며 범위에도 포함하지 않는다. 이 리팩토링은 현재의 토큰 전달 방식을
   그대로 둔 채 진행하고, 그 교체는 별도 시점에 독립적으로 다룬다.
-- UIComponent 팩토리 제거([리뷰 문서](../../docs/review/ui-component-factory-removal-requirements.md))는
+- UIComponent 팩토리 제거([리뷰 문서(ui-component-factory-removal-requirements.md)](../../docs/review/ui-component-factory-removal-requirements.md))는
   이 기능의 범위가 아니라 **이미 완료되어 이 브랜치에 병합된 기준선**이다. 041은 전환이 끝난
   호출부를 전제로 하며, 그 기능의 내부 결정(`StyledText` 팩토리 유지 여부, `ScreenEdgeScrim`의
   가장자리 enum 정의, Typography 컨벤션 개정)은 041에서 다루지 않는다.

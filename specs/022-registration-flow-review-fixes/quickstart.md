@@ -5,7 +5,7 @@
 **날짜**: 2026-09-01
 
 이 문서는 구현 결과를 검증하는 실행 가능한 절차만 담는다. 구현 세부는
-[data-model.md](./data-model.md), [contracts/](./contracts/)와 `tasks.md`가 소유한다.
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/)와 `tasks.md`가 소유한다.
 
 ## 1. 사전 준비
 
@@ -84,7 +84,7 @@ rg -n 'LearningProjectOutcomes|GenerationOutcomeDTO|GenerationOutcomeStream|Push
 
 `projectSelected`는 0건 검색으로 판정하지 않는다. 이 명세가 제거하는 대상은 `MainShellFeature`가
 **외부로 내보내는** `Delegate.projectSelected(projectID:)` 하나뿐이며(FR-030,
-[contracts/naming-map.md](./contracts/naming-map.md) §5), 다음 두 참조는 rename 후에도 정상적으로
+[공개 이름 변경 매핑 계약(naming-map.md)](./contracts/naming-map.md) §5), 다음 두 참조는 rename 후에도 정상적으로
 남는다.
 
 - `ProjectListFeature.Delegate.projectSelected(projectID:)` — child가 소유하는 UI 사건. 범위 밖

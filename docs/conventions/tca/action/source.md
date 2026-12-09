@@ -1,6 +1,6 @@
 # Action 출처 분류
 
-[Git It iOS TCA 컨벤션 — Action](../action.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Action(action.md)](../action.md)의 규칙 문서입니다.
 
 Action은 기본적으로 발생 출처에 따라 `view`, `effect`, `delegate`로 분류합니다. 부모의
 외부 조정 신호가 실제로 필요할 때만 `input`을, composition이 있을 때만 child Action과

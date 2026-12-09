@@ -4,7 +4,7 @@
 
 **작성일**: 2026-09-03
 
-**근거**: [spec.md](./spec.md) 핵심 엔터티와 FR-039·FR-040·FR-032a~c, [research.md](./research.md)
+**근거**: [기능 명세(spec.md)](./spec.md) 핵심 엔터티와 FR-039·FR-040·FR-032a~c, [조사 문서(research.md)](./research.md)
 
 Data 패키지 DTO는 변경하지 않는다(FR-049). 필요한 값은 이미 모두 존재한다.
 

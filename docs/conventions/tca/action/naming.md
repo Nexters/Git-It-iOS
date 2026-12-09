@@ -1,6 +1,6 @@
 # Action 이름과 payload
 
-[Git It iOS TCA 컨벤션 — Action](../action.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Action(action.md)](../action.md)의 규칙 문서입니다.
 
 - View Action은 `retryTapped`, `refreshRequested`, `deletionConfirmed`처럼 관찰된 사용자
   사건이나 lifecycle 사건으로 이름을 짓습니다.

@@ -19,7 +19,7 @@
 
 ## 변경 시나리오와 테스트 *(필수)*
 
-이 기능의 실제 이해관계자는 007이 정의한 5개 UseCase 위에 화면(Feature)을 구현할 후속 개발자와, 이 기능이 배포된 뒤 실제 트래픽을 관찰할 운영자다. 007은 Domain·Data 패키지의 계약과 Test Double 기반 계약 테스트까지만 다루기로 스스로 범위를 한정했고([spec.md](../007-learning-project-lifecycle/spec.md) "범위 밖"), 그 결과 007이 끝나도 GitHub 공개 API·Git-It 서버로 나가는 실제 HTTP 요청은 이 저장소 어디에도 존재하지 않았다. 이 기능은 `docs/package-rules/composition.md`가 정의한 Domain↔Data Adapter와 Data↔Infrastructure Adapter를 실제로 구현해 그 공백을 메운다.
+이 기능의 실제 이해관계자는 007이 정의한 5개 UseCase 위에 화면(Feature)을 구현할 후속 개발자와, 이 기능이 배포된 뒤 실제 트래픽을 관찰할 운영자다. 007은 Domain·Data 패키지의 계약과 Test Double 기반 계약 테스트까지만 다루기로 스스로 범위를 한정했고([학습 프로젝트 생명주기 UseCase 구현 기능 명세(spec.md)](../007-learning-project-lifecycle/spec.md) "범위 밖"), 그 결과 007이 끝나도 GitHub 공개 API·Git-It 서버로 나가는 실제 HTTP 요청은 이 저장소 어디에도 존재하지 않았다. 이 기능은 `docs/package-rules/composition.md`가 정의한 Domain↔Data Adapter와 Data↔Infrastructure Adapter를 실제로 구현해 그 공백을 메운다.
 
 ### 시나리오 1 - GitHub 공개 API 확인이 실제 네트워크 호출로 동작한다 (우선순위: P1)
 

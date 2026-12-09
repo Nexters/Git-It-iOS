@@ -2,7 +2,7 @@
 
 ## 목적
 
-이 문서는 [UIComponent 공개 계약](./contracts/ui-component-public-contract.md)과 [Preview 및 검증 계약](./contracts/preview-and-validation-contract.md)의 구현 결과를 UI 패키지 승인 게이트에서 검증하는 실행 안내다.
+이 문서는 [UIComponent 공개 계약(ui-component-public-contract.md)](./contracts/ui-component-public-contract.md)과 [Preview 및 검증 계약(preview-and-validation-contract.md)](./contracts/preview-and-validation-contract.md)의 구현 결과를 UI 패키지 승인 게이트에서 검증하는 실행 안내다.
 
 ## 사전 조건
 

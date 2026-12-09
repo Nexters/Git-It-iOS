@@ -1,7 +1,7 @@
 # 계약: DeleteLearningProject
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-020~022 |
-**데이터 모델**: [data-model.md](../data-model.md) `LearningProject` |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-020~022 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `LearningProject` |
 
 더 이상 학습하지 않을 프로젝트를 삭제한다.
 

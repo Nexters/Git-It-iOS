@@ -1,6 +1,6 @@
 # 데이터 모델: 디자인 토큰 시스템
 
-**입력**: [spec.md 핵심 엔터티](./spec.md#핵심-엔터티), [research.md](./research.md)
+**입력**: [기능 명세 핵심 엔터티(spec.md)](./spec.md#핵심-엔터티), [조사 문서(research.md)](./research.md)
 
 모든 타입은 `sources/Projects/UI/DesignSystem/Token/`에 위치하며 `Foundation`만
 import합니다(`SwiftUI` import 금지, FR-001·FR-017). 이름 뒤 괄호는 Swift 타입/케이스

@@ -1,6 +1,6 @@
 # 판정 순서
 
-[Git It iOS UIComponent 컨벤션](../ui-component.md)의 규칙 문서입니다.
+[Git It iOS UIComponent 컨벤션(ui-component.md)](../ui-component.md)의 규칙 문서입니다.
 
 위에서부터 순서대로 확인하고 **처음 만족하는 역할**을 사용합니다. 순서가 곧 우선순위
 이므로 두 역할에 모두 해당하는 컴포넌트도 하나의 폴더로 결정됩니다.

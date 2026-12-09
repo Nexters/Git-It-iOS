@@ -1,9 +1,9 @@
 # 데이터 모델: 등록 흐름·홈 화면 UX 결함 해소
 
-**입력**: [spec.md](./spec.md), [research.md](./research.md) | **날짜**: 2026-09-01
+**입력**: [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md) | **날짜**: 2026-09-01
 
 명세의 핵심 엔터티를 패키지별 타입으로 옮긴 정의다. 필드와 규칙은 요구사항에서 직접
-도출했으며, 소유 패키지는 [아키텍처 문서 3.1](../../docs/architecture.md)의 의존성 표를 따른다.
+도출했으며, 소유 패키지는 [아키텍처 문서 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표를 따른다.
 
 ## 1. GenerationProgress (Domain)
 

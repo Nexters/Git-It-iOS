@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/domain-data-infra-design-review`
 
-**날짜**: 2026-09-17 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-17 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/035-domain-data-infra-design-review/spec.md`의 기능 명세
 
@@ -13,7 +13,7 @@
 세 패키지의 프로덕션·테스트 target과 README를 기준 문서와 명세 035의 패키지 관심사
 원칙(FR-017·FR-020)에 대조해, 발견 항목을 `docs/review/domain-data-infra-design-review.md`에
 `DOC`(문서 교정)·`RN`(rename)·`DS`(후속 설계 변경)·`OK`(위반 아님) 네 종류로 기록한다.
-[research.md](./research.md) 3절이 실측한 초안은 문서 교정 9건, rename 후보 19건, 후속 설계
+[조사 문서(research.md)](./research.md) 3절이 실측한 초안은 문서 교정 9건, rename 후보 19건, 후속 설계
 변경 9건이다. 문서 교정은 아키텍처 문서에 결정 기록 `D-ARCH-004`를 정본으로 두고 패키지
 규칙·네이밍·어휘표가 참조하게 한다. rename은 선언 소유 패키지와 참조 패키지를 묶은
 integration unit으로 진행해 각 commit이 compile되게 한다. 관심사 중복 쌍과 구조 변경은

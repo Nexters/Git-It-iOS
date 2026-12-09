@@ -1,6 +1,6 @@
 # 색상 적용 방법
 
-[Git It iOS View 토큰 컨벤션](../view-tokens.md)의 규칙 문서입니다.
+[Git It iOS View 토큰 컨벤션(view-tokens.md)](../view-tokens.md)의 규칙 문서입니다.
 
 한 파일 안에서 색상 표현 방식을 섞지 않습니다.
 

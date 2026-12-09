@@ -1,6 +1,6 @@
 # 접근 수준
 
-[Git It iOS View 컨벤션](../view.md)의 규칙 문서입니다.
+[Git It iOS View 컨벤션(view.md)](../view.md)의 규칙 문서입니다.
 
 - UIComponent의 컴포넌트: `public`
 - 프리뷰 전용 타입: `internal`

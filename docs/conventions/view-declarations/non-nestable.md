@@ -1,6 +1,6 @@
 # 중첩할 수 없는 경우
 
-[Git It iOS View 내부 선언 컨벤션](../view-declarations.md)의 규칙 문서입니다.
+[Git It iOS View 내부 선언 컨벤션(view-declarations.md)](../view-declarations.md)의 규칙 문서입니다.
 
 Swift 제약으로 중첩이 불가능하거나 중첩이 호출부를 해치는 경우가 있습니다.
 

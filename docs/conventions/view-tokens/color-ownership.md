@@ -1,6 +1,6 @@
 # 색상 어휘 소유
 
-[Git It iOS View 토큰 컨벤션](../view-tokens.md)의 규칙 문서입니다.
+[Git It iOS View 토큰 컨벤션(view-tokens.md)](../view-tokens.md)의 규칙 문서입니다.
 
 색상은 DesignSystem의 색 토큰으로만 참조합니다. 역할 이름을 가진 별도의 색상
 계층은 두지 않으며, 컴포넌트나 화면이 같은 역할로 반복해서 쓰는 색은 그 컴포넌트의

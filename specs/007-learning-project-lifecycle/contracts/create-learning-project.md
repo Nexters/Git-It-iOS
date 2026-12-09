@@ -1,8 +1,8 @@
 # 계약: CreateLearningProject
 
-**명세**: [spec.md](../spec.md) FR-005~010 | **데이터 모델**: [data-model.md](../data-model.md)
+**명세**: [기능 명세(spec.md)](../spec.md) FR-005~010 | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 `LearningProjectRegistration`, `LearningProjectError` | **006 계약**:
-[create-learning-project.md](../../006-domain-usecase-requirements/contracts/create-learning-project.md)
+[CreateLearningProject 계약(create-learning-project.md)](../../006-domain-usecase-requirements/contracts/create-learning-project.md)
 
 ## Domain 계약
 

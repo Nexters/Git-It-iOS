@@ -4,7 +4,7 @@
 
 **브랜치**: `미생성 (예정: feature/learning-project-lifecycle)` — `before_plan` 생성 훅이 실행되지 않아 spec.md와 동일하게 미생성 상태를 유지한다.
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/007-learning-project-lifecycle/spec.md`의 기능 명세
 

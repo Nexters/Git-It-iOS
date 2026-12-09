@@ -49,11 +49,11 @@ public static func secondary(_ title: String, size: Size = .large, ...) -> Self
 
 ## 2. 충돌하는 기존 규칙
 
-[Typography 컨벤션](../conventions/view-tokens/typography.md)은 **"문자열 렌더링은 `Text`를 직접
+[Typography 컨벤션(typography.md)](../conventions/view-tokens/typography.md)은 **"문자열 렌더링은 `Text`를 직접
 구성하지 않고 `StyledText`의 Typography 팩토리를 사용합니다"**를 규칙으로 정하고 있습니다.
 `StyledText`의 팩토리 10개는 이 규칙이 지정한 공개 경로이므로, 그것을 제거하려면 컨벤션 문서를
 먼저 개정해야 합니다. 컨벤션을 그대로 둔 채 코드만 바꾸면
-[Constitution 원칙 11](../../.specify/memory/constitution.md)의 근거 기반 설계와 어긋납니다.
+[Constitution 원칙 11(constitution.md)](../../.specify/memory/constitution.md)의 근거 기반 설계와 어긋납니다.
 
 `StyledText`는 나머지 대상과 성격도 다릅니다. `TextStyleToken`은 자간·행간·언어별 폰트 선택을
 함께 결정하는 **의미 축**이고, `ActionButton.Style`은 배경·글자색을 고르는 **표현 축**입니다.
@@ -70,7 +70,7 @@ public static func secondary(_ title: String, size: Size = .large, ...) -> Self
   개정하고, 유지를 선택하면 유지 근거를 컨벤션에 남깁니다.
 - R4. 호출부 전환은 패키지 경계를 넘는 하나의 불가분한 변경입니다. UI의 공개 API 제거와
   Feature·App 호출부 수정이 같은 커밋 단위에 들어가야 중간 상태가 compile됩니다
-  ([Constitution 원칙 7](../../.specify/memory/constitution.md)의 integration unit).
+  ([Constitution 원칙 7(constitution.md)](../../.specify/memory/constitution.md)의 integration unit).
 - R5. 전환 후 전체 build·compile·test가 통과해야 하며, 화면 표현은 변하지 않아야 합니다.
 
 ## 4. 범위와 위험

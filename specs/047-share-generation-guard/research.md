@@ -1,6 +1,6 @@
 # 조사: 공유 확장에서 진행 중인 생성이 있으면 새 생성 요청 차단
 
-**명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 ## 현재 구조 조사
 
@@ -20,14 +20,14 @@
 - 하위 등록 Feature `SharedRepositoryRegistrationFeature`는 `ExternalRepositoryUseCase`와 `ProjectGenerationUseCase` 전체를 받지만
   실제로는 `repository(at:)`와 `request(_:)`만 쓴다. 루트 `ShareRegistrationFeature`는 두 UseCase를 하위에 그대로 넘기기만 한다.
 - `ShareRegistration` 흐름은 화면·Feature·진단 사례가 흐름 루트에, 서브뷰·화면 프리뷰가 흐름 1뎁스에 있고 테스트도 화면 축을
-  미러링하지 않아 [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)와 어긋난다.
+  미러링하지 않아 [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)와 어긋난다.
 
 ## R1. "생성 중" 판정 규칙의 소유자
 
 - 결정: `ProjectGenerationState`에 계산 프로퍼티 `hasRequestInProgress`(진행 중 단계 요청이 하나라도 있으면 참)를 둔다.
   `AppRootFeature`의 홈 잠금 판정과 공유 확장 판정이 모두 이 프로퍼티만 사용한다.
-- 근거: FR-011·SC-004는 판정 규칙의 정의가 한 곳이어야 한다고 요구한다. [domain.md](../../docs/package-rules/domain.md)는 비즈니스
-  규칙을 Domain이 소유하고, [feature.md](../../docs/package-rules/feature.md)·[app.md](../../docs/package-rules/app.md)는 Feature와 App이
+- 근거: FR-011·SC-004는 판정 규칙의 정의가 한 곳이어야 한다고 요구한다. [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md)는 비즈니스
+  규칙을 Domain이 소유하고, [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md)·[App 패키지 규칙(app.md)](../../docs/package-rules/app.md)는 Feature와 App이
   Domain 규칙을 다시 구현하지 못하게 한다. 새 모델이 아니라 기존 모델의 계산 프로퍼티이므로 FR-008(새 Domain 상태 모델 금지)을 지킨다.
 - 검토한 대안: 공유 확장 Feature 안에 같은 검사를 두는 방식. 규칙이 App과 Feature 두 곳에 생겨 FR-011을 어긴다.
 
@@ -57,8 +57,8 @@
      바꿔 던진다. Data 오류 타입은 Domain 계약 밖으로 나가지 않는다.
   5. `ProjectGeneration.currentState()`는 저장소 계약이 던진 `ProjectGenerationError`를 그대로 전달하고, 그 밖의 오류는
      `stateUnavailable`로 본다.
-- 근거: [data.md](../../docs/package-rules/data.md)는 기술 오류를 Data 소유 오류로 바꾸고 기술 이름 없는 역할 계약으로 공개하게 한다.
-  [composition.md](../../docs/package-rules/composition.md)는 Data 오류와 Domain 오류 사이의 변환을 Domain↔Data Adapter 책임으로 두며,
+- 근거: [Data 패키지 규칙(data.md)](../../docs/package-rules/data.md)는 기술 오류를 Data 소유 오류로 바꾸고 기술 이름 없는 역할 계약으로 공개하게 한다.
+  [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md)는 Data 오류와 Domain 오류 사이의 변환을 Domain↔Data Adapter 책임으로 두며,
   `ProjectGenerationRepositoryAdapter.domainError(for:)`가 같은 관심사의 선례다. `SecureValueStorage`의 typed throws가 같은 저장 계약
   계열의 선례다. 기존 `value`를 바꾸면 인증·약관 저장 호출부까지 오류 처리가 번지므로 새 연산으로 분리한다.
 - 검토한 대안:
@@ -85,14 +85,14 @@
     `{ try await externalRepository.repository(at: $0) }`, `{ try await projectGeneration.request($0) }`,
     `{ try await projectGeneration.currentState() }`를 만들어 하위 Feature에 전달한다. App 조립(`ShareViewController`)은 바뀌지 않는다.
 - 근거:
-  - [domain.md](../../docs/package-rules/domain.md) "말단 화면 Feature는 UseCase 계약 전체를 받지 않고 쓰는 동작 하나만 클로저로
-    받는다. UseCase 계약은 Router와 루트 Feature까지만 쓰인다"와 [feature.md](../../docs/package-rules/feature.md) "상위가 하위에
+  - [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md) "말단 화면 Feature는 UseCase 계약 전체를 받지 않고 쓰는 동작 하나만 클로저로
+    받는다. UseCase 계약은 Router와 루트 Feature까지만 쓰인다"와 [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md) "상위가 하위에
     최소 subset만 전달"을 따른다. 하위 Feature가 UseCase 전체를 함께 보유하면 FR-009 경계가 코드로 강제되지 않는다(analyze D2).
-  - [abstraction](../../docs/conventions/abstraction.md)의 [두 가지 근거](../../docs/conventions/abstraction/protocol-criteria.md)에 따르면
+  - [추상화 컨벤션(abstraction.md)](../../docs/conventions/abstraction.md)의 [두 가지 근거(protocol-criteria.md)](../../docs/conventions/abstraction/protocol-criteria.md)에 따르면
     구현이 하나이고 경계를 뒤집을 필요가 없으므로 프로토콜을 두지 않는다. 테스트는 클로저에 대역을 넣는다
-    ([테스트 더블은 근거가 아님](../../docs/conventions/abstraction/test-double-injection.md)).
+    ([테스트 더블은 근거가 아님(test-double-injection.md)](../../docs/conventions/abstraction/test-double-injection.md)).
   - 판정 규칙은 Domain `hasRequestInProgress`에만 있으므로 FR-009("별도 판정 로직을 갖지 않음")와 FR-011을 지킨다.
-  - 새 타입 파일을 두지 않으므로 [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)의 화면 폴더 루트에
+  - 새 타입 파일을 두지 않으므로 [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)의 화면 폴더 루트에
     화면·Feature·그들이 소유하는 값 타입 외의 선언이 생기지 않는다.
 - 검토한 대안:
   - 판정 결과 enum `GenerationAvailability`와 판정 struct `GenerationAvailabilityCheck`를 두는 방식(초기 계획). 판정 결과가 Domain
@@ -101,9 +101,9 @@
   - `projectGeneration`만 클로저로 바꾸고 `externalRepository`는 유지하는 방식. 같은 규칙 위반을 남긴다.
   - Feature에 프로토콜을 정의하고 App이 채택하는 방식. 근거 A·B가 없다.
   - 하위 Feature에 판정 결과 클로저 `() async -> Bool`만 넘기는 방식. 확인 실패를 표현할 수 없다.
-- 해석 기록: [feature.md](../../docs/package-rules/feature.md)의 "Domain UseCase·contract 프로토콜을 Feature 안에서 구현하지 않는다
-  (프리뷰·테스트 포함)"는 Feature production target과 프리뷰를 대상으로 해석한다. [테스트 컨벤션 — 의존성 격리](../../docs/conventions/test/dependency-isolation.md)와
-  [Feature와 TCA 테스트](../../docs/conventions/test/feature-tca.md)가 Feature 테스트에 Domain UseCase Test Double 주입을 요구하므로,
+- 해석 기록: [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md)의 "Domain UseCase·contract 프로토콜을 Feature 안에서 구현하지 않는다
+  (프리뷰·테스트 포함)"는 Feature production target과 프리뷰를 대상으로 해석한다. [테스트 컨벤션 — 의존성 격리(dependency-isolation.md)](../../docs/conventions/test/dependency-isolation.md)와
+  [Feature와 TCA 테스트(feature-tca.md)](../../docs/conventions/test/feature-tca.md)가 Feature 테스트에 Domain UseCase Test Double 주입을 요구하므로,
   루트 Feature 테스트의 기존 `ProjectGenerationUseCaseSpy`·`ExternalRepositoryUseCaseFixedResultStub`은 유지한다. 하위 Feature 테스트는
   클로저 대역을 쓴다. 두 문서의 문구 정리는 이 기능 범위가 아니며 별도 사용자 지시로 처리한다.
 
@@ -120,7 +120,7 @@
   - 루트 `canRetry`는 `generationUnverified`에서 참이고, `generationInProgress`에서는 거짓이다. `canDismiss`는 바뀌지 않는다.
 - 근거: 명확화(판정 시점 두 번, 확인 실패 시 재시도)와 FR-002·FR-003·FR-003a. 기존 `failed(reason:retry:)`와 분리해 문구·재시도
   유무·진단 로그를 구분한다. Action을 늘리지 않으므로 기존 exhaustive `TestStore` 테스트의 수신 순서가 바뀌지 않고, 바뀌는 것은 판정
-  결과를 새 Phase로 받는 사례뿐이다([TCA Action](../../docs/conventions/tca/action.md)·[Effect](../../docs/conventions/tca/effect.md)).
+  결과를 새 Phase로 받는 사례뿐이다([TCA Action 컨벤션(action.md)](../../docs/conventions/tca/action.md)·[TCA Reducer와 Effect 컨벤션(effect.md)](../../docs/conventions/tca/effect.md)).
 - 검토한 대안:
   - 기존 `failed`에 사유 문구만 바꿔 넣는 방식. 생성 중 상태에서 재시도가 노출되고 테스트가 사유 문자열에 의존한다.
   - 판정 결과를 새 Effect event(`generationStateResolved` 등)로 받는 방식. 한 Effect 안에서 끝나는 판정에 Action이 늘고 기존 테스트
@@ -131,12 +131,12 @@
 - 결정:
   - 문구 키 4개를 Feature 문구 카탈로그에 추가하고 `LocalizedText.ShareRegistration`의 `GenerationInProgress`(title, message),
     `GenerationUnverified`(title, reason)로 조회한다. 키는 경로와 같은 `ShareRegistration.GenerationInProgress.title` 형식이다
-    ([현지화 — 키](../../docs/conventions/localization/key.md)). 생성 중 message에는 앱을 열면 최신 상태가 반영된다는 복구 안내를 포함한다.
+    ([현지화 — 키(key.md)](../../docs/conventions/localization/key.md)). 생성 중 message에는 앱을 열면 최신 상태가 반영된다는 복구 안내를 포함한다.
   - 두 상태는 기존 `ShareRegistrationScreen.GuidanceView`를 재사용한다. Figma 노드 인덱스에 공유 확장 노드가 없으므로 구현 전
     `implement-figma-ui`로 노드 유무만 확인하고, 없으면 기존 안내 화면 구성을 따른다(명세 가정).
   - `ShareRegistrationDiagnosticEvent`에 `generationInProgressBlocked`, `generationStateUnverified`를 추가하고 App의
     `ShareRegistrationDiagnosticLog`가 기록한다(FR-007).
-- 근거: [localization.md](../../docs/conventions/localization.md), [view.md](../../docs/conventions/view.md), 027 진단 로그 방식.
+- 근거: [현지화 컨벤션(localization.md)](../../docs/conventions/localization.md), [View 컨벤션(view.md)](../../docs/conventions/view.md), 027 진단 로그 방식.
 
 ## R7. 새 공개 이름
 
@@ -155,11 +155,11 @@
 
 근거:
 
-- [naming.md](../../docs/conventions/naming.md)의 책임 우선·최소 문맥.
+- [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)의 책임 우선·최소 문맥.
 - 새 연산과 기존 연산(`value`, `state`, `pendingState`)은 시그니처가 `throws` 유무만 달라 Swift에서 같은 이름을 쓸 수 없다.
-  [연산](../../docs/conventions/naming/operation.md)은 실패 가능성을 이름에 중복하지 않게 하므로, 실패 여부가 아니라 "판독 가능성을
+  [연산(operation.md)](../../docs/conventions/naming/operation.md)은 실패 가능성을 이름에 중복하지 않게 하므로, 실패 여부가 아니라 "판독 가능성을
   확인한 값을 돌려준다"는 책임을 `verified`(Data)·`confirmed`(Domain)로 드러낸다. 기존 연산은 판독 실패를 값 없음으로 흡수한다.
-- Domain 계약은 [D-ARCH-004](../../docs/architecture.md#9-아키텍처-결정-기록)에 따라 `read`/`load`처럼 저장소 연산을 드러내는 동사를 쓰지
+- Domain 계약은 [아키텍처 문서 D-ARCH-004(architecture.md)](../../docs/architecture.md#9-아키텍처-결정-기록)에 따라 `read`/`load`처럼 저장소 연산을 드러내는 동사를 쓰지
   않는다. `confirmed`는 저장 매체가 아니라 상태의 확인 여부를 나타낸다.
 - `currentState()`는 관찰 연산 `states()`와 수명(일회 조회·관찰)이 달라 구분이 정당하다.
 - 하위 Feature 클로저 인자는 기존 UseCase 연산(`repository(at:)`, `request(_:)`, `currentState()`)의 동작을 Feature 문맥의 동사로 드러낸다.
@@ -204,15 +204,15 @@
   | `Feature/Tests/ShareRegistration/TestDoubles/*.swift`(4개) | `Feature/Tests/ShareRegistration/ShareRegistration/TestDoubles/*.swift` |
 
 - 근거:
-  - [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md): 흐름 1뎁스는 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`만
+  - [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md): 흐름 1뎁스는 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`만
     허용하고, 화면 폴더는 화면 이름에서 `Screen`을 뗀 이름(`ShareRegistrationScreen` → `ShareRegistration/`)이며 화면과 그 화면이 조합하는
     Feature, 그들이 직접 소유하는 값 타입(`ShareRegistrationDiagnosticEvent`)을 루트에 둔다. 흐름의 화면은 하나라 `Router/`를 두지 않는다.
-  - [View — 프리뷰](../../docs/conventions/view/preview.md): 화면 프리뷰는 그 화면 폴더의 `Previews/`에 둔다. 프리뷰 지원 타입도 이 화면만
+  - [View — 프리뷰(preview.md)](../../docs/conventions/view/preview.md): 화면 프리뷰는 그 화면 폴더의 `Previews/`에 둔다. 프리뷰 지원 타입도 이 화면만
     쓰므로 흐름 1뎁스 `Previews/`가 아니라 화면 `Previews/`에 둔다.
-  - 테스트는 `Tests/<흐름>/<화면>/`을 미러링하고([Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)),
-    둘 이상 파일에서 쓰는 더블은 그 역할 폴더의 `TestDoubles/`에 둔다([형태 어휘](../../docs/conventions/file-vocabulary/shape-vocabulary.md)).
+  - 테스트는 `Tests/<흐름>/<화면>/`을 미러링하고([Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)),
+    둘 이상 파일에서 쓰는 더블은 그 역할 폴더의 `TestDoubles/`에 둔다([형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md)).
   - `Feature` target의 `sourceDirectory`는 패키지 루트이므로 manifest 변경이 없다. `tuist generate`로 파생 project만 갱신한다.
-  - 이동과 동작 변경을 한 커밋에 섞지 않는다([rename 분리](../../docs/conventions/naming/rename.md), Constitution 원칙 7).
+  - 이동과 동작 변경을 한 커밋에 섞지 않는다([rename 분리(rename.md)](../../docs/conventions/naming/rename.md), Constitution 원칙 7).
 - 검토한 대안:
   - 기존 배치를 유지하고 예외로 기록하는 방식(이전 계획). 원칙 11 위반을 남기며 사용자가 정리를 결정했다.
   - 기능 구현과 같은 커밋에서 옮기는 방식. 리뷰와 되돌리기가 어려워진다.

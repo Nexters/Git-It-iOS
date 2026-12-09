@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/layer-overengineering`
 
-**날짜**: 2026-09-16 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-16 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/031-layer-overengineering/spec.md`의 기능 명세
 
@@ -12,7 +12,7 @@
 
 프로토콜을 두는 근거를 두 가지로 한정해 공통 컨벤션에 기록하고, 그 기준에 어긋나는 Data 계약 9개를 제거한다. 제거한 자리는 Composition 어댑터가 Data 구체 타입을 직접 받아 대신한다. 계약 테스트가 보장하던 항목은 구현 테스트로 옮기고 계약 하나마다 대조표를 남긴다. 이어서 Data 오류와 Domain 오류가 항등으로 대응하는 구간을 정리해 어댑터의 재매핑 분기를 줄이고, 마지막으로 파일 수·프로토콜 수와 남은 프로토콜별 존치 근거를 기준선으로 기록한다.
 
-기술 판단의 근거는 [research.md](./research.md), 대상 목록과 전이 형태는 [data-model.md](./data-model.md), 경계 계약 변경은 [contracts/README.md](./contracts/README.md), 검증 절차는 [quickstart.md](./quickstart.md)에 있다.
+기술 판단의 근거는 [조사 문서(research.md)](./research.md), 대상 목록과 전이 형태는 [데이터 모델(data-model.md)](./data-model.md), 경계 계약 변경은 [경계 계약 변경: 값을 더하지 않는 계층과 간접 참조 제거(README.md)](./contracts/README.md), 검증 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 있다.
 
 ## 기술 맥락
 
@@ -22,7 +22,7 @@
 
 **저장소**: 변경하지 않는다. 기존 Keychain·UserDefaults 키를 그대로 사용한다
 
-**테스트**: Swift Testing. 테스트 함수 이름은 한국어 동작 문장 ([테스트 컨벤션](../../docs/conventions/test.md))
+**테스트**: Swift Testing. 테스트 함수 이름은 한국어 동작 문장 ([테스트 컨벤션(test.md)](../../docs/conventions/test.md))
 
 **대상 플랫폼**: iOS 26.0 이상
 
@@ -49,7 +49,7 @@
 | --- | --- | --- |
 | 1. 명시적인 경계 | 통과 | 경계를 넘지 않는 계약만 제거한다. Composition → Data 의존 방향은 그대로이며 새 참조 방향을 만들지 않는다 |
 | 2. 상태와 데이터 안전성 | 통과 | 소유권과 수명이 바뀌는 지점이 없다. 참조 타입 표기만 바뀐다 |
-| 3. 검증 가능한 변경 | 통과 | [quickstart.md](./quickstart.md)가 기준선 측정과 시나리오별 검증을 정의한다. 보장 항목 대조표를 요구한다 |
+| 3. 검증 가능한 변경 | 통과 | [빠른 시작 안내(quickstart.md)](./quickstart.md)가 기준선 측정과 시나리오별 검증을 정의한다. 보장 항목 대조표를 요구한다 |
 | 4. 스킬별 수정 경로 | 통과 | 이 단계는 계획 산출물만 작성한다. 구현 파일 경로는 `tasks.md`가 소유한다 |
 | 5. Spec-Kit 범위 | 통과 | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 작성했다 |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 작성했다. 식별자와 명령어는 원문 유지 |
@@ -102,7 +102,7 @@ sources/Projects/
 
 ## 실행 단위
 
-[아키텍처 3.1](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤에 온다. 이 명세에서 `Domain`과 `Infrastructure`는 바뀌지 않는다.
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Data`는 `Infrastructure` 뒤, `Composition`은 `Domain`·`Data`·`Infrastructure` 뒤에 온다. 이 명세에서 `Domain`과 `Infrastructure`는 바뀌지 않는다.
 
 | 단위 | 패키지 | 목적 | 분리 가능성 |
 | --- | --- | --- | --- |
@@ -146,13 +146,13 @@ Data 오류의 case를 지우면 그 case를 `switch`하는 Composition 어댑�
 
 ## 검증 계획
 
-- U1은 문서만 바꾸므로 빌드가 필요 없다. 문서 구조 규칙([컨벤션 공통 원칙](../../docs/conventions/common/document-structure.md))에 맞는지 확인한다.
+- U1은 문서만 바꾸므로 빌드가 필요 없다. 문서 구조 규칙([컨벤션 공통 원칙(document-structure.md)](../../docs/conventions/common/document-structure.md))에 맞는지 확인한다.
 - I1~I5는 각각 `Data`와 `Composition` 테스트 scheme으로 집중 검증한다.
 - I4 완료 후 전체 `build` → `compile` → `test`를 순차 실행한다. LearningProject는 참조 지점이 가장 많아 여기서 전체를 한 번 확인한다.
 - U2 직전에 전체 `build` → `compile` → `test`를 다시 실행하고 결과를 기록한다.
 - 보장 항목 대조표를 남긴다. 제거한 계약 테스트가 보장하던 항목이 어느 구현 테스트로 옮겨졌는지 1:1로 기록하고, 옮길 곳이 없는 항목은 제거 근거를 적는다.
 - Data 테스트의 검증 항목 수를 I1 시작 전과 U2 직전에 세어 비교한다.
-- 수동 회귀 3종(로그인, 프로젝트 등록, 약관 동의)은 [quickstart.md](./quickstart.md)의 절차를 따른다.
+- 수동 회귀 3종(로그인, 프로젝트 등록, 약관 동의)은 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 절차를 따른다.
 
 ## 복잡성 추적
 

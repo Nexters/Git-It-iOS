@@ -1,6 +1,6 @@
 # Effect 작성
 
-[Git It iOS TCA 컨벤션 — Reducer와 Effect](../effect.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Reducer와 Effect(effect.md)](../effect.md)의 규칙 문서입니다.
 
 Effect는 Domain Use Case 호출, 비동기 대기, timer·clock, notification·stream 관찰,
 cancellation 또는 후속 Action 전달이 필요할 때만 만듭니다.

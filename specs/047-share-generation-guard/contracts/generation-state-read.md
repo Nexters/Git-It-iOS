@@ -1,6 +1,6 @@
 # 계약: 생성 상태 일회 조회와 공유 확장 판정
 
-**명세**: [spec.md](../spec.md) | **데이터 모델**: [data-model.md](../data-model.md) | **조사**: [research.md](../research.md)
+**명세**: [기능 명세(spec.md)](../spec.md) | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) | **조사**: [조사 문서(research.md)](../research.md)
 
 선언 형태만 적는다. 구현은 `tasks.md`와 구현 단계가 소유한다.
 
@@ -80,7 +80,7 @@ extension ProjectGenerationState {
 ## Feature `ShareRegistration`
 
 판정 전용 타입을 두지 않는다. 하위 등록 Feature는 UseCase 전체가 아니라 쓰는 동작만 클로저로 받는다(명확화 2026-09-29).
-소스 위치는 이동 단위 뒤의 `Feature/ShareRegistration/ShareRegistration/`이다([research R9](../research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29)).
+소스 위치는 이동 단위 뒤의 `Feature/ShareRegistration/ShareRegistration/`이다([조사 문서 R9(research.md)](../research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29)).
 
 ```swift
 public struct SharedRepositoryRegistrationFeature {

@@ -1,6 +1,6 @@
 # 빠른 시작: 디자인 토큰 시스템 검증
 
-**입력**: [data-model.md](./data-model.md), [contracts/design-token-api.md](./contracts/design-token-api.md)
+**입력**: [데이터 모델(data-model.md)](./data-model.md), [디자인 토큰 적용 API 계약(design-token-api.md)](./contracts/design-token-api.md)
 
 이 문서는 세 사용자 스토리를 실제로 실행해 확인하는 절차입니다. 코드 전체 구현은
 `tasks.md`/구현 단계에서 다루며, 여기서는 실행 가능한 검증 시나리오만 기술합니다.

@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/my-page`
 
-**날짜**: 2026-09-04(재계획) | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-04(재계획) | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/026-my-page/spec.md`의 기능 명세
 
@@ -17,7 +17,7 @@
 
 - `Feature/Settings/` 흐름에 `Router/`(신규)와 `Profile/`(신규)를 추가하고, 기존
   `Settings/Settings/SettingsFeature.swift`는 그대로 재사용하되 화면을 신규 구현한다.
-  [TCA Navigation 컨벤션 §2.3](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)의
+  [TCA Navigation 컨벤션 §2.3(navigation.md)](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)의
   **순차 흐름** 패턴에 따라, Router의 State가 `profile: ProfileFeature.State`와
   `settings: SettingsFeature.State`를 항상 함께 보유하고, 활성 화면 값(`ActiveScreen`)이
   `.profile`과 `.settings(SettingsStep)`(list/positionSelection/careerLevelSelection/
@@ -153,7 +153,7 @@ sources/Projects/
             └── Settings/
 ```
 
-**구조 결정**: [디렉터리·파일 컨벤션 §4.3](../../docs/conventions/directory-file.md#43-feature-패키지의-흐름-배치)에
+**구조 결정**: [디렉터리·파일 컨벤션 §4.3(directory-file.md)](../../docs/conventions/directory-file.md#43-feature-패키지의-흐름-배치)에
 따라 기존 `Settings` 흐름 폴더를 유지하고 그 아래 `Router/`·`Profile/`을 새 1뎁스
 단위로 추가한다. `Settings/`(기존 화면 폴더)에는 여러 단계(목록/개발 분야 선택/개발
 수준 선택/계정 삭제 확인)를 갖는 화면 하나가 있으므로 [TCA Navigation 컨벤션

@@ -1,6 +1,6 @@
 # 계약: Extension 조립 루트
 
-**대상 명세**: [spec.md](../spec.md) · **조사**: [research.md](../research.md)
+**대상 명세**: [기능 명세(spec.md)](../spec.md) · **조사**: [조사 문서(research.md)](../research.md)
 
 `CompositionShareExtension` target이 노출하는 공개 경계다. Extension target은 이 타입 하나만
 조립에 사용하고 Domain·Data·Infrastructure를 직접 조립하지 않는다.

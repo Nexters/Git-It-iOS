@@ -1,8 +1,8 @@
 # 물리 폴더와 test target을 분리합니다
 
-[Git It iOS 테스트 컨벤션](../test.md)의 규칙 문서입니다.
+[Git It iOS 테스트 컨벤션(test.md)](../test.md)의 규칙 문서입니다.
 
-- 테스트 소스의 폴더 경로는 [디렉터리·파일 컨벤션 — 소스 루트](../directory-file/test-source-root.md)이
+- 테스트 소스의 폴더 경로는 [디렉터리·파일 컨벤션 — 소스 루트(test-source-root.md)](../directory-file/test-source-root.md)이
   소유합니다. 패키지 루트에 `<TargetName>Tests/` 또는 `<TargetName>UITests/` 폴더를
   나란히 만들지 않습니다.
 - Tuist test target 이름은 빌드 그래프 식별을 위해 패키지 문맥과 `Tests` 또는
@@ -16,7 +16,7 @@
   분리합니다.
 
 - 테스트 파일 이름, 파일당 타입 개수와 `TestDoubles/` 배치는
-  [파일·형태 어휘 컨벤션 — 파일 규칙](../file-vocabulary.md#2-파일-규칙)과
-  [패키지별 형태 어휘](../file-vocabulary/shape-vocabulary.md)를 따릅니다.
+  [파일·형태 어휘 컨벤션 — 파일 규칙(file-vocabulary.md)](../file-vocabulary.md#2-파일-규칙)과
+  [패키지별 형태 어휘(shape-vocabulary.md)](../file-vocabulary/shape-vocabulary.md)를 따릅니다.
 - Tuist test target과 공유 scheme에는 실제 `@Test` 함수 또는 `XCTestCase` 테스트가
   있는 target만 연결합니다. 빈 test target을 scheme에 등록하지 않습니다.

@@ -23,7 +23,7 @@ Infrastructure는 코드 변경이 없다.
   Git 상태를 비교하고 추적 파일 변경이 생기면 완료로 처리하지 않는다.
 - 파일 변경 작업은 정확한 저장소 상대 경로와 책임 패키지 또는 integration unit을 가져야 한다.
 - 문서 경로는 `GIT_IT_DOCS_ROOT`(`docs`) 기준이다. 디렉터리와 glob은 구현 권한이 아니다.
-- rename 작업은 확정한 새 식별자를 설명에 적는다. 새 이름은 [research.md 3.2](./research.md)의
+- rename 작업은 확정한 새 식별자를 설명에 적는다. 새 이름은 [조사 문서 3.2(research.md)](./research.md)의
   방향을 따르며 아래에 확정값을 명시한다. 동작·시그니처·저장 key·의존 방향은 바꾸지 않는다.
 - 빌드·테스트 명령(`"$build" build|compile|test`)은 사용자가 직접 실행한다. 작업은 실행
   요청과 결과 기록까지를 뜻한다.
@@ -86,7 +86,7 @@ rename하지 않고 U1에서 `OK-*`로 기록한다. Composition Adapter 파일 
 ### 구현
 
 - [X] T001 [S1] `docs/review/domain-data-infra-design-review.md`를
-      [contracts/review-record.md](./contracts/review-record.md) 형식으로 생성한다. 머리부에
+      [설계 점검 결과 문서 계약(review-record.md)](./contracts/review-record.md) 형식으로 생성한다. 머리부에
       근거 시점 commit을 적고, research 3.1의 DOC-01~08을 2.1 표에, 확정 rename 표의 RN
       항목을 2.2 표에(새 이름·참조 패키지·저장 값 열 포함, 상태 `미해소`), research 3.3의
       DS-01~09를 2.3 표에(DS-01·02·03은 관심사 중복 하위 표 포함) 옮긴다.

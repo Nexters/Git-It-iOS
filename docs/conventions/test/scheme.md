@@ -1,6 +1,6 @@
 # scheme은 패키지와 그 패키지의 test target을 연결합니다
 
-[Git It iOS 테스트 컨벤션](../test.md)의 규칙 문서입니다.
+[Git It iOS 테스트 컨벤션(test.md)](../test.md)의 규칙 문서입니다.
 
 - 공유 scheme은 target별로 만들지 않고 패키지마다 하나만 둡니다. scheme 이름은
   `App`, `Composition`, `Feature`, `Domain`, `Data`, `Infrastructure`, `UI`처럼 패키지

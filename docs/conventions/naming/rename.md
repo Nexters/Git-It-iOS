@@ -1,6 +1,6 @@
 # rename과 설계·동작 변경 분리
 
-[Git It iOS 네이밍 컨벤션](../naming.md)의 규칙 문서입니다.
+[Git It iOS 네이밍 컨벤션(naming.md)](../naming.md)의 규칙 문서입니다.
 
 rename은 기존 책임과 동작을 유지한 채 식별자와 그 참조를 바꾸는 변경입니다. 다음 중 하나라도 함께 바뀌면 순수 rename으로 보지 않습니다.
 

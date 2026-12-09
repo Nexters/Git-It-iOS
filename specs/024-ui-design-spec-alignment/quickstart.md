@@ -5,7 +5,7 @@
 **날짜**: 2026-09-02
 
 이 문서는 구현 결과를 검증하는 실행 가이드다. 값과 계약의 내용은
-[contracts/](./contracts)와 [data-model.md](./data-model.md)를 참조하고 여기서 반복하지 않는다.
+[계약 문서 폴더(contracts/)](./contracts)와 [데이터 모델(data-model.md)](./data-model.md)를 참조하고 여기서 반복하지 않는다.
 
 ## 사전 준비
 
@@ -40,7 +40,7 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 - `EffectToken.sheetElevation.layers`가 2개다.
 - 규격이 나열한 토큰 이름이 모두 존재한다.
 
-실패하면 [design-token-catalog.md](./contracts/design-token-catalog.md)의 표와 대조한다.
+실패하면 [디자인 토큰 카탈로그 계약(design-token-catalog.md)](./contracts/design-token-catalog.md)의 표와 대조한다.
 
 `TextStyleToken`과 `FontFamilyToken`은 값을 바꾸지 않으므로 기존 값 그대로 통과해야 한다.
 이 두 토큰에서 실패가 나면 의도치 않게 건드린 것이다.
@@ -68,7 +68,7 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 `contentWidth` = 400, `gridColumn2` = 194, `contentBudget(.plain)` = 718,
 `sheetMaximumHeight` = 878이다. Air(68/34)의 largeTitle에서 `topScrimHeight` = 188이다.
 
-계산식은 [layout-metrics.md](./contracts/layout-metrics.md)를 참조한다.
+계산식은 [런타임 레이아웃 변수 계약(layout-metrics.md)](./contracts/layout-metrics.md)를 참조한다.
 
 ## 3. 금지 패턴 검사 (SC-005 · SC-006 · SC-011 · SC-014)
 
@@ -79,7 +79,7 @@ design_rule_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_DES
 
 **기대 결과**: 종료 코드 0. 위반이 있으면 파일·행·규칙 이름을 출력한다.
 
-규칙과 허용 예외는 [design-rule-checks.md](./contracts/design-rule-checks.md)에 있다.
+규칙과 허용 예외는 [금지 패턴 정적 검사 계약(design-rule-checks.md)](./contracts/design-rule-checks.md)에 있다.
 `.frame(width:` 사용처는 착수 시점 56곳이며, 허용 목록에 등록되지 않은 곳이 남으면 실패한다.
 
 검사기 자신의 회귀 테스트는 셸 테스트 러너가 실행한다.

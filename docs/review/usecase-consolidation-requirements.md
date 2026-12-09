@@ -60,7 +60,7 @@
   - `DomainLearningProject` — 프로젝트 조회·삭제, 학습 세트 조회, 북마크 조회
   - `DomainMember` — 프로필 조회, 기기 등록
   - `DomainAuthentication` — 토큰 검증
-- 통합 계약의 이름은 [네이밍 컨벤션](../conventions/naming.md)을 따르며 일괄 접미어를 적용하지 않는다.
+- 통합 계약의 이름은 [네이밍 컨벤션(naming.md)](../conventions/naming.md)을 따르며 일괄 접미어를 적용하지 않는다.
 
 ### FR-3 독립 유지 대상 확정
 
@@ -70,7 +70,7 @@
   - 사전 검증: `FetchExternalRepository`, `SubmitChoiceAnswer`, `SubmitEssayAnswer`
   - 조건부 효과: `FetchLearningProjects`, `RequestGenerationReminder`
   - 상태 수명: `CreateLearningProject`, `PolicyConsent`
-- `AuthenticationOutcomes`, `ObserveGenerationOutcomes`, `TrackGenerationProgress`의 처리는 [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md)의 FR-1·FR-4를 따른다.
+- `AuthenticationOutcomes`, `ObserveGenerationOutcomes`, `TrackGenerationProgress`의 처리는 [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md)의 FR-1·FR-4를 따른다.
 
 ### FR-4 변경 연산 재통합과 직렬화 내재화
 
@@ -84,12 +84,12 @@
 
 - `MainShellRouterFeature`가 받는 Domain 의존성 개수를 **5개 이하**로 줄인다.
 - `AppComposition`이 노출하는 Domain 의존성 개수를 **12개 이하**로 줄인다.
-- 상위 Feature가 하위 Feature에 전달할 때 하위가 사용하는 최소 subset만 전달한다는 [Feature 패키지 규칙](../package-rules/feature.md)의 제약은 그대로 유지한다. 통합 계약을 하위에 통째로 넘기는 것이 이 제약을 우회하는 수단이 되어서는 안 된다.
+- 상위 Feature가 하위 Feature에 전달할 때 하위가 사용하는 최소 subset만 전달한다는 [Feature 패키지 규칙(feature.md)](../package-rules/feature.md)의 제약은 그대로 유지한다. 통합 계약을 하위에 통째로 넘기는 것이 이 제약을 우회하는 수단이 되어서는 안 된다.
 
 ### FR-6 파일 배치 정리
 
 - 통합으로 사라지는 UseCase의 프로토콜 파일·구현 파일·폴더를 남기지 않는다.
-- 남는 UseCase는 [디렉터리·파일 컨벤션](../conventions/directory-file.md)의 형태 1뎁스·관심사 2뎁스 규칙을 계속 따른다.
+- 남는 UseCase는 [디렉터리·파일 컨벤션(directory-file.md)](../conventions/directory-file.md)의 형태 1뎁스·관심사 2뎁스 규칙을 계속 따른다.
 
 ## 4. 비범위
 
@@ -126,11 +126,11 @@
 3. FR-4 — 변경 연산 통합. 범위가 좁고 동시성 보장 검증이 독립적입니다.
 4. FR-2, FR-5, FR-6 — 조회 계열 통합과 주입 표면 축소.
 
-[AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md)의 FR-1(죽은 경로 제거)을 먼저 끝내면 이 문서의 대상이 3개 줄어듭니다.
+[AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md)의 FR-1(죽은 경로 제거)을 먼저 끝내면 이 문서의 대상이 3개 줄어듭니다.
 
 ## 관련 문서
 
-- [Domain 패키지 규칙](../package-rules/domain.md)
-- [Feature 패키지 규칙](../package-rules/feature.md)
-- [Domain UseCase 의도 점검표](./domain-usecase-review.md)
-- [AsyncStream 재설계 요구사항](./async-stream-redesign-requirements.md)
+- [Domain 패키지 규칙(domain.md)](../package-rules/domain.md)
+- [Feature 패키지 규칙(feature.md)](../package-rules/feature.md)
+- [Domain UseCase 의도 점검표(domain-usecase-review.md)](./domain-usecase-review.md)
+- [AsyncStream 재설계 요구사항(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md)

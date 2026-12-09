@@ -1,7 +1,7 @@
 # 계약: FetchLearningSet
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-023~027 |
-**데이터 모델**: [data-model.md](../data-model.md) `LearningSet`, `Question`, `MyAnswer` |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-023~027 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `LearningSet`, `Question`, `MyAnswer` |
 
 특정 학습 세트의 문제와 현재 풀이 상태를 조회한다.
 

@@ -79,7 +79,7 @@ Thank you for your time.
 ## 회신 전 확인 목록
 
 - [ ] `<<공개 저장소 URL>>`을 실제 값으로 교체했다
-- [ ] [app-store-review-notes.md](app-store-review-notes.md)의 "HOW TO REVIEW" 1번이
+- [ ] [App Store 심사 노트(app-store-review-notes.md)](app-store-review-notes.md)의 "HOW TO REVIEW" 1번이
       "Sign in with Apple, ..."으로 시작하지 않도록 고쳤다 (로그인이 전제라고 먼저
       선언하는 문장은 5.1.1(v) 지적을 스스로 확인해 주는 셈이다)
 - [ ] 온보딩의 직군·연차 선택을 건너뛸 수 있게 할지 결정했다 —

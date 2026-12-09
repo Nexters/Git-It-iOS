@@ -1,6 +1,6 @@
 # 개발 언어와 빌드 설정
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 **모든 Tuist 프로젝트의 개발 언어는 `ko`입니다.**
 `sources/Tuist/ProjectDescriptionHelpers/`의 공통 프로젝트 선언이 `Project.Options`의

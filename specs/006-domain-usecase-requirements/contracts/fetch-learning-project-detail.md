@@ -1,7 +1,7 @@
 # 계약: FetchLearningProjectDetail
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-016~019 |
-**데이터 모델**: [data-model.md](../data-model.md) `LearningProject`, `LearningSet` 요약 |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-016~019 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `LearningProject`, `LearningSet` 요약 |
 
 특정 학습 프로젝트의 상세 정보를 조회한다.
 

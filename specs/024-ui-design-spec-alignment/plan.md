@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/ui-design-spec-alignment`
 
-**날짜**: 2026-09-02 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-02 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/024-ui-design-spec-alignment/spec.md`의 기능 명세
 
@@ -195,7 +195,7 @@ tools/
 ## 실행 단위
 
 적용 패키지의 의존성 위상 순서는 `DesignSystem` → `UIComponent` → `Feature`다. 근거는
-[아키텍처 문서](../../docs/architecture.md)의 의존성 표(`Feature`는 `UI`에 의존, `UI`는 무의존)와
+[아키텍처 문서(architecture.md)](../../docs/architecture.md)의 의존성 표(`Feature`는 `UI`에 의존, `UI`는 무의존)와
 `UIModuleName.swift`의 target 의존성(`UIComponent`가 `DesignSystem` 참조)이다.
 
 | # | 단위 | 패키지 | 목적 | 주요 경로 | 검증 |

@@ -4,13 +4,13 @@
 
 **브랜치**: `feature/package-dependency-enforcement`
 
-**날짜**: 2026-09-16 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-16 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/034-package-dependency-enforcement/spec.md`의 기능 명세
 
 ## 요약
 
-[아키텍처 3.1](../../docs/architecture.md)의 패키지 의존성 표를 POSIX 셸 정적 검사 도구
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 패키지 의존성 표를 POSIX 셸 정적 검사 도구
 `tools/package-dependencies/`로 기계 검증한다. 도구는 허용 표 설정과 아키텍처 문서 표의
 1:1 대응, manifest `.from<패키지>` 선언의 패키지 조합, Swift `import`의 패키지 조합, target
 manifest가 선언하지 않은 내부 모듈 import를 검사한다. 모듈과 소속 패키지는
@@ -22,7 +22,7 @@ pre-commit 단계, CI job으로 연결한다.
 `CompositionLearningProject`(6), `CompositionMember`(5)와 공용
 `CompositionShared`(1)로 나누고, `CompositionApp`(9)과 `CompositionShareExtension`(8)이
 Data·Storage 조립을 분할 target으로 넘겨 각각 6 이하가 되게 한다. 근거는
-[research.md](./research.md), 배치 표는 [data-model.md](./data-model.md)에 있다.
+[조사 문서(research.md)](./research.md), 배치 표는 [데이터 모델(data-model.md)](./data-model.md)에 있다.
 
 ## 기술 맥락
 
@@ -53,7 +53,7 @@ target 유지, Domain↔Data 경계 불변, 사용자 관찰 동작 불변(SC-00
 
 ## 기준선 실측
 
-`a9021ec` 기준 프로토타입 측정값이다. 측정 방법은 [research.md](./research.md) 2·3절에 있다.
+`a9021ec` 기준 프로토타입 측정값이다. 측정 방법은 [조사 문서(research.md)](./research.md) 2·3절에 있다.
 
 | 항목 | 값 |
 | --- | --- |
@@ -81,7 +81,7 @@ target 유지, Domain↔Data 경계 불변, 사용자 관찰 동작 불변(SC-00
    target을 선언하므로, 그 target과 그 target이 선언한 모듈을 test target의 선언 집합에
    포함한다. 이 상속은 target 단위 규칙에만 적용한다. 패키지 조합(FR-003·FR-004)은 완화하지
    않는다. 상속 없는 해석은 위반 173건을 만들고 해소하려면 test manifest에 production과 같은
-   선언을 반복해야 한다([research.md](./research.md) 4절).
+   선언을 반복해야 한다([조사 문서(research.md)](./research.md) 4절).
 4. **UI 폰트 이름**: 명세 가정의 `notoSansKR`·`plusJakartaSans`는 `UIModuleName` enum의
    case가 아니라 폰트 enum case다. 모듈 목록에 넣지 않는다.
 5. **현행 위반**: 명세는 "도입 시점 위반 0 확인"만 요구한다. 실측에서 6건이 나왔으므로 도구
@@ -93,14 +93,14 @@ target 유지, Domain↔Data 경계 불변, 사용자 관찰 동작 불변(SC-00
 | --- | --- | --- |
 | 1. 명시적인 경계 | 통과 | 표를 기계가 강제한다. 분할은 허용 방향(Composition → Domain·Data·Infrastructure)을 바꾸지 않는다 |
 | 2. 상태와 데이터 안전성 | 통과 | 조립 코드 이동뿐이며 저장 형식·키·마이그레이션 호출 순서가 바뀌지 않는다 |
-| 3. 검증 가능한 변경 | 통과 | SC-001~SC-009를 [quickstart.md](./quickstart.md)의 명령으로 확인한다. 해석 차이를 위에 기록했다 |
+| 3. 검증 가능한 변경 | 통과 | SC-001~SC-009를 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 명령으로 확인한다. 해석 차이를 위에 기록했다 |
 | 4. 스킬별 수정 경로 | 통과 | 이 명령은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 수정한다 |
 | 5. Spec-Kit 범위 | 통과 | 내부 품질 명세이며 이해관계자는 저장소 기여자와 리뷰어다 |
 | 6. 한국어 산출물 | 통과 | 식별자·명령·경로만 원문을 유지한다 |
 | 7. 위험 기반 실행 단위 | **조건부 통과** | U3이 사용자 미커밋 변경이 있는 파일 5개를 수정해야 한다. 승인 지점을 아래에 둔다 |
 | 8. Git-flow 네임스페이스 | 통과 | `feature/package-dependency-enforcement`를 생성해 사용 중이다 |
 | 9. 세션 지식 기록 | 해당 없음 | 기록 문턱을 넘는 사건이 아직 없다 |
-| 10. 책임 기반 네이밍 | 통과 | 분할 target 이름은 도메인 축을 드러낸다. `CompositionShared`는 여러 도메인 조립이 공유하는 요소라는 책임만 드러낸다([research.md](./research.md) 8절) |
+| 10. 책임 기반 네이밍 | 통과 | 분할 target 이름은 도메인 축을 드러낸다. `CompositionShared`는 여러 도메인 조립이 공유하는 요소라는 책임만 드러낸다([조사 문서(research.md)](./research.md) 8절) |
 
 **1단계 설계 후 재점검**: 통과. 새 패키지와 새 의존 방향이 없다. 분할 target 4개는 모두
 Composition 패키지 안이며 다른 패키지 모듈 의존 수가 6 이하다.
@@ -247,11 +247,11 @@ FR-014의 "위반 0"은 두 패키지의 변경이 모두 끝나야 성립한다
 
 ## 검증 계획
 
-1. 각 단위마다 [quickstart.md](./quickstart.md)의 해당 시나리오를 실행한다.
+1. 각 단위마다 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 해당 시나리오를 실행한다.
 2. 모든 단위 뒤 전체 읽기 전용 검증: 도구 실행 시간 5초 이하와 위반 0, 셸 회귀·정적 검사,
    `tuist generate`, 전체 공유 scheme Debug 빌드, Composition·App 테스트 scheme의 성공·실패
    목록이 시작 전과 같은지 확인한다.
-3. 기준선 표를 다시 재고 [research.md](./research.md) 10절의 예상값과 대조한다.
+3. 기준선 표를 다시 재고 [조사 문서(research.md)](./research.md) 10절의 예상값과 대조한다.
 
 ## 복잡성 추적
 

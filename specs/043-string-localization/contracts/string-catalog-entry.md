@@ -1,6 +1,6 @@
 # 계약: String Catalog 항목
 
-**기능**: [spec.md](../spec.md) | **데이터 모델**: [data-model.md §2](../data-model.md#2-현지화-항목)
+**기능**: [기능 명세(spec.md)](../spec.md) | **데이터 모델**: [데이터 모델 §2(data-model.md)](../data-model.md#2-현지화-항목)
 
 `.xcstrings` 파일(JSON)의 항목 형태다. 파일은 Xcode String Catalog 편집기로 편집하는 것을 기본으로 하고,
 직접 편집할 때도 아래 형태를 지킨다.

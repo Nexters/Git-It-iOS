@@ -1,6 +1,6 @@
 # 데이터 모델: InMemoryCache
 
-**날짜**: 2026-08-15 | **명세**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**날짜**: 2026-08-15 | **명세**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 명세의 핵심 엔터티를 `InfrastructureCache` target이 소유하는 타입으로 옮긴 결과입니다.
 

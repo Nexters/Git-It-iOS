@@ -1,6 +1,6 @@
 # 빠른 시작: 검증 절차
 
-**날짜**: 2026-08-21 | **명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**날짜**: 2026-08-21 | **명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 이 문서는 각 패키지 단계의 승인 게이트에서 실행할 검증 절차를 정의한다. 구현 코드는 포함하지
 않는다.
@@ -43,7 +43,7 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 - `docs/package-rules/data.md`의 Infrastructure 금지 제약 3건이 개정됐다.
 - `docs/package-rules/composition.md`의 Data↔Infrastructure Adapter 소유 서술이 개정됐다.
 - `docs/architecture.md`에 `D-ARCH-003` 결정 기록이 있다.
-- 세 문서와 [contracts/package-dependency-rules.md](./contracts/package-dependency-rules.md)
+- 세 문서와 [개정 후 패키지 의존성 규칙 계약(package-dependency-rules.md)](./contracts/package-dependency-rules.md)
   사이에 모순 서술이 0건이다.
 
 **대응 요구사항**: FR-055 ~ FR-061 / SC-015 ~ SC-017

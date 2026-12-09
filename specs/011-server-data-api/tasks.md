@@ -7,8 +7,8 @@ description: "기능 구현 작업 목록 템플릿"
 
 **입력**: `/specs/011-server-data-api/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts)
 
 **개정 사유**: `/speckit-analyze` 보고서(C1/C2/C3/U1)를 반영해 재생성했다. 이전 버전에는
 공통 응답 envelope(`APIResponseDTO`/`FieldErrorDTO`/`ServerAPIError`, FR-005) 구현 작업,

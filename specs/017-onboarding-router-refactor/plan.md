@@ -4,7 +4,7 @@
 
 **브랜치**: `미생성 (예정: feature/onboarding-router-refactor)`
 
-**날짜**: 2026-08-28 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-28 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `specs/017-onboarding-router-refactor/spec.md`의 기능 명세
 

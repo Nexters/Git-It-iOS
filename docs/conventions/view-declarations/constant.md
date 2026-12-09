@@ -1,10 +1,10 @@
 # `Constant`
 
-[Git It iOS View 내부 선언 컨벤션](../view-declarations.md)의 규칙 문서입니다.
+[Git It iOS View 내부 선언 컨벤션(view-declarations.md)](../view-declarations.md)의 규칙 문서입니다.
 
 상태와 무관한 수치, 사용자에게 보이지 않는 정적 문자열, 플레이스홀더는 case 없는 `Constant`의
 `static` 멤버로 정의합니다. 비제네릭 View는 `static let` 저장 프로퍼티를 사용합니다. 사용자 노출
-문구는 `Constant`가 아니라 [현지화 컨벤션 §4.1](../localization.md#41-localizedtext)의
+문구는 `Constant`가 아니라 [현지화 컨벤션 §4.1(localization.md)](../localization.md#41-localizedtext)의
 `LocalizedText`가 소유합니다.
 
 **최상위 View는 파일 하단의 `private extension`에 `Constant`를 정의합니다.** `body`를
@@ -29,7 +29,7 @@ private extension ExampleScreen {
 extension으로 다시 꺼내면 `화면.서브뷰` 전체 경로를 반복해야 합니다. 부모 화면의
 `Constant`를 직접 참조하지 않고, 같은 값을 써야 하면 서브뷰 생성자로 주입받아 부모
 화면이 초기화 시 넘깁니다. 서브뷰를 언제 만드는지와 호출 규칙은
-[View 컨벤션 — 화면 전용 서브뷰](../view/screen-subview.md)이 소유합니다.
+[View 컨벤션 — 화면 전용 서브뷰(screen-subview.md)](../view/screen-subview.md)이 소유합니다.
 
 ```swift
 extension ExampleScreen {
@@ -45,7 +45,7 @@ extension ExampleScreen {
 
 **그 View 안에서만 참조하는 디자인 토큰 값도 같은 방식으로 정의합니다.** 색 토큰,
 타이포그래피 토큰처럼
-[View 토큰 컨벤션 §2](../view-tokens.md#2-디자인-토큰)의 토큰 카탈로그를 참조하는
+[View 토큰 컨벤션 §2(view-tokens.md)](../view-tokens.md#2-디자인-토큰)의 토큰 카탈로그를 참조하는
 값이라도 한 View 안에서만 쓰이면 `body`에 리터럴로 흩어 두지 않고 `Constant`의
 `static` 멤버로 모읍니다. `body`를 읽을 때 그 값이 어떤 역할인지 이름으로 드러내고,
 여러 곳에 흩어진 같은 토큰 참조가 나중에 따로 바뀌는 것을 막기 위한 것입니다.
@@ -58,7 +58,7 @@ private enum Constant {
 ```
 
 여러 View 또는 화면이 같은 토큰 참조를 공유하게 되면 `Constant`에 복제하지 않고
-[View 토큰 컨벤션 — 레이아웃·모서리·컨트롤 크기](../view-tokens/layout-metrics.md)의 기준에 따라
+[View 토큰 컨벤션 — 레이아웃·모서리·컨트롤 크기(layout-metrics.md)](../view-tokens/layout-metrics.md)의 기준에 따라
 DesignSystem 토큰으로 승격합니다. `Constant`는 그 View 하나에서만 의미를 갖는
 참조만 소유합니다.
 

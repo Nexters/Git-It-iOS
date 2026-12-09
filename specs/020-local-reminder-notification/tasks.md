@@ -7,20 +7,20 @@ description: "기능 구현 작업 목록 템플릿"
 
 **입력**: `/specs/020-local-reminder-notification/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/notification-permission-contracts.md](./contracts/notification-permission-contracts.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [알림 권한 확인·요청과 리마인드 대상 등록 계약(notification-permission-contracts.md)](./contracts/notification-permission-contracts.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
 선택한다.
 
-**테스트**: [contracts/notification-permission-contracts.md](./contracts/notification-permission-contracts.md)의
+**테스트**: [알림 권한 확인·요청과 리마인드 대상 등록 계약(notification-permission-contracts.md)](./contracts/notification-permission-contracts.md)의
 독립 검증 절이 각 패키지 신규 계약에 대한 테스트를 명시하므로 아래 각 패키지에 테스트 작업을
 포함한다(InfrastructurePushMessaging은 기존 관례대로 테스트 target이 없어 build 검증만
 포함한다).
 
 **구성**: 실행 단위를 최상위 구조로 사용하고 변경 시나리오는 각 단위 안에서 추적한다. 위상
-순서는 [plan.md](./plan.md)의 "실행 단위와 패키지 위상 순서"를 그대로 따른다: **Domain →
+순서는 [구현 계획(plan.md)](./plan.md)의 "실행 단위와 패키지 위상 순서"를 그대로 따른다: **Domain →
 Infrastructure → Feature → Composition → App**.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
@@ -45,7 +45,7 @@ Infrastructure → Feature → Composition → App**.
 
 **목표**: 알림 권한 확인·요청과 리마인드 대상 등록이라는 비즈니스 규칙을 명시적 UseCase와
 계약으로 정의한다. Feature가 Infrastructure 결과 타입을 직접 참조하지 않고 이 Domain 타입만
-받도록 하는 것이 목적이다(연구 근거: [research.md](./research.md) 3절).
+받도록 하는 것이 목적이다(연구 근거: [조사 문서(research.md)](./research.md) 3절).
 
 **소유 경로**: `sources/Projects/Domain/LearningProject/Models/`,
 `sources/Projects/Domain/LearningProject/Contracts/`,
@@ -61,11 +61,11 @@ Infrastructure → Feature → Composition → App**.
 
 - [X] T001 [P] [S1] `sources/Projects/Domain/LearningProject/Models/NotificationAuthorizationOutcome.swift`에
       `NotificationAuthorizationOutcome`(`authorized`/`declined`/`previouslyDenied`, `Sendable,
-      Equatable`) enum을 [data-model.md](./data-model.md)에 따라 정의한다.
+      Equatable`) enum을 [데이터 모델(data-model.md)](./data-model.md)에 따라 정의한다.
 - [X] T002 [P] [S1] `sources/Projects/Domain/LearningProject/Contracts/NotificationAuthorizationGateway.swift`에
       `NotificationAuthorizationGateway` 프로토콜(`func requestAuthorization() async ->
       NotificationAuthorizationOutcome`)을
-      [contracts/notification-permission-contracts.md](./contracts/notification-permission-contracts.md)
+      [알림 권한 확인·요청과 리마인드 대상 등록 계약(notification-permission-contracts.md)](./contracts/notification-permission-contracts.md)
       1.2절에 따라 정의한다.
 - [X] T003 [P] [S2] `sources/Projects/Domain/LearningProject/Contracts/GenerationReminderRegistry.swift`에
       `GenerationReminderRegistry` 프로토콜(`func register(projectID: String) async`)을 계약
@@ -126,7 +126,7 @@ Infrastructure → Feature → Composition → App**.
       .sound])`를 호출하고, `.denied`는 다이얼로그 없이 `.previouslyDenied`를, 이미
       허용된 상태는 `.authorized`를 반환한다. `isAuthorized()`는 허용 계열 상태에서만
       `true`를 반환한다. `presentGenerationCompletedNotification(projectID:)`는
-      [data-model.md](./data-model.md)의 필드 표대로 `identifier:
+      [데이터 모델(data-model.md)](./data-model.md)의 필드 표대로 `identifier:
       "generation-completed-\(projectID)"`, `trigger: nil`인 `UNNotificationRequest`를 구성해
       `UNUserNotificationCenter.current().add(_:)`로 등록한다.
 
@@ -333,7 +333,7 @@ Domain·UI에만 의존하고 Infrastructure를 참조하지 않는지 확인한
 
 - [ ] T027 [no-write] `project_build_runner`로 전체 `build`, `compile`,
       `test`(`GIT_IT_PROJECT_BUILD_RUNNER`)를 순차 실행하고 결과를 기록한다.
-- [ ] T028 [no-write] [S1] [S2] [S3] [quickstart.md](./quickstart.md)의 시뮬레이터 수동 검증
+- [ ] T028 [no-write] [S1] [S2] [S3] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 시뮬레이터 수동 검증
       절차(권한 미결정 시 다이얼로그, 이미 거부 시 설정 안내, Home 복귀 후 리마인드 지속,
       실패 신호에서 로컬 알림 미발송)를 수행한다. T006·T012·T020의 자동화 테스트로 이미
       검증된 판정 로직은 여기서 다시 단정하지 않고, 실제 iOS 알림 권한 다이얼로그·설정 앱
@@ -343,7 +343,7 @@ Domain·UI에만 의존하고 Infrastructure를 참조하지 않는지 확인한
 
 ### 실행 단위 순서와 위험 기반 승인
 
-- 채택 순서는 [plan.md](./plan.md)의 "실행 단위와 패키지 위상 순서"와 동일하다: **Domain(1) →
+- 채택 순서는 [구현 계획(plan.md)](./plan.md)의 "실행 단위와 패키지 위상 순서"와 동일하다: **Domain(1) →
   Infrastructure(2) → Feature(3) → Composition(4) → App(5)**. Domain과 Infrastructure는 서로
   의존하지 않아 병렬 진행도 가능하지만, 이 문서는 Domain을 먼저 배치했다(Feature가 Domain
   계약을 다음 단계에서 바로 소비하기 때문).

@@ -1,6 +1,6 @@
 # Effect 테스트
 
-[Git It iOS TCA 컨벤션 — Reducer와 Effect](../effect.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Reducer와 Effect(effect.md)](../effect.md)의 규칙 문서입니다.
 
 - Domain dependency는 initializer로 Test Double을 주입합니다.
 - 사용자 입력과 부모 input은 `store.send`, Effect event와 delegate 출력은
@@ -18,4 +18,4 @@
   수신합니다.
 
 테스트 이름, 비동기 종료, Test Double과 target 구성의 공통 규칙은
-[테스트 컨벤션](../../test.md)을 따릅니다.
+[테스트 컨벤션(test.md)](../../test.md)을 따릅니다.

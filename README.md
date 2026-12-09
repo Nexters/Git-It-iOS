@@ -28,7 +28,7 @@ identity 충돌과 pointer 안전성은 `.tools/spec-kit/bin/validate.sh`로 읽
 
 작업은 GitHub issue에서 시작합니다. `.tools/issue-workflow/bin/create-issue.sh`로 issue를 만들고
 `.tools/issue-workflow/bin/start-branch.sh`로 그 issue의 브랜치를 냅니다. 규칙은
-[작업 흐름 컨벤션](docs/conventions/workflow.md)을 따릅니다.
+[작업 흐름 컨벤션(workflow.md)](docs/conventions/workflow.md)을 따릅니다.
 
 `make hooks`는 커밋 메시지 형식 검사와 검증 훅을 설치합니다. 현재는 빌드·컴파일·테스트·린트·포맷 검증을 기본 비활성화했습니다.
 커밋 전 검증은 `.tools/githooks/pre-commit.d/enabled`에서 필요한 단계의 주석을 풀어 다시 켭니다.

@@ -4,7 +4,7 @@
 
 **브랜치**: `미생성 (예정: feature/feature-usecase-app-di)`
 
-**날짜**: 2026-08-21 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-21 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/013-feature-usecase-app-di/spec.md`의 기능 명세
 
@@ -56,16 +56,16 @@ Feature가 Domain UseCase Protocol에만 의존하고 App이 주입을 수행하
 
 | 원칙 | 판정 | 근거 |
 |---|---|---|
-| 1. 명시적인 경계 | 통과 | 모든 target 의존성을 Tuist에 명시하고 순환 0건을 검증한다. 개정 후 의존 규칙은 [contracts/package-dependency-rules.md](./contracts/package-dependency-rules.md)에 고정했다. |
+| 1. 명시적인 경계 | 통과 | 모든 target 의존성을 Tuist에 명시하고 순환 0건을 검증한다. 개정 후 의존 규칙은 [개정 후 패키지 의존성 규칙 계약(package-dependency-rules.md)](./contracts/package-dependency-rules.md)에 고정했다. |
 | 2. 상태와 데이터 안전성 | 통과 | 공유 객체 수명을 Composition이 명시적으로 소유한다(R-009). 모든 UseCase Protocol이 `Sendable`을 요구하고, `HTTPClient`가 취소를 `.cancelled`로 전달한다. |
-| 3. 검증 가능한 변경 | 통과 | 각 패키지 단계마다 빌드·테스트 결과를 남긴다. 검증 절차는 [quickstart.md](./quickstart.md)에 정의했다. rename은 전후 동일 테스트 통과로 동작 보존을 확인하고(FR-067), `naming.md` §8 예외 근거를 PR에 기록한다(FR-068). |
+| 3. 검증 가능한 변경 | 통과 | 각 패키지 단계마다 빌드·테스트 결과를 남긴다. 검증 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 정의했다. rename은 전후 동일 테스트 통과로 동작 보존을 확인하고(FR-067), `naming.md` §8 예외 근거를 PR에 기록한다(FR-068). |
 | 4. 스킬별 수정 경로 | 통과 | 이 계획은 계획 산출물만 작성했다. `docs/**` 변경은 `tasks.md`가 정확한 파일 경로로 명시하고 책임 패키지에 배정한다(R-008). |
 | 5. Spec-Kit 범위 | 통과 | 허용 경로 안에서만 작성했다. |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 작성하고 코드 식별자와 경로는 원문을 유지했다. |
 | 7. 패키지 단위 구현 진행 | 통과 | 위상 순서와 상대 순서 근거를 R-007에 기록했다. 아래 "패키지 진행"을 따른다. |
 | 8. Git-flow 브랜치 | 통과 | 브랜치는 미생성이며 예정 이름만 기록했다. 생성된 것처럼 기록하지 않았다. |
 | 9. 세션 지식 기록 | 통과 | 실제 오류·실패가 발생하지 않아 기록 파일을 만들지 않았다. `docs/spec-kit/006-final-uxui-screens/trouble-shooting.md`의 `Adepter` 언급은 append-only 기록이므로 rename 대상에서 제외했다(R-019). |
-| 10. 책임과 문맥에 따른 네이밍 | 통과 (예외 기록) | 기존 `<동사><명사>UseCase` 규약을 따르고 `Default` 접두어를 배제했다(R-001). 신설·신규 타입의 이름과 시그니처는 [contracts/naming-and-signatures.md](./contracts/naming-and-signatures.md)에 고정했다(R-012, R-015, R-016). 발견한 규약 위반 3건을 모두 이번 범위에서 rename한다(R-018). **`naming.md` §8(rename과 설계·동작 변경 분리)의 예외를 적용하므로 원칙 3에 따라 PR에 이유·영향·미검증 범위를 기록한다**(FR-068). 아래 [복잡성 추적](#복잡성-추적) 참조. |
+| 10. 책임과 문맥에 따른 네이밍 | 통과 (예외 기록) | 기존 `<동사><명사>UseCase` 규약을 따르고 `Default` 접두어를 배제했다(R-001). 신설·신규 타입의 이름과 시그니처는 [네이밍과 시그니처 계약(naming-and-signatures.md)](./contracts/naming-and-signatures.md)에 고정했다(R-012, R-015, R-016). 발견한 규약 위반 3건을 모두 이번 범위에서 rename한다(R-018). **`naming.md` §8(rename과 설계·동작 변경 분리)의 예외를 적용하므로 원칙 3에 따라 PR에 이유·영향·미검증 범위를 기록한다**(FR-068). 아래 [복잡성 추적](#복잡성-추적) 참조. |
 
 **1단계 설계 후 재점검**: 위반 없음. [복잡성 추적](#복잡성-추적) 표는 비어 있다.
 
@@ -75,7 +75,7 @@ Feature가 Domain UseCase Protocol에만 의존하고 App이 주입을 수행하
 **세션 지식 기록**: 조건 미충족으로 기록하지 않았다.
 
 **Git 실행 직렬화**: 검증 명령은 `sources/DerivedData/PreCommit`을 공유하므로 순차 실행을
-[quickstart.md](./quickstart.md)에 명시했다.
+[빠른 시작 안내(quickstart.md)](./quickstart.md)에 명시했다.
 
 ## 패키지 진행
 
@@ -205,7 +205,7 @@ sources/Tuist/ProjectDescriptionHelpers/
 ## 시그니처와 네이밍 점검
 
 `docs/conventions/naming.md`(최종 수정 2026-08-21) 기준 점검 결과다. 확정한 이름과 시그니처는
-[contracts/naming-and-signatures.md](./contracts/naming-and-signatures.md)에 있다.
+[네이밍과 시그니처 계약(naming-and-signatures.md)](./contracts/naming-and-signatures.md)에 있다.
 
 ### 신규 이름
 

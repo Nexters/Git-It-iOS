@@ -7,8 +7,8 @@ description: "기능 구현 작업 목록: Onboarding Router 리팩토링"
 
 **입력**: `/specs/017-onboarding-router-refactor/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/onboarding-router-flow.md](./contracts/onboarding-router-flow.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [Feature 경계 계약: Onboarding Router(onboarding-router-flow.md)](./contracts/onboarding-router-flow.md)
 
 **테스트**: 명세가 TDD 방식을 명시적으로 요청했으므로(`spec.md` 입력, FR-009) 각 패키지
 단계에 실패하는 테스트(Red) → 구현(Green) 순서로 작업을 포함한다.

@@ -6,8 +6,8 @@
 - `iPhone 17 Pro Max` Simulator가 설치되어 있어야 한다. 없다면 설치된 iOS 26 기기의 UUID를
   `GIT_IT_TEST_DESTINATION`에 지정한다.
 - `make tuist` 후 FeatureTests와 AppTests가 shared scheme Test Action에 포함됐는지 확인한다.
-- 상태 계약은 [data-model.md](./data-model.md), 흐름 계약은
-  [contracts/onboarding-flow.md](./contracts/onboarding-flow.md)를 기준으로 한다.
+- 상태 계약은 [데이터 모델(data-model.md)](./data-model.md), 흐름 계약은
+  [UI·Domain 경계 계약: 온보딩 흐름(onboarding-flow.md)](./contracts/onboarding-flow.md)를 기준으로 한다.
 
 ```sh
 xcrun simctl list devices available | rg 'iPhone 17 Pro Max'

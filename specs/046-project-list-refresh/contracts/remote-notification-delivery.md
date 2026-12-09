@@ -1,8 +1,8 @@
 # 계약: 원격 알림 전달 경로
 
-> 045(`feature/fix-generation-stuck`)에서 이관한 계약이며 `756696d`·`0a76670`에 구현되었다. 목록 자동 갱신은 이 경로를 바꾸지 않고, 파싱에 성공한 결과를 Domain `ProjectGeneration.outcomeArrivals()`로 다시 알린다([domain-contracts.md](./domain-contracts.md)).
+> 045(`feature/fix-generation-stuck`)에서 이관한 계약이며 `756696d`·`0a76670`에 구현되었다. 목록 자동 갱신은 이 경로를 바꾸지 않고, 파싱에 성공한 결과를 Domain `ProjectGeneration.outcomeArrivals()`로 다시 알린다([Domain 공개 API 계약(domain-contracts.md)](./domain-contracts.md)).
 
-**명세**: [../spec.md](../spec.md) | **조사**: [../research.md](../research.md) R1~R4·R10, L1
+**명세**: [기능 명세(spec.md)](../spec.md) | **조사**: [조사 문서(research.md)](../research.md) R1~R4·R10, L1
 
 ## 경로별 동작
 

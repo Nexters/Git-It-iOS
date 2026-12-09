@@ -1,6 +1,6 @@
 # 0단계 조사: UC01~UC20 전체 UseCase end-to-end 구현
 
-**출처**: `private/CONVENTION-BASELINE.md`(문서 ID `015-CONVENTION-BASELINE`, 기준일 2026-08-22, 저장소 기준 `Nexters/Git-It-iOS develop@bdb095b5416207982c53f2ccb083373d6b42edb7`)를 커밋 대상 경로로 복사한 사본이다. `private/**`는 `.gitignore`로 커밋되지 않으므로([명확화 세션 2026-08-22](./spec.md#명확화) 참고), 이 문서를 `/speckit-plan` 이후 모든 단계(계획·작업·구현)의 컨벤션 정본으로 사용한다. 원본과 내용이 갈리면 이 커밋 사본이 아니라 저장소의 [Constitution](../../.specify/memory/constitution.md)과 [아키텍처 문서](../../docs/architecture.md)를 우선한다(Constitution 적용 절 참고).
+**출처**: `private/CONVENTION-BASELINE.md`(문서 ID `015-CONVENTION-BASELINE`, 기준일 2026-08-22, 저장소 기준 `Nexters/Git-It-iOS develop@bdb095b5416207982c53f2ccb083373d6b42edb7`)를 커밋 대상 경로로 복사한 사본이다. `private/**`는 `.gitignore`로 커밋되지 않으므로([명확화 세션 2026-08-22(spec.md)](./spec.md#명확화) 참고), 이 문서를 `/speckit-plan` 이후 모든 단계(계획·작업·구현)의 컨벤션 정본으로 사용한다. 원본과 내용이 갈리면 이 커밋 사본이 아니라 저장소의 [프로젝트 헌법(constitution.md)](../../.specify/memory/constitution.md)과 [아키텍처 문서(architecture.md)](../../docs/architecture.md)를 우선한다(Constitution 적용 절 참고).
 
 ## 주요 결정 다이제스트
 

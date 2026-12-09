@@ -1,6 +1,6 @@
 # Data 패키지 타입 목록
 
-[인덱스로 돌아가기](README.md) · [단어 사전](glossary.md)
+[인덱스로 돌아가기(README.md)](README.md) · [단어 사전(glossary.md)](glossary.md)
 
 타입 136개, 관심사 폴더 53개. 항목은 파일 경로와 선언 줄 순서다. 각 항목은 `이름` 종류 · 접근 수준 · 파일 링크, 한 줄 설명, 그리고 이름을 이루는 단어와 정의로 구성된다.
 
@@ -479,7 +479,7 @@
 
 ## Notification/Clients
 
-- **`ReminderNotificationClient`** `struct` · internal · [ReminderNotificationClient.swift:6](../../../sources/Projects/Data/Notification/Clients/ReminderNotificationClient.swift#L6) · 채택: LocalReminderNotifier  
+- **`ReminderNotificationClient`** `struct` · internal · `ReminderNotificationClient.swift:6` · 채택: LocalReminderNotifier  
   InfrastructureLocalNotification의 NotificationAuthorizationClient를 감싸 LocalReminderNotifier를 구현하는 내부 타입으로, 권한 요청·조회 결과를 ReminderAuthorizationStatus·ReminderAuthorizationSetting으로 매핑하고 schedule은 ReminderNotification을 LocalNotificationRequest로 변환해 예약하며 cancel(identifier:)를 위임한다. NotificationFactory.localReminderNotifier()가 생성한다.  
   단어: `Reminder` 상기시키는 것·알림. 여기서는 퀴즈 생성 완료 등을 나중에 알려 주는 로컬 리마인더 · `Notification` 알림. 여기서는 iOS 로컬 알림 · `Client` 클라이언트·이용 주체. 여기서는 Infrastructure 로컬 알림 API를 호출하는 객체
 - **`RemoteMessageClient`** `struct` · internal · [RemoteMessageClient.swift:6](../../../sources/Projects/Data/Notification/Clients/RemoteMessageClient.swift#L6) · 채택: RemoteMessageReceiver  
@@ -488,7 +488,7 @@
 
 ## Notification/Contracts
 
-- **`LocalReminderNotifier`** `protocol` · public · [LocalReminderNotifier.swift:5](../../../sources/Projects/Data/Notification/Contracts/LocalReminderNotifier.swift#L5) · 채택: Sendable  
+- **`LocalReminderNotifier`** `protocol` · public · `LocalReminderNotifier.swift:5` · 채택: Sendable  
   로컬 리마인더 알림의 기술 이름 없는 역할 계약으로 requestAuthorization()→ReminderAuthorizationStatus·isAuthorized()·authorizationSetting()→ReminderAuthorizationSetting·schedule(_ reminder: ReminderNotification, at: Date)·cancel(identifier:)를 요구한다. ReminderNotificationClient가 구현하고 Composition의 GenerationReminderSchedulerAdapter·NotificationAuthorizationAdapter·ShareExtensionComposition이 사용한다.  
   단어: `Local` 기기 내부·로컬. 여기서는 기기 자체에서 예약·발송하는 로컬 알림 · `Reminder` 상기시키는 것·알림. 여기서는 퀴즈 생성 완료 등을 알려 주는 리마인더 · `Notifier` 알리는 것·통지자. 여기서는 알림 권한과 예약·취소를 담당하는 역할
 - **`RemoteMessageReceiver`** `protocol` · public · [RemoteMessageReceiver.swift:5](../../../sources/Projects/Data/Notification/Contracts/RemoteMessageReceiver.swift#L5) · 채택: Sendable  
@@ -506,13 +506,13 @@
 - **`NotificationAppCallbacks`** `struct` · public · [NotificationAppCallbacks.swift:5](../../../sources/Projects/Data/Notification/Models/NotificationAppCallbacks.swift#L5) · 채택: Sendable  
   앱 델리게이트가 호출할 콜백 두 개, forwardDeviceToken((Data) -> Void)과 ingestRemoteMessagePayload(([String: String]) async -> Void)를 묶은 값이다. AppComposition이 만들어 NotificationAppDelegate.configure에 넘긴다.  
   단어: `Notification` 알림. 여기서는 APNs 원격 푸시 알림 · `App` Application의 축약, 앱. 여기서는 UIApplicationDelegate 수준의 앱 이벤트 · `Callbacks` 되부름·콜백 함수들. 여기서는 기기 토큰 전달과 원격 메시지 payload 반입 클로저
-- **`ReminderAuthorizationSetting`** `enum` · public · [ReminderAuthorizationSetting.swift:3](../../../sources/Projects/Data/Notification/Models/ReminderAuthorizationSetting.swift#L3) · 채택: Equatable, Sendable  
+- **`ReminderAuthorizationSetting`** `enum` · public · `ReminderAuthorizationSetting.swift:3` · 채택: Equatable, Sendable  
   현재 알림 권한 설정 상태를 notDetermined·authorized·denied 세 case로 표현한다. LocalReminderNotifier.authorizationSetting()의 반환값이며 ReminderNotificationClient가 Infrastructure 값에서 매핑한다.  
   단어: `Reminder` 상기시키는 것·알림. 여기서는 로컬 리마인더 알림 · `Authorization` 권한 부여·허가. 여기서는 iOS 알림 권한 · `Setting` 설정·현재 설정 값. 여기서는 사용자가 정해 둔 알림 권한 상태
-- **`ReminderAuthorizationStatus`** `enum` · public · [ReminderAuthorizationStatus.swift:3](../../../sources/Projects/Data/Notification/Models/ReminderAuthorizationStatus.swift#L3) · 채택: Equatable, Sendable  
+- **`ReminderAuthorizationStatus`** `enum` · public · `ReminderAuthorizationStatus.swift:3` · 채택: Equatable, Sendable  
   알림 권한 요청의 결과를 authorized·declined·previouslyDenied 세 case로 표현한다. LocalReminderNotifier.requestAuthorization()의 반환값이며 ReminderNotificationClient가 Infrastructure 값에서 매핑한다.  
   단어: `Reminder` 상기시키는 것·알림. 여기서는 로컬 리마인더 알림 · `Authorization` 권한 부여·허가. 여기서는 iOS 알림 권한 요청 · `Status` 상태·결과. 여기서는 권한 요청 직후의 허용·거절·이전 거부 결과
-- **`ReminderNotification`** `struct` · public · [ReminderNotification.swift:3](../../../sources/Projects/Data/Notification/Models/ReminderNotification.swift#L3) · 채택: Equatable, Sendable  
+- **`ReminderNotification`** `struct` · public · `ReminderNotification.swift:3` · 채택: Equatable, Sendable  
   예약할 로컬 리마인더 알림의 내용을 identifier·title·body로 표현하는 값이다. LocalReminderNotifier.schedule(_:at:)의 입력이며 Composition의 GenerationReminderSchedulerAdapter가 만들고 ReminderNotificationClient가 LocalNotificationRequest로 변환한다.  
   단어: `Reminder` 상기시키는 것·알림. 여기서는 퀴즈 생성 완료 등을 알려 주는 리마인더 · `Notification` 알림. 여기서는 iOS 로컬 알림 한 건의 식별자·제목·본문
 

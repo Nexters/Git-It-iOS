@@ -2,13 +2,13 @@
 
 **입력**: `/specs/034-package-dependency-enforcement/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md)(필수), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/README.md](./contracts/README.md), [quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md)(필수), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md), [패키지 의존성 검사 도구 계약(README.md)](./contracts/README.md), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를 실행 기준선으로 고정한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 필요한 경우에만 만든다.
 
 **테스트**: FR-009가 도구 회귀 테스트를 요구하므로 도구 테스트 작업을 구현 앞에 둔다. 분할은 공개 동작을 바꾸지 않으므로 새 Swift 테스트를 만들지 않고 기존 Composition 테스트를 축별 target으로 옮겨 회귀를 확인한다.
 
-**구성**: [plan.md](./plan.md)의 실행 단위 U1, I2, U3, U4, I5, U6, U7을 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S4]` 라벨로 추적한다.
+**구성**: [구현 계획(plan.md)](./plan.md)의 실행 단위 U1, I2, U3, U4, I5, U6, U7을 최상위 구조로 사용하고, 변경 시나리오는 각 단위 안에서 `[S1]`~`[S4]` 라벨로 추적한다.
 
 ## 형식: `[ID] [P?] [시나리오?] 설명`
 
@@ -20,7 +20,7 @@
 
 - 검사 도구(FR-001~FR-014, U1~U4)를 분할(FR-015~FR-019, I5·U6)보다 먼저 둔다. 분할 단위는 도구가 위반 0을 유지하는지로 회귀를 확인한다.
 - 패키지에 속하지 않는 파일의 책임: `tools/package-dependencies/**`는 U1(단, `config/source-roots`의 분할 반영은 I5), 경로·셸 검증 등록 파일은 U3, 훅·CI 파일은 U4, `docs/package-rules/composition.md`는 U7.
-- I2와 I5는 다중 패키지 단위다. 근거는 [plan.md](./plan.md)의 "I2를 App과 Composition 묶음으로 두는 근거"와 "I5를 다중 패키지 단위로 두는 근거"에 있다.
+- I2와 I5는 다중 패키지 단위다. 근거는 [구현 계획(plan.md)](./plan.md)의 "I2를 App과 Composition 묶음으로 두는 근거"와 "I5를 다중 패키지 단위로 두는 근거"에 있다.
 - 작업 트리의 사용자 소유 변경(`.agents/`, `.gitignore`, `AGENTS.md`, `Makefile`, `docs/registry/`, `tools/**`의 기존 수정, UI `Chip.swift`, Feature `ShareRegistrationTestSupport.swift`)과 이 명세가 다루지 않는 파일의 포맷 변경은 stage하지 않는다.
 
 ---
@@ -31,25 +31,25 @@
 
 **관련 변경 시나리오**: S1, S2
 
-**독립 테스트**: 회귀 테스트가 통과하고, 저장소 전체 실행이 [research.md](./research.md) 4절의 미선언 import 6건을 정확히 보고한다.
+**독립 테스트**: 회귀 테스트가 통과하고, 저장소 전체 실행이 [조사 문서(research.md)](./research.md) 4절의 미선언 import 6건을 정확히 보고한다.
 
 ### 준비
 
-- [X] T001 [no-write] 적용 전 지표를 측정해 이 파일의 "기준선 기록" 절에 적는다 — Composition target별 의존 수([quickstart.md](./quickstart.md) 4.1 명령), `sources/Projects/Composition/Adapter` 아래 Swift 파일 수, `tools/githooks/pre-commit.d/enabled`의 활성 단계 수
+- [X] T001 [no-write] 적용 전 지표를 측정해 이 파일의 "기준선 기록" 절에 적는다 — Composition target별 의존 수([빠른 시작 안내(quickstart.md)](./quickstart.md) 4.1 명령), `sources/Projects/Composition/Adapter` 아래 Swift 파일 수, `tools/githooks/pre-commit.d/enabled`의 활성 단계 수
 
 ### 테스트
 
-- [X] T002 [S1] [S2] `tools/package-dependencies/tests/test-package-dependencies.sh`를 만든다. `mktemp -d`에 fixture 저장소(아키텍처 문서, switch·배열 형식이 섞인 `<패키지>ModuleName.swift` 7개, `repository-paths.json`, Swift 소스)를 만들고 `GIT_IT_PATHS_FILE`과 `PACKAGE_DEPENDENCIES_CONFIG_DIR`로 주입해 `bin/run.sh`를 실행한다. [research.md](./research.md) 6절의 12개 경우를 종료 코드와 규칙 이름으로 확인한다. 실행 권한을 준다
+- [X] T002 [S1] [S2] `tools/package-dependencies/tests/test-package-dependencies.sh`를 만든다. `mktemp -d`에 fixture 저장소(아키텍처 문서, switch·배열 형식이 섞인 `<패키지>ModuleName.swift` 7개, `repository-paths.json`, Swift 소스)를 만들고 `GIT_IT_PATHS_FILE`과 `PACKAGE_DEPENDENCIES_CONFIG_DIR`로 주입해 `bin/run.sh`를 실행한다. [조사 문서(research.md)](./research.md) 6절의 12개 경우를 종료 코드와 규칙 이름으로 확인한다. 실행 권한을 준다
 
 ### 구현
 
-- [X] T003 [P] [S2] `tools/package-dependencies/config/allowed-dependencies`를 [research.md](./research.md) 1절 형식으로 만든다. 값은 아키텍처 3.1 표와 같다
+- [X] T003 [P] [S2] `tools/package-dependencies/config/allowed-dependencies`를 [조사 문서(research.md)](./research.md) 1절 형식으로 만든다. 값은 아키텍처 3.1 표와 같다
 - [X] T004 [P] [S1] `tools/package-dependencies/config/source-roots`를 만든다. 현재 target 41개 각각의 `<target> <GIT_IT_PROJECTS_ROOT 기준 루트>` 한 줄 (예: `GitItTests App/Tests/GitIt`, `Feature Feature`, `FeatureTests Feature/Tests`, `UIComponentTests UI/Tests/Component/Unit`)
-- [X] T005 [P] [S1] `tools/package-dependencies/core/rules-policy.sh`에 argv만 받는 순수 정책을 만든다 — 패키지 조합 허용 판정, 규칙·오류 종류별 이유와 조치 문장([contracts/README.md](./contracts/README.md) 2절)
+- [X] T005 [P] [S1] `tools/package-dependencies/core/rules-policy.sh`에 argv만 받는 순수 정책을 만든다 — 패키지 조합 허용 판정, 규칙·오류 종류별 이유와 조치 문장([패키지 의존성 검사 도구 계약(README.md)](./contracts/README.md) 2절)
 - [X] T006 [P] [S2] `tools/package-dependencies/core/architecture-table.sh`에 3.1 표를 읽어 `패키지<TAB>정렬된 허용 목록` 레코드를 쓰는 adapter를 만든다. 제목·머리행·행이 없으면 `table-unreadable`
-- [X] T007 [P] [S1] `tools/package-dependencies/core/manifest.sh`에 모듈 목록, target 블록(switch·배열 형식), `.from`·`.target`·`productionTarget` 선언을 줄 번호와 함께 레코드로 쓰는 adapter를 만든다([research.md](./research.md) 2절)
-- [X] T008 [P] [S1] `tools/package-dependencies/core/imports.sh`에 대상 Swift 파일을 한 번의 `find … -exec awk … {} +`로 읽어 내부 import 후보를 `경로<TAB>줄<TAB>모듈`로 쓰는 adapter를 만든다. 블록 주석(중첩)·여러 줄 문자열·줄 주석을 건너뛰고 속성·종류 키워드를 허용한다([research.md](./research.md) 4절)
-- [X] T009 [S1] [S2] `tools/package-dependencies/core/run.sh`에 유스케이스를 만든다 — 설정 검증 → 표 대응 → manifest 일관성 → source root 일관성 → import 판정 → 정렬 보고([data-model.md](./data-model.md) 1.8·1.9절)
+- [X] T007 [P] [S1] `tools/package-dependencies/core/manifest.sh`에 모듈 목록, target 블록(switch·배열 형식), `.from`·`.target`·`productionTarget` 선언을 줄 번호와 함께 레코드로 쓰는 adapter를 만든다([조사 문서(research.md)](./research.md) 2절)
+- [X] T008 [P] [S1] `tools/package-dependencies/core/imports.sh`에 대상 Swift 파일을 한 번의 `find … -exec awk … {} +`로 읽어 내부 import 후보를 `경로<TAB>줄<TAB>모듈`로 쓰는 adapter를 만든다. 블록 주석(중첩)·여러 줄 문자열·줄 주석을 건너뛰고 속성·종류 키워드를 허용한다([조사 문서(research.md)](./research.md) 4절)
+- [X] T009 [S1] [S2] `tools/package-dependencies/core/run.sh`에 유스케이스를 만든다 — 설정 검증 → 표 대응 → manifest 일관성 → source root 일관성 → import 판정 → 정렬 보고([데이터 모델(data-model.md)](./data-model.md) 1.8·1.9절)
 - [X] T010 [S1] `tools/package-dependencies/bin/run.sh`에 공개 진입점을 만든다 — 인자 검증, `repository-paths.sh --absolute`로 경로 키 3개 해석, `PACKAGE_DEPENDENCIES_CONFIG_DIR` 기본값, 임시 디렉터리와 trap, core source. 실행 권한을 준다
 
 ### 단위 검증
@@ -152,13 +152,13 @@
 
 **관련 변경 시나리오**: S4
 
-**독립 테스트**: `CompositionAdapter` 참조가 저장소에서 사라지고, 분할 target 4개의 의존 수가 [data-model.md](./data-model.md) 2절과 같다.
+**독립 테스트**: `CompositionAdapter` 참조가 저장소에서 사라지고, 분할 target 4개의 의존 수가 [데이터 모델(data-model.md)](./data-model.md) 2절과 같다.
 
 **통합 검증**: 도구 위반 0, `tuist generate`, `App`·`Composition` scheme 빌드, `Composition` scheme 테스트 수가 분할 전과 같음.
 
 ### 구현 — Tuist
 
-- [X] T032 [S4] `sources/Tuist/ProjectDescriptionHelpers/Projects/CompositionModuleName.swift`에서 `CompositionAdapter`·`CompositionAdapterTests`를 `CompositionShared`, `CompositionAuthentication`, `CompositionAuthenticationTests`, `CompositionLearningProject`, `CompositionLearningProjectTests`, `CompositionMember`, `CompositionMemberTests`로 바꾼다. 의존은 [data-model.md](./data-model.md) 2.1~2.4절, `CompositionApp`은 `CompositionAdapter` 대신 세 축 target, `CompositionShareExtension`은 Authentication·LearningProject target을 참조하고 나머지 선언은 유지한다. `CompositionAppTests`와 `CompositionShareExtensionTests`의 추가 의존에서 `CompositionAdapter`를 빼고 필요한 축 target을 넣는다
+- [X] T032 [S4] `sources/Tuist/ProjectDescriptionHelpers/Projects/CompositionModuleName.swift`에서 `CompositionAdapter`·`CompositionAdapterTests`를 `CompositionShared`, `CompositionAuthentication`, `CompositionAuthenticationTests`, `CompositionLearningProject`, `CompositionLearningProjectTests`, `CompositionMember`, `CompositionMemberTests`로 바꾼다. 의존은 [데이터 모델(data-model.md)](./data-model.md) 2.1~2.4절, `CompositionApp`은 `CompositionAdapter` 대신 세 축 target, `CompositionShareExtension`은 Authentication·LearningProject target을 참조하고 나머지 선언은 유지한다. `CompositionAppTests`와 `CompositionShareExtensionTests`의 추가 의존에서 `CompositionAdapter`를 빼고 필요한 축 target을 넣는다
 - [X] T033 [P] [S4] `sources/Tuist/ProjectDescriptionHelpers/ProjectName.swift`의 Composition `buildTargets`·`testTargets`를 분할 target 목록으로 바꾼다
 - [X] T034 [P] [S4] `sources/Tuist/ProjectDescriptionHelpers/AllTestsScheme.swift`의 `CompositionAdapterTests` 항목을 `CompositionAuthenticationTests`, `CompositionLearningProjectTests`, `CompositionMemberTests` 세 항목으로 바꾼다
 - [X] T035 [P] [S4] `sources/Tuist/ProjectDescriptionHelpers/Projects/AppModuleName.swift`의 `ShareExtension` target에서 `.fromComposition(.CompositionAdapter)`를 지운다
@@ -186,7 +186,7 @@
 
 ### 단위 검증
 
-- [X] T048 [no-write] [S4] `tools/package-dependencies/bin/run.sh`가 위반 0인지, [quickstart.md](./quickstart.md) 4.2 명령이 `CompositionAdapter` 참조 0과 `Adapter` 아래 Swift 파일 0을 보이는지 확인한다
+- [X] T048 [no-write] [S4] `tools/package-dependencies/bin/run.sh`가 위반 0인지, [빠른 시작 안내(quickstart.md)](./quickstart.md) 4.2 명령이 `CompositionAdapter` 참조 0과 `Adapter` 아래 Swift 파일 0을 보이는지 확인한다
 - [X] T049 [no-write] [S4] `sources`에서 `tuist generate --no-open` 후 `App`·`Composition` scheme 빌드와 `Composition` scheme 테스트를 실행해 빌드 성공과 테스트 합계가 분할 전과 같은지 확인하고, 이 파일의 "기준선 기록"에 테스트 수를 적는다
 
 **진행 점검**: T032~T049의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 계속한다.
@@ -199,11 +199,11 @@
 
 **관련 변경 시나리오**: S4
 
-**독립 테스트**: [quickstart.md](./quickstart.md) 4.1의 의존 수가 모든 Composition target에서 6 이하이고 `CompositionShared`의 Domain·Data 선언이 0이다.
+**독립 테스트**: [빠른 시작 안내(quickstart.md)](./quickstart.md) 4.1의 의존 수가 모든 Composition target에서 6 이하이고 `CompositionShared`의 Domain·Data 선언이 0이다.
 
 ### 구현 — 축 조립
 
-- [X] T050 [P] [S4] `sources/Projects/Composition/Authentication/Assemblies/AuthenticationAssembly.swift`에 `static func migrateSessionKeychain(sharedKeychainStore:)`와 `init`의 `sharedDefaults: UserDefaults? = AppGroupUserDefaults.makeShared()` 인자, 공개 `recordSharedSessionState`를 추가한다([data-model.md](./data-model.md) 3절)
+- [X] T050 [P] [S4] `sources/Projects/Composition/Authentication/Assemblies/AuthenticationAssembly.swift`에 `static func migrateSessionKeychain(sharedKeychainStore:)`와 `init`의 `sharedDefaults: UserDefaults? = AppGroupUserDefaults.makeShared()` 인자, 공개 `recordSharedSessionState`를 추가한다([데이터 모델(data-model.md)](./data-model.md) 3절)
 - [X] T051 [P] [S4] `sources/Projects/Composition/Authentication/Assemblies/SessionAvailabilityAssembly.swift`를 만든다 — `init(keychainStore:sharedDefaults:)`, `resolveSessionAvailability`, `accessTokenProvider`. 동작은 현재 `ShareExtensionComposition.live`의 두 closure와 같다
 - [X] T052 [P] [S4] `sources/Projects/Composition/Member/Assemblies/MemberAssembly.swift`에 `makeRegisterCurrentDevice(keychainStore:appVersion:osVersion:deviceTokenProvider:)`를 추가하고 공개 `repository`를 내부 저장으로 바꾼다
 - [X] T053 [P] [S4] `sources/Projects/Composition/LearningProject/Assemblies/GenerationReminderAssembly.swift`에 `static func makePendingReminderEnqueue(sharedDefaults:)`를 추가한다
@@ -220,7 +220,7 @@
 
 ### 단위 검증
 
-- [X] T058 [no-write] [S4] [quickstart.md](./quickstart.md) 4.1 명령으로 모든 Composition target 의존 수 6 이하와 `CompositionShared`의 Domain·Data 선언 0을 확인하고, 도구 위반 0을 확인한다
+- [X] T058 [no-write] [S4] [빠른 시작 안내(quickstart.md)](./quickstart.md) 4.1 명령으로 모든 Composition target 의존 수 6 이하와 `CompositionShared`의 Domain·Data 선언 0을 확인하고, 도구 위반 0을 확인한다
 - [X] T059 [no-write] [S4] `sources`에서 `tuist generate --no-open` 후 `App`·`Composition` scheme 빌드와 `Composition` scheme 테스트를 실행해 T049와 같은 테스트 합계가 통과하는지 확인한다
 
 **진행 점검**: T050~T059의 변경 파일과 검증 결과를 보고하고 다음 실행 단위로 계속한다.
@@ -253,7 +253,7 @@
 - [ ] T063 [no-write] `./tools/script-tests/bin/run.sh`와 `./tools/script-verification/bin/run.sh`가 성공하는지 확인한다
 - [ ] T064 [no-write] `sources`에서 `tuist generate --no-open` 후 `GIT_IT_PROJECT_BUILD_RUNNER build`로 전체 공유 scheme Debug 빌드 성공과 `AllTests` scheme의 분할 target 목록을 확인한다(SC-008)
 - [ ] T065 [no-write] `AppTests`와 `Composition` scheme 테스트의 성공·실패 목록이 명세 시작 전과 같은지 확인한다(SC-009). `AppTests`의 기존 실패 `AppRootFeature root 전환` 19건은 기준선이다
-- [X] T066 [no-write] "기준선 기록"의 지표를 다시 재고 [research.md](./research.md) 10절 예상값과 대조한다
+- [X] T066 [no-write] "기준선 기록"의 지표를 다시 재고 [조사 문서(research.md)](./research.md) 10절 예상값과 대조한다
 
 ---
 
@@ -279,7 +279,7 @@
 - **T012**: 실측 위반 6건, 저장소 전체 실행 0.3초 안팎.
 - **T018**: 사용자가 doc-registry 관련 미커밋 변경을 직접 스태시했고, 남은 `tools/script-tests/core/tests.sh`·`tools/script-verification/config/verification.conf`의 같은 변경도 스태시하라고 지시했다(`stash@{0}` "doc-registry 등록 잔여"). 다섯 파일이 HEAD와 같아진 뒤 이 명세의 줄만 추가했다.
 - **T024**: `repository-paths.sh GIT_IT_PACKAGE_DEPENDENCY_RUNNER`와 `script-verification/bin/run.sh`는 성공. `script-tests/bin/run.sh`는 `tools/repository-paths/tests/test-no-hardcoded-paths.sh` 하나가 실패한다. 원인은 `d9e7517`에서 커밋된 `.agents/skills/fix-project-swift-lint/agents/openai.yaml`의 `sources/Projects` 문구이며 이 명세의 변경과 무관한 기존 실패다. 나머지 셸 회귀는 통과했다.
-- **T030**: CI job을 `ubuntu-latest`가 아니라 `macos-26`에서 실행한다. 공개 경로 판독기 `repository-paths.sh`가 `/usr/bin/plutil`을 쓰므로 경로 적재 단계가 macOS를 요구한다([research.md](./research.md) 7절의 러너 결정 보정). 도구 본체는 여전히 `rg` 없이 POSIX 도구만 쓴다. 새 job은 기존 `test_job` 범위 검사와 겹치지 않도록 `script-quality`와 `swift-lint` 사이에 두었다.
+- **T030**: CI job을 `ubuntu-latest`가 아니라 `macos-26`에서 실행한다. 공개 경로 판독기 `repository-paths.sh`가 `/usr/bin/plutil`을 쓰므로 경로 적재 단계가 macOS를 요구한다([조사 문서(research.md)](./research.md) 7절의 러너 결정 보정). 도구 본체는 여전히 `rg` 없이 POSIX 도구만 쓴다. 새 job은 기존 `test_job` 범위 검사와 겹치지 않도록 `script-quality`와 `swift-lint` 사이에 두었다.
 - **T029**: `enabled`의 주석 처리된 단계 목록에 `# package-dependencies`를 `# swift-format` 다음에 추가했다.
 - **T046**: `AppCompositionPublicSurfaceTests.swift`는 축 target 타입을 쓰지 않아 `CompositionAdapter` import를 지우기만 했고, 나머지 네 파일은 `SessionRecordCoding`·Authentication Adapter만 쓰므로 `CompositionAuthentication`으로 바꿨다. 이동·수정한 테스트 파일에 이전 빌드의 FormatSwift 정규화 결과(import 정렬, 한 줄 `if` 전개)가 있어 plan의 기준선 규칙대로 이 단위에 포함했다. 비어 남은 `Composition/Adapter/`의 추적되지 않는 `.DS_Store`는 디렉터리와 함께 지웠다.
 - **I5 커밋 분리 사고**: staging 명령이 이동 전 경로 때문에 실패했는데 뒤이은 `git commit`이 실행돼, `4212760`에는 `git mv`로 미리 stage된 순수 이름 변경 41개만 들어갔다. 이 커밋은 단독으로 빌드되지 않는다. amend·reset을 쓰지 않는 규칙에 따라 manifest, import, 접근 수준, 새 test double, `source-roots`, 이 기록을 바로 다음 커밋에 담았다. 두 커밋을 합친 상태에서 T048·T049 검증을 통과했다.

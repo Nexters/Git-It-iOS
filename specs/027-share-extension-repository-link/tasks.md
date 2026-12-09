@@ -7,14 +7,14 @@ description: "공유 시트에서 GitHub 저장소를 등록하는 Share Extensi
 
 **입력**: `/specs/027-share-extension-repository-link/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/](./contracts/)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [계약 문서 폴더(contracts/)](./contracts/)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
 선택한다.
 
-**테스트**: 명세 9절 검증 항목과 [quickstart.md](./quickstart.md)가 단위 검증 범위를 지정하므로
+**테스트**: 명세 9절 검증 항목과 [빠른 시작 안내(quickstart.md)](./quickstart.md)가 단위 검증 범위를 지정하므로
 테스트 작업을 포함한다. 프로젝트 기본인 Swift Testing과 한국어 동작 문장 이름을 사용한다.
 
 **구성**: 실행 단위를 최상위 구조로 사용하고 변경 시나리오는 각 단위 안에서 추적한다.
@@ -34,7 +34,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 ## 실행 단위 순서와 근거
 
 적용 대상은 Infrastructure → Composition → Feature → App이다. 순서 근거는
-[아키텍처 문서](../../docs/architecture.md) 7.1의 의존 방향이며 Domain·Data·UI는 이 명세의
+[아키텍처 문서(architecture.md)](../../docs/architecture.md) 7.1의 의존 방향이며 Domain·Data·UI는 이 명세의
 변경 대상이 아니다. 단위 1·2·3·7은 분리하면 컴파일되지 않는 다중 패키지 integration unit이고,
 단위 4·5·6은 단일 패키지 단위다.
 
@@ -188,7 +188,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 **관련 변경 시나리오**: S1, S2
 
 **독립 검증**: 마커 유무·로그인 여부·토큰 만료 조합에서 `SessionAvailability` 판정이
-[data-model.md](./data-model.md) 표와 일치하고, 이전 실패 시 기존 항목이 보존된다.
+[데이터 모델(data-model.md)](./data-model.md) 표와 일치하고, 이전 실패 시 기존 항목이 보존된다.
 
 ### 테스트
 
@@ -227,7 +227,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **관련 변경 시나리오**: S1, S2, S3
 
-**독립 검증**: 조립 루트가 [contracts/share-extension-composition.md](./contracts/share-extension-composition.md)의
+**독립 검증**: 조립 루트가 [Extension 조립 루트 계약(share-extension-composition.md)](./contracts/share-extension-composition.md)의
 공개 표면만 노출하고 원격 푸시 target에 의존하지 않는다.
 
 ### 테스트
@@ -257,7 +257,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **관련 변경 시나리오**: S1, S2, S3
 
-**독립 검증**: [data-model.md](./data-model.md)의 상태 전이표 전체가 TestStore로 검증되고,
+**독립 검증**: [데이터 모델(data-model.md)](./data-model.md)의 상태 전이표 전체가 TestStore로 검증되고,
 Domain 계약과 디자인 시스템만 참조하며, 실패 경로마다 구분되는 진단 이벤트가 발신된다.
 
 ### 테스트
@@ -316,7 +316,7 @@ Domain 계약과 디자인 시스템만 참조하며, 실패 경로마다 구분
 ### 구현
 
 - [ ] T054 [S2] `sources/Projects/App/ShareExtension/SharedItemURLResolver.swift`에 공유 항목에서 URL을 얻는 규칙을 구현한다
-- [ ] T054a [P] [S2] [S3] `sources/Projects/App/ShareExtension/ShareRegistrationDiagnosticLog.swift`에 진단 이벤트를 `os.Logger`로 기록하는 구현을 작성한다. subsystem과 category는 [contracts/share-extension-ui.md](./contracts/share-extension-ui.md)의 값을 사용하고 원격 전송 경로를 두지 않는다
+- [ ] T054a [P] [S2] [S3] `sources/Projects/App/ShareExtension/ShareRegistrationDiagnosticLog.swift`에 진단 이벤트를 `os.Logger`로 기록하는 구현을 작성한다. subsystem과 category는 [Extension 화면 동작 계약(share-extension-ui.md)](./contracts/share-extension-ui.md)의 값을 사용하고 원격 전송 경로를 두지 않는다
 - [ ] T055 [S1] `sources/Projects/App/ShareExtension/ShareViewController.swift`에 Extension 진입점을 구현한다. 조립 루트와 진단 기록 구현을 주입해 화면을 표시하고, 호스트 앱이 배경으로 비치도록 투명 배경과 카드 표시를 구성하며, 종료 시 Extension 컨텍스트를 완료한다
 - [ ] T056 [P] [S1] `sources/Projects/App/ShareExtension/ShareExtensionEndpointHost.swift`에 자기 번들 Info.plist에서 API·외부 저장소 호스트를 읽는 해석기를 구현한다
 - [ ] T057 [P] [S1] `sources/Projects/App/ShareExtension/Info.plist`에 web URL 1건으로 한정한 활성화 규칙과 호스트 구성 키를 정의한다
@@ -344,7 +344,7 @@ Domain 계약과 디자인 시스템만 참조하며, 실패 경로마다 구분
 필수 `after_implement` hook을 마친 뒤 그 단위를 최종 commit한다.
 
 - [ ] T065 [no-write] build runner의 `build`, `compile`, `test`를 순서대로 실행하고 결과를 기록한다
-- [ ] T066 [no-write] [S1] [S2] [S3] [quickstart.md](./quickstart.md)의 단위 검증 표가 요구하는 항목이 모두 통과했는지 확인하고, Console에서 실패 경로별 진단 로그가 구분되며 토큰·개인정보가 없는지 확인한 뒤, 실기기 수동 검증 중 수행하지 못한 항목을 미검증 범위로 기록한다
+- [ ] T066 [no-write] [S1] [S2] [S3] [빠른 시작 안내(quickstart.md)](./quickstart.md)의 단위 검증 표가 요구하는 항목이 모두 통과했는지 확인하고, Console에서 실패 경로별 진단 로그가 구분되며 토큰·개인정보가 없는지 확인한 뒤, 실기기 수동 검증 중 수행하지 못한 항목을 미검증 범위로 기록한다
 - [ ] T067 [no-write] Extension target이 `FirebaseCore`·`FirebaseMessaging`을 링크하지 않고, 세션 갱신 경로를 조립하지 않으며, 앱 실행·배지 설정 등 애플리케이션 단위 API를 호출하지 않는지 의존성과 조립 루트, Extension 소스로 확인한다
 
 ## 의존성과 실행 순서
@@ -394,4 +394,4 @@ Domain 계약과 디자인 시스템만 참조하며, 실패 경로마다 구분
 - 최소 가치 범위는 S1이며, 그 완결에는 단위 1~7이 모두 필요하다. Extension 진입 자체가 S1의
   전제이므로 중간 단위만으로는 사용자에게 검증 가능한 가치를 만들지 못한다.
 - 실기기 검증이 필요한 항목(공유 시트 노출, access group 접근, 메모리 측정)은
-  [quickstart.md](./quickstart.md)의 수동 검증 절차를 따르고 수행 여부를 PR에 정확히 남긴다.
+  [빠른 시작 안내(quickstart.md)](./quickstart.md)의 수동 검증 절차를 따르고 수행 여부를 PR에 정확히 남긴다.

@@ -78,11 +78,11 @@ This is our only expedited review request. Thank you for considering it.
 - **긴급 심사는 통과를 보장하지 않습니다.** 순서만 앞당깁니다. 리젝되면 수정 후 다시
   대기열에 들어가며, 남은 48시간으로는 두 번째 사이클을 감당하기 어렵습니다.
 - **최소 5분 대기가 가장 큰 리젝 위험입니다.**
-  ([GenerationWaitPolicy.swift:18](../../sources/Projects/Domain/LearningProject/Models/LearningProject/GenerationWaitPolicy.swift#L18)의
-  `minimumWait: 300`) [심사 노트](app-store-review-notes.md)의 해당 문단을 반드시 채워
+  ([GenerationWaitPolicy.swift:3](../../sources/Projects/Domain/UseCaseInterface/ProjectGeneration/Models/GenerationWaitPolicy.swift#L3)의
+  `minimumWait: 300`) [심사 노트(app-store-review-notes.md)](app-store-review-notes.md)의 해당 문단을 반드시 채워
   제출하세요.
 - **AI 생성 콘텐츠 신고 경로가 없습니다.** 지침 1.2로 문의가 오면 즉시 대응할 수 없으므로,
-  [심사 노트의 마지막 절](app-store-review-notes.md)에 적힌 한계를 알고 있어야 합니다.
+  [심사 노트의 마지막 절(app-store-review-notes.md)](app-store-review-notes.md)에 적힌 한계를 알고 있어야 합니다.
 - **업로드한 빌드 7이 제출하려는 커밋을 담고 있는지 확인하세요.** 아카이브 시점 이후
   커밋이 쌓이면 저장소 상태와 심사 대상 빌드가 어긋납니다.
 
@@ -98,7 +98,7 @@ This is our only expedited review request. Thank you for considering it.
 ## 제출 전 확인 목록
 
 - [ ] App Store Connect에서 1.0.0(빌드 7) 제출을 끝내고 상태가 `Waiting for Review`다
-- [ ] [심사 노트](app-store-review-notes.md)의 `<<...>>` 자리를 실제 값으로 채웠다
+- [ ] [심사 노트(app-store-review-notes.md)](app-store-review-notes.md)의 `<<...>>` 자리를 실제 값으로 채웠다
 - [ ] 위 요청문의 Apple ID·제출 일시·행사 URL을 채웠다
 - [ ] 넣은 저장소 URL로 생성이 끝까지 성공하는 것을 직접 확인했다
 - [ ] 개인정보 처리방침·이용약관 URL이 열린다

@@ -1,6 +1,6 @@
 # 조사: 비로그인(게스트) 모드
 
-**기능**: [spec.md](spec.md) | **계획**: [plan.md](plan.md) | **작성일**: 2026-09-19
+**기능**: [기능 명세(spec.md)](spec.md) | **계획**: [구현 계획(plan.md)](plan.md) | **작성일**: 2026-09-19
 
 ## R1. 세션 모드(메인 화면 접근 수준)를 어디에 둘 것인가
 
@@ -10,7 +10,7 @@
 - 근거: 비로그인 여부는 메인 화면 수명 안의 표시 정책이다. FR-003에 따라 기기에 저장하지 않으므로 Domain·Data에
   세션 모드 저장소를 새로 만들 이유가 없다. `AppEntryFeature`의 복원 결과(`restoreSignIn`)는 로그인 사용자만
   다루므로 변경하지 않는다.
-- Router 컨벤션 정합성: [Router 컨벤션](../../docs/conventions/tca/navigation/router.md)은 Router `State`에 전환
+- Router 컨벤션 정합성: [Router 컨벤션(router.md)](../../docs/conventions/tca/navigation/router.md)은 Router `State`에 전환
   상태만 두고, Router보다 긴 생명주기가 필요한 상태의 정본은 상위가 소유하도록 한다. `access`는 두 조건을 모두
   만족하므로 Router가 정본을 소유한다.
   - 전환 상태다: `access`는 셸 흐름의 활성 화면 값(`selectedTab`)이 가질 수 있는 값, 즉 선택 가능한 탭을
@@ -40,7 +40,7 @@
 ## R3. 비로그인 상태의 로그인 흐름(그 자리에서 Apple 로그인)
 
 - 결정: `Feature/MainShell/Router/GuestSignInFeature`를 새로 만들고 `MainShellRouterFeature`가 자식으로
-  소유한다. 화면이 없는 관심사 Feature이므로 [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)의
+  소유한다. 화면이 없는 관심사 Feature이므로 [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)의
   1뎁스 중 화면 폴더를 만들 수 없고, 같은 조건의 `OnboardingExitFeature`가 `Onboarding/Router/`에 있는 선례를
   따른다. 순서는 다음과 같다.
   1. `input(.start)` → 자식 `LegalAgreementFeature`에 `input(.load)`를 보내 문서 목록과 기기의 약관 동의 기록
@@ -57,7 +57,7 @@
   `TutorialFeature`는 페이지·디버그용 계정 초기화(`deletesCompletedAccountOnSignIn`) 책임까지 가지므로 재사용하지
   않는다. 디버그 초기화는 튜토리얼 경로에만 적용한다.
 - 약관 자식 State 수명(예외): `legalAgreement`는 optional이 아니라 `GuestSignInFeature.State`가 항상 보유한다.
-  [State 형태 컨벤션](../../docs/conventions/tca/state/shape.md)은 자식 수명을 optional·`@Presents`로 드러내도록
+  [State 형태 컨벤션(shape.md)](../../docs/conventions/tca/state/shape.md)은 자식 수명을 optional·`@Presents`로 드러내도록
   하고 항상 보유는 순차 흐름 Router에만 허용하므로, 이 결정은 컨벤션 예외다. 이유: 자식은 약관 화면 표시
   (`agreeingToPolicies`)뿐 아니라 표시 전 판정(`checkingConsent`)에도 쓰이며, 한 번 불러온 문서 목록과
   `isStoredConsentValid`를 다음 로그인 시도에서 재사용해 약관 문서 요청을 반복하지 않는다(온보딩 라우터와 같은
@@ -69,7 +69,7 @@
     약관 문서를 다시 요청하고, 판정 단계와 표시 단계의 생성 시점 분기가 늘어나 기각.
   - 온보딩 route로 전환해 튜토리얼 로그인 재사용: FR-011(메인 화면에서 그 자리에서 로그인)에 위배되어 기각.
   - App이 로그인 흐름을 직접 소유: Feature 수명 안에서 끝나는 sheet·alert는 Feature가 소유한다는
-    [TCA Navigation 컨벤션](../../docs/conventions/tca/navigation.md)에 어긋나 기각.
+    [TCA Navigation 컨벤션(navigation.md)](../../docs/conventions/tca/navigation.md)에 어긋나 기각.
 
 ## R4. 로그인 후 추가 온보딩(직군·연차)과 중단
 
@@ -98,7 +98,7 @@
   색을 적용하는 대체안으로 바꾼다: (a) `TabContent.disabled(_:)`가 컴파일되지 않는다, (b) `Tab` label 안에서 기존
   아이콘 아래 `padding(.bottom, LayoutToken.tightSpacing)` 또는 `Text.designSystemStyled(_:style: .tabItem)` 제목
   스타일을 그대로 적용할 수 없다. 대체안에서는 탭 막대가 선택 입력을 막지 않고(Reducer가 거부) VoiceOver 비활성
-  안내도 없으므로 [ui-tab-shell 계약](contracts/ui-tab-shell.md)의 대체안 보장 범위를 따른다. 대체안 적용 사실과 이유는 `tasks.md`가 아니라 실행 단위 보고와 PR 본문에 남긴다(`speckit-implement`는
+  안내도 없으므로 [ui-tab-shell 계약(ui-tab-shell.md)](contracts/ui-tab-shell.md)의 대체안 보장 범위를 따른다. 대체안 적용 사실과 이유는 `tasks.md`가 아니라 실행 단위 보고와 PR 본문에 남긴다(`speckit-implement`는
   Constitution 원칙 5에 따라 `tasks.md`의 완료 표시만 수정할 수 있다).
 
 ## R6. 계정 데이터 요청 차단(FR-004, SC-002)
@@ -119,7 +119,7 @@
 
 ## R7. Figma 근거와 문구
 
-- 결정: 이번 기능에 대응하는 Figma 노드는 [Figma 노드 인덱스](../../.agents/skills/implement-figma-ui/references/figma-index.md)에
+- 결정: 이번 기능에 대응하는 Figma 노드는 [Figma 노드 인덱스(figma-index.md)](../../.agents/skills/implement-figma-ui/references/figma-index.md)에
   없고, 현재 세션에서는 Figma MCP 인증이 없어 새 노드를 조회할 수 없다. 따라서 새 레이아웃 값을 만들지 않고
   **같은 화면에 이미 구현된 배치와 기존 UIComponent·DesignSystem 토큰만** 재사용한다.
   - 홈 로그인 섹션: `HomeScreen.ProfileHeaderView`의 실패 상태 배치(제목·캡션 + `ActionButton.secondary(size: .small)`)를
@@ -152,7 +152,7 @@
   `Feature/Tests/MainShell/TestDoubles/MainShellAccountUseCaseStub.swift`로 옮기고, 설정한 `SignInResult`·약관 충족
   여부를 돌려주며 로그인 호출 수를 기록하도록 확장한다. 새 대역을 따로 만들지 않는다. `GuestSignInFeatureTests`도
   Onboarding 흐름의 `AccountUseCaseSignInMock` 대신 이 대역의 메서드를 클로저로 넘겨 쓴다.
-- 컨벤션 예외: [Feature 패키지 규칙 제약조건](../../docs/package-rules/feature.md)은 테스트에서도 Domain UseCase
+- 컨벤션 예외: [Feature 패키지 규칙 제약조건(feature.md)](../../docs/package-rules/feature.md)은 테스트에서도 Domain UseCase
   프로토콜을 Feature 안에서 구현하지 않도록 한다. 그러나 `MainShellRouterFeature.init`이 이미
   `account: any AccountUseCase`를 받고, 기존 `MainShellAccountUseCaseStub`·Home `ProjectUseCaseMock`도 같은 방식으로
   프로토콜을 구현한다. 이 기능은 새 프로토콜 구현을 추가하지 않고 기존 대역 하나를 승격·확장하는 데서 멈춘다.

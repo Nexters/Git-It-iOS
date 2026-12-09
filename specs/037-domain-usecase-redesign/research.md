@@ -1,6 +1,6 @@
 # 조사: 관심사별 Domain UseCase 재설계와 호출부 전환
 
-설계 결정의 정본은 [재설계 문서](../../docs/review/domain-usecase-redesign.md)의 결정 1–27입니다. 이 문서는
+설계 결정의 정본은 [재설계 문서(domain-usecase-redesign.md)](../../docs/review/domain-usecase-redesign.md)의 결정 1–27입니다. 이 문서는
 그 결정을 현재 코드(`760e1e3`)에 적용할 때 필요한 구현 판단만 기록합니다.
 
 ## R-01. 전환 순서 — 추가 후 전환, 마지막에 제거
@@ -32,7 +32,7 @@
   `Contracts`, `Errors`, `Models`, `UseCases`. 파일이 하나인 타입은 형태 폴더에 직접 둔다
   (`Domain/Account/UseCases/AccountUseCase.swift`, `Domain/Account/UseCases/Account.swift`). 테스트는
   `Domain/Tests/<관심사>/`. `DomainIdentifier`는 `Domain/Identifier/Models/`.
-- **근거**: [디렉터리·파일 컨벤션](../../docs/conventions/directory-file.md)의 소스 루트·형태·타입 패밀리 규칙.
+- **근거**: [디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md)의 소스 루트·형태·타입 패밀리 규칙.
 
 ## R-04. Tuist·의존성 검사
 
@@ -132,7 +132,7 @@
 
 - **결정**: 현재 방식(Router는 UseCase 존재 타입을 받고, 말단 Feature는 쓰는 동작 하나를 클로저로 받음)을 유지한다. Router
   init의 인자는 관심사 UseCase 7종으로 바뀌고, 말단 클로저의 모델·오류 타입이 새 모델로 바뀐다.
-- **근거**: [Domain 패키지 규칙](../../docs/package-rules/domain.md)의 "말단 화면 Feature는 자신이 쓰는 동작 하나만 클로저로
+- **근거**: [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md)의 "말단 화면 Feature는 자신이 쓰는 동작 하나만 클로저로
   받는다"와 D-ARCH-003.
 
 ## R-13. 기존 미커밋 변경

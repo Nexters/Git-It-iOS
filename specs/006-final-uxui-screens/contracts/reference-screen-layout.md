@@ -76,7 +76,7 @@
 ## Typography 적용
 
 참조 화면이 실제 사용하는 텍스트 역할만 Figma 로컬 스타일과 `TextStyleToken`에 대응한다.
-아래 여섯 토큰은 [디자인 토큰 정합 계약](./design-token-alignment.md)의 일치 항목이며,
+아래 여섯 토큰은 [디자인 토큰 정합 계약(design-token-alignment.md)](./design-token-alignment.md)의 일치 항목이며,
 `Caption 2`와 `ENG/Subtitle 3` 불일치는 참조 화면에서 사용하지 않으므로 이 표에 포함하지 않는다.
 
 | 화면 역할 | 사용 위치 | Figma 스타일 | `TextStyleToken` | 검증 |

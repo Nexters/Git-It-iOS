@@ -1,6 +1,6 @@
 # 조사: 사용자 노출 문자열 현지화 적용
 
-**기능**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md) | **작성일**: 2026-09-24
+**기능**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md) | **작성일**: 2026-09-24
 
 ## 현황 조사
 
@@ -71,7 +71,7 @@
     `AppEntry`, `Home`, `MainShell`, `Onboarding`, `ProjectDetail`, `ProjectList`,
     `ProjectRegistration`, `Quiz`, `Saved`, `Settings`, `ShareRegistration` 11개다.
   - `App/GitIt`: `sources/Projects/App/GitIt/Resources/Localizable.xcstrings` 하나.
-- **근거**: [shape-vocabulary](../../docs/conventions/file-vocabulary/shape-vocabulary.md)는
+- **근거**: [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md)는
   `Feature/<흐름>/Resources/`(흐름이 소유하는 자산), `UI/Component/Resources/`, `App/GitIt/Resources/`를
   이미 허용한다. `Feature`는 target이 하나라 테이블 이름이 target 안에서 유일해야 하며, 흐름 이름은
   유일하다. 흐름별 테이블은 생성 심볼을 `.Settings.<key>`처럼 흐름 단위로 묶어 소유 흐름을 드러낸다
@@ -87,7 +87,7 @@
   함께 쓰는 `UIComponent`·`GitIt`은 첫 단어가 반드시 컴포넌트·기능 이름이어야 키가 테이블 안에서 유일하다.
   점(`.`)·밑줄·공백은 쓰지 않는다.
 - **근거**: 생성 심볼 이름이 키에서 파생되므로 키 자체를 유효한 Swift 식별자로 두면 심볼 이름을
-  예측할 수 있다. [네이밍 — 필요한 최소 문맥](../../docs/conventions/naming/minimal-context.md)에 따라
+  예측할 수 있다. [네이밍 — 필요한 최소 문맥(minimal-context.md)](../../docs/conventions/naming/minimal-context.md)에 따라
   테이블이 주는 문맥은 반복하지 않는다. 같은 한국어 문구라도 용도가 다르면 다른 키를 둔다.
 - **검토한 대안**: `settings.profile.nicknameTitle`처럼 점으로 구분한 키 — 심볼 이름 변환 규칙이
   문서화되어 있지 않아 기각했다.
@@ -115,26 +115,26 @@
     하나를 두며, 멤버 이름은 키에서 중첩 enum 이름과 같은 첫 단어를 뗀 이름이다(예: 키
     `webSheetCloseAccessibilityLabel` → `LocalizedText.WebSheet.closeAccessibilityLabel`). 첫 단어가 중첩 enum
     이름과 다르면 키를 그대로 쓴다. 중첩으로 이미 드러난 문맥을 멤버 이름에 반복하지 않기 위해서다
-    ([네이밍 — 필요한 최소 문맥](../../docs/conventions/naming/minimal-context.md)). 본문은 생성 심볼을
+    ([네이밍 — 필요한 최소 문맥(minimal-context.md)](../../docs/conventions/naming/minimal-context.md)). 본문은 생성 심볼을
     `String(localized:)`로 해석하는 한 줄이다.
   - 호출부는 `LocalizedText.<중첩>.<멤버>`로 조회한다. View의 `Constant`는 현지화 문구를 소유하지 않는다.
   - 파일 배치:
     - `Feature`: `Feature/Shared/Localization/LocalizedText.swift`(루트)와 흐름별
       `Feature/Shared/Localization/LocalizedText+<흐름>.swift`
-      ([중첩 타입 분리](../../docs/conventions/file-vocabulary/nested-type-split.md)).
+      ([중첩 타입 분리(nested-type-split.md)](../../docs/conventions/file-vocabulary/nested-type-split.md)).
     - `UIComponent`: `UI/Component/Localization/LocalizedText.swift` 한 파일
-      ([UIComponent는 중첩 타입을 파일로 나누지 않는다](../../docs/conventions/ui-component/folder-file.md)).
+      ([UIComponent는 중첩 타입을 파일로 나누지 않는다(folder-file.md)](../../docs/conventions/ui-component/folder-file.md)).
     - `GitIt`: `App/GitIt/Localization/LocalizedText.swift` 한 파일.
 - **근거**:
   - 컴포넌트 공개 입력이 `String`이므로(FR-015로 공개 API 유지) 변환을 한 곳에 모은다.
   - `internal`이라 모듈마다 같은 이름을 써도 충돌하지 않고, 다른 모듈의 문구를 참조할 수 없어
     모듈 소유(FR-005)가 컴파일러로 보장된다.
   - 이름은 “현지화된 표시 문구”라는 책임을 드러낸다. `L10n`은
-    [축약 규칙](../../docs/conventions/naming/abbreviation.md)에 맞지 않고, `Strings`는 책임이
+    [축약 규칙(abbreviation.md)](../../docs/conventions/naming/abbreviation.md)에 맞지 않고, `Strings`는 책임이
     드러나지 않으며, `Display*`는 Feature 표시 모델(`SavedQuestionDisplay` 등)과 혼동되어 쓰지 않는다.
 - **검토한 대안**:
   - `Constant`에 `String(localized:)`로 두기 — 사용자가 기각했다. 제네릭 View의 `Constant`는 리터럴만
-    반환해야 한다는 [constant.md](../../docs/conventions/view-declarations/constant.md) 규칙과도 맞지 않는다.
+    반환해야 한다는 [View 내부 선언 컨벤션의 Constant(constant.md)](../../docs/conventions/view-declarations/constant.md) 규칙과도 맞지 않는다.
   - 생성 심볼을 호출부에서 직접 사용 — 사용자가 전용 타입을 선택해 기각했다.
 - **컨벤션 공백**: `Localization/` 형태 폴더는 현재 형태 어휘 표에 없다. 표에 없는 형태는 같은 PR에서
   표를 갱신해야 하므로 FR-010 문서 작업에서 `Feature/Shared/`, `UI/Component/`, `App/GitIt/`의
@@ -168,13 +168,13 @@
   참고 단위 문서 10개를 만든다. 대상·제외, 카탈로그, 키, 값·주석, `LocalizedText`, 호출부, 개발 언어·빌드
   설정, 언어 추가, 검증을 각각 한 문서가 소유한다. `Localization/`·`Resources/` 폴더 자리는 기존 형태 어휘
   표가 계속 소유하고 행만 추가한다. 기존 문서 11개에는 한 줄 요약과 링크만 둔다. 구조와 규칙 본문은
-  [contracts/localization-convention.md](./contracts/localization-convention.md)가 확정한다.
+  [현지화 컨벤션 문서 계약(localization-convention.md)](./contracts/localization-convention.md)가 확정한다.
 - **근거**:
   - 현지화 규칙은 View 선언, 자산 배치, 빌드 설정, 테스트에 걸쳐 있어 기존 한 문서에 넣으면 그 문서의 소유
-    범위를 벗어난다. [cross-reference.md](../../docs/conventions/common/cross-reference.md)의 “규칙 하나는
+    범위를 벗어난다. [소유 문서 표기와 중복 서술 금지 규칙(cross-reference.md)](../../docs/conventions/common/cross-reference.md)의 “규칙 하나는
     문서 하나가 소유” 원칙에 따라 새 주제 문서가 소유하고 나머지는 링크한다.
-  - [document-structure.md](../../docs/conventions/common/document-structure.md)의 인덱스·참고 단위
-    구조와 [document-format.md](../../docs/conventions/common/document-format.md)의 작성 순서를 그대로 따른다.
+  - [추상 원칙과 구체 명시의 계층 규칙(document-structure.md)](../../docs/conventions/common/document-structure.md)의 인덱스·참고 단위
+    구조와 [문서 형식과 작성 순서 규칙(document-format.md)](../../docs/conventions/common/document-format.md)의 작성 순서를 그대로 따른다.
   - 폴더 목록의 정본을 형태 어휘 표에 두면 다른 형태 폴더와 같은 자리에서 검토할 수 있다.
 - **검토한 대안**:
   - `view-declarations`에 현지화 절을 추가 — 카탈로그 배치·빌드 설정·App 알림 문구를 소유할 수 없어 기각했다.

@@ -2,8 +2,8 @@
 
 ## 목적
 
-이 문서는 [공개 계약](./contracts/ui-component-public-contracts.md),
-[target 및 검증 계약](./contracts/target-and-validation-contract.md)을 구현한 뒤 패키지 승인
+이 문서는 [공개 계약(ui-component-public-contracts.md)](./contracts/ui-component-public-contracts.md),
+[target 및 검증 계약(target-and-validation-contract.md)](./contracts/target-and-validation-contract.md)을 구현한 뒤 패키지 승인
 게이트별로 실행할 검증 절차를 설명한다. 구현 작업 목록이나 전체 테스트 코드는 포함하지
 않는다.
 

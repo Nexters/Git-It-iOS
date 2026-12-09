@@ -4,7 +4,7 @@
 
 **날짜**: 2026-09-02
 
-**명세**: [spec.md](./spec.md)
+**명세**: [기능 명세(spec.md)](./spec.md)
 
 명세의 기술 맥락에서 확정되지 않은 항목과, 계획 중 저장소를 조사해 새로 드러난 제약을
 정리한다. 각 항목은 결정·근거·검토한 대안 순으로 기록한다.
@@ -125,7 +125,7 @@ Layout Spec은 `safeAreaBottom + (탭바 ? 93 : 0)`으로 계산하고 정본 �
 **결정**: `DesignSystem`(UI) → `UIComponent`(UI) → `Feature` 순으로 구현한다. 패키지에 속하지
 않는 Tuist manifest와 검증 도구는 아래 표대로 책임 단위에 배정한다.
 
-**근거**: [아키텍처 문서](../../docs/architecture.md)의 의존성 표에서 `Feature`는 `UI`에
+**근거**: [아키텍처 문서(architecture.md)](../../docs/architecture.md)의 의존성 표에서 `Feature`는 `UI`에
 의존하고 `UI`는 어디에도 의존하지 않는다. UI 프로젝트 내부에서는 `UIComponent`가
 `DesignSystem`을 target 의존성으로 참조한다(`UIModuleName.swift`). 따라서 토큰이 먼저 서야
 컴포넌트가 그것을 참조할 수 있고, 컴포넌트 공개 계약이 확정돼야 Feature 호출부를 맞출 수 있다.
@@ -151,7 +151,7 @@ Layout Spec은 `safeAreaBottom + (탭바 ? 93 : 0)`으로 계산하고 정본 �
 
 ## R-10. 테스트 함수 이름 규칙
 
-**결정**: 새로 추가하는 테스트 함수 이름은 [테스트 컨벤션](../../docs/conventions/test.md)에
+**결정**: 새로 추가하는 테스트 함수 이름은 [테스트 컨벤션(test.md)](../../docs/conventions/test.md)에
 따라 한국어 동작 문장으로 쓰고, Swift Testing을 사용한다. 기존 테스트의 영문 이름은 이
 기능에서 일괄 변경하지 않는다.
 

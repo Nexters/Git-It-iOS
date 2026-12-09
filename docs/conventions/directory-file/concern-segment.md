@@ -1,6 +1,6 @@
 # 관심사 세그먼트
 
-[Git It iOS 디렉터리·파일 컨벤션](../directory-file.md)의 규칙 문서입니다.
+[Git It iOS 디렉터리·파일 컨벤션(directory-file.md)](../directory-file.md)의 규칙 문서입니다.
 
 하나의 target이 서로 독립적인 관심사를 둘 이상 담고 있으면 소스 루트 아래에 **관심사
 세그먼트**를 하나 더 두고, 형태·타입 패밀리 뎁스는 그 아래에서 셉니다.
@@ -17,7 +17,7 @@ Infrastructure는 하나의 기술 능력 target이 여러 하위 능력을 담�
 
 Domain은 target을 역할로 나누므로 모든 역할 target이 관심사 세그먼트를 기본으로
 사용합니다. 관심사가 늘어도 target을 쪼개지 않으며, 역할 target의 목록은
-[Domain 패키지 규칙 — 역할별 타깃 구성](../../package-rules/domain.md#역할별-타깃-구성)이
+[Domain 패키지 규칙 — 역할별 타깃 구성(domain.md)](../../package-rules/domain.md#역할별-타깃-구성)이
 소유합니다.
 
 ```text

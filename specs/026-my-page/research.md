@@ -1,6 +1,6 @@
 # 조사: 마이페이지 구현
 
-**입력**: [spec.md](./spec.md)의 기능 요구사항, 기존 소스 조사, `implement-figma-ui` 재조회 결과
+**입력**: [기능 명세(spec.md)](./spec.md)의 기능 요구사항, 기존 소스 조사, `implement-figma-ui` 재조회 결과
 
 > 이 문서는 `/speckit-implement` 착수 중 Figma 재조회로 드러난 사실을 반영해 재작성됐다.
 > 최초 버전(단일 `SettingsScreen` + 시트 기반 선택)의 결정 4·5·6은 무효화됐다.
@@ -29,7 +29,7 @@
   accountDeletion }`로 표현한다. `SettingsFeature`의 State·Action은 변경하지 않는다 —
   이미 있는 `positionSelected`/`careerLevelSelected`/`deleteAccountTapped` 등을 그대로
   사용하고, "지금 어떤 단계가 보이는지"만 Router가 소유한다.
-- **근거**: [TCA Navigation 컨벤션 §2.3](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)의
+- **근거**: [TCA Navigation 컨벤션 §2.3(navigation.md)](../../docs/conventions/tca/navigation.md#23-router-feature와-화면-전환-소유)의
   "하나의 화면 Feature가 여러 단계를 가지면 세부 화면을 연관값으로 함께 포함하는
   계층형 값"을 그대로 따른 것이다. 개발 분야/개발 수준 선택과 계정 삭제 확인은 모두
   `SettingsFeature`가 이미 가진 데이터(positionMutation 등)만 사용하는 같은 화면
@@ -56,7 +56,7 @@
 - **근거**: 프로필 화면은 설정 화면과 다른 정보(이름·이메일·직군 배지·연차 배지·통계
   3종·주간 추이)를 보여주며, 설정 화면 재방문 시 프로필을 다시 그릴 필요가 없다.
   Home과 Settings가 이미 각자 독립적으로 `fetchMemberProfile`을 호출하는 이 저장소의
-  기존 관행([HomeFeature](../../sources/Projects/Feature/Home/Home/HomeFeature.swift),
+  기존 관행([HomeFeature](../../sources/Projects/Feature/Home/HomeFeature.swift#L5),
   [SettingsFeature](../../sources/Projects/Feature/Settings/Settings/SettingsFeature.swift))과
   일치한다.
 - **검토한 대안**: `SettingsFeature`가 이미 가진 `profileLoad`를 Router가 두 화면에

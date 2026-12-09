@@ -1,8 +1,8 @@
 # 빠른 검증 가이드: 사용자 노출 문자열 현지화 적용
 
-**기능**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
-구현이 명세를 충족하는지 확인하는 실행 절차다. 구현 코드는 [contracts/](./contracts/)와 `tasks.md`를
+구현이 명세를 충족하는지 확인하는 실행 절차다. 구현 코드는 [계약 문서 폴더(contracts/)](./contracts/)와 `tasks.md`를
 따른다.
 
 ## 사전 조건
@@ -18,7 +18,7 @@ ls sources/Projects/*/Derived/Sources | grep -i strings
 ```
 
 - `TuistStrings+*.swift`가 없고, `TuistAssets+UIComponent.swift`·`TuistFonts+DesignSystem.swift`는 계속 있어야 한다
-  ([research.md R2](./research.md#위험과-확인-절차)).
+  ([조사 문서 R2(research.md)](./research.md#위험과-확인-절차)).
 - Xcode에서 각 카탈로그의 항목을 선택해 Attributes inspector에 “Generate Swift Symbol”이 켜져 있고
   예시 사용법의 심볼 이름이 키와 같은지 확인한다.
 
@@ -54,7 +54,7 @@ grep -rn '"[^"]*[가-힣]' --include='*.swift' \
 find sources/Projects -name '*.xcstrings' -not -path '*/Derived/*'
 ```
 
-각 파일에 대해 다음을 확인한다. 기준은 [contracts/string-catalog-entry.md](./contracts/string-catalog-entry.md)다.
+각 파일에 대해 다음을 확인한다. 기준은 [String Catalog 항목 계약(string-catalog-entry.md)](./contracts/string-catalog-entry.md)다.
 
 - `sourceLanguage`가 `ko`이고 `ko` 외 언어가 없다.
 - 모든 항목에 `comment`가 있고 `extractionState`가 `manual`이다.
@@ -93,7 +93,7 @@ grep -n 'localization' docs/conventions/README.md docs/conventions/file-vocabula
   docs/package-rules/ui.md docs/package-rules/feature.md docs/package-rules/app.md
 ```
 
-- [contracts/localization-convention.md §A](./contracts/localization-convention.md#a-문서-목록)의 문서가 모두 있다.
+- [현지화 컨벤션 문서 계약 §A(localization-convention.md)](./contracts/localization-convention.md#a-문서-목록)의 문서가 모두 있다.
 - 인덱스가 목적 → 적용 범위 → `##`·`###` 규칙 → 검토 체크리스트 → 관련 문서 → 문서 변경 기준 순서이고,
   모든 `###`이 참고 단위 문서 링크 하나만 가진다.
 - §D의 기존 문서가 규칙을 옮겨 적지 않고 한 줄 요약과 현지화 컨벤션 링크만 가진다.

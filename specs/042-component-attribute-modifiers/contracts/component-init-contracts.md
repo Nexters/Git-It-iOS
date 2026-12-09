@@ -1,6 +1,6 @@
 # 계약: UIComponent 공개 초기화 계약과 시각 속성 계약
 
-**명세**: [spec.md](../spec.md) | **데이터 모델**: [data-model.md](../data-model.md) | **조사**: [research.md](../research.md)
+**명세**: [기능 명세(spec.md)](../spec.md) | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) | **조사**: [조사 문서(research.md)](../research.md)
 
 이 문서는 전환 뒤 UIComponent의 공개 API를 정한다. 필드의 타입과 기본값은 명시한 경우를 빼고 현재
 초기화 인자의 타입과 기본값을 그대로 옮긴다. 구현 본문은 담지 않는다.
@@ -38,7 +38,7 @@ public protocol BackgroundColorConfigurable: View {
 - 반환값은 호출한 속성만 바뀐 사본이다. 표시 값·상태·콜백·다른 시각 속성은 그대로다(FR-005).
 - 서로 다른 속성 메서드는 순서와 무관하게 같은 결과를 낸다. 같은 속성을 여러 번 호출하면 마지막
   값이 남는다(FR-006).
-- 메서드를 호출하지 않으면 [data-model.md](../data-model.md) §2의 기본값으로 그린다(FR-007).
+- 메서드를 호출하지 않으면 [데이터 모델(data-model.md)](../data-model.md) §2의 기본값으로 그린다(FR-007).
 - 시각 속성 메서드는 SwiftUI 일반 수정자보다 먼저 호출한다. 일반 수정자 뒤에서 호출하면 반환 타입이
   컴포넌트가 아니므로 컴파일 오류가 난다.
 
@@ -62,7 +62,7 @@ public protocol BackgroundColorConfigurable: View {
 
 Feature 래퍼 `FeedbackActionButton`(`sources/Projects/Feature/Shared/Views/FeedbackActionButton.swift`)은
 `ActionButton`과 같은 두 초기화 메서드를 가진다. 같은 두 계약을 `ActionButton.Style`·`ActionButton.Size`로
-채택한다([research.md](../research.md) §4.4).
+채택한다([조사 문서(research.md)](../research.md) §4.4).
 
 ## 3. 표시 값 모델 대상의 초기화 메서드
 
@@ -105,7 +105,7 @@ Feature 래퍼 `FeedbackActionButton`(`sources/Projects/Feature/Shared/Views/Fee
 ## 3.1 상태 `Binding` 대상(FR-017)
 
 상태 `Binding` 인자는 기본값이 없다. 저장은 `@Binding private var`이며, 쓰는 값은
-[research.md](../research.md) §9.1을 따른다. 표시 값 모델을 함께 받는 컴포넌트는 §3의 시그니처가 정본이다.
+[조사 문서(research.md)](../research.md) §9.1을 따른다. 표시 값 모델을 함께 받는 컴포넌트는 §3의 시그니처가 정본이다.
 
 | 컴포넌트·타입 | 전환 후 초기화 메서드·case | 제거되는 인자 |
 | --- | --- | --- |
@@ -119,12 +119,12 @@ Feature 래퍼 `FeedbackActionButton`(`sources/Projects/Feature/Shared/Views/Fee
 | `SelectionCardList` | `init(items:selection: Binding<String?>)` | `onSelect`, `Item.isSelected` |
 | `ChoiceAnswerOption.ExpansionControl` | `case toggleable(isExpanded: Binding<Bool>)` | `onToggleExpand` |
 
-값으로 남는 상태와 동작 콜백 목록은 [research.md](../research.md) §9.1에 있다.
+값으로 남는 상태와 동작 콜백 목록은 [조사 문서(research.md)](../research.md) §9.1에 있다.
 
 ## 4. 변경하지 않는 공개 API
 
 - 표시 값이 1개 이하이고 시각 속성이 없는 컴포넌트의 초기화 메서드는 그대로다.
-  목록은 [research.md](../research.md) §1.3에 있다.
+  목록은 [조사 문서(research.md)](../research.md) §1.3에 있다.
 - `ActionMenu.Item(id:title:role:accessibilityLabel:)`: `role`은 동작 의미이므로 유지한다. 표시 값은
   1개다.
 - `ScreenControlBar.Control(icon:label:)`와 정적 값 `back`·`close`.
@@ -134,7 +134,7 @@ Feature 래퍼 `FeedbackActionButton`(`sources/Projects/Feature/Shared/Views/Fee
 
 ## 5. 호출부 전환 예
 
-Feature의 상태 `Binding` 연결은 [research.md](../research.md) §9.3을 따른다.
+Feature의 상태 `Binding` 연결은 [조사 문서(research.md)](../research.md) §9.3을 따른다.
 
 ```swift
 // 전

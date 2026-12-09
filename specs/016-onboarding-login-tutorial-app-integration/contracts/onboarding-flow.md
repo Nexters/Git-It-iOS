@@ -30,7 +30,7 @@ View는 위 계약을 직접 호출하지 않고 Feature action만 전송한다.
 (`authenticated`/`unauthenticated`/`recoverableFailure`)으로 유지한다. session restore, Apple
 sign-in, 명시적 sign-out은 액션이므로 이 타입을 재사용하지 않고 각각 전용 결과 타입
 (`RestoreSessionResult`, `SignInResult`, `SignOutResult`)을 반환한다. 케이스와 근거는
-[data-model.md의 "인증 액션 결과 타입"](../data-model.md)을 따른다. `SignInResult.cancelled`은
+[데이터 모델의 "인증 액션 결과 타입"(data-model.md)](../data-model.md)을 따른다. `SignInResult.cancelled`은
 Apple 인증 취소에서만 발생하며 `retryableFailure`와 구분된다.
 
 ## Phase 계약

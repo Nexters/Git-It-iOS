@@ -1,8 +1,8 @@
 # 계약: DeleteLearningProject
 
-**명세**: [spec.md](../spec.md) FR-020~022 | **데이터 모델**: [data-model.md](../data-model.md)
+**명세**: [기능 명세(spec.md)](../spec.md) FR-020~022 | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 `LearningProjectError` | **006 계약**:
-[delete-learning-project.md](../../006-domain-usecase-requirements/contracts/delete-learning-project.md)
+[DeleteLearningProject 계약(delete-learning-project.md)](../../006-domain-usecase-requirements/contracts/delete-learning-project.md)
 
 ## Domain 계약
 

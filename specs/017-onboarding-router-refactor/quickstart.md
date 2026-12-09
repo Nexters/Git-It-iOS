@@ -1,8 +1,8 @@
 # 빠른 시작: Onboarding Router 리팩토링 검증
 
 이 문서는 구현이 끝난 뒤 명세의 시나리오가 실제로 성립하는지 확인하는 절차다. 세부
-필드·전이는 [data-model.md](./data-model.md)와
-[contracts/onboarding-router-flow.md](./contracts/onboarding-router-flow.md)를 따른다.
+필드·전이는 [데이터 모델(data-model.md)](./data-model.md)와
+[Feature 경계 계약: Onboarding Router(onboarding-router-flow.md)](./contracts/onboarding-router-flow.md)를 따른다.
 
 ## 사전 준비
 

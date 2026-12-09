@@ -12,7 +12,7 @@
 
 **입력**: 사용자 설명: "UIComponent의 정적 팩토리 메서드를 제거하고 변형 축을 Style·Size enum 파라미터로 받는 초기화 메서드 하나로 통일합니다. 대상은 ActionButton, IconGlassButton, TagBadge, LabeledCard, ScreenEdgeScrim이며 StyledText는 별도 판단 대상입니다. docs/review/ui-component-factory-removal-requirements.md의 R1~R5 요구사항을 근거로 하고, UI 공개 API 제거와 Feature·App 호출부 전환을 불가분한 하나의 변경 단위로 다룹니다. 화면 표현은 변하지 않아야 합니다."
 
-**근거 문서**: [UIComponent 팩토리 제거 요구사항](../../docs/review/ui-component-factory-removal-requirements.md) (R1~R5)
+**근거 문서**: [UIComponent 팩토리 제거 요구사항(ui-component-factory-removal-requirements.md)](../../docs/review/ui-component-factory-removal-requirements.md) (R1~R5)
 
 ## 명확화
 
@@ -20,7 +20,7 @@
 
 - 질문: `StyledText`의 Typography 팩토리 10개를 어떻게 하는가 → 답변: A — 제거한다. 초기화 메서드로 통일하고 같은 변경에서 Typography 컨벤션을 개정한다. 팩토리 10개가 모두 같은 private `styled`를 거쳐 동일한 public init을 호출하는 한 줄 위임이며, init이 이미 `TextStyleToken`을 파라미터로 받고 있다는 점이 근거다.
 - 질문: 개정 후 컨벤션이 팩토리를 어떻게 규정하는가 → 답변: A — 전면 금지. 컴포넌트의 공개 생성 경로를 초기화 메서드 하나로 규정하고 시각 변형은 enum 파라미터로만 받으며, `docs/conventions/view.md` §3.3(팩토리를 정의하는 기준)을 폐기한다. 개정 대상은 Typography 컨벤션을 포함한 컨벤션 문서다.
-- 정정: 계획 단계의 기준선 실측으로 가정 두 건을 바로잡았다. `StyledText` 호출부는 약 110곳이 아니라 166곳이고 전환 대상 합계는 약 170곳이 아니라 226곳이다(구현 단계에서 168곳·228곳으로 재정정). 그리고 `LabeledCard`는 `public init`이 없고 `Style`이 `private`이라 공개 계약 신설이 필요하다. 근거는 [research.md](./research.md) §1·§2.
+- 정정: 계획 단계의 기준선 실측으로 가정 두 건을 바로잡았다. `StyledText` 호출부는 약 110곳이 아니라 166곳이고 전환 대상 합계는 약 170곳이 아니라 226곳이다(구현 단계에서 168곳·228곳으로 재정정). 그리고 `LabeledCard`는 `public init`이 없고 `Style`이 `private`이라 공개 계약 신설이 필요하다. 근거는 [조사 문서(research.md)](./research.md) §1·§2.
 - 질문: 개정 대상 문서가 정확히 어디까지인가 → 답변: 계획 단계의 전수 조사에서 팩토리를 규정·전제하는 문장이 여섯 문서에 있음을 확인했다. 최초에 열거한 네 문서에 `docs/conventions/view-tokens.md`와 `docs/conventions/view-declarations/style.md`를 더하고, 폐기된 개념을 가리키게 되는 `docs/conventions/view/screen-init.md`의 문구 정리도 같은 변경 단위에 포함한다.
 
 - 정정: `/speckit-analyze` 교차 검증으로 세 건을 바로잡았다. (1) `factory-criteria.md`는 전문이
@@ -95,7 +95,7 @@
 개발자가 `StyledText`도 다른 컴포넌트와 같은 방식으로 생성한다. Typography 팩토리 10개는 모두
 같은 private `styled`를 거쳐 동일한 public init을 호출하는 한 줄 위임이며, 그 init은 이미
 `TextStyleToken`을 파라미터로 받는다. 따라서 다른 컴포넌트와 구조가 같고 같은 근거로 제거된다.
-[Typography 컨벤션](../../docs/conventions/view-tokens/typography.md)이 이 팩토리 사용을
+[Typography 컨벤션(typography.md)](../../docs/conventions/view-tokens/typography.md)이 이 팩토리 사용을
 규칙으로 정하고 있으나, 그 개정은 시나리오 4가 관련 문서를 함께 다룬다.
 
 **주요 행위자**: 개발자
@@ -187,7 +187,7 @@
 - **FR-004a**: 컴포넌트의 공개 생성 경로를 규정하는 컨벤션을 개정해, 초기화 메서드 하나만
   공개 경로로 규정하고 시각 변형을 enum 파라미터로 받도록 해야 한다. 개정 대상은 다음 여섯
   문서다.
-  - [docs/conventions/view/component-init.md](../../docs/conventions/view/component-init.md) —
+  - [View 컨벤션의 컴포넌트 생성 경로(component-init.md)](../../docs/conventions/view/component-init.md) —
     제목 "컴포넌트의 공개 생성 경로는 두 가지입니다", "공개 생성 경로는 다음 둘뿐입니다"와
     팩토리 호출을 정본으로 제시한 예시
   - `docs/conventions/view/factory-criteria.md` (삭제 완료, FR-004b-2에 따라 링크를 두지 않음) —
@@ -196,23 +196,23 @@
     규칙)은 `component-init.md`로 옮겨 보존한다. Constitution 원칙 5는 `/speckit-implement`에
     파일 **수정** 권한만 부여하고 삭제를 명시하지 않아 사용자 승인이 필요했고, 2026-09-20
     세션에서 승인을 받았다. PR에 원칙 3 예외로 기록한다
-  - [docs/conventions/view.md](../../docs/conventions/view.md) — §3.2의 제목과 링크 텍스트
+  - [View 컨벤션(view.md)](../../docs/conventions/view.md) — §3.2의 제목과 링크 텍스트
     "컴포넌트의 공개 생성 경로는 두 가지입니다", §3.3(팩토리를 정의하는 기준) 절과 그 링크
     삭제, §6 검토 체크리스트의 팩토리 전제 항목 2개
-  - [docs/conventions/view-tokens/typography.md](../../docs/conventions/view-tokens/typography.md) —
+  - [View 토큰 컨벤션의 Typography(typography.md)](../../docs/conventions/view-tokens/typography.md) —
     "문자열 렌더링은 `StyledText`의 Typography 팩토리를 사용합니다"
-  - [docs/conventions/view-tokens.md](../../docs/conventions/view-tokens.md) — §2.4 본문의 같은
+  - [View 토큰 컨벤션(view-tokens.md)](../../docs/conventions/view-tokens.md) — §2.4 본문의 같은
     규칙과 §3 검토 체크리스트의 "문자열이 `StyledText` Typography 팩토리를 통과하는가?"
-  - [docs/conventions/view-declarations/style.md](../../docs/conventions/view-declarations/style.md) —
+  - [View 내부 선언 컨벤션의 Style(style.md)](../../docs/conventions/view-declarations/style.md) —
     "호출부는 … 시각 변형 팩토리를 기본 선택 수단으로 사용합니다"
 - **FR-004b**: 개정 후 위 문서에 팩토리 정의를 요구하거나 전제하는 문장이 남아 있지 않아야
   하며, 팩토리를 허용하는 예외 조건을 새로 정의하지 않아야 한다.
 - **FR-004b-1**: `docs/conventions/view.md` §3의 제목 "공개 생성 경로"와 그 앵커
   `#3-공개-생성-경로`는 유지해야 한다. 아래 세 문서가 이 앵커를 참조하므로, 하위 절을
   삭제하더라도 세 링크가 모두 끊기지 않아야 한다.
-  - [docs/package-rules/ui.md](../../docs/package-rules/ui.md)
-  - [docs/conventions/ui-component.md](../../docs/conventions/ui-component.md)
-  - [docs/conventions/ui-component/public-contract.md](../../docs/conventions/ui-component/public-contract.md)
+  - [UI 패키지 규칙(ui.md)](../../docs/package-rules/ui.md)
+  - [UIComponent 컨벤션(ui-component.md)](../../docs/conventions/ui-component.md)
+  - [UIComponent 컨벤션의 공개 계약(public-contract.md)](../../docs/conventions/ui-component/public-contract.md)
 - **FR-004b-2**: 삭제하는 문서를 가리키는 링크가 저장소에 남아 있지 않아야 한다.
 - **FR-004b-3**: `docs/conventions/view.md` §3.3을 삭제한 뒤 §3.4·§3.5의 번호를 다시 매기지
   않아야 한다. `docs/retrospective/31-quiz-solving-flow.md`가 §3.5를 절 번호로 인용하고 있어,
@@ -222,7 +222,7 @@
   나누도록 요구하므로 개정을 코드 커밋 하나에 합칠 수는 없고, 코드 전환을 모두 마친 뒤의
   마지막 커밋에 둔다. 브랜치 내부의 중간 커밋에서 문서와 코드가 일시적으로 어긋나는 것은
   허용하되, 브랜치 밖으로는 그 상태를 내보내지 않는다.
-- **FR-004d**: [docs/conventions/view/screen-init.md](../../docs/conventions/view/screen-init.md)의
+- **FR-004d**: [View 컨벤션의 화면의 생성 경로(screen-init.md)](../../docs/conventions/view/screen-init.md)의
   "화면은 … 시각 변형 팩토리 또는 `Style`을 정의하지 않습니다" 문구를 같은 변경 단위에서
   정리해, 폐기된 개념을 가리키지 않아야 한다. 화면이 `Style`을 정의하지 않는다는 규칙 자체는
   유지한다.

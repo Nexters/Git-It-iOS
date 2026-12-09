@@ -1,6 +1,6 @@
 # 언어 추가
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 **언어 추가는 각 카탈로그에 그 언어 값을 추가하고 `defaultKnownRegions`에 언어를 더하는 것으로
 끝납니다.** `LocalizedText`와 호출부를 바꾸지 않습니다.

@@ -1,7 +1,7 @@
 # 빠른 검증: 패키지 의존성 기계 검증과 CompositionAdapter 도메인 축 분할
 
-모든 명령은 저장소 루트에서 실행한다. 도구 계약은 [contracts/README.md](./contracts/README.md),
-규칙 정의와 배치 표는 [data-model.md](./data-model.md)를 참고한다.
+모든 명령은 저장소 루트에서 실행한다. 도구 계약은 [패키지 의존성 검사 도구 계약(README.md)](./contracts/README.md),
+규칙 정의와 배치 표는 [데이터 모델(data-model.md)](./data-model.md)를 참고한다.
 
 ## 준비
 

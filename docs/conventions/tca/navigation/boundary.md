@@ -1,6 +1,6 @@
 # Navigation 경계
 
-[Git It iOS TCA 컨벤션 — Navigation과 화면 연결](../navigation.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Navigation과 화면 연결(navigation.md)](../navigation.md)의 규칙 문서입니다.
 
 - 현재 Feature 수명 안에서 완결되는 sheet, alert와 내부 화면은 Destination 또는 Child
   State로 소유할 수 있습니다.

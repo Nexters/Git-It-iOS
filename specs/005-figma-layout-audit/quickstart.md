@@ -4,7 +4,7 @@
 
 - 저장소 루트에서 `make tuist`를 실행해 최신 workspace를 생성한다.
 - 기본 시뮬레이터는 `iPhone 17 Pro`다. 다른 destination을 쓰면 `GIT_IT_TEST_DESTINATION`을 지정한다.
-- 목표값과 근거 수준은 [UI 레이아웃 상수 계약 체크리스트](./contracts/ui-layout-constants.md)를 먼저 확인한다.
+- 목표값과 근거 수준은 [UI 레이아웃 상수 계약 체크리스트(ui-layout-constants.md)](./contracts/ui-layout-constants.md)를 먼저 확인한다.
 
 ## TDD 검증 순서
 

@@ -4,7 +4,7 @@
 
 **브랜치**: `미생성 (예정: feature/figma-layout-audit)`
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/005-figma-layout-audit/spec.md`의 기능 명세
 

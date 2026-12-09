@@ -7,11 +7,11 @@
 - 기본 destination은 `platform=iOS Simulator,name=iPhone 17 Pro`다. 다른 시뮬레이터는
   `GIT_IT_TEST_DESTINATION`으로 지정한다.
 - 목표값과 근거는 먼저 다음 계약에서 확인한다.
-  - [화면 목록과 그룹 분할](./contracts/screen-inventory.md)
-  - [디자인 토큰 정합](./contracts/design-token-alignment.md)
-  - [공용 컴포넌트 교정](./contracts/component-correction.md)
-  - [참조 화면 레이아웃·상호작용](./contracts/reference-screen-layout.md)
-  - [Use Case 계약](./contracts/use-case-contracts.md)
+  - [화면 목록과 그룹 분할(screen-inventory.md)](./contracts/screen-inventory.md)
+  - [디자인 토큰 정합(design-token-alignment.md)](./contracts/design-token-alignment.md)
+  - [공용 컴포넌트 교정(component-correction.md)](./contracts/component-correction.md)
+  - [참조 화면 레이아웃·상호작용(reference-screen-layout.md)](./contracts/reference-screen-layout.md)
+  - [Use Case 계약(use-case-contracts.md)](./contracts/use-case-contracts.md)
 - 계약 문서의 `계획 상태`는 구현 책임과 검증 대상을 뜻한다. 현재 완료 여부는 `tasks.md`의
   완료 표시와 이 문서의 실제 빌드·테스트 결과로 판정한다.
 
@@ -70,7 +70,7 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 - Figma 색 변수 25개와 `ColorToken`의 이름·값·불투명도가 전부 일치한다.
 - 참조 화면이 사용하는 `subtitle1`, `subtitle2`, `subtitle3`, `body1`, `body2`, `caption1`이
   Figma 텍스트 스타일과 대응하고 기존 `TextStyleTokenTests`가 크기·굵기·행간을 검증한다.
-- [교정 계약](./contracts/component-correction.md)의 갱신 항목이 `±0.5pt` 안에 들어온다.
+- [교정 계약(component-correction.md)](./contracts/component-correction.md)의 갱신 항목이 `±0.5pt` 안에 들어온다.
 - 모든 조작 컨트롤의 터치 영역이 44×44pt 이상이다.
 - 기준선을 갱신하지 않은 기존 DesignSystem·UIComponent 검증이 동일하게 통과한다.
 
@@ -103,7 +103,7 @@ project_build_runner=$(./tools/repository-paths/bin/repository-paths.sh GIT_IT_P
 - 앱 실행 후 `screen.project.list`에 도달한다.
 - Figma 디자인 상태 `loaded`·`empty`·`menu`·`deleting`·`confirmingDeletion`이 각각 독립
   launch scenario로 표시되고 확정 레이아웃과 색이
-  [참조 화면 계약](./contracts/reference-screen-layout.md)에 맞는다.
+  [참조 화면 계약(reference-screen-layout.md)](./contracts/reference-screen-layout.md)에 맞는다.
 - 운영 상태 `loading`·`failed`가 각각 독립 launch scenario로 최소 렌더링되고, `failed`의
   재시도 조작이 조회 재호출과 상태 전이를 일으킨다. 두 상태에는 Figma 정밀 판정을 요구하지
   않는다.

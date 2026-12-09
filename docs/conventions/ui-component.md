@@ -10,10 +10,10 @@
 
 이 문서는 `UIComponent`의 재사용 가능한 표현 계약을 정의하고 컴포넌트의 역할 분류, 공개
 입력, 선언·자산 구성과 검증 방식을 통일합니다. UI 패키지의 책임과 의존 방향은
-[UI 패키지 규칙](../package-rules/ui.md)이, 폴더 뎁스와 파일 분할의 공통 규칙은
-[디렉터리·파일 컨벤션](./directory-file.md)이 소유하고, 컴포넌트 구현 방식과 역할
+[UI 패키지 규칙(ui.md)](../package-rules/ui.md)이, 폴더 뎁스와 파일 분할의 공통 규칙은
+[디렉터리·파일 컨벤션(directory-file.md)](./directory-file.md)이 소유하고, 컴포넌트 구현 방식과 역할
 폴더의 목록은 이 문서가 소유합니다. 문서 우선순위, 문서 구조와 문서 간 참조 규칙은
-[컨벤션 공통 원칙](common/README.md)이 소유합니다.
+[컨벤션 공통 원칙(README.md)](common/README.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -27,7 +27,7 @@ DesignSystem 토큰의 정의, Feature 화면 상태와 화면 흐름은 이 문
 
 컴포넌트는 화면과 Feature 구현에서 독립적으로 해석 가능한 표현 계약이어야 합니다.
 
-→ [공개 계약](./ui-component/public-contract.md)
+→ [공개 계약(public-contract.md)](./ui-component/public-contract.md)
 
 ## 3. 컴포넌트 역할 분류
 
@@ -36,25 +36,25 @@ DesignSystem 토큰의 정의, Feature 화면 상태와 화면 흐름은 이 문
 
 ### 3.1 분류 축은 역할입니다
 
-→ [분류 축은 역할입니다](./ui-component/role-axis.md)
+→ [분류 축은 역할입니다(role-axis.md)](./ui-component/role-axis.md)
 
 ### 3.2 판정 순서
 
-→ [판정 순서](./ui-component/role-decision-order.md)
+→ [판정 순서(role-decision-order.md)](./ui-component/role-decision-order.md)
 
 ### 3.3 역할별 소유 범위
 
-→ [역할별 소유 범위](./ui-component/role-ownership.md)
+→ [역할별 소유 범위(role-ownership.md)](./ui-component/role-ownership.md)
 
 ### 3.4 재분류 기준
 
-→ [재분류 기준](./ui-component/reclassification.md)
+→ [재분류 기준(reclassification.md)](./ui-component/reclassification.md)
 
 ## 4. 재사용 판단
 
 재사용 가능성은 사용처의 수나 외형의 유사성이 아니라 공개 입력의 의미적 통일성으로 판단합니다.
 
-→ [재사용 판단](./ui-component/reuse.md)
+→ [재사용 판단(reuse.md)](./ui-component/reuse.md)
 
 ## 5. 파일·선언·자산 구성
 
@@ -63,34 +63,34 @@ DesignSystem 토큰의 정의, Feature 화면 상태와 화면 흐름은 이 문
 
 ### 5.1 폴더와 파일
 
-→ [폴더와 파일](./ui-component/folder-file.md)
+→ [폴더와 파일(folder-file.md)](./ui-component/folder-file.md)
 
 ### 5.2 중첩 선언
 
-→ [중첩 선언](./ui-component/nested-declaration.md)
+→ [중첩 선언(nested-declaration.md)](./ui-component/nested-declaration.md)
 
 ### 5.3 자산
 
-→ [자산](./ui-component/asset.md)
+→ [자산(asset.md)](./ui-component/asset.md)
 
 ## 6. 상태와 생성 경로
 
 컴포넌트는 전달받은 값을 렌더링할 뿐 표시 상태의 정본을 소유하지 않습니다. 공개 생성
-경로는 [View 컨벤션 — 공개 생성 경로](./view.md#3-공개-생성-경로)가, 외부 상태를
+경로는 [View 컨벤션 — 공개 생성 경로(view.md)](./view.md#3-공개-생성-경로)가, 외부 상태를
 `Binding`으로 보존하는 규칙은
-[View 내부 선언 컨벤션 — 외부 상태와 `Binding`](./view-declarations/binding.md)이 소유합니다.
+[View 내부 선언 컨벤션 — 외부 상태와 Binding(binding.md)](./view-declarations/binding.md)이 소유합니다.
 
 ## 7. 분리 절차
 
 컴포넌트 분리는 표현 책임 식별에서 분리 전후 검증까지 정해진 순서로 진행합니다.
 
-→ [분리 절차](./ui-component/extraction.md)
+→ [분리 절차(extraction.md)](./ui-component/extraction.md)
 
 ## 8. 검증
 
 공개 입력과 상태별 표현, 레이아웃 계약을 단위 테스트 또는 UI 자동화 테스트로 검증합니다.
 
-→ [검증](./ui-component/verification.md)
+→ [검증(verification.md)](./ui-component/verification.md)
 
 ## 9. 검토 체크리스트
 
@@ -98,28 +98,28 @@ DesignSystem 토큰의 정의, Feature 화면 상태와 화면 흐름은 이 문
 - [ ] 외형이 아니라 입력·상태·경계값·접근성 의미로 재사용을 판단했는가?
 - [ ] §3.2의 판정 질문을 순서대로 적용해 역할 폴더를 정했는가?
 - [ ] 역할 판정 근거가 구현 의존 구조가 아니라 공개 계약인가?
-- [ ] 폴더 뎁스와 파일 이름이 [디렉터리·파일 컨벤션](./directory-file.md)을 따르는가?
+- [ ] 폴더 뎁스와 파일 이름이 [디렉터리·파일 컨벤션(directory-file.md)](./directory-file.md)을 따르는가?
 - [ ] 컴포넌트에 딸린 선언이 `+` 분리 파일이나 타입 패밀리 폴더 없이 컴포넌트 파일 하나에 있는가?
 - [ ] 자산과 DesignSystem 토큰의 소유 경계가 분리되는가?
 - [ ] 레이아웃과 사용자 입력 전달을 독립적으로 검증했는가?
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [UI 패키지 규칙](../package-rules/ui.md)
-- [디렉터리·파일 컨벤션](./directory-file.md)
-- [파일·형태 어휘 컨벤션](./file-vocabulary.md)
-- [View 컨벤션](./view.md)
-- [View 내부 선언 컨벤션](./view-declarations.md)
-- [네이밍 컨벤션](./naming.md)
-- [테스트 컨벤션](./test.md)
-- [컴포넌트 인덱스](../../.agents/skills/implement-figma-ui/references/component-index.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [UI 패키지 규칙(ui.md)](../package-rules/ui.md)
+- [디렉터리·파일 컨벤션(directory-file.md)](./directory-file.md)
+- [파일·형태 어휘 컨벤션(file-vocabulary.md)](./file-vocabulary.md)
+- [View 컨벤션(view.md)](./view.md)
+- [View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)
+- [네이밍 컨벤션(naming.md)](./naming.md)
+- [테스트 컨벤션(test.md)](./test.md)
+- [컴포넌트 인덱스(component-index.md)](../../.agents/skills/implement-figma-ui/references/component-index.md)
 
 ## 문서 변경 기준
 
 UIComponent의 공개 입력 형태, 역할 폴더의 목록과 판정 순서 또는 레이아웃 검증 방식이
 바뀔 때 수정합니다. 개별 컴포넌트의 추가·이동만으로는 이 문서를 수정하지 않습니다. 폴더 뎁스와 파일 분할의 공통 규칙이 바뀌면 이 문서보다
-[디렉터리·파일 컨벤션](./directory-file.md)을 먼저 갱신합니다. Figma 노드와 코드
+[디렉터리·파일 컨벤션(directory-file.md)](./directory-file.md)을 먼저 갱신합니다. Figma 노드와 코드
 컴포넌트의 대응만 바뀌면 이 문서가 아니라
-[컴포넌트 인덱스](../../.agents/skills/implement-figma-ui/references/component-index.md)를
+[컴포넌트 인덱스(component-index.md)](../../.agents/skills/implement-figma-ui/references/component-index.md)를
 수정합니다.

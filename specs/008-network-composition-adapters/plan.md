@@ -5,7 +5,7 @@
 **브랜치**: `미생성 (예정: feature/network-composition-adapters)` — `before_plan` 생성 훅이
 없어 spec.md와 동일하게 미생성 상태를 유지한다.
 
-**날짜**: 2026-08-20 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-20 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/008-network-composition-adapters/spec.md`의 기능 명세
 

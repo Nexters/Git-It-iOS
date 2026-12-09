@@ -7,9 +7,9 @@ description: "기능·상태 단위 Feature 분해와 화면 Feature 합성 작�
 
 **입력**: `specs/041-feature-composition-refactor/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/feature-composition-contracts.md](./contracts/feature-composition-contracts.md),
-[quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [추출 기능 Feature의 공개 표면 계약(feature-composition-contracts.md)](./contracts/feature-composition-contracts.md),
+[빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만
@@ -34,12 +34,12 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
   `build`·`compile`·`test`는 `sources/DerivedData/PreCommit`을 공유하므로 순차로만 실행한다.
 - 파일 이동은 같은 모듈 안의 경로 변경이다. 타입 이름과 접근 수준을 바꾸지 않는 순수 이동으로 하며,
   같은 작업에서 내용 변경을 섞지 않는다.
-- 모든 새 Reducer는 [contracts](./contracts/feature-composition-contracts.md)의 생성자·input·view·delegate와
-  [data-model.md](./data-model.md) §2의 State를 따른다. 의존성은 `@Sendable` 클로저 initializer로
+- 모든 새 Reducer는 [추출 기능 Feature의 공개 표면 계약(feature-composition-contracts.md)](./contracts/feature-composition-contracts.md)의 생성자·input·view·delegate와
+  [데이터 모델(data-model.md)](./data-model.md) §2의 State를 따른다. 의존성은 `@Sendable` 클로저 initializer로
   받아 `private let`으로 보존하고 기본값을 두지 않는다.
 - Swift 소스에는 `// MARK:` 외 주석을 쓰지 않는다. 테스트 함수 이름은 한국어 동작 문장이다(Swift Testing,
   `TestStore`).
-- 각 단위의 "이관 대응표" 작업은 [research.md §6](./research.md#6-단언-이관-대응표-sc-011)에 이관 전 `@Test`
+- 각 단위의 "이관 대응표" 작업은 [조사 문서 §6(research.md)](./research.md#6-단언-이관-대응표-sc-011)에 이관 전 `@Test`
   하나마다 한 행 이상을 추가한다. 이 파일은 명세 산출물이며 이 기능의 책임 패키지인 Feature 단위가
   갱신한다.
 
@@ -61,7 +61,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 **관련 변경 시나리오**: S1
 
-**독립 검증**: 제3자가 [research.md](./research.md) §1 기준만으로 §3.7의 분류에 도달할 수 있다.
+**독립 검증**: 제3자가 [조사 문서(research.md)](./research.md) §1 기준만으로 §3.7의 분류에 도달할 수 있다.
 
 - [X] T001 [no-write] [S1] `specs/041-feature-composition-refactor/research.md` §3.1의 모수 29개가 현재 HEAD와 같은지 `grep -rn '^@Reducer' --include='*.swift' sources/Projects/Feature | grep -v '/Tests/' | grep -v '/Derived/' | wc -l`로 확인한다. 다르면 중단하고 research를 갱신하도록 보고한다.
 
@@ -456,7 +456,7 @@ snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업�
 
 ### 실행 단위 순서와 위험 기반 승인
 
-- 변경 패키지는 Feature이고 App은 Feature에 의존한다([아키텍처 문서](../../docs/architecture.md)의
+- 변경 패키지는 Feature이고 App은 Feature에 의존한다([아키텍처 문서(architecture.md)](../../docs/architecture.md)의
   의존 표). App을 포함하는 U3·U8은 Feature 변경과 같은 단위에서 Feature → App 순서로 수정한다.
 - 채택한 순서는 U0 → U1 → U2 → U3 → U4 → U5 → U6 → U7 → U8 → U9 → U10 → U11 → U12다. 근거는 다음과 같다.
   - U2→U3: 둘 다 `HomeFeature.swift`를 수정한다.

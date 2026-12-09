@@ -5,9 +5,9 @@
 **작성일**: 2026-09-03
 
 이 문서는 구현 결과를 확인하는 절차만 다룬다. 상태·Action 계약은
-[contracts/feature-reducers.md](./contracts/feature-reducers.md), 화면 조립은
-[contracts/screen-flow.md](./contracts/screen-flow.md), 모델은
-[data-model.md](./data-model.md), 설계 근거는 [research.md](./research.md)를 본다.
+[Feature Reducer와 주입 UseCase 계약(feature-reducers.md)](./contracts/feature-reducers.md), 화면 조립은
+[화면 구성과 흐름 전환 계약(screen-flow.md)](./contracts/screen-flow.md), 모델은
+[데이터 모델(data-model.md)](./data-model.md), 설계 근거는 [조사 문서(research.md)](./research.md)를 본다.
 
 ## 1. 사전 준비
 

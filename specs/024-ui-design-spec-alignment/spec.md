@@ -15,7 +15,7 @@
 ## 배경
 
 네 규격 문서가 Figma 정본 실측을 근거로 UI 계층의 정본(canonical) 값과 계약을 확정했습니다.
-문서는 이 기능 디렉터리의 [`design-specs/`](./design-specs)에 함께 보관합니다.
+문서는 이 기능 디렉터리의 [디자인 명세 폴더(design-specs/)](./design-specs)에 함께 보관합니다.
 
 | 문서 | 확정한 것 |
 | --- | --- |
@@ -24,7 +24,7 @@
 | [Screen Hierarchy Spec](./design-specs/screen-hierarchy-spec.dc.html) | Screen·Sub View·Component 3계층 판정 기준, 상태 소유 규칙 6항, List/Stack/HScroll 반복 구조 분류 16행, 확정 사항 9항 |
 | [Responsive Layout Spec](./design-specs/responsive-layout-spec.dc.html) | 기기 폭 375–440 대응 원칙 4항, 런타임 레이아웃 변수 11종과 계산식, 크기 규칙 4종, 골격 계층 8종의 크기·정렬, 정본 근거 없던 3건의 확정값 |
 
-참조 구현은 [`reference-swift/`](./reference-swift)에 있습니다. 토큰 12개 파일, 적용 확장
+참조 구현은 [참조 Swift 코드 폴더(reference-swift/)](./reference-swift)에 있습니다. 토큰 12개 파일, 적용 확장
 7개, 컴포넌트 21개로 규격 값과 공개 계약의 근거이며 그대로 이식할 대상은 아닙니다.
 
 네 규격 문서가 실측한 원본은 Figma 파일 `넥터 Git-it (MCP)`입니다. 규격 문서와 코드가
@@ -549,8 +549,8 @@ UIUX Guide의 접근성 7항을 컴포넌트 공개 계약으로 강제합니다
 
 - 규격 문서 4종과 참조 구현은 이 기능 디렉터리에 함께 보관한다. 원본은 저장소 밖에 있었고
   `private/`는 `.gitignore` 대상이라 다른 개발자와 CI가 볼 수 없었으므로 옮겼다.
-  - [`design-specs/`](./design-specs) — 규격 문서 4종
-  - [`reference-swift/`](./reference-swift) — 참조 구현 41개 파일
+  - [디자인 명세 폴더(design-specs/)](./design-specs) — 규격 문서 4종
+  - [참조 Swift 코드 폴더(reference-swift/)](./reference-swift) — 참조 구현 41개 파일
 - **Figma 정본 원본**: `private/넥터 Git-it (MCP).fig` (약 17MB). 네 규격 문서가 실측한
   출처이며 최종 근거다. `.gitignore`의 `private/**` 규칙이 제외하므로 **저장소에 커밋하지
   않는다**. 따라서 이 파일은 로컬에만 존재하고 다른 개발자와 CI는 접근할 수 없다.
@@ -559,7 +559,7 @@ UIUX Guide의 접근성 7항을 컴포넌트 공개 계약으로 강제합니다
     검증할 수 있게 한다.
   - 파일 크기가 커 Git으로 관리하기에 적합하지 않고, 규격 문서가 이미 실측 결과를 담고
     있어 구현과 검증에는 문서만으로 충분하다.
-- 기존 컨벤션 문서: [UIComponent 컨벤션](../../docs/conventions/ui-component.md) ·
-  [디렉터리·파일 컨벤션](../../docs/conventions/directory-file.md) ·
-  [View 컨벤션](../../docs/conventions/view.md) · [UI 패키지 규칙](../../docs/package-rules/ui.md)
+- 기존 컨벤션 문서: [UIComponent 컨벤션(ui-component.md)](../../docs/conventions/ui-component.md) ·
+  [디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md) ·
+  [View 컨벤션(view.md)](../../docs/conventions/view.md) · [UI 패키지 규칙(ui.md)](../../docs/package-rules/ui.md)
 - 폰트 자산: Noto Sans KR와 Plus Jakarta Sans의 정적 TTF(Regular·Medium·Bold)

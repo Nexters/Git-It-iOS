@@ -11,12 +11,12 @@
 이 문서는 Feature가 sheet·alert·내부 화면을 소유하는 방식, Feature 바깥으로 이동해야
 할 때 delegate로 의도를 알리는 방식, TCA 화면이 Store를 연결하는 경계, 그리고 여러
 화면 Feature를 순차적으로 조합하는 Router-Feature 패턴을 정의합니다. Feature 분리
-기준은 [Feature 컨벤션](./feature.md), State·Action 설계는
-[State 컨벤션](./state.md)·[Action 컨벤션](./action.md), Reducer·Effect 작성 방식은
-[Effect 컨벤션](./effect.md)이 소유합니다.
+기준은 [Feature 컨벤션(feature.md)](./feature.md), State·Action 설계는
+[State 컨벤션(state.md)](./state.md)·[Action 컨벤션(action.md)](./action.md), Reducer·Effect 작성 방식은
+[Effect 컨벤션(effect.md)](./effect.md)이 소유합니다.
 
 문서 우선순위, 문서 구조와 문서 간 참조 규칙은
-[컨벤션 공통 원칙](../common/README.md)이 소유합니다.
+[컨벤션 공통 원칙(README.md)](../common/README.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -25,8 +25,8 @@
 - App이 Feature의 Reducer와 화면을 생성하거나 delegate·navigation intent를 해석할 때
   공개 계약 부분에 적용합니다.
 - Feature 분리 기준, `State`·`Action` 설계와 Reducer·Effect 작성 방식은
-  [Feature](./feature.md)·[State](./state.md)·[Action](./action.md)·
-  [Effect](./effect.md) 컨벤션이 적용 범위를 소유합니다.
+  [TCA Feature 분리 컨벤션(feature.md)](./feature.md)·[TCA State 컨벤션(state.md)](./state.md)·[TCA Action 컨벤션(action.md)](./action.md)·
+  [TCA Reducer와 Effect 컨벤션(effect.md)](./effect.md) 컨벤션이 적용 범위를 소유합니다.
 - 앱 전체 Navigation 정책은 이 문서의 범위가 아닙니다.
 
 ## 2. Navigation과 화면 연결
@@ -38,19 +38,19 @@ Feature는 자신의 수명 안에서 완결되는 화면만 소유하고, 그 �
 
 현재 Feature 수명 안에서 완결되는 sheet·alert·내부 화면만 Destination 또는 Child State로 소유합니다.
 
-→ [Navigation 경계](./navigation/boundary.md)
+→ [Navigation 경계(boundary.md)](./navigation/boundary.md)
 
 ### 2.2 TCA 화면
 
 화면은 `@ViewAction`으로 Store를 관찰하고 View Action만 보내며, UIComponent 콜백을 View Action으로 해석합니다.
 
-→ [TCA 화면과 Store 연결](./navigation/tca-screen.md)
+→ [TCA 화면과 Store 연결(tca-screen.md)](./navigation/tca-screen.md)
 
 ### 2.3 Router-Feature와 화면 전환 소유
 
 화면 전환이 있는 흐름은 그 전환을 전담하는 Router-Feature를 둡니다.
 
-→ [Router-Feature와 화면 전환 소유](./navigation/router.md)
+→ [Router-Feature와 화면 전환 소유(router.md)](./navigation/router.md)
 
 ## 3. 검토 체크리스트
 
@@ -79,20 +79,20 @@ Feature는 자신의 수명 안에서 완결되는 화면만 소유하고, 그 �
 
 ## 관련 문서
 
-- [아키텍처](../../architecture.md)
-- [TCA 컨벤션](./README.md)
-- [Feature 컨벤션](./feature.md)
-- [State 컨벤션](./state.md)
-- [Action 컨벤션](./action.md)
-- [Effect 컨벤션](./effect.md)
-- [View 컨벤션](../view.md)
-- [UIComponent 컨벤션](../ui-component.md)
-- [Feature 패키지 규칙](../../package-rules/feature.md)
-- [App 패키지 규칙](../../package-rules/app.md)
+- [아키텍처(architecture.md)](../../architecture.md)
+- [TCA 컨벤션(README.md)](./README.md)
+- [Feature 컨벤션(feature.md)](./feature.md)
+- [State 컨벤션(state.md)](./state.md)
+- [Action 컨벤션(action.md)](./action.md)
+- [Effect 컨벤션(effect.md)](./effect.md)
+- [View 컨벤션(view.md)](../view.md)
+- [UIComponent 컨벤션(ui-component.md)](../ui-component.md)
+- [Feature 패키지 규칙(feature.md)](../../package-rules/feature.md)
+- [App 패키지 규칙(app.md)](../../package-rules/app.md)
 
 ## 문서 변경 기준
 
 Navigation 출력 방식, Destination·Router-Feature 구성 또는 화면과 Store의 연결 규칙이
-바뀔 때 수정합니다. Feature 분리 기준이 바뀌면 [Feature 컨벤션](./feature.md)을,
-State·Action 구성이 바뀌면 [State 컨벤션](./state.md)·[Action 컨벤션](./action.md)을,
-Reducer·Effect 작성 방식이 바뀌면 [Effect 컨벤션](./effect.md)을 갱신합니다.
+바뀔 때 수정합니다. Feature 분리 기준이 바뀌면 [Feature 컨벤션(feature.md)](./feature.md)을,
+State·Action 구성이 바뀌면 [State 컨벤션(state.md)](./state.md)·[Action 컨벤션(action.md)](./action.md)을,
+Reducer·Effect 작성 방식이 바뀌면 [Effect 컨벤션(effect.md)](./effect.md)을 갱신합니다.

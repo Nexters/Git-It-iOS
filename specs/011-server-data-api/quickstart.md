@@ -1,7 +1,7 @@
 # 빠른 시작: Git-It Server API 전체 Data 패키지 구현 검증
 
 이 문서는 구현 완료 후 spec.md의 수용 시나리오와 성공 기준을 실제로 검증하는 절차다.
-DTO·오류 상세는 [data-model.md](./data-model.md)와 [contracts/](./contracts)를,
+DTO·오류 상세는 [데이터 모델(data-model.md)](./data-model.md)와 [계약 문서 폴더(contracts/)](./contracts)를,
 HTTP method/path는 참조 문서 SPEC-DATA-API-001의 operation ID를 따른다.
 
 ## 사전 준비

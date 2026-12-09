@@ -1,6 +1,6 @@
 # 계약: Extension 화면 동작
 
-**대상 명세**: [spec.md](../spec.md) · **데이터 모델**: [data-model.md](../data-model.md)
+**대상 명세**: [기능 명세(spec.md)](../spec.md) · **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 
 ## 진입 계약
 
@@ -13,7 +13,7 @@
 
 ## 화면 계약
 
-- 상태와 허용 동작은 [data-model.md](../data-model.md)의 `ShareRegistrationState` 표를 정본으로
+- 상태와 허용 동작은 [데이터 모델(data-model.md)](../data-model.md)의 `ShareRegistrationState` 표를 정본으로
   한다.
 - 색상·타이포그래피·컴포넌트는 `DesignSystem`·`UIComponent`만 사용한다(FR-022). Extension
   전용 색상 값이나 폰트를 새로 정의하지 않는다.

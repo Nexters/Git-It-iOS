@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/server-data-api`
 
-**날짜**: 2026-08-21 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-21 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/011-server-data-api/spec.md`의 기능 명세
 
@@ -40,7 +40,7 @@ ISO-8601 `DateFormatter`). Data 패키지는 프로젝트 내부 다른 패키�
 포함하지 않는다.
 
 **테스트**: Swift Testing(`@Suite`/`@Test`/`#expect`/`#require`)을 기본으로 사용하고,
-XCTest는 이 기능에서 필요하지 않다([테스트 컨벤션](../../docs/conventions/test.md)).
+XCTest는 이 기능에서 필요하지 않다([테스트 컨벤션(test.md)](../../docs/conventions/test.md)).
 
 **대상 플랫폼**: iOS 26.0+ (Tuist 멀티 패키지, `DataAuthentication`/`DataLearningProject`/
 `DataMember`와 각 Tests target)
@@ -78,7 +78,7 @@ Tests target.
 다른 Git index 변경 체인이 없다. **PASS**
 
 **책임 기반 네이밍**: 신규 `DataMember` target과 재작성 대상 `DataAuthentication` 계약은
-[네이밍 컨벤션](../../docs/conventions/naming.md) 4절의 Data 패키지 문맥(획득·저장·캐시·
+[네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) 4절의 Data 패키지 문맥(획득·저장·캐시·
 동기화 책임, DTO·기술 계약)을 따르고 서버 schema 고정 명칭(`APIResponseDTO`,
 `FieldErrorDTO` 필드명 등)은 원문을 보존한다. 상세 이름은 `data-model.md`와
 `contracts/`에서 확정한다. **PASS**

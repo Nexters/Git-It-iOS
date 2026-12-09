@@ -185,7 +185,7 @@ App 패키지 `ShareExtension` target은 쓰지 않는 `.fromComposition(.Compos
 | `CompositionAppTests` | `Composition/Tests/App` | `CompositionApp` | `DataAuthentication` |
 | `CompositionShareExtensionTests` | `Composition/Tests/ShareExtension` | `CompositionShareExtension` | `DataAuthentication`, `DataLearningProject` |
 
-테스트 파일 배정은 [research.md](./research.md) 9절에 있다. `Composition/Tests/Adapter/`는
+테스트 파일 배정은 [조사 문서(research.md)](./research.md) 9절에 있다. `Composition/Tests/Adapter/`는
 사라진다.
 
 ## 3. 조립 API 변화(U6)

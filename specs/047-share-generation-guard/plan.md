@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/share-generation-guard` (`/speckit-specify`가 생성)
 
-**날짜**: 2026-09-28 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-28 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `specs/047-share-generation-guard/spec.md`의 기능 명세
 
@@ -16,17 +16,17 @@
 확인 실패 안내와 재시도를 보여 주고 등록을 막는다. 본 앱과 공유 확장은 같은 `ProjectGenerationUseCase`와 같은 판정 규칙을 쓴다.
 
 0. **Feature 배치 정리**: 기능 구현 전에 `ShareRegistration` 흐름의 소스·테스트를 동작 변경 없이 화면 폴더
-   `ShareRegistration/`로 옮긴다([research R9](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29), FR-012).
-1. **Domain**: "생성 중" 판정 규칙을 `ProjectGenerationState.hasRequestInProgress` 한 곳에 둔다([R1](./research.md#r1-생성-중-판정-규칙의-소유자)).
+   `ShareRegistration/`로 옮긴다([조사 문서 R9(research.md)](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29), FR-012).
+1. **Domain**: "생성 중" 판정 규칙을 `ProjectGenerationState.hasRequestInProgress` 한 곳에 둔다([조사 문서 R1(research.md)](./research.md#r1-생성-중-판정-규칙의-소유자)).
    `ProjectGenerationUseCase.currentState()`를 추가해 관찰 없이 현재 상태를 한 번 읽고, 읽기 실패는 `stateUnavailable`로 알린다
-   ([R2](./research.md#r2-공유-확장이-생성-상태를-한-번-읽는-연산)).
+   ([조사 문서 R2(research.md)](./research.md#r2-공유-확장이-생성-상태를-한-번-읽는-연산)).
 2. **Data·Composition**: 읽기 실패(저장소 없음, 저장 값 해석 불가)를 Data 공유 저장 계약의 새 연산 `verifiedValue`와 생성 기록
    저장소 `verifiedState()`로 드러내고, Composition Adapter가 이를 Domain 오류 `stateUnavailable`로 바꿔 Domain 저장소 계약
-   `confirmedPendingState()`로 전달한다([R3](./research.md#r3-읽기-실패를-드러내는-경로-명확화-2026-09-28-사용자-결정)).
+   `confirmedPendingState()`로 전달한다([조사 문서 R3(research.md)](./research.md#r3-읽기-실패를-드러내는-경로-명확화-2026-09-28-사용자-결정)).
 3. **Feature**: 판정 전용 타입을 두지 않는다. 하위 `SharedRepositoryRegistrationFeature`는 UseCase 전체 대신 `lookUpRepository`·
    `requestGeneration`·`currentGenerationState` 클로저만 받고, 루트 `ShareRegistrationFeature`가 공개 initializer를 유지한 채 이 클로저를
-   만들어 전달한다. 하위 Feature는 조회 결과를 `hasRequestInProgress`와 읽기 오류로만 분기한다([R4](./research.md#r4-공유-확장-feature의-단순화된-usecase-경계-fr-009)).
-   화면 상태 두 개와 재시도를 추가한다([R5](./research.md#r5-공유-확장-화면-상태와-재시도)).
+   만들어 전달한다. 하위 Feature는 조회 결과를 `hasRequestInProgress`와 읽기 오류로만 분기한다([조사 문서 R4(research.md)](./research.md#r4-공유-확장-feature의-단순화된-usecase-경계-fr-009)).
+   화면 상태 두 개와 재시도를 추가한다([조사 문서 R5(research.md)](./research.md#r5-공유-확장-화면-상태와-재시도)).
 4. **App**: 진단 로그에 새 사례를 기록하고, 홈 잠금 판정이 Domain 규칙을 쓰도록 바꾼다(결과는 동일).
 
 ## 기술 맥락
@@ -66,7 +66,7 @@
 | 7. 위험 기반 실행 단위 | 아래 실행 단위 0~4. 배치 이동은 동작 변경과 분리한 단일 패키지 단위. 프로토콜 요구사항 추가와 enum 사례 추가로 적합 타입·exhaustive switch가 함께 바뀌어야 하는 단위만 integration unit | 통과 |
 | 8. 브랜치 | `feature/share-generation-guard`는 `/speckit-specify`가 생성한 현재 브랜치 | 통과 |
 | 9. 세션 지식 기록 | 기록 조건 해당 없음 | 통과 |
-| 10. 네이밍 | [research R7](./research.md#r7-새-공개-이름)의 책임 문장. 새 조회 연산은 실패 가능성이 아니라 판독 가능성 확인 책임(`verified`·`confirmed`)으로 구분하고, Domain 계약에 저장소 연산 동사를 쓰지 않는다(D-ARCH-004) | 통과 |
+| 10. 네이밍 | [조사 문서 R7(research.md)](./research.md#r7-새-공개-이름)의 책임 문장. 새 조회 연산은 실패 가능성이 아니라 판독 가능성 확인 책임(`verified`·`confirmed`)으로 구분하고, Domain 계약에 저장소 연산 동사를 쓰지 않는다(D-ARCH-004) | 통과 |
 | 11. 컨벤션 근거 | 아래 적용 컨벤션. 기존 흐름 배치 위반(R9)과 하위 Feature의 UseCase 전체 주입(R4)은 이번 기능에서 해소한다 | 통과 |
 
 설계 후 재점검(2026-09-29 analyze D1~D4 반영): 판정 규칙이 Domain 한 곳에만 있고(R1), Data 오류는 Adapter에서 Domain 오류로
@@ -77,22 +77,22 @@
 
 | 문서 | 이번 설계에 부과한 제약 |
 | --- | --- |
-| [docs/architecture.md](../../docs/architecture.md) | 위상 순서 Infrastructure → Data → Domain → Composition → Feature → App. Data·Domain은 서로 의존하지 않고 Composition이 연결한다 |
-| [docs/package-rules/data.md](../../docs/package-rules/data.md) | 저장 기술 오류는 Data 소유 오류(`KeyValueStorageError`)로 바꾸고, 기술 이름 없는 역할 계약(`KeyValueStorage`)에 연산을 둔다. Data 테스트는 역할 계약 더블을 쓴다 |
-| [docs/package-rules/domain.md](../../docs/package-rules/domain.md) | "생성 중" 규칙과 일회 조회 연산은 기존 관심사 `DomainProjectGeneration`의 모델·계약에 둔다. 말단 Feature(`SharedRepositoryRegistrationFeature`)에는 UseCase 전체가 아니라 쓰는 동작 클로저 3개만 전달하고, UseCase 계약은 루트 Feature까지만 쓴다 |
-| [docs/package-rules/composition.md](../../docs/package-rules/composition.md) | Data→Domain 변환(`verifiedState` → `GenerationState`), Data 오류(`KeyValueStorageError`)→Domain 오류(`stateUnavailable`) 변환과 보관 기한 정리 연결은 `PendingGenerationRepositoryAdapter`에서. Data 오류 타입을 Domain 계약 밖으로 내보내지 않는다. 비즈니스 판정을 Adapter에 두지 않는다 |
-| [docs/package-rules/feature.md](../../docs/package-rules/feature.md) | Domain 규칙을 Feature에 다시 구현하지 않는다(`hasRequestInProgress`만 사용). Domain UseCase 프로토콜을 Feature production target과 프리뷰에서 구현하지 않는다(테스트 더블 해석은 R4). 상위는 하위에 최소 subset(조회·요청·상태 조회 클로저)만 전달한다. 필수 의존성에 기본값을 주지 않는다 |
-| [docs/package-rules/app.md](../../docs/package-rules/app.md) | App은 Domain 규칙을 다시 판단하지 않는다(홈 잠금이 `hasRequestInProgress` 사용). production에 preview·test 구현을 주입하지 않는다(`NoopProjectGeneration`은 프리뷰 전용) |
-| [docs/conventions/abstraction.md](../../docs/conventions/abstraction.md) | 공유 확장 판정에 프로토콜이나 래퍼 타입을 두지 않는다(근거 A·B 없음). 상태 조회 클로저 `currentGenerationState`를 주입하고 테스트는 클로저에 대역을 넣는다 |
-| [docs/conventions/naming.md](../../docs/conventions/naming.md) | 새 공개 이름은 책임 문장과 최소 문맥으로 정한다([R7](./research.md#r7-새-공개-이름)). [연산](../../docs/conventions/naming/operation.md): 실패 가능성을 이름에 중복하지 않는다. 배치 이동은 [rename](../../docs/conventions/naming/rename.md)처럼 동작 변경과 분리한다 |
-| [docs/conventions/file-vocabulary.md](../../docs/conventions/file-vocabulary.md) | 파일 하나에 타입 하나. Data `Errors/`·`Contracts/`·`Stores/`, Domain `Models/`·`Contracts/`·`UseCases/`·`Errors/`, Feature 화면 폴더의 `SubViews/`·`Previews/`, 테스트 `TestDoubles/` 어휘를 따른다 |
-| [docs/conventions/directory-file.md](../../docs/conventions/directory-file.md) | [Feature 흐름 배치](../../docs/conventions/directory-file/feature-layout.md)는 흐름 1뎁스에 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`만 허용한다. 실행 단위 0에서 `ShareRegistration` 흐름을 화면 폴더 `ShareRegistration/`(화면·두 Feature·진단 사례·`SubViews/`·`Previews/`)와 테스트 `Tests/ShareRegistration/ShareRegistration/`로 옮기고(R9), 이후 작업은 새 경로만 쓴다. 새 타입 파일은 추가하지 않는다 |
-| [docs/conventions/test.md](../../docs/conventions/test.md) | Swift Testing, 한국어 동작 문장 테스트 이름, Test Double은 initializer 주입, 둘 이상 파일에서 쓰는 더블만 `TestDoubles/`. 테스트는 `Tests/<흐름>/<화면>/`을 미러링한다 |
-| [docs/conventions/tca/README.md](../../docs/conventions/tca/README.md) | 의존성은 Reducer initializer로 주입하고 private 불변 프로퍼티로 보존한다. 판정은 기존 Effect 안에서 하고 결과는 기존 `validationFinished`로 보내 새 Action을 만들지 않는다(R5). Effect 취소 ID는 기존 `validation`·`registration`을 그대로 쓴다 |
-| [docs/conventions/localization.md](../../docs/conventions/localization.md) | 새 문구 4개는 Feature 문구 카탈로그와 `LocalizedText.ShareRegistration` 확장으로만 조회한다 |
-| [docs/conventions/view.md](../../docs/conventions/view.md) | 새 두 상태는 기존 화면 전용 서브뷰 `GuidanceView`를 재사용하고, 새 상태 프리뷰는 화면 폴더 `Previews/`의 [프리뷰](../../docs/conventions/view/preview.md) 파일에 추가한다 |
+| [아키텍처 문서(architecture.md)](../../docs/architecture.md) | 위상 순서 Infrastructure → Data → Domain → Composition → Feature → App. Data·Domain은 서로 의존하지 않고 Composition이 연결한다 |
+| [Data 패키지 규칙(data.md)](../../docs/package-rules/data.md) | 저장 기술 오류는 Data 소유 오류(`KeyValueStorageError`)로 바꾸고, 기술 이름 없는 역할 계약(`KeyValueStorage`)에 연산을 둔다. Data 테스트는 역할 계약 더블을 쓴다 |
+| [Domain 패키지 규칙(domain.md)](../../docs/package-rules/domain.md) | "생성 중" 규칙과 일회 조회 연산은 기존 관심사 `DomainProjectGeneration`의 모델·계약에 둔다. 말단 Feature(`SharedRepositoryRegistrationFeature`)에는 UseCase 전체가 아니라 쓰는 동작 클로저 3개만 전달하고, UseCase 계약은 루트 Feature까지만 쓴다 |
+| [Composition 패키지 규칙(composition.md)](../../docs/package-rules/composition.md) | Data→Domain 변환(`verifiedState` → `GenerationState`), Data 오류(`KeyValueStorageError`)→Domain 오류(`stateUnavailable`) 변환과 보관 기한 정리 연결은 `PendingGenerationRepositoryAdapter`에서. Data 오류 타입을 Domain 계약 밖으로 내보내지 않는다. 비즈니스 판정을 Adapter에 두지 않는다 |
+| [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md) | Domain 규칙을 Feature에 다시 구현하지 않는다(`hasRequestInProgress`만 사용). Domain UseCase 프로토콜을 Feature production target과 프리뷰에서 구현하지 않는다(테스트 더블 해석은 R4). 상위는 하위에 최소 subset(조회·요청·상태 조회 클로저)만 전달한다. 필수 의존성에 기본값을 주지 않는다 |
+| [App 패키지 규칙(app.md)](../../docs/package-rules/app.md) | App은 Domain 규칙을 다시 판단하지 않는다(홈 잠금이 `hasRequestInProgress` 사용). production에 preview·test 구현을 주입하지 않는다(`NoopProjectGeneration`은 프리뷰 전용) |
+| [추상화 컨벤션(abstraction.md)](../../docs/conventions/abstraction.md) | 공유 확장 판정에 프로토콜이나 래퍼 타입을 두지 않는다(근거 A·B 없음). 상태 조회 클로저 `currentGenerationState`를 주입하고 테스트는 클로저에 대역을 넣는다 |
+| [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) | 새 공개 이름은 책임 문장과 최소 문맥으로 정한다([조사 문서 R7(research.md)](./research.md#r7-새-공개-이름)). [연산(operation.md)](../../docs/conventions/naming/operation.md): 실패 가능성을 이름에 중복하지 않는다. 배치 이동은 [네이밍 컨벤션의 rename과 설계·동작 변경 분리(rename.md)](../../docs/conventions/naming/rename.md)처럼 동작 변경과 분리한다 |
+| [파일·형태 어휘 컨벤션(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md) | 파일 하나에 타입 하나. Data `Errors/`·`Contracts/`·`Stores/`, Domain `Models/`·`Contracts/`·`UseCases/`·`Errors/`, Feature 화면 폴더의 `SubViews/`·`Previews/`, 테스트 `TestDoubles/` 어휘를 따른다 |
+| [디렉터리·파일 컨벤션(directory-file.md)](../../docs/conventions/directory-file.md) | [Feature 흐름 배치(feature-layout.md)](../../docs/conventions/directory-file/feature-layout.md)는 흐름 1뎁스에 `Router/`·`<화면>/`·`Previews/`·`Shared/`·`Resources/`만 허용한다. 실행 단위 0에서 `ShareRegistration` 흐름을 화면 폴더 `ShareRegistration/`(화면·두 Feature·진단 사례·`SubViews/`·`Previews/`)와 테스트 `Tests/ShareRegistration/ShareRegistration/`로 옮기고(R9), 이후 작업은 새 경로만 쓴다. 새 타입 파일은 추가하지 않는다 |
+| [테스트 컨벤션(test.md)](../../docs/conventions/test.md) | Swift Testing, 한국어 동작 문장 테스트 이름, Test Double은 initializer 주입, 둘 이상 파일에서 쓰는 더블만 `TestDoubles/`. 테스트는 `Tests/<흐름>/<화면>/`을 미러링한다 |
+| [TCA 컨벤션(README.md)](../../docs/conventions/tca/README.md) | 의존성은 Reducer initializer로 주입하고 private 불변 프로퍼티로 보존한다. 판정은 기존 Effect 안에서 하고 결과는 기존 `validationFinished`로 보내 새 Action을 만들지 않는다(R5). Effect 취소 ID는 기존 `validation`·`registration`을 그대로 쓴다 |
+| [현지화 컨벤션(localization.md)](../../docs/conventions/localization.md) | 새 문구 4개는 Feature 문구 카탈로그와 `LocalizedText.ShareRegistration` 확장으로만 조회한다 |
+| [View 컨벤션(view.md)](../../docs/conventions/view.md) | 새 두 상태는 기존 화면 전용 서브뷰 `GuidanceView`를 재사용하고, 새 상태 프리뷰는 화면 폴더 `Previews/`의 [프리뷰(preview.md)](../../docs/conventions/view/preview.md) 파일에 추가한다 |
 
-Figma: [Figma 노드 인덱스](../../.agents/skills/implement-figma-ui/references/figma-index.md)에 공유 확장 노드가 없다. 구현 전
+Figma: [Figma 노드 인덱스(figma-index.md)](../../.agents/skills/implement-figma-ui/references/figma-index.md)에 공유 확장 노드가 없다. 구현 전
 `implement-figma-ui`로 노드 유무를 확인하고, 없으면 기존 안내 화면 구성을 재사용한다(명세 가정).
 
 ## 프로젝트 구조
@@ -158,7 +158,7 @@ App/GitIt/Reducers/AppRootFeature.swift
 ### 단위별 파일(`sources/Projects/` 기준)
 
 `SR`은 `Feature/ShareRegistration/ShareRegistration`, `SRT`는 `Feature/Tests/ShareRegistration/ShareRegistration`을 줄인 표기다. 이동 대상 전체
-경로는 [research R9](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29) 표가 정본이다.
+경로는 [조사 문서 R9(research.md)](./research.md#r9-공유-확장-흐름-배치-정리-fr-012-명확화-2026-09-29) 표가 정본이다.
 
 | 단위 | 패키지 | 파일 |
 |---|---|---|

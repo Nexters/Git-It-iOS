@@ -1,8 +1,8 @@
 # 계약: FetchLearningProjectDetail
 
-**명세**: [spec.md](../spec.md) FR-016~019 | **데이터 모델**: [data-model.md](../data-model.md)
+**명세**: [기능 명세(spec.md)](../spec.md) FR-016~019 | **데이터 모델**: [데이터 모델(data-model.md)](../data-model.md)
 `LearningProjectDetail`, `LearningProjectSetProgress`, `LearningProjectError` | **006 계약**:
-[fetch-learning-project-detail.md](../../006-domain-usecase-requirements/contracts/fetch-learning-project-detail.md)
+[FetchLearningProjectDetail 계약(fetch-learning-project-detail.md)](../../006-domain-usecase-requirements/contracts/fetch-learning-project-detail.md)
 
 ## Domain 계약
 

@@ -1,6 +1,6 @@
 # 테스트 함수 이름은 한국어 동작 문장으로 작성합니다
 
-[Git It iOS 테스트 컨벤션](../test.md)의 규칙 문서입니다.
+[Git It iOS 테스트 컨벤션(test.md)](../test.md)의 규칙 문서입니다.
 
 Swift Testing의 테스트 함수는 backtick 식별자를 사용해 다음 순서로 작성합니다.
 

@@ -8,11 +8,11 @@
 
 | # | 문서 | 대상 | 상태 |
 | --- | --- | --- | --- |
-| 1 | [AsyncStream 재설계](./async-stream-redesign-requirements.md) | 동작하지 않는 스트림 제거, 생성 상태 관측 모델 통합 | 초안 |
-| 2 | [UseCase 통합](./usecase-consolidation-requirements.md) | UseCase 26개의 분해 기준 확정과 통합 | 초안 |
-| 3 | [계층 과잉 축소](./layer-overengineering-requirements.md) | 변화를 흡수하지 않는 프로토콜 계층 제거 | 초안 |
-| 4 | [패키지 의존성 원칙 강제](./package-dependency-enforcement-requirements.md) | 의존성 표 자동 검증, CompositionAdapter 수렴점 분할 | 초안 |
-| 5 | [Composition 책임 정리](./composition-responsibility-requirements.md) | 조립 경계에 들어온 정책·영속·기동 흐름 반환 | 초안 |
+| 1 | [AsyncStream 재설계(async-stream-redesign-requirements.md)](./async-stream-redesign-requirements.md) | 동작하지 않는 스트림 제거, 생성 상태 관측 모델 통합 | 초안 |
+| 2 | [UseCase 통합(usecase-consolidation-requirements.md)](./usecase-consolidation-requirements.md) | UseCase 26개의 분해 기준 확정과 통합 | 초안 |
+| 3 | [계층 과잉 축소(layer-overengineering-requirements.md)](./layer-overengineering-requirements.md) | 변화를 흡수하지 않는 프로토콜 계층 제거 | 초안 |
+| 4 | [패키지 의존성 원칙 강제(package-dependency-enforcement-requirements.md)](./package-dependency-enforcement-requirements.md) | 의존성 표 자동 검증, CompositionAdapter 수렴점 분할 | 초안 |
+| 5 | [Composition 책임 정리(composition-responsibility-requirements.md)](./composition-responsibility-requirements.md) | 조립 경계에 들어온 정책·영속·기동 흐름 반환 | 초안 |
 
 ## 결정된 전제
 
@@ -36,12 +36,12 @@
 
 ## 그 밖의 점검 문서
 
-- [Domain UseCase 의도 점검표](./domain-usecase-review.md) — UseCase 26개의 책임·기능·테스트가 의도와 일치하는지 판정하는 체크리스트
-- [Domain·Data·Infrastructure 설계 점검 결과](./domain-data-infra-design-review.md) — 세 패키지를 규칙 문서와 명세 035의 패키지 관심사 원칙에 대조한 발견 항목(문서 교정·rename·후속 설계 변경·위반 아님)
-- [내부 Swift 타입 인벤토리](./type-naming-inventory/README.md) — 네이밍 점검용으로 프로젝트 소유 타입 전체를 패키지별로 나열하고 설명·단어 분해와 단어 사전을 정리한 자료
+- [Domain UseCase 의도 점검표(domain-usecase-review.md)](./domain-usecase-review.md) — UseCase 26개의 책임·기능·테스트가 의도와 일치하는지 판정하는 체크리스트
+- [Domain·Data·Infrastructure 설계 점검 결과(domain-data-infra-design-review.md)](./domain-data-infra-design-review.md) — 세 패키지를 규칙 문서와 명세 035의 패키지 관심사 원칙에 대조한 발견 항목(문서 교정·rename·후속 설계 변경·위반 아님)
+- [내부 Swift 타입 인벤토리(README.md)](./type-naming-inventory/README.md) — 네이밍 점검용으로 프로젝트 소유 타입 전체를 패키지별로 나열하고 설명·단어 분해와 단어 사전을 정리한 자료
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [패키지별 규칙](../package-rules/)
-- [공통 컨벤션](../conventions/README.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [패키지별 규칙(package-rules/)](../package-rules/)
+- [공통 컨벤션(README.md)](../conventions/README.md)

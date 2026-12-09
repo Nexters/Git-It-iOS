@@ -1,6 +1,6 @@
 # `LocalizedText`
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 **문구를 쓰는 target마다 case와 인스턴스 멤버가 없는 `internal enum LocalizedText` 하나를 둡니다.**
 
@@ -61,7 +61,7 @@
 생성 심볼의 인자 레이블과 같게 둡니다.
 
 **멤버 본문은 생성 심볼을 `String(localized:)`로 해석하는 식 하나입니다.** 키는 멤버 경로와 같고
-([키](./key.md)), 심볼은 그 경로의 점을 없앤 lowerCamelCase입니다. 값을 저장하는
+([키(key.md)](./key.md)), 심볼은 그 경로의 점을 없앤 lowerCamelCase입니다. 값을 저장하는
 `static let`을 쓰지 않고 호출 시점에 조회합니다.
 
 ```swift

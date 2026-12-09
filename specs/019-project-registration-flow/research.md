@@ -3,11 +3,11 @@
 ## 1. 등록 흐름을 Router-Feature로 분리할지, 기존 `ProjectRegistrationFeature`를 확장할지
 
 - **결정**: 기존 `ProjectRegistrationFeature`(단일 Reducer)를 확장한다. Router-Feature
-  ([TCA 컨벤션 §7.3](../../docs/conventions/tca.md))는 만들지 않는다.
+  ([TCA 컨벤션 §7.3(README.md)](../../docs/conventions/tca/README.md))는 만들지 않는다.
 - **근거**: 현재 `ProjectRegistrationFeature.State`는 이미 URL 입력, 검증 상태,
   `QuizLevel` 선택, 제출 상태를 하나의 State로 소유하며 Figma의 링크 입력·레포 확인·
   이해도 선택 화면은 이 State에서 파생되는 화면 분기일 뿐 독립적인 비동기 수명이나
-  재사용 단위가 아니다([TCA 컨벤션 §3.1](../../docs/conventions/tca.md)의 "같은 논리
+  재사용 단위가 아니다([TCA 컨벤션 §3.1(README.md)](../../docs/conventions/tca/README.md)의 "같은 논리
   화면의 loading, loaded, confirmation은 하나의 Feature가 소유하는 State 변형"에
   해당). 생성 진행 국면(체크리스트, `홈에서 기다리기`, 알림 옵션)도 같은 제출 결과의
   후속 상태이며 별도 Child Feature로 분리할 독립적 오류·재시도 수명이 없다.
@@ -81,7 +81,7 @@
 - **문제**: `@UIApplicationDelegateAdaptor`는 SwiftUI가 delegate 타입을 기본
   초기화자로 직접 생성하므로, `registerMemberDevice` Use Case와 Data 허브의
   `ingest` 진입점을 생성자로 주입할 수 없다. 또한 플랫폼 생명주기
-  (`UIApplicationDelegate`)는 [아키텍처 문서](../../docs/architecture.md)가 App의
+  (`UIApplicationDelegate`)는 [아키텍처 문서(architecture.md)](../../docs/architecture.md)가 App의
   책임으로 명시하고, Composition은 외부 기술(FirebaseMessaging SDK 등)을
   Infrastructure API를 통해서만 사용해야 하므로 하나의 타입이 두 책임(플랫폼
   생명주기 + FirebaseMessaging SDK 직접 채택)을 동시에 가지면 안 된다. 최초 설계
@@ -145,7 +145,7 @@
 
 - **결정**: `@Presents` 대신 `ProjectRegistrationFeature.State`에
   `var isNotificationOptionSheetPresented = false`(단순 Bool)를 추가한다.
-- **근거**: [TCA 컨벤션 §4.2](../../docs/conventions/tca.md)는 "payload가 없고 실제로
+- **근거**: [TCA 컨벤션 §4.2(README.md)](../../docs/conventions/tca/README.md)는 "payload가 없고 실제로
   두 경우만 존재하는 표현 상태"에 `Bool` 사용을 허용한다. 시트는 고정 문구와 수락/거절
   두 선택지만 가지며 별도 비동기 수명이나 오류 상태가 없다.
 - **검토한 대안**: 별도 Destination enum — 페이로드가 없어 과설계로 판단해 기각.

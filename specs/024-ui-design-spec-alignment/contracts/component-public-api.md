@@ -85,7 +85,7 @@ indicator, 라벨 축소)를 제거한다.
 ### 골격 컴포넌트
 
 `ScreenContainer` · `ScreenHeader` · `ScreenEdgeScrim` · `TabShell` · `SheetSurface` ·
-`ModalOverlay`는 [layout-metrics.md](./layout-metrics.md)의 골격 계층 계약을 따른다.
+`ModalOverlay`는 [런타임 레이아웃 변수 계약(layout-metrics.md)](./layout-metrics.md)의 골격 계층 계약을 따른다.
 `ScreenContainer`는 추가로 `LayoutMetrics`를 만들어 Environment로 주입하는 유일한 지점이다.
 
 ### `Overlays/SheetSurface`

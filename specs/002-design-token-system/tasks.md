@@ -2,7 +2,7 @@
 
 **Input**: Design documents from `/specs/002-design-token-system/`
 
-**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/design-token-api.md](./contracts/design-token-api.md), [quickstart.md](./quickstart.md)
+**Prerequisites**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md), [데이터 모델(data-model.md)](./data-model.md), [디자인 토큰 적용 API 계약(design-token-api.md)](./contracts/design-token-api.md), [빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **테스트**: 사용자 스토리 3("토큰 정의를 화면 없이 검증한다")이 곧 시뮬레이터·렌더링 없는
 검증 능력 자체를 요구하므로, 이 스토리의 테스트 작성은 선택 사항이 아니라 구현

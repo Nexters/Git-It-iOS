@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/github-public-repository-data`
 
-**날짜**: 2026-08-21 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-21 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/012-github-public-repository-data/spec.md`의 기능 명세
 
@@ -115,7 +115,7 @@ source root다. target의 `Data` 접두어는 Tuist 식별에만 두고, product
 
 ## 0단계: 조사 결과
 
-[research.md](./research.md)에서 다음 결정을 확정했다.
+[조사 문서(research.md)](./research.md)에서 다음 결정을 확정했다.
 
 1. GitHub 공식 `GET /repos/{owner}/{repo}`와 명세가 고정한 API version·헤더를 그대로 쓴다.
 2. 요청 값은 scheme·host·method·path·headers를 불변으로 만들고 credential 주입 경로를 두지 않는다.
@@ -129,10 +129,10 @@ source root다. target의 `Data` 접두어는 Tuist 식별에만 두고, product
 
 ## 1단계: 설계와 계약
 
-- [data-model.md](./data-model.md): 요청 값, 응답 DTO, 오류, Remote 관계와 검증 규칙
-- [contracts/github-public-repository-data.md](./contracts/github-public-repository-data.md): 공개
+- [데이터 모델(data-model.md)](./data-model.md): 요청 값, 응답 DTO, 오류, Remote 관계와 검증 규칙
+- [GitHub Public Repository Data 계약(github-public-repository-data.md)](./contracts/github-public-repository-data.md): 공개
   Swift 계약과 테스트 매트릭스
-- [quickstart.md](./quickstart.md): 구현 후 build-for-testing과 test-without-building 검증 절차
+- [빠른 시작 안내(quickstart.md)](./quickstart.md): 구현 후 build-for-testing과 test-without-building 검증 절차
 
 ## 구현 경계와 순서
 

@@ -12,7 +12,7 @@
 
 **입력**: 사용자 설명: "UI 컴포넌트의 시각 변형 속성을 Self 반환 메서드로 선언하도록 변경한다. ActionButton, StyledText, TagBadge, IconGlassButton, LabeledCard, IconPlainButton, LabeledProgressBar, SelectionCard, SelectionCardList, HomeProjectCard, ScreenContainer, OverlayContainer처럼 Style·Size·Color·Alignment·Variant·배경 ColorToken 같은 내부 정의 시각 변형 속성을 가진 View에 대해, 속성 종류별 Protocol을 정의하고 자기 타입을 그대로 반환하는 메서드(SwiftUI Text.font처럼)로 속성값을 선언하도록 수정한다. 결정 사항: (1) 대상은 시각 변형만이며 title·isSelected·isEnabled·action 같은 표시 값·상태·콜백은 init에 남긴다. 현재 기본값이 없는 시각 속성(예: StyledText의 TextStyleToken style)은 기본값을 새로 정한다. (2) init의 시각 속성 인자는 완전히 제거하고 호출부(약 260곳, StyledText 170곳)를 모두 메서드 체이닝으로 전환한다. (3) 현재 docs/conventions/view/component-init.md의 "시각 변형은 Style·Size enum을 초기화 인자로 받는다" 규칙을 새 방식으로 개정한다. 렌더링 결과(레이아웃·토큰·색)는 바뀌지 않아야 한다."
 
-**선행 기능**: [039 UIComponent 정적 팩토리 제거](../039-ui-component-factory-removal/spec.md)가 확정한
+**선행 기능**: [039 UIComponent 정적 팩토리 제거(spec.md)](../039-ui-component-factory-removal/spec.md)가 확정한
 "시각 변형은 초기화 인자로 받는다" 규칙을 이 기능이 개정한다. 039의 "공개 생성 경로는 초기화 메서드
 하나" 원칙은 유지한다.
 

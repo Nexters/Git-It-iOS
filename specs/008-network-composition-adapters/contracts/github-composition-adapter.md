@@ -1,7 +1,7 @@
 # 계약: GitHub Composition Adapter
 
-**명세**: [spec.md](../spec.md) 시나리오 1, FR-001~004, FR-010·FR-011·FR-012·FR-014~016 | **데이터
-모델**: [data-model.md](../data-model.md) §1
+**명세**: [기능 명세(spec.md)](../spec.md) 시나리오 1, FR-001~004, FR-010·FR-011·FR-012·FR-014~016 | **데이터
+모델**: [데이터 모델(data-model.md)](../data-model.md) §1
 
 ## Data↔Infrastructure Adapter
 

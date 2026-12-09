@@ -1,6 +1,6 @@
 # 조사: UI 컴포넌트 초기화 계약 재구성
 
-**명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 이 문서는 계획 단계의 기준선 실측과 설계 결정을 기록한다. 경로는 저장소 루트 기준이며, 컴포넌트
 파일은 `sources/Projects/UI/Component/` 아래 상대경로로 줄여 적는다.
@@ -168,7 +168,7 @@
 
 - **이름 근거**:
   - 계약 이름은 채택 컴포넌트가 제공하는 능력("이 속성을 설정할 수 있다")을 표현한다
-    ([naming/protocol-contract.md](../../docs/conventions/naming/protocol-contract.md)).
+    ([네이밍 컨벤션의 프로토콜과 계약(protocol-contract.md)](../../docs/conventions/naming/protocol-contract.md)).
   - 메서드 이름은 SwiftUI `Text.font(_:)`처럼 속성 이름 자체를 쓴다.
 - **FR-010(SwiftUI 수정자와의 충돌) 판정**:
   - SwiftUI `View`에는 `style`, `size`, `textStyle` 인스턴스 메서드가 없다. 비슷한 것은 접두어가
@@ -220,7 +220,7 @@
 (../../docs/conventions/view-declarations/style.md)의 "시각 변형 enum은 `Style`" 어휘와 FR-002의
 "스타일(현재 `Variant`)"에 맞춰 `HomeProjectCard.Style`로 이름을 바꾼다.
 
-[naming/rename.md](../../docs/conventions/naming/rename.md)에 따라 순수 이름 변경을 설계 변경과 다른
+[네이밍 컨벤션의 rename과 설계·동작 변경 분리(rename.md)](../../docs/conventions/naming/rename.md)에 따라 순수 이름 변경을 설계 변경과 다른
 단위(U4)로 분리한다. 영향 파일은 다음과 같다.
 - `HomeProjectCard.swift`
 - `Feature/Home/ViewModels/HomeProjectDisplay.swift`
@@ -280,15 +280,15 @@ EmptyView 경로의 `.compact`로 그려진다.
   - `DisplayModel`은 소유 컴포넌트 파일 안의 `extension {컴포넌트}`에 둔다.
 - **이름 근거**:
   - 명세 용어 "표시 값 모델"을 그대로 옮겼다. 소유 컴포넌트 이름이 문맥을 주므로 컴포넌트 이름을
-    반복하지 않는다([view-declarations/internal-declarations.md](../../docs/conventions/view-declarations/internal-declarations.md)).
+    반복하지 않는다([View 내부 선언 컨벤션의 View 내부 선언(internal-declarations.md)](../../docs/conventions/view-declarations/internal-declarations.md)).
   - `Content`는 기각했다. 자식 View 제네릭 파라미터(`SettingRow<Content>`, `ModalOverlay<Content>`)의
     관례 이름과 충돌한다.
   - `Model`은 기각했다. 무엇의 모델인지 드러나지 않는다.
   - `Presentation`은 기각했다. Overlay 컴포넌트에서 sheet presentation과 혼동된다.
-- **위치 근거**: [view/access-level.md](../../docs/conventions/view/access-level.md)는 "공개 계약에
+- **위치 근거**: [View 컨벤션의 접근 수준(access-level.md)](../../docs/conventions/view/access-level.md)는 "공개 계약에
   필요한 비상태 보조 타입"을 `public`으로 허용한다. [view-declarations/internal-declarations.md]
   (../../docs/conventions/view-declarations/internal-declarations.md)는 View가 소유한 선언을 같은
-  파일에 둔다. [file-vocabulary/one-type-per-file.md](../../docs/conventions/file-vocabulary/one-type-per-file.md)는
+  파일에 둔다. [파일·형태 어휘 컨벤션의 파일 하나에 타입 하나(one-type-per-file.md)](../../docs/conventions/file-vocabulary/one-type-per-file.md)는
   최상위 타입만 세므로 위반이 아니다. 기존 `+Item.swift`·`+Control.swift` 분할 선례는 따르지 않는다.
   모델은 컴포넌트의 입력 계약이라 컴포넌트와 함께 읽혀야 하기 때문이다.
 - **`SelectionCardList.Item`**: `Item(id:displayModel:isSelected:)`로 바꾸고,
@@ -310,23 +310,23 @@ EmptyView 경로의 `.compact`로 그려진다.
   - 계약은 특정 역할 폴더의 컴포넌트가 아니라 여러 역할 폴더가 함께 채택하는 선언이다.
   - `Contracts/`는 형태 어휘 표에 이미 있는 이름이다(Domain·Data의 "계약 프로토콜"). 새 어휘를
     만들지 않는다.
-  - 다만 현재 [ui-component/folder-file.md](../../docs/conventions/ui-component/folder-file.md)는
+  - 다만 현재 [UIComponent 컨벤션의 폴더와 파일(folder-file.md)](../../docs/conventions/ui-component/folder-file.md)는
     `UI/Component/` 1뎁스를 역할 폴더와 `Resources/`로 한정한다. 그래서
-    [file-vocabulary/shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md)의
-    `UI/Component/` 행과 함께 같은 PR에서 갱신한다(FR-016, [shape-rules.md](../../docs/conventions/directory-file/shape-rules.md)).
+    [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md)의
+    `UI/Component/` 행과 함께 같은 PR에서 갱신한다(FR-016, [디렉터리·파일 컨벤션의 형태 규칙(shape-rules.md)](../../docs/conventions/directory-file/shape-rules.md)).
 - **추상화 컨벤션 판정**:
-  - [abstraction/protocol-criteria.md](../../docs/conventions/abstraction/protocol-criteria.md)의 근거 A
+  - [추상화 컨벤션의 프로토콜 도입 근거(protocol-criteria.md)](../../docs/conventions/abstraction/protocol-criteria.md)의 근거 A
     (패키지 경계 역전)와 B(프로덕션 구현 교체)에는 해당하지 않는다.
   - 스타일·크기 계약은 `associatedtype`을 가진다. 하지만 제네릭 제약으로 쓰는 곳이 없어 §1의 적용
     제외("제네릭 제약을 표현하기 위한 프로토콜")에도 온전히 들어가지 않는다.
   - 명세 FR-004가 요구하는 "공개 API 형태를 통일하는 계약"이므로, 명세 FR-016에 따라 추상화
-    컨벤션을 개정한다. [abstraction.md](../../docs/conventions/abstraction.md) §1의 적용 제외에 "여러
+    컨벤션을 개정한다. [추상화 컨벤션(abstraction.md)](../../docs/conventions/abstraction.md) §1의 적용 제외에 "여러
     컴포넌트가 같은 이름·형태의 공개 메서드를 제공하도록 강제하는 UI 시각 속성 계약"을 추가한다.
-  - [abstraction/structure-baseline.md](../../docs/conventions/abstraction/structure-baseline.md)의
+  - `abstraction/structure-baseline.md`의
     수치와 목록(§3.2 제네릭 제약 옆의 새 분류)을 갱신한다.
 - **검토한 대안**:
   - DesignSystem `Extensions/`에 두는 방안은 기각했다. DesignSystem은 토큰과 토큰 적용 API를
-    소유하며, 컴포넌트 선언 계약은 UIComponent의 공개 계약이다([package-rules/ui.md](../../docs/package-rules/ui.md)).
+    소유하며, 컴포넌트 선언 계약은 UIComponent의 공개 계약이다([UI 패키지 규칙(ui.md)](../../docs/package-rules/ui.md)).
   - 역할 폴더 중 하나에 두는 방안도 기각했다. 여러 역할이 채택하므로 특정 역할의 소유로 볼 수 없다.
 
 ## 7. 문서 개정 범위 전수 조회(FR-016 보완)
@@ -336,23 +336,23 @@ EmptyView 경로의 `.compact`로 그려진다.
 
 | 문서 | 어긋나는 서술 | 개정 내용 |
 | --- | --- | --- |
-| [docs/conventions/view-declarations/binding.md](../../docs/conventions/view-declarations/binding.md) | "별도 상태 wrapper에 외부 값을 복제하지 않습니다" | 명확화(wrapper 금지 문장 삭제)에 따라 삭제한다. `Binding` 보존 규칙은 유지한다 |
-| [docs/conventions/view/preview.md](../../docs/conventions/view/preview.md) | 변경 없음(모든 시각 변형 나열 규칙 유지) | 컴포넌트 프리뷰가 시각 속성 메서드로 변형을 나열한다는 예시만 보강한다 |
-| [docs/conventions/ui-component/folder-file.md](../../docs/conventions/ui-component/folder-file.md) | 1뎁스는 역할 폴더와 `Resources/`뿐 | `Contracts/`를 추가한다 |
-| [docs/conventions/file-vocabulary/shape-vocabulary.md](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | `UI/Component/` 행에 `Contracts/` 없음 | 행을 추가한다 |
-| [docs/conventions/abstraction.md](../../docs/conventions/abstraction.md) | 적용 제외에 API 형태 계약이 없음 | §6 판정대로 추가한다 |
-| [docs/conventions/abstraction/structure-baseline.md](../../docs/conventions/abstraction/structure-baseline.md) | 프로토콜 수와 목록 | 수치를 다시 재고 계약 5개를 새 분류로 등재한다 |
-| [docs/conventions/view-declarations/internal-declarations.md](../../docs/conventions/view-declarations/internal-declarations.md) | "표시 값과 `Binding`은 별도 타입으로 감싸지 않고 컴포넌트 저장 프로퍼티에 직접 둡니다" | 표시 값 모델(`DisplayModel`) 규칙으로 바꾸고 선언 표에 `DisplayModel` 행을 추가한다 |
+| [View 내부 선언 컨벤션의 외부 상태와 Binding(binding.md)](../../docs/conventions/view-declarations/binding.md) | "별도 상태 wrapper에 외부 값을 복제하지 않습니다" | 명확화(wrapper 금지 문장 삭제)에 따라 삭제한다. `Binding` 보존 규칙은 유지한다 |
+| [View 컨벤션의 프리뷰(preview.md)](../../docs/conventions/view/preview.md) | 변경 없음(모든 시각 변형 나열 규칙 유지) | 컴포넌트 프리뷰가 시각 속성 메서드로 변형을 나열한다는 예시만 보강한다 |
+| [UIComponent 컨벤션의 폴더와 파일(folder-file.md)](../../docs/conventions/ui-component/folder-file.md) | 1뎁스는 역할 폴더와 `Resources/`뿐 | `Contracts/`를 추가한다 |
+| [파일·형태 어휘 컨벤션의 패키지별 형태 어휘(shape-vocabulary.md)](../../docs/conventions/file-vocabulary/shape-vocabulary.md) | `UI/Component/` 행에 `Contracts/` 없음 | 행을 추가한다 |
+| [추상화 컨벤션(abstraction.md)](../../docs/conventions/abstraction.md) | 적용 제외에 API 형태 계약이 없음 | §6 판정대로 추가한다 |
+| `docs/conventions/abstraction/structure-baseline.md` | 프로토콜 수와 목록 | 수치를 다시 재고 계약 5개를 새 분류로 등재한다 |
+| [View 내부 선언 컨벤션의 View 내부 선언(internal-declarations.md)](../../docs/conventions/view-declarations/internal-declarations.md) | "표시 값과 `Binding`은 별도 타입으로 감싸지 않고 컴포넌트 저장 프로퍼티에 직접 둡니다" | 표시 값 모델(`DisplayModel`) 규칙으로 바꾸고 선언 표에 `DisplayModel` 행을 추가한다 |
 
 명세 FR-016이 이미 나열한 문서(`component-init.md`, `display-value-binding-callback.md`, `view.md`,
 `package-rules/ui.md`, `public-contract.md`, `view-declarations.md`, `view-declarations/style.md`,
 `package-rules/feature.md`, `component-index.md`)는 그대로 개정 대상이다.
 
 조회했지만 개정하지 않는 문서는 다음과 같다.
-- [docs/conventions/view/screen-init.md](../../docs/conventions/view/screen-init.md): 화면의 생성 경로만
+- [View 컨벤션의 화면의 생성 경로(screen-init.md)](../../docs/conventions/view/screen-init.md): 화면의 생성 경로만
   다룬다.
-- [docs/conventions/test.md](../../docs/conventions/test.md): 프레임워크·이름 규칙에 변화가 없다.
-- [docs/architecture.md](../../docs/architecture.md): 의존 방향에 변화가 없다.
+- [테스트 컨벤션(test.md)](../../docs/conventions/test.md): 프레임워크·이름 규칙에 변화가 없다.
+- [아키텍처 문서(architecture.md)](../../docs/architecture.md): 의존 방향에 변화가 없다.
 
 ## 8. 검증 방식
 
@@ -360,8 +360,8 @@ EmptyView 경로의 `.compact`로 그려진다.
   프로퍼티를 읽는다. 메서드가 그 속성만 바꾸고 표시 값·다른 시각 속성은 유지하는지 단언한다. 기본값과
   마지막 선언 우선(FR-006)도 같은 파일에서 검증한다. 위치는
   `sources/Projects/UI/Tests/Component/Unit/Contracts/`다(production 형태 폴더 미러링,
-  [test/test-folder-target.md](../../docs/conventions/test/test-folder-target.md)).
-- **SC-001·SC-008(초기화 인자 형태)**: [quickstart.md](./quickstart.md)의 조회 명령으로 두 가지를
+  [테스트 컨벤션의 폴더와 test target 분리(test-folder-target.md)](../../docs/conventions/test/test-folder-target.md)).
+- **SC-001·SC-008(초기화 인자 형태)**: [빠른 시작 안내(quickstart.md)](./quickstart.md)의 조회 명령으로 두 가지를
   확인한다. 대상 컴포넌트의 `public init`에 시각 속성 인자와 개별 표시 값 인자가 없는지, Feature
   State·Reducer 파일에 `DisplayModel` 참조가 없는지다.
 - **SC-004(렌더링 동일성)**: 자동 스냅샷 도구가 없다(명세 가정). 호출부 diff 리뷰에서 전환 전후 값
@@ -410,7 +410,7 @@ EmptyView 경로의 `.compact`로 그려진다.
 - **결정**: 상태 `Binding`은 기본값 없는 필수 초기화 인자로 받는다. `_isSelected = isSelected`처럼
   `@Binding private var`에 저장한다. 상호작용에서 `wrappedValue`를 쓰며, 쓰는 값은 §9.1 표와 같다.
 - **근거**:
-  - [view-declarations/binding.md](../../docs/conventions/view-declarations/binding.md)가 외부 상태를
+  - [View 내부 선언 컨벤션의 외부 상태와 Binding(binding.md)](../../docs/conventions/view-declarations/binding.md)가 외부 상태를
     `@State`로 복제하지 않고 `Binding`의 `.constant` 기본값을 금지한다. 선례 `TabShell`·`TextField`와
     같은 저장 방식이다.
   - Bool 상태는 `toggle()`로 쓴다. 전환 전 콜백은 값 없이 "탭됨"만 알렸다. Feature setter가 새 값을
@@ -432,7 +432,7 @@ EmptyView 경로의 `.compact`로 그려진다.
     `SelectionCardList`는 `set: { identifier in … send(.levelSelected(level)) }`.
 - **근거**:
   - 명세 명확화가 `BindableAction`·`BindingReducer` 도입을 기각했다.
-  - [tca/action/binding.md](../../docs/conventions/tca/action/binding.md)는 서버 정본을 바꾸는 작업
+  - [TCA Action 컨벤션의 Binding Action(binding.md)](../../docs/conventions/tca/action/binding.md)는 서버 정본을 바꾸는 작업
     (북마크 등)을 binding setter에서 실행하지 않는다. 대신 명시적 View Action을 거치게 한다. setter가
     기존 View Action을 보내므로 이 규칙을 지킨다.
   - 선례 `MainShellRouter.selectedTab`, `QuestionSolvingScreen.essayTextBinding`과 같은 형태다.
@@ -480,11 +480,11 @@ EmptyView 경로의 `.compact`로 그려진다.
 
 | 문서 | 개정 내용 |
 | --- | --- |
-| [docs/conventions/view/display-value-binding-callback.md](../../docs/conventions/view/display-value-binding-callback.md) | 컴포넌트가 스스로 바꾸는 상태는 변경 콜백 대신 기본값 없는 `Binding`으로 받는다. 읽기 전용 상태는 값, 상태 변경과 무관한 동작은 콜백으로 받는다(FR-017) |
-| [docs/conventions/view/component-init.md](../../docs/conventions/view/component-init.md) | 인자 구분 예시에 상태 `Binding`을 넣는다 |
-| [docs/conventions/view-declarations/binding.md](../../docs/conventions/view-declarations/binding.md) | 기존 `.constant` 기본값 금지 규칙은 유지하고, "상태 wrapper" 문장 삭제(§7)와 함께 컴포넌트가 상태를 `@Binding private var`로 보존한다는 예시를 보강한다 |
-| [docs/package-rules/feature.md](../../docs/package-rules/feature.md) | 화면 View가 `Binding(get:set:)`을 만들고 setter가 기존 View Action을 보낸다. `BindableAction`을 컴포넌트 상태 연결에 쓰지 않는다 |
-| [.agents/skills/implement-figma-ui/references/component-index.md](../../.agents/skills/implement-figma-ui/references/component-index.md) | 대상 컴포넌트의 상태·콜백 서술을 `Binding`으로 바꾼다 |
+| [View 컨벤션의 표시 값, Binding과 콜백(display-value-binding-callback.md)](../../docs/conventions/view/display-value-binding-callback.md) | 컴포넌트가 스스로 바꾸는 상태는 변경 콜백 대신 기본값 없는 `Binding`으로 받는다. 읽기 전용 상태는 값, 상태 변경과 무관한 동작은 콜백으로 받는다(FR-017) |
+| [View 컨벤션의 컴포넌트 생성 경로(component-init.md)](../../docs/conventions/view/component-init.md) | 인자 구분 예시에 상태 `Binding`을 넣는다 |
+| [View 내부 선언 컨벤션의 외부 상태와 Binding(binding.md)](../../docs/conventions/view-declarations/binding.md) | 기존 `.constant` 기본값 금지 규칙은 유지하고, "상태 wrapper" 문장 삭제(§7)와 함께 컴포넌트가 상태를 `@Binding private var`로 보존한다는 예시를 보강한다 |
+| [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md) | 화면 View가 `Binding(get:set:)`을 만들고 setter가 기존 View Action을 보낸다. `BindableAction`을 컴포넌트 상태 연결에 쓰지 않는다 |
+| [컴포넌트 인덱스(component-index.md)](../../.agents/skills/implement-figma-ui/references/component-index.md) | 대상 컴포넌트의 상태·콜백 서술을 `Binding`으로 바꾼다 |
 
-[docs/conventions/tca/action/binding.md](../../docs/conventions/tca/action/binding.md)는 개정하지 않는다.
+[TCA Action 컨벤션의 Binding Action(binding.md)](../../docs/conventions/tca/action/binding.md)는 개정하지 않는다.
 이 설계가 그 규칙을 그대로 따르기 때문이다.

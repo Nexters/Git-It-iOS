@@ -11,9 +11,9 @@
 근거가 무엇인지 미리 정해 두어, 계층 관례만으로 추상화가 늘어나는 것을 막습니다.
 
 문서 우선순위, 문서 구조와 문서 간 참조 규칙은
-[컨벤션 공통 원칙](common/README.md)이 소유합니다. 패키지의 책임과 허용 의존 방향은
-[아키텍처](../architecture.md)가, 공개 이름의 어휘는
-[네이밍 컨벤션](./naming.md)이 소유합니다.
+[컨벤션 공통 원칙(README.md)](common/README.md)이 소유합니다. 패키지의 책임과 허용 의존 방향은
+[아키텍처(architecture.md)](../architecture.md)가, 공개 이름의 어휘는
+[네이밍 컨벤션(naming.md)](./naming.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -41,15 +41,15 @@
 
 ### 2.1 두 가지 근거
 
-→ [두 가지 근거](./abstraction/protocol-criteria.md)
+→ [두 가지 근거(protocol-criteria.md)](./abstraction/protocol-criteria.md)
 
 ### 2.2 테스트 더블은 근거가 아닙니다
 
-→ [테스트 더블은 근거가 아닙니다](./abstraction/test-double-injection.md)
+→ [테스트 더블은 근거가 아닙니다(test-double-injection.md)](./abstraction/test-double-injection.md)
 
 ## 3. 검토 체크리스트
 
-- [ ] 새로 추가한 프로토콜이 [두 가지 근거](./abstraction/protocol-criteria.md) 중
+- [ ] 새로 추가한 프로토콜이 [두 가지 근거(protocol-criteria.md)](./abstraction/protocol-criteria.md) 중
       하나에 해당하는가?
 - [ ] 테스트 더블을 만들기 위해 프로토콜을 추가하지 않았는가?
 - [ ] 더블이 필요한 의존을 그 타입이 의존하는 경계 계약으로 내렸는가?
@@ -57,12 +57,12 @@
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [컨벤션 공통 원칙](common/README.md)
-- [네이밍 컨벤션](./naming.md)
-- [테스트 컨벤션](./test.md)
-- [Data 패키지 규칙](../package-rules/data.md)
-- [Composition 패키지 규칙](../package-rules/composition.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [컨벤션 공통 원칙(README.md)](common/README.md)
+- [네이밍 컨벤션(naming.md)](./naming.md)
+- [테스트 컨벤션(test.md)](./test.md)
+- [Data 패키지 규칙(data.md)](../package-rules/data.md)
+- [Composition 패키지 규칙(composition.md)](../package-rules/composition.md)
 
 ## 문서 변경 기준
 

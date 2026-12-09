@@ -1,6 +1,6 @@
 # 데이터 모델: 공유 시트에서 GitHub 저장소를 등록하는 Share Extension
 
-**대상 명세**: [spec.md](./spec.md) · **조사**: [research.md](./research.md) · **날짜**: 2026-09-05
+**대상 명세**: [기능 명세(spec.md)](./spec.md) · **조사**: [조사 문서(research.md)](./research.md) · **날짜**: 2026-09-05
 
 이 기능이 새로 도입하거나 경계를 넘겨 전달하는 값만 기록한다. 기존 Domain 모델
 (`ExternalRepository`, `QuizLevel`, `ProjectRegistrationReceipt`, `SessionRecord`)은 그대로

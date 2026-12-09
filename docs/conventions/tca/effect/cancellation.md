@@ -1,6 +1,6 @@
 # 취소와 mutation
 
-[Git It iOS TCA 컨벤션 — Reducer와 Effect](../effect.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Reducer와 Effect(effect.md)](../effect.md)의 규칙 문서입니다.
 
 취소 정책은 작업의 의미에 따라 구분합니다.
 

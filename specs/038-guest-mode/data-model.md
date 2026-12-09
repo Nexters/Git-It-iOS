@@ -1,6 +1,6 @@
 # 데이터 모델: 비로그인(게스트) 모드
 
-**기능**: [spec.md](spec.md) | **조사**: [research.md](research.md)
+**기능**: [기능 명세(spec.md)](spec.md) | **조사**: [조사 문서(research.md)](research.md)
 
 이 기능은 영속 데이터를 추가하지 않는다(FR-003). 아래는 Feature 상태 모델이다.
 
@@ -16,7 +16,7 @@
 - 경로: `sources/Projects/Feature/MainShell/Router/MainShellAccess.swift`
 - 소유: `MainShellRouterFeature.State.access`(정본), `HomeFeature.State.access`(전파받은 값). App은 생성
   (`State(access:)`)과 `input(.memberAccessGranted)`로만 지시하고 가드에서 읽기만 한다. Router가 정본을 갖는 근거
-  (전환 상태이며 수명이 Router State와 같음)는 [research R1](research.md#r1-세션-모드메인-화면-접근-수준를-어디에-둘-것인가)
+  (전환 상태이며 수명이 Router State와 같음)는 [조사 문서 R1(research.md)](research.md#r1-세션-모드메인-화면-접근-수준를-어디에-둘-것인가)
 - 위치: Router가 소유하는 값 타입이므로 `MainShell/Router/`에 둔다. Home 흐름은 부모 Router가 전파한 값으로만 이
   타입을 사용하고 Router의 다른 선언을 참조하지 않는다.
 - 파생 규칙:
@@ -51,12 +51,12 @@ member ──(settings 로그아웃·계정 삭제)──► MainShellRouter.Sta
 | --- | --- | --- |
 | `phase` | `Phase` | 아래 상태 전환 참조 |
 | `legalAgreement` | `LegalAgreementFeature.State` | 항상 보유(비 optional). 표시 여부는 `phase`가 정본이며 `agreeingToPolicies`일 때만 표시 |
-| `requestID` | `Int` | 로그인 결과 응답의 최신 여부 판정([TCA State §4](../../docs/conventions/tca/state.md)) |
+| `requestID` | `Int` | 로그인 결과 응답의 최신 여부 판정([TCA State 컨벤션 §4(state.md)](../../docs/conventions/tca/state.md)) |
 
 - 경로: `sources/Projects/Feature/MainShell/Router/GuestSignInFeature.swift`,
   `GuestSignInFeature+Phase.swift`(화면 없는 관심사 Feature — `OnboardingExitFeature` 선례)
-- `legalAgreement`를 항상 보유하는 것은 [State 형태 컨벤션](../../docs/conventions/tca/state/shape.md)의 예외다.
-  근거와 영향은 [research R3](research.md#r3-비로그인-상태의-로그인-흐름그-자리에서-apple-로그인).
+- `legalAgreement`를 항상 보유하는 것은 [State 형태 컨벤션(shape.md)](../../docs/conventions/tca/state/shape.md)의 예외다.
+  근거와 영향은 [조사 문서 R3(research.md)](research.md#r3-비로그인-상태의-로그인-흐름그-자리에서-apple-로그인).
 
 `Phase`:
 

@@ -1,6 +1,6 @@
 # 계약: Feature 공개 Action·State 변경
 
-**기능**: [spec.md](../spec.md) | **모델**: [data-model.md](../data-model.md)
+**기능**: [기능 명세(spec.md)](../spec.md) | **모델**: [데이터 모델(data-model.md)](../data-model.md)
 
 App(`AppRootFeature`)과 Feature 사이, 그리고 Feature 내부 부모·자식 사이의 공개 계약이다. 기존 case는
 이름과 의미를 바꾸지 않는다(FR-015).
@@ -45,7 +45,7 @@ App(`AppRootFeature`)과 Feature 사이, 그리고 Feature 내부 부모·자식
 
 `access == .member`이면 `view(.showAllProjectsTapped)`는 `delegate(.allProjectsRequested)`를 보낸다. 기존에는 Home이
 아무 것도 하지 않고 MainShellRouter가 자식의 View Action을 직접 가로챘으나, 이는 "자식은 `delegate`로만 상위 의도를
-알린다"는 [Router 컨벤션](../../../docs/conventions/tca/navigation/router.md)에 어긋나므로 이 기능에서 delegate로 바꾼다.
+알린다"는 [Router 컨벤션(router.md)](../../../docs/conventions/tca/navigation/router.md)에 어긋나므로 이 기능에서 delegate로 바꾼다.
 로그인 사용자에게 관찰되는 동작(프로젝트 탭 선택과 재조회)은 같다(FR-015).
 
 ## GuestSignInFeature (새 Reducer)
@@ -66,7 +66,7 @@ consent: @Sendable ([PolicyDocumentID]) async throws -> Void
 | `Action.Input` | `start` | `phase == .idle`일 때만 `phase = .checkingConsent`, `legalAgreement(.input(.load))` 전송. 문서가 이미 있으면 즉시 판정 |
 | `Action.View` | `failureDismissed` | `failed → idle` |
 | `Action.View` | `legalAgreementDismissed`, `legalDocumentSheetDismissed` | 온보딩과 같은 방식으로 `legalAgreement`에 전달 |
-| `Action.EffectEvent` | `signInFinished(requestID:result:)` | [data-model §3](../data-model.md) 전환 |
+| `Action.EffectEvent` | `signInFinished(requestID:result:)` | [데이터 모델 §3(data-model.md)](../data-model.md) 전환 |
 | `Action.Delegate` | `signedIn(needsCuration: Bool)` | 부모가 해석 |
 | child | `legalAgreement(LegalAgreementFeature.Action)` | 기존 약관 Reducer. 부모 판정에 쓰는 case: `effect(.statusLoaded)` 이후 `isStoredConsentValid`로 분기(충족 → 로그인, 미충족 → `input(.prepare)` 후 `agreeingToPolicies`), `delegate(.consentCompleted)` → 로그인, `delegate(.cancelled)` → `idle` |
 

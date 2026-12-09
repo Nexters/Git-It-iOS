@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/in-memory-cache`
 
-**날짜**: 2026-08-15 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-15 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/004-in-memory-cache/spec.md`의 기능 명세
 
@@ -97,7 +97,7 @@ Git index, 작업 파일 또는 공유 formatter cache를 사용하는 변경 �
 설계·동작 변경이 함께 필요하면 범위와 검증을 분리한다. `docs/conventions/naming.md`가 없으면
 Constitution 원칙 10을 직접 적용하고, 문서가 작성된 뒤에는 세부 기준과 예외를 함께 참조한다.
 
-이 기능에 적용한 판단은 다음과 같다([네이밍 컨벤션](../../docs/conventions/naming.md) 기준).
+이 기능에 적용한 판단은 다음과 같다([네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md) 기준).
 
 | 결정 | 근거 |
 | --- | --- |

@@ -7,9 +7,9 @@ description: "HTTP 통신 기술 API 구현 작업 목록"
 
 **입력**: `/specs/003-http-client/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/http-client-api.md](./contracts/http-client-api.md),
-[quickstart.md](./quickstart.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [CoreHTTP 공개 API 계약(http-client-api.md)](./contracts/http-client-api.md),
+[빠른 시작 안내(quickstart.md)](./quickstart.md)
 
 **테스트**: 포함한다. 사용자 스토리 3이 "실제 서버 없이 통신 경계를 검증한다"를 요구하고
 FR-011·SC-003이 자동 테스트를 기능 요구사항으로 정하므로 테스트 작업은 선택이 아니다.

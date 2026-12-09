@@ -8,8 +8,8 @@
 - **결정**: `docs/review/domain-data-infra-design-review.md` 한 파일에 발견 항목 표를 둔다.
   명세 031·032·033·034가 각각 `docs/review/<slug>-requirements.md`에 점검 근거를 남긴 관행을
   따르되, 이 문서는 요구사항이 아니라 점검 결과이므로 `-requirements` 접미어를 붙이지 않는다.
-  항목 구조는 [data-model.md](./data-model.md)의 "발견 항목"을 따르고, 열 순서와 처리 구분
-  값은 [contracts/review-record.md](./contracts/review-record.md)가 고정한다.
+  항목 구조는 [데이터 모델(data-model.md)](./data-model.md)의 "발견 항목"을 따르고, 열 순서와 처리 구분
+  값은 [설계 점검 결과 문서 계약(review-record.md)](./contracts/review-record.md)가 고정한다.
 - **근거**: `specs/` 산출물은 당시 결정의 기록이라 후속 명세가 참조하기 어렵고(명세 가정),
   `docs/review/`는 이미 `README.md`가 색인하는 점검 문서 위치다. 후속 설계 변경 명세가 이
   문서의 항목 ID를 입력으로 삼는다.
@@ -19,11 +19,11 @@
 
 ## 2. FR-017 패키지 관심사 원칙의 정본 위치
 
-- **결정**: 정본은 [아키텍처 문서](../../docs/architecture.md) 2장 패키지 책임의 Domain·Data·
+- **결정**: 정본은 [아키텍처 문서(architecture.md)](../../docs/architecture.md) 2장 패키지 책임의 Domain·Data·
   Infrastructure 설명이다. 3.3 "Data ↔ Infrastructure"의 `UserRemote`/`HTTPUserRemote` 예시를
   기술 이름이 없는 예시로 바꾸고, 9장에 결정 기록 `D-ARCH-004`를 추가해 명세 035가 확정한
   원칙과 판정 기준(FR-017·FR-020, 명확화 5·6)을 남긴다. 패키지 규칙 3개와
-  [네이밍 컨벤션 4장 패키지 문맥 표](../../docs/conventions/naming.md)는 정본을 참조만 하고
+  [네이밍 컨벤션 4장 패키지 문맥 표(naming.md)](../../docs/conventions/naming.md)는 정본을 참조만 하고
   판정 기준을 재서술하지 않는다(FR-018). 3.3의 새 예시는 `HTTPClient`를 `private let`으로만
   보여 주고 공개 initializer 시그니처를 싣지 않는다. 현행 Data 공개 initializer가 Infrastructure
   타입을 받는 사실은 DS-06으로 기록하고 D-ARCH-004에 이관 중임을 한 문장으로 적어, 예시가
@@ -108,7 +108,7 @@ Infrastructure 공개 이름은 기술 명칭 보존 대상이라 rename하지 �
 `DataExternalRepository`, `DataLearningProject`, `DataLegalConsent`, `DataMember`,
 `InfrastructureAuthentication`, `InfrastructureCache`, `InfrastructureLocalNotification`,
 `InfrastructureNetworkClient`, `InfrastructurePushMessaging`, `InfrastructureStorage`와 각
-Tests target을 [target·소스 폴더 규칙](../../docs/conventions/naming/target-source-folder.md)에
+Tests target을 [target·소스 폴더 규칙(target-source-folder.md)](../../docs/conventions/naming/target-source-folder.md)에
 대조했다.
 
 - **결정**: target 이름은 모두 `<패키지><역할>` 형식을 지키고 소스 루트는 접두어를 제거한

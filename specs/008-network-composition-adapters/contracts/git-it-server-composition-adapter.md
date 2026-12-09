@@ -1,7 +1,7 @@
 # 계약: Git-It 서버 Composition Adapter
 
-**명세**: [spec.md](../spec.md) 시나리오 2, FR-005~009, FR-010~016 | **데이터 모델**:
-[data-model.md](../data-model.md) §2
+**명세**: [기능 명세(spec.md)](../spec.md) 시나리오 2, FR-005~009, FR-010~016 | **데이터 모델**:
+[데이터 모델(data-model.md)](../data-model.md) §2
 
 ## Data↔Infrastructure Adapter
 

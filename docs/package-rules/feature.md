@@ -14,8 +14,8 @@ Presentation 경계입니다. Domain이 제공하는 비즈니스 기능을 사�
 navigation intent로 출력합니다.
 
 이 문서는 Feature가 소유하는 책임과 허용 의존성을 정의합니다. `State`, `Action`,
-`Reducer`, Effect와 Store 연결의 구현 방식은 [TCA 컨벤션](../conventions/tca/README.md), 화면
-구현 방식은 [View 컨벤션](../conventions/view.md)을 따릅니다.
+`Reducer`, Effect와 Store 연결의 구현 방식은 [TCA 컨벤션(README.md)](../conventions/tca/README.md), 화면
+구현 방식은 [View 컨벤션(view.md)](../conventions/view.md)을 따릅니다.
 
 ## 적용 범위
 
@@ -29,7 +29,7 @@ Navigation은 Feature의 범위가 아닙니다.
 
 ## 공개 계약과 의존성
 
-- 공개 이름은 [네이밍 컨벤션](../conventions/naming.md)을 따르며 사용자 기능과
+- 공개 이름은 [네이밍 컨벤션(naming.md)](../conventions/naming.md)을 따르며 사용자 기능과
   Presentation 책임을 드러냅니다.
 - production target은 하나 이상의 사용자 기능을 표현하는 화면, State, Action,
   Reducer 또는 Presentation 흐름을 소유해야 합니다.
@@ -56,14 +56,14 @@ UI 내부 자산을 공개 계약에 포함하지 않습니다.
 ## 구현 컨벤션
 
 - TCA Feature 구성, dependency 주입, Effect 취소와 화면 연결은
-  [TCA 컨벤션](../conventions/tca/README.md)을 따릅니다.
+  [TCA 컨벤션(README.md)](../conventions/tca/README.md)을 따릅니다.
 - 화면 생성 경로, 디자인 토큰, 내부 선언, 접근성과 프리뷰는
-  [View 컨벤션](../conventions/view.md)을 따릅니다.
+  [View 컨벤션(view.md)](../conventions/view.md)을 따릅니다.
 - UIComponent 입력 경계와 재사용 판단은
-  [UIComponent 컨벤션](../conventions/ui-component.md)을 따릅니다.
+  [UIComponent 컨벤션(ui-component.md)](../conventions/ui-component.md)을 따릅니다.
 - 테스트 이름, 비동기 종료와 target 구성은
-  [테스트 컨벤션](../conventions/test.md)을 따릅니다.
-- 사용자 노출 문구의 소유와 조회는 [현지화 컨벤션](../conventions/localization.md)을 따릅니다.
+  [테스트 컨벤션(test.md)](../conventions/test.md)을 따릅니다.
+- 사용자 노출 문구의 소유와 조회는 [현지화 컨벤션(localization.md)](../conventions/localization.md)을 따릅니다.
 
 ## 제약조건
 
@@ -89,7 +89,7 @@ UI 내부 자산을 공개 계약에 포함하지 않습니다.
 - DesignSystem 밖에 시각 어휘를 정의해서는 안 됩니다.
 - 화면 타입에 중첩하지 않은 View 타입을 화면 파일에 정의해서는 안 됩니다. 화면 전용
   서브뷰는 화면 타입에 중첩하며 그 기준은
-  [View 컨벤션 §4.3](../conventions/view.md#43-화면-전용-서브뷰)이 소유합니다.
+  [View 컨벤션 §4.3(view.md)](../conventions/view.md#43-화면-전용-서브뷰)이 소유합니다.
 - Domain의 UseCase·contract 프로토콜을 Feature 안에서 구현해서는 안 됩니다. 프리뷰나
   테스트를 위해서도 마찬가지이며, 프리뷰는 Reducer 없이 `State`를 직접 구성합니다.
 - TCA Store와 같은 상태를 복제하는 화면 ViewModel을 정의해서는 안 됩니다.

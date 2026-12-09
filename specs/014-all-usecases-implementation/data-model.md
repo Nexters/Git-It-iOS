@@ -1,6 +1,6 @@
 # 1단계 데이터 모델: UC01~UC20 전체 UseCase end-to-end 구현
 
-**출처**: `private/spec.md`(Spec-Kit ID `014-all-usecases-implementation`) 8장·9장의 커밋 사본이다. 필드 단위 세부 스펙은 이 문서가 정본이며, UC별 입출력 시그니처는 [contracts/usecase-catalog.md](./contracts/usecase-catalog.md)를 참고한다.
+**출처**: `private/spec.md`(Spec-Kit ID `014-all-usecases-implementation`) 8장·9장의 커밋 사본이다. 필드 단위 세부 스펙은 이 문서가 정본이며, UC별 입출력 시그니처는 [UC01~UC20 정본 카탈로그(usecase-catalog.md)](./contracts/usecase-catalog.md)를 참고한다.
 
 ## 1. LearningProject bounded context (`DomainLearningProject`)
 

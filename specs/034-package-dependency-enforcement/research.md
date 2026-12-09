@@ -134,7 +134,7 @@ manifest는 두 형식이 섞여 있다.
 
 ## 5. 도구 구조와 보고 형식
 
-- **결정**: [셸 스크립트 아키텍처](../../.agents/skills/write-project-scripts/references/architecture.md)를
+- **결정**: [셸 스크립트 아키텍처(architecture.md)](../../.agents/skills/write-project-scripts/references/architecture.md)를
   따른다.
   - `bin/run.sh`: 인자 없음. `repository-paths.sh --absolute`로 `GIT_IT_PROJECTS_ROOT`,
     `GIT_IT_TUIST_ROOT`, `GIT_IT_ARCHITECTURE_PATH`를 읽고 임시 작업 디렉터리를 만들어

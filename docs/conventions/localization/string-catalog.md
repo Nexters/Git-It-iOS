@@ -1,6 +1,6 @@
 # String Catalog
 
-[Git It iOS 현지화 컨벤션](../localization.md)의 규칙 문서입니다.
+[Git It iOS 현지화 컨벤션(localization.md)](../localization.md)의 규칙 문서입니다.
 
 **형식은 String Catalog(`.xcstrings`)입니다.** `.strings`·`.stringsdict`를 새로 만들지 않습니다.
 

@@ -4,7 +4,7 @@
 
 **브랜치**: `미생성 (예정: feature/domain-usecase-requirements)`
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/006-domain-usecase-requirements/spec.md`의 기능 명세
 

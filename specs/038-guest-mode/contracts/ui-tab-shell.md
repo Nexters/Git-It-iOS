@@ -1,6 +1,6 @@
 # 계약: UI `TabShell` 비활성 탭 입력
 
-**기능**: [spec.md](../spec.md) | **조사**: [research.md R5](../research.md#r5-비활성-탭-표현)
+**기능**: [기능 명세(spec.md)](../spec.md) | **조사**: [조사 문서 R5(research.md)](../research.md#r5-비활성-탭-표현)
 
 ## 공개 API 변경
 
@@ -15,12 +15,12 @@ TabShell.init(
 - 기존 호출(`TabShell(selected:content:)`)은 그대로 컴파일되고 모든 탭이 활성 상태다.
 - `isEnabled(item) == false`인 탭은 탭 막대에서 비활성으로 표시되고 사용자가 선택할 수 없다.
 - 선택 거부의 정본은 호출자(Feature Reducer)다. `TabShell`은 표시만 담당하며 Feature State·Action을 알지 못한다
-  ([UIComponent 컨벤션](../../../docs/conventions/ui-component.md)).
+  ([UIComponent 컨벤션(ui-component.md)](../../../docs/conventions/ui-component.md)).
 - 비활성 표시는 시스템 비활성 상태를 사용해 VoiceOver가 비활성임을 안내하게 한다.
 
 ## 대체안 적용 시 보장 범위
 
-[research R5](../research.md#r5-비활성-탭-표현)의 대체안 조건 (a)·(b) 중 하나에 해당해 `Tab(value:)` +
+[조사 문서 R5(research.md)](../research.md#r5-비활성-탭-표현)의 대체안 조건 (a)·(b) 중 하나에 해당해 `Tab(value:)` +
 `TabContent.disabled(_:)`를 쓰지 않으면 보장 범위가 다음으로 줄어든다.
 
 | 보장 | 기본안 | 대체안 |

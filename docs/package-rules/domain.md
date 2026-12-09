@@ -12,7 +12,7 @@ Domain의 공개 API는 비즈니스 의미를 기준으로 설계하며 Feature
 
 ## 정책
 
-- 공개 이름은 [네이밍 컨벤션](../conventions/naming.md)을 따르며 비즈니스 책임과 필요한 최소 문맥을 사용하고 공급자, 서버 schema 또는 저장·플랫폼 기술 용어를 노출해서는 안 됩니다. 계약 접미어와 연산 이름의 판정 기준은 [아키텍처 결정 기록 D-ARCH-004](../architecture.md#9-아키텍처-결정-기록)를 따릅니다.
+- 공개 이름은 [네이밍 컨벤션(naming.md)](../conventions/naming.md)을 따르며 비즈니스 책임과 필요한 최소 문맥을 사용하고 공급자, 서버 schema 또는 저장·플랫폼 기술 용어를 노출해서는 안 됩니다. 계약 접미어와 연산 이름의 판정 기준은 [아키텍처 결정 기록 D-ARCH-004(architecture.md)](../architecture.md#9-아키텍처-결정-기록)를 따릅니다.
 - 모든 내부 target은 도메인 모델, Value Object, 비즈니스 규칙, 정책, Use Case 또는 외부 기능 계약을 소유해야 합니다.
 - 외부 데이터 기능이 필요한 경우 Domain의 필요와 언어로 계약을 정의해야 합니다.
 - 모든 공개 API는 기술이나 실행 환경과 무관한 도메인 의미로 표현해야 합니다.
@@ -46,7 +46,7 @@ UseCase를 독립 타입으로 둘지, 모듈 능력 단위 계약에 합칠지�
 
 Domain target은 관심사가 아니라 선언이 UseCase에 대해 맡는 역할로 나눕니다. 관심사는 target을
 만들지 않고 각 역할 target의 소스 루트 아래 관심사 세그먼트로 둡니다
-([디렉터리·파일 컨벤션 — 관심사 세그먼트](../conventions/directory-file/concern-segment.md)).
+([디렉터리·파일 컨벤션 — 관심사 세그먼트(concern-segment.md)](../conventions/directory-file/concern-segment.md)).
 
 | target | 소스 루트 | 소유하는 선언 | Domain 안에서 허용하는 import |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Domain target은 관심사가 아니라 선언이 UseCase에 대해 맡는 역�
 
 ## 제약조건
 
-- 프로젝트 내부 패키지 의존성은 [아키텍처 문서 3.1](../architecture.md)이 정한 허용 목록(Domain: 없음)을 벗어나서는 안 됩니다.
+- 프로젝트 내부 패키지 의존성은 [아키텍처 문서 3.1(architecture.md)](../architecture.md)이 정한 허용 목록(Domain: 없음)을 벗어나서는 안 됩니다.
 - Data 모델, DTO 또는 서버 API 형식을 참조해서는 안 됩니다.
 - Infrastructure 또는 외부 라이브러리의 기술 API를 참조해서는 안 됩니다.
 - 네트워크, 저장소, 파일 시스템과 같은 구체 기술을 계약 이름이나 타입에 노출해서는 안 됩니다.

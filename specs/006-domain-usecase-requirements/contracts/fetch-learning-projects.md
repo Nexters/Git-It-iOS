@@ -1,7 +1,7 @@
 # 계약: FetchLearningProjects
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-011~015 |
-**데이터 모델**: [data-model.md](../data-model.md) `LearningProject` |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-011~015 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `LearningProject` |
 
 내가 학습 중인 프로젝트 목록을 페이지 단위로 조회한다.
 

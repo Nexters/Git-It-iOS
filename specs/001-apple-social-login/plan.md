@@ -1,6 +1,6 @@
 # 구현 계획: Apple 소셜 로그인
 
-**브랜치**: `001-apple-social-login` | **날짜**: 2026-08-10 | **명세**: [spec.md](./spec.md)
+**브랜치**: `001-apple-social-login` | **날짜**: 2026-08-10 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `specs/001-apple-social-login/spec.md`의 기능 명세
 

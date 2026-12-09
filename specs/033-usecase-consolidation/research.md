@@ -1,6 +1,6 @@
 # 조사: Domain UseCase 분해 기준 확정과 통합
 
-[명세](./spec.md)가 남긴 판단 지점과 계획 수립 중 확인이 필요했던 항목의 결정을 기록한다.
+[명세(spec.md)](./spec.md)가 남긴 판단 지점과 계획 수립 중 확인이 필요했던 항목의 결정을 기록한다.
 
 ## 1. `VerifyAccessToken`을 통합 계약에 넣지 않고 제거한다
 
@@ -105,7 +105,7 @@ FR-005가 요구하는 대로 한 계약으로 묶여야 하고, 조회를 같�
 **결정**: `AppComposition`과 Router Feature는 통합 계약을 그대로 받는다. Router가 하위
 Feature에 넘길 때는 하위가 실제로 쓰는 동작만 지금과 같은 형태로 전달한다.
 
-**근거**: [Feature 패키지 규칙](../../docs/package-rules/feature.md)은 하위가 사용하는 최소
+**근거**: [Feature 패키지 규칙(feature.md)](../../docs/package-rules/feature.md)은 하위가 사용하는 최소
 범위만 전달하도록 요구한다. 네 개 동작을 담은 계약을 한 동작만 쓰는 하위 화면에 통째로
 넘기면 이 제약을 우회하게 된다. 명세 FR-010이 이를 명시한다.
 

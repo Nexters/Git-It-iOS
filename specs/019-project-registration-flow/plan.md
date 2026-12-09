@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/project-registration-flow`
 
-**날짜**: 2026-08-30 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-30 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `specs/019-project-registration-flow/spec.md`의 기능 명세
 
@@ -33,7 +33,7 @@ Home의 `지금 불러오기`가 출력만 하던 `projectRegistrationRequested`
 처리한다. 플랫폼 생명주기(`UIApplicationDelegate`)는 App이 소유하는 신규
 `GitItAppDelegate`(`UNUserNotificationCenterDelegate`만 함께 채택, FirebaseMessaging
 미의존)가 담당하며 Composition이 노출한 두 closure를 그대로 호출한다. 이 배치는
-[아키텍처 문서](../../docs/architecture.md)의 "App은 플랫폼 생명주기를 담당", "Composition의
+[아키텍처 문서(architecture.md)](../../docs/architecture.md)의 "App은 플랫폼 생명주기를 담당", "Composition의
 외부 기술 사용은 Infrastructure API를 통해 수행" 제약과 Composition 책임(Adapter 구현·조립·
 객체 수명)을 그대로 지킨다.
 
@@ -88,7 +88,7 @@ Composition, Feature, Domain, Data, Infrastructure) 동시 변경.
 - **책임 기반 네이밍**: 신규 공개 이름(`LearningProjectGenerationOutcome`,
   `ObserveLearningProjectGenerationOutcomesUseCase`,
   `LearningProjectGenerationOutcomeRepository`, `PushMessagingClient` 등)은
-  [네이밍 컨벤션](../../docs/conventions/naming.md)에 따라 공급자 중립(Domain에
+  [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)에 따라 공급자 중립(Domain에
   "FCM"·"Firebase" 미노출)과 책임 중심 이름을 적용했다. 검증은 아래 "복잡성 추적" 이후
   절 없음(위반 없음).
 - **실행 단위 진행**: 적용 대상 패키지는 Domain, Infrastructure, Data, Composition,
@@ -210,10 +210,10 @@ AppEntry)는 건너뛴다. `tasks.md`는 이 순서를 그대로 커밋 단위�
 
 `research.md`·`data-model.md`·`contracts/**` 작성 후 다시 검토했다.
 
-- 새 공개 이름은 모두 [네이밍 컨벤션](../../docs/conventions/naming.md)의
+- 새 공개 이름은 모두 [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)의
   공급자 중립·책임 중심 기준을 통과한다(Domain에 "FCM"/"Firebase" 미노출,
   Infrastructure/Composition에서만 `Firebase`·`Push` 등 구현 문맥 노출).
-- 의존성 방향은 [아키텍처 3.1](../../docs/architecture.md#31-프로젝트-내부-패키지-의존성)을
+- 의존성 방향은 [아키텍처 3.1(architecture.md)](../../docs/architecture.md#31-프로젝트-내부-패키지-의존성)을
   그대로 따른다: Data는 Infrastructure에만, Composition은 Domain·Data·Infrastructure에,
   App은 Feature·Composition·Domain에만 의존한다. Data→Domain, App→Data/Infrastructure
   같은 금지 경로는 설계 어디에도 없다.

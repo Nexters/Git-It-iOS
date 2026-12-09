@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/ui-convention-refactor`
 
-**날짜**: 2026-08-22 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-22 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/014-ui-convention-refactor/spec.md`의 기능 명세
 
@@ -131,13 +131,13 @@ docs/
 3. unit/UI test가 현재 판정하는 geometry·interaction·accessibility 계약과 누락 환경을 분류한다.
 4. Feature/App 실제 소비 source와 compile dependency만 구분해 적용 패키지를 확정한다.
 
-결과는 [research.md](./research.md)에 기록한다.
+결과는 [조사 문서(research.md)](./research.md)에 기록한다.
 
 ### 1단계 — 계약과 검증 설계
 
-1. component 공개 계약, UI 의미 타입, callback/Binding 및 상태 소유 규칙을 [data-model.md](./data-model.md)와 [UIComponent 공개 계약](./contracts/ui-component-public-contract.md)에 정의한다.
-2. Preview catalog entry·fixture·environment·test scenario 모델과 target/source inclusion 규칙을 [Preview 및 검증 계약](./contracts/preview-and-validation-contract.md)에 정의한다.
-3. Red 계약 확인, lint, consumer 전수 검색, UI 단계 검증과 승인 뒤 전체 compile boundary 확인 절차를 [quickstart.md](./quickstart.md)에 작성한다.
+1. component 공개 계약, UI 의미 타입, callback/Binding 및 상태 소유 규칙을 [데이터 모델(data-model.md)](./data-model.md)와 [UIComponent 공개 계약(ui-component-public-contract.md)](./contracts/ui-component-public-contract.md)에 정의한다.
+2. Preview catalog entry·fixture·environment·test scenario 모델과 target/source inclusion 규칙을 [Preview 및 검증 계약(preview-and-validation-contract.md)](./contracts/preview-and-validation-contract.md)에 정의한다.
+3. Red 계약 확인, lint, consumer 전수 검색, UI 단계 검증과 승인 뒤 전체 compile boundary 확인 절차를 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 작성한다.
 4. 설계 후 Constitution gate를 재검토하고 unresolved `NEEDS CLARIFICATION`이 0건인지 확인한다.
 
 ## 복잡성 추적

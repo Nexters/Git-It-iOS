@@ -1,6 +1,6 @@
 # Feature 패키지 타입 목록
 
-[인덱스로 돌아가기](README.md) · [단어 사전](glossary.md)
+[인덱스로 돌아가기(README.md)](README.md) · [단어 사전(glossary.md)](glossary.md)
 
 타입 380개, 관심사 폴더 56개. 항목은 파일 경로와 선언 줄 순서다. 각 항목은 `이름` 종류 · 접근 수준 · 파일 링크, 한 줄 설명, 그리고 이름을 이루는 단어와 정의로 구성된다.
 
@@ -135,7 +135,7 @@
 - **`HomeProjectDisplay`** `struct` · internal · [HomeProjectDisplay.swift:5](../../../sources/Projects/Feature/Home/ViewModels/HomeProjectDisplay.swift#L5) · 채택: Equatable, Sendable  
   ProjectSummary와 인덱스를 받아 HomeProjectCard에 넘길 표시 값(projectID, title, technologies, progress, currentSetLabel, setTitle, variant, isLearningEnabled)으로 변환하는 값 타입. variant는 purple·lightBlue·darkBlue를 인덱스 순환으로 배정하고 isLearningEnabled는 next?.quizID 존재 여부로 정한다.  
   단어: `Home` 집·홈. 여기서는 홈 탭 화면 · `Project` 프로젝트. 여기서는 학습 중인 저장소 요약 ProjectSummary · `Display` 표시·표시용. 여기서는 카드에 보여 줄 형태로 가공한 데이터
-- **`HomeProjectSectionState`** `enum` · internal · [HomeProjectSectionState.swift:1](../../../sources/Projects/Feature/Home/ViewModels/HomeProjectSectionState.swift#L1) · 채택: Equatable, Sendable  
+- **`HomeProjectSectionState`** `enum` · internal · `HomeProjectSectionState.swift:1` · 채택: Equatable, Sendable  
   HomeFeature.State.ProjectLoad를 ProjectSection 표시 상태로 변환한 열거형으로 loading, empty, failed, loaded([HomeProjectDisplay]) 네 경우를 가진다. idle·loading은 loading으로, 빈 목록은 empty로, 나머지 loaded는 HomeProjectDisplay 배열로 매핑한다.  
   단어: `Home` 집·홈. 여기서는 홈 탭 화면 · `Project` 프로젝트. 여기서는 학습 중인 저장소 · `Section` 구획·섹션. 여기서는 홈 화면의 프로젝트 영역 · `State` 상태. 여기서는 섹션이 보여 줄 표시 상태(로딩·빈·실패·목록)
 
@@ -204,25 +204,25 @@
 
 ## Onboarding/LegalAgreement
 
-- **`LegalAgreementFeature`** `struct` · public · [LegalAgreementFeature.swift:5](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L5) · 채택: Sendable  
+- **`LegalAgreementFeature`** `struct` · public · [LegalAgreementFeature.swift:6](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L6) · 채택: Sendable  
   온보딩 약관 동의 시트를 담당하는 TCA 리듀서(@Reducer)로 생성자 주입된 policyConsentStatus로 필수 정책 문서 목록과 저장된 동의 유효성을 불러오고, 문서별·전체 선택 토글과 문서 열람 시트 표시 상태를 관리하며, 계속 시 선택한 PolicyDocumentID 목록을 consent 클로저로 제출한 뒤 consentCompleted를 위임한다.  
   단어: `Legal` 법적·법률상의. 여기서는 개인정보 처리방침·이용 약관 같은 법적 정책 문서(PolicyDocument) · `Agreement` 동의·합의. 여기서는 사용자가 정책 문서에 동의(consent)하는 행위 · `Feature` 기능 단위. 여기서는 TCA 컨벤션상 시트 하나의 State·Action·Reducer를 묶는 리듀서 타입
-- **`LegalAgreementFeature.State`** `struct` · public · [LegalAgreementFeature.swift:20](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L20) · 채택: Equatable, Sendable  
+- **`LegalAgreementFeature.State`** `struct` · public · [LegalAgreementFeature.swift:21](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L21) · 채택: Equatable, Sendable  
   LegalAgreementFeature의 관찰 가능 상태(@ObservableState)로 requiredDocuments([PolicyDocument]), isStoredConsentValid, selectedDocumentIDs(Set<PolicyDocumentID>), presentedDocumentID를 보유하고, 이를 바탕으로 presentedDocument·isAllSelected·canContinue(필수 문서가 모두 선택됐는지)를 계산 프로퍼티로 제공한다.  
   단어(단일): `State` 상태·현재 값. 여기서는 LegalAgreementFeature이 보유하는 TCA 관찰 가능 상태(@ObservableState) 구조체
-- **`LegalAgreementFeature.Action`** `enum` · public · [LegalAgreementFeature.swift:52](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L52) · 채택: ViewAction, Sendable, Equatable  
+- **`LegalAgreementFeature.Action`** `enum` · public · [LegalAgreementFeature.swift:52](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L52) · 채택: ViewAction, Sendable, Equatable  
   LegalAgreementFeature의 액션 루트로 view(View)·effect(EffectEvent)·input(Input)·delegate(Delegate) 네 하위 케이스 그룹을 감싸며 ViewAction을 채택한다.  
   단어(단일): `Action` 행위·동작. 여기서는 LegalAgreementFeature에 보내는 TCA 액션의 루트 열거형
-- **`LegalAgreementFeature.Action.View`** `enum` · public · [LegalAgreementFeature.swift:60](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L60) · 채택: Sendable, Equatable  
+- **`LegalAgreementFeature.Action.View`** `enum` · public · [LegalAgreementFeature.swift:61](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L61) · 채택: Sendable, Equatable  
   LegalAgreementScreen이 보내는 사용자 입력 액션 묶음(@CasePathable)으로 documentToggled(documentID:)·allDocumentsToggled·documentLinkTapped(documentID:)·documentSheetDismissed·cancelTapped·continueTapped 여섯 케이스를 가진다.  
   단어(단일): `View` 보기·화면. 여기서는 LegalAgreementScreen 화면의 사용자 입력(탭·선택)을 표현하는 액션 묶음
-- **`LegalAgreementFeature.Action.EffectEvent`** `enum` · public · [LegalAgreementFeature.swift:70](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L70) · 채택: Sendable, Equatable  
+- **`LegalAgreementFeature.Action.EffectEvent`** `enum` · public · [LegalAgreementFeature.swift:71](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L71) · 채택: Sendable, Equatable  
   policyConsentStatus 비동기 effect의 결과를 리듀서로 되돌리는 액션 묶음(@CasePathable)으로 statusLoaded(requiredDocuments:isStoredConsentValid:) 하나를 가지며, 수신 시 State의 문서 목록과 저장된 동의 유효성을 갱신한다.  
   단어: `Effect` 부수 효과·비동기 작업. 여기서는 LegalAgreementFeature이 실행한 비동기 effect · `Event` 사건·발생한 일. 여기서는 effect가 끝나며 리듀서로 되돌리는 결과 액션
-- **`LegalAgreementFeature.Action.Input`** `enum` · public · [LegalAgreementFeature.swift:75](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L75) · 채택: Sendable, Equatable  
+- **`LegalAgreementFeature.Action.Input`** `enum` · public · [LegalAgreementFeature.swift:76](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L76) · 채택: Sendable, Equatable  
   부모 OnboardingRouterFeature가 자식 LegalAgreementFeature에 내려보내는 액션 묶음(@CasePathable)으로 load(문서 목록이 비어 있을 때 정책 동의 상태 조회 시작)와 prepare(선택 문서 ID 초기화)를 가진다.  
   단어(단일): `Input` 입력·투입. 여기서는 부모 리듀서가 자식에게 지시로 넣어 주는 액션 묶음(사용자 입력인 View와 구분)
-- **`LegalAgreementFeature.Action.Delegate`** `enum` · public · [LegalAgreementFeature.swift:81](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementFeature.swift#L81) · 채택: Sendable, Equatable  
+- **`LegalAgreementFeature.Action.Delegate`** `enum` · public · [LegalAgreementFeature.swift:82](../../../sources/Projects/Feature/Shared/Reducers/LegalAgreementFeature.swift#L82) · 채택: Sendable, Equatable  
   부모 OnboardingRouterFeature에게 알리는 액션 묶음(@CasePathable)으로 consentCompleted(동의 제출 완료)와 cancelled(취소 탭 또는 시트 닫힘)를 가진다.  
   단어(단일): `Delegate` 위임·대리. 여기서는 LegalAgreementFeature이 부모 리듀서(OnboardingRouterFeature)에게 결과를 위임해 알리는 액션 묶음
 - **`LegalAgreementScreen`** `struct` · internal · [LegalAgreementScreen.swift:10](../../../sources/Projects/Feature/Onboarding/LegalAgreement/LegalAgreementScreen.swift#L10) · 채택: View · 그래프 미수집(grep 보강)  
@@ -462,37 +462,37 @@
 
 ## ProjectDetail/SingleQuestionEntry
 
-- **`SingleQuestionEntryFeature`** `struct` · public · [SingleQuestionEntryFeature.swift:8](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L8) · 채택: Sendable  
+- **`SingleQuestionEntryFeature`** `struct` · public · [SingleQuestionEntryFeature.swift:8](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L8) · 채택: Sendable  
   저장한 문제 목록에서 고른 문제 하나를 풀기 위해 fetchQuizSet(QuizSetID, ProjectID) 클로저로 QuizSet을 불러오고 questionID와 일치하는 Quiz를 찾아 questionPrepared delegate로 넘기는 @Reducer이다. 세트 로드 실패나 문제 부재(quizUnavailable) 시 preparation을 failed로 두고 preparationFailed를 보낸다.  
   단어: `Single` 단일·하나의. 여기서는 세트 전체가 아닌 문제 한 개만 대상으로 함 · `Question` 문제·질문. 여기서는 QuizID로 식별되는 퀴즈 문항(Quiz) · `Entry` 진입·입구. 여기서는 QuestionSolvingFeature로 들어가기 전 문제 데이터를 준비하는 진입 단계 · `Feature` 기능·특성. 여기서는 TCA에서 State·Action·body를 갖는 리듀서 단위(@Reducer)를 가리키는 프로젝트 관례 접미어
-- **`SingleQuestionEntryFeature.Preparation`** `enum` · public · [SingleQuestionEntryFeature.swift:19](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L19) · 채택: Equatable, Sendable  
+- **`SingleQuestionEntryFeature.Preparation`** `enum` · public · [SingleQuestionEntryFeature.swift:18](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L18) · 채택: Equatable, Sendable  
   단일 문제 준비 상태를 idle·loading(questionID: QuizID)·failed(QuizDetailError)로 나타내는 열거형이다. State.preparation에 보관되어 중복 요청 차단, 응답 questionID 검증, isPreparing·preparationError 파생에 쓰인다.  
   단어(단일): `Preparation` 준비·채비. 여기서는 문제 풀이 화면에 넘길 Quiz를 QuizSet에서 불러와 찾는 과정의 진행 단계
-- **`SingleQuestionEntryFeature.State`** `struct` · public · [SingleQuestionEntryFeature.swift:25](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L25) · 채택: Equatable, Sendable  
+- **`SingleQuestionEntryFeature.State`** `struct` · public · [SingleQuestionEntryFeature.swift:25](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L25) · 채택: Equatable, Sendable  
   @ObservableState로 선언된 상태로 projectID와 preparation(Preparation)을 보유하고 isPreparing(loading 여부)·preparationError(failed의 오류) 파생 값을 제공한다. ProjectDetailRouter가 오버레이와 alert 표시 조건으로 읽는다.  
   단어(단일): `State` 상태. 여기서는 단일 문제 준비 리듀서가 소유하는 projectID와 준비 단계 값
-- **`SingleQuestionEntryFeature.Action`** `enum` · public · [SingleQuestionEntryFeature.swift:53](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L53) · 채택: Sendable, Equatable  
+- **`SingleQuestionEntryFeature.Action`** `enum` · public · [SingleQuestionEntryFeature.swift:52](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L52) · 채택: Sendable, Equatable  
   SingleQuestionEntryFeature가 처리하는 액션 열거형으로 input(Input)·effect(EffectEvent)·delegate(Delegate) 세 하위 그룹으로 분류한다. 화면 전용 View 그룹은 없다.  
   단어(단일): `Action` 동작·행위. 여기서는 단일 문제 준비 리듀서에 전달되는 이벤트 값
-- **`SingleQuestionEntryFeature.Action.Input`** `enum` · public · [SingleQuestionEntryFeature.swift:60](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L60) · 채택: Sendable, Equatable  
+- **`SingleQuestionEntryFeature.Action.Input`** `enum` · public · [SingleQuestionEntryFeature.swift:60](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L60) · 채택: Sendable, Equatable  
   외부에서 들어오는 입력 액션을 정의한 @CasePathable 열거형으로 questionRequested(setID:questionID:)와 failureDismissed 케이스를 가진다. ProjectDetailRouterFeature가 SavedFeature의 questionSelected delegate를 받아 questionRequested를 보내고 ProjectDetailRouter의 alert 확인이 failureDismissed를 보낸다.  
   단어(단일): `Input` 입력. 여기서는 부모 리듀서·라우터 View에서 주입되는 요청 액션 그룹
-- **`SingleQuestionEntryFeature.Action.EffectEvent`** `enum` · public · [SingleQuestionEntryFeature.swift:66](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L66) · 채택: Sendable, Equatable  
+- **`SingleQuestionEntryFeature.Action.EffectEvent`** `enum` · public · [SingleQuestionEntryFeature.swift:66](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L66) · 채택: Sendable, Equatable  
   비동기 세트 로드 결과를 전달하는 @CasePathable 열거형으로 setLoadFinished(questionID:result: Result<QuizSet, QuizDetailError>) 케이스 하나를 가진다. 리듀서가 preparation의 loading questionID와 일치할 때만 처리한다.  
   단어: `Effect` 효과·부수 효과. 여기서는 fetchQuizSet을 실행하는 .run Effect · `Event` 사건·발생 통지. 여기서는 세트 로드가 끝났음을 알리는 결과 액션
-- **`SingleQuestionEntryFeature.Action.Delegate`** `enum` · public · [SingleQuestionEntryFeature.swift:71](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L71) · 채택: Sendable, Equatable  
+- **`SingleQuestionEntryFeature.Action.Delegate`** `enum` · public · [SingleQuestionEntryFeature.swift:71](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L71) · 채택: Sendable, Equatable  
   부모(ProjectDetailRouterFeature)에 결과를 위임하는 @CasePathable 열거형으로 questionPrepared(question: Quiz, projectID:)와 preparationFailed(QuizDetailError) 케이스를 가진다. 부모는 questionPrepared를 받아 QuestionSolvingFeature.State를 만들고 singleQuestion 화면으로 전환한다.  
   단어(단일): `Delegate` 위임·대리. 여기서는 준비 성공·실패 결과를 부모 라우터에 넘기는 액션 그룹
-- **`SingleQuestionEntryFeature.CancelID`** `enum` · private · [SingleQuestionEntryFeature.swift:128](../../../sources/Projects/Feature/ProjectDetail/SingleQuestionEntry/SingleQuestionEntryFeature.swift#L128) · 채택: Hashable  
+- **`SingleQuestionEntryFeature.CancelID`** `enum` · private · [SingleQuestionEntryFeature.swift:100](../../../sources/Projects/Feature/Shared/Reducers/SingleQuestionEntryFeature.swift#L100) · 채택: Hashable  
   세트 로드 Effect의 취소 식별자로 load 케이스 하나를 가진다. questionRequested 처리 시 .cancellable(id: CancelID.load, cancelInFlight: true)로 이전 로드를 취소한다.  
   단어: `Cancel` 취소. 여기서는 진행 중인 세트 로드 Effect를 중단하는 동작 · `ID` Identifier의 약어(식별자). 여기서는 취소 대상 Effect를 구분하는 Hashable 키
 
 ## ProjectDetail/SubViews
 
-- **`ProjectDetailScreen.ErrorView`** `struct` · internal · [ProjectDetailScreen+ErrorView.swift:6](../../../sources/Projects/Feature/ProjectDetail/SubViews/ProjectDetailScreen+ErrorView.swift#L6) · 채택: View  
+- **`ProjectDetailScreen.ErrorView`** `struct` · internal · `ProjectDetailScreen+ErrorView.swift:6` · 채택: View  
   ProjectDetailScreen extension에 선언된 로드 실패 화면으로 onBack·onRetry 클로저를 받아 ScreenControlBar, '프로젝트를 불러오지 못했어요' 안내 StyledText, ActionButton.primary('다시 시도하기')를 세로로 배치한다. loadStatus가 failed일 때 ScreenContainer 안에 표시된다.  
   단어: `Error` 오류·실패. 여기서는 프로젝트 상세 로드가 ProjectError로 실패한 상황 · `View` 보기·화면 조각. 여기서는 실패 안내와 재시도 버튼을 그리는 SwiftUI View
-- **`ProjectDetailScreen.ErrorView.Constant`** `enum` · private · [ProjectDetailScreen+ErrorView.swift:35](../../../sources/Projects/Feature/ProjectDetail/SubViews/ProjectDetailScreen+ErrorView.swift#L35)  
+- **`ProjectDetailScreen.ErrorView.Constant`** `enum` · private · `ProjectDetailScreen+ErrorView.swift:35`  
   ErrorView 전용 레이아웃 상수 네임스페이스로 textSpacing(10)과 bottomButtonPadding(24)을 static let으로 보관한다.  
   단어(단일): `Constant` 상수. 여기서는 ErrorView의 간격·패딩 수치를 모아 둔 static 값 묶음
 - **`ProjectDetailScreen.RepositorySummaryView`** `struct` · internal · [ProjectDetailScreen+RepositorySummaryView.swift:7](../../../sources/Projects/Feature/ProjectDetail/SubViews/ProjectDetailScreen+RepositorySummaryView.swift#L7) · 채택: View  
@@ -561,13 +561,13 @@
 
 ## ProjectList/SubViews
 
-- **`ProjectListScreen.EmptyProjectsView`** `struct` · internal · [ProjectListScreen+EmptyProjectsView.swift:6](../../../sources/Projects/Feature/ProjectList/SubViews/ProjectListScreen+EmptyProjectsView.swift#L6) · 채택: View  
+- **`ProjectListScreen.EmptyProjectsView`** `struct` · internal · `ProjectListScreen+EmptyProjectsView.swift:6` · 채택: View  
   프로젝트가 하나도 없을 때 ProjectListScreen이 헤더 아래에 표시하는 빈 상태 View로, UIComponent의 EmptyState에 'projects = []' 제목·안내 문구·projectEmpty ResourceAnimation을 넣어 세로 중앙에 배치한다.  
   단어: `Empty` 비어 있는. 여기서는 등록된 프로젝트가 0개인 상태 · `Projects` 프로젝트들(복수). 여기서는 사용자가 등록한 학습 프로젝트 목록 · `View` 뷰. 여기서는 SwiftUI View 프로토콜을 따르는 화면 구성 요소
-- **`ProjectListScreen.FailureView`** `struct` · internal · [ProjectListScreen+FailureView.swift:6](../../../sources/Projects/Feature/ProjectList/SubViews/ProjectListScreen+FailureView.swift#L6) · 채택: View  
+- **`ProjectListScreen.FailureView`** `struct` · internal · [QuizGenerationProgressScreen+FailureView.swift:6](../../../sources/Projects/Feature/ProjectRegistration/QuizGenerationProgress/SubViews/QuizGenerationProgressScreen+FailureView.swift#L6) · 채택: View  
   초기 로드가 failed일 때 ProjectListScreen이 전체 화면으로 표시하는 실패 View로, '프로젝트' 헤더 제목·불러오기 실패 안내 문구·'다시 시도하기' ActionButton을 그리고 onRetry 클로저로 재시도를 알린다.  
   단어: `Failure` 실패. 여기서는 프로젝트 목록 초기 로드가 실패한 상태 · `View` 뷰. 여기서는 실패 상태를 표시하는 SwiftUI View
-- **`ProjectListScreen.FailureView.Constant`** `enum` · private · [ProjectListScreen+FailureView.swift:41](../../../sources/Projects/Feature/ProjectList/SubViews/ProjectListScreen+FailureView.swift#L41)  
+- **`ProjectListScreen.FailureView.Constant`** `enum` · private · `ProjectListScreen+FailureView.swift:41`  
   FailureView 내부의 private 상수 네임스페이스로, textSpacing·bottomButtonPadding·headerControlRowHeight·headerTitleSpacing·headerBottomPadding·headerHeight 레이아웃 수치를 static let으로 보관한다.  
   단어(단일): `Constant` 상수. 여기서는 FailureView 레이아웃 수치를 모아 둔 네임스페이스
 - **`ProjectListScreen.NextPageFooter`** `struct` · internal · [ProjectListScreen+NextPageFooter.swift:6](../../../sources/Projects/Feature/ProjectList/SubViews/ProjectListScreen+NextPageFooter.swift#L6) · 채택: View  
@@ -876,10 +876,10 @@
 
 ## Quiz/LearningSetIntro/SubViews
 
-- **`LearningSetIntroScreen.ErrorView`** `struct` · internal · [LearningSetIntroScreen+ErrorView.swift:6](../../../sources/Projects/Feature/Quiz/LearningSetIntro/SubViews/LearningSetIntroScreen+ErrorView.swift#L6) · 채택: View  
+- **`LearningSetIntroScreen.ErrorView`** `struct` · internal · `LearningSetIntroScreen+ErrorView.swift:6` · 채택: View  
   LearningSetIntroScreen의 중첩 SwiftUI 뷰로, 세트 로드 실패 시 뒤로 가기 컨트롤 바와 "학습 세트를 불러오지 못했어요" 안내, "다시 시도하기" 버튼을 그린다. bottomButtonPadding과 onBack·onRetry 클로저를 부모 화면에서 주입받는다.  
   단어: `Error` 오류. 여기서는 학습 세트 불러오기가 실패한 상황을 가리킨다. · `View` 보기·뷰. 여기서는 오류 상황을 표시하는 SwiftUI 하위 뷰를 가리킨다.
-- **`LearningSetIntroScreen.ErrorView.Constant`** `enum` · private · [LearningSetIntroScreen+ErrorView.swift:36](../../../sources/Projects/Feature/Quiz/LearningSetIntro/SubViews/LearningSetIntroScreen+ErrorView.swift#L36)  
+- **`LearningSetIntroScreen.ErrorView.Constant`** `enum` · private · `LearningSetIntroScreen+ErrorView.swift:36`  
   ErrorView 안에 선언된 private 케이스 없는 열거형으로, 안내 문구 두 줄 사이 간격 textSpacing(10) 상수 하나를 담는다.  
   단어(단일): `Constant` 상수. 여기서는 오류 뷰의 레이아웃 수치를 static let으로 모아 둔 네임스페이스를 가리킨다.
 
@@ -1038,10 +1038,10 @@
 
 ## Saved/SubViews
 
-- **`SavedScreen.ErrorView`** `struct` · internal · [SavedScreen+ErrorView.swift:6](../../../sources/Projects/Feature/Saved/SubViews/SavedScreen+ErrorView.swift#L6) · 채택: View  
+- **`SavedScreen.ErrorView`** `struct` · internal · `SavedScreen+ErrorView.swift:6` · 채택: View  
   SavedScreen의 로드 실패 화면 서브뷰. isBackControlPresented·onBack·onRetry를 받아 뒤로 가기 IconGlassButton, '저장한 문제' 제목, 실패 안내 문구, '다시 시도하기' ActionButton을 세로로 배치한다.  
   단어: `Error` 오류·실패. 여기서는 북마크 목록 로드 실패 상태 · `View` 뷰. 여기서는 오류 상태를 표시하는 SwiftUI 서브뷰
-- **`SavedScreen.ErrorView.Constant`** `enum` · private · [SavedScreen+ErrorView.swift:54](../../../sources/Projects/Feature/Saved/SubViews/SavedScreen+ErrorView.swift#L54)  
+- **`SavedScreen.ErrorView.Constant`** `enum` · private · `SavedScreen+ErrorView.swift:54`  
   ErrorView 전용 레이아웃 상수 열거형. 문구 간격, 하단 버튼 패딩, 헤더 컨트롤 행 높이, 헤더 제목 간격, 헤더 하단 패딩, 헤더 높이 CGFloat 값을 보유한다.  
   단어(단일): `Constant` 상수. 여기서는 레이아웃 수치·문구 등 뷰 전용 고정값 묶음
 - **`SavedScreen.FilterSection`** `struct` · internal · [SavedScreen+FilterSection.swift:8](../../../sources/Projects/Feature/Saved/SubViews/SavedScreen+FilterSection.swift#L8) · 채택: View  
@@ -1251,69 +1251,69 @@
 
 ## ShareRegistration/Previews
 
-- **`ShareRegistrationPreviewSupport`** `enum` · internal · [ShareRegistrationPreviewSupport.swift:10](../../../sources/Projects/Feature/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L10)  
+- **`ShareRegistrationPreviewSupport`** `enum` · internal · [ShareRegistrationPreviewSupport.swift:7](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L7)  
   #if DEBUG 안에서만 존재하는 공유 등록 미리보기 지원 enum이다. 지정한 Status와 샘플 ExternalRepository(apple/swift)를 담은 StoreOf<ShareRegistrationFeature>를 미리보기 대역(PreviewRepositoryLocator·PreviewExternalRepository·PreviewProjectGeneration)과 signedIn 가용성으로 구성해 돌려준다.  
   단어: `Share` 공유. 여기서는 iOS 공유 시트(Share Extension)로 링크를 앱에 넘기는 행위 · `Registration` 등록. 여기서는 공유받은 GitHub 저장소 링크를 학습 프로젝트로 등록(생성 요청)하는 일 · `Preview` 미리보기. 여기서는 Xcode #Preview에서만 쓰는 지원 코드 · `Support` 지원·보조. 여기서는 미리보기를 구성하는 데 필요한 스토어·대역을 제공하는 보조 코드
-- **`ShareRegistrationPreviewSupport.PreviewRepositoryLocator`** `struct` · private · [ShareRegistrationPreviewSupport.swift:30](../../../sources/Projects/Feature/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L30) · 채택: ExternalRepositoryLocator  
+- **`ShareRegistrationPreviewSupport.PreviewRepositoryLocator`** `struct` · private · [ShareRegistrationPreviewSupport.swift:30](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L30) · 채택: ExternalRepositoryLocator  
   ExternalRepositoryLocator의 미리보기 대역 구조체다. 어떤 ExternalRepositoryURL을 받아도 owner 'apple', name 'swift'인 ExternalRepositoryLocation을 돌려준다.  
   단어: `Preview` 미리보기. 여기서는 Xcode #Preview에서만 쓰는 지원 코드 · `Repository` 저장소. 여기서는 GitHub 원격 코드 저장소 · `Locator` 위치 지정자·찾아내는 것. 여기서는 URL에서 저장소 소유자·이름 위치 정보를 파싱하는 역할
-- **`ShareRegistrationPreviewSupport.PreviewExternalRepository`** `struct` · private · [ShareRegistrationPreviewSupport.swift:36](../../../sources/Projects/Feature/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L36) · 채택: ExternalRepositoryUseCase  
+- **`ShareRegistrationPreviewSupport.PreviewExternalRepository`** `struct` · private · [ShareRegistrationPreviewSupport.swift:36](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L36) · 채택: ExternalRepositoryUseCase  
   ExternalRepositoryUseCase의 미리보기 대역 구조체다. repository(at:)가 URL과 무관하게 항상 ShareRegistrationPreviewSupport.sampleRepository를 돌려준다.  
   단어: `Preview` 미리보기. 여기서는 Xcode #Preview에서만 쓰는 지원 코드 · `External` 외부의. 여기서는 앱 밖 서비스(GitHub)에 있는 · `Repository` 저장소. 여기서는 외부 GitHub 저장소 정보를 조회하는 유스케이스 대상
-- **`ShareRegistrationPreviewSupport.PreviewProjectGeneration`** `struct` · private · [ShareRegistrationPreviewSupport.swift:42](../../../sources/Projects/Feature/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L42) · 채택: ProjectGenerationUseCase  
+- **`ShareRegistrationPreviewSupport.PreviewProjectGeneration`** `struct` · private · [ShareRegistrationPreviewSupport.swift:42](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift#L42) · 채택: ProjectGenerationUseCase  
   ProjectGenerationUseCase의 미리보기 대역 구조체다. request(_:)는 projectID 'preview-project'와 요청의 quizLevel을 담은 ProjectGenerationReceipt를 돌려주고, states()는 즉시 종료되는 빈 AsyncStream을 돌려준다.  
   단어: `Preview` 미리보기. 여기서는 Xcode #Preview에서만 쓰는 지원 코드 · `Project` 프로젝트. 여기서는 GitHub 저장소 하나를 등록해 만드는 학습 프로젝트 · `Generation` 생성. 여기서는 저장소로부터 학습 프로젝트(퀴즈 세트)를 생성 요청하는 일
 
 ## ShareRegistration
 
-- **`ShareRegistrationDiagnosticEvent`** `enum` · public · [ShareRegistrationDiagnosticEvent.swift:3](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationDiagnosticEvent.swift#L3) · 채택: Equatable, Sendable  
+- **`ShareRegistrationDiagnosticEvent`** `enum` · public · [ShareRegistrationDiagnosticEvent.swift:3](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationDiagnosticEvent.swift#L3) · 채택: Equatable, Sendable  
   공유 등록 흐름에서 외부에 기록할 진단 이벤트 enum이다. sharedItemUnavailable, repositoryLinkRejected, signInAvailabilityResolved(SignInAvailability), repositoryLookupFailed(reason:), registrationFailed(reason:), registrationSucceeded 케이스를 가지며 ShareRegistrationFeature가 recordDiagnostic 클로저로 전달한다.  
   단어: `Share` 공유. 여기서는 iOS 공유 시트(Share Extension)로 링크를 앱에 넘기는 행위 · `Registration` 등록. 여기서는 공유받은 GitHub 저장소 링크를 학습 프로젝트로 등록(생성 요청)하는 일 · `Diagnostic` 진단의. 여기서는 문제 추적·로그 기록 목적의 · `Event` 사건·이벤트. 여기서는 흐름 중 발생해 기록할 개별 사건
-- **`ShareRegistrationFeature`** `struct` · public · [ShareRegistrationFeature.swift:10](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L10) · 채택: Sendable  
+- **`ShareRegistrationFeature`** `struct` · public · [ShareRegistrationFeature.swift:9](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L9) · 채택: Sendable  
   @Reducer로 선언된 공유 등록 흐름 리듀서로 ExternalRepositoryLocator·ExternalRepositoryUseCase·ProjectGenerationUseCase·signInAvailability·recordDiagnostic·dismiss를 생성자로 주입받는다. 공유된 URL을 검증해 로그인 가용성 확인과 저장소 조회를 수행하고, RepositoryConfirmation·QuizLevelSelection·QuizGenerationConfirmation 자식 리듀서를 Scope로 묶어 단계(Status) 전환, 프로젝트 생성 요청, 재시도·닫기를 처리한다.  
   단어: `Share` 공유. 여기서는 iOS 공유 시트(Share Extension)로 링크를 앱에 넘기는 행위 · `Registration` 등록. 여기서는 공유받은 GitHub 저장소 링크를 학습 프로젝트로 등록(생성 요청)하는 일 · `Feature` 기능·특징. 여기서는 TCA 컨벤션상 State·Action·body를 가진 Reducer 타입을 뜻하는 접미어
-- **`ShareRegistrationFeature.RetryTarget`** `enum` · public · [ShareRegistrationFeature.swift:33](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L33) · 채택: Equatable, Sendable  
+- **`ShareRegistrationFeature.RetryTarget`** `enum` · public · [ShareRegistrationFeature.swift:33](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L33) · 채택: Equatable, Sendable  
   실패 상태에서 재시도할 때 다시 수행할 단계를 나타내는 enum으로 lookup(링크 검증·저장소 조회)과 registration(생성 요청) 케이스를 가진다. Status.failed(reason:retry:)의 연관값으로 담기며 retryTapped 처리 시 validate와 submit 중 하나를 고르는 기준이다.  
   단어: `Retry` 재시도. 여기서는 실패한 작업을 다시 실행하는 일 · `Target` 대상·목표. 여기서는 재시도로 다시 실행할 단계
-- **`ShareRegistrationFeature.Status`** `enum` · public · [ShareRegistrationFeature.swift:38](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L38) · 채택: Equatable, Sendable  
+- **`ShareRegistrationFeature.Status`** `enum` · public · [ShareRegistrationFeature.swift:38](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L38) · 채택: Equatable, Sendable  
   공유 등록 흐름의 현재 단계를 나타내는 enum으로 validating, repositoryConfirmation, quizLevelSelection, quizGenerationConfirmation, invalidURL(reason:), signInRequired, appLaunchRequired, submitting, succeeded, failed(reason:retry:) 케이스를 가진다. State.status에 담기며 ShareRegistrationScreen이 이 값으로 표시할 하위 화면을 고른다.  
   단어(단일): `Status` 상태·진행 단계. 여기서는 공유 등록 흐름이 검증·확인·선택·제출·성공·실패 중 어느 단계인지
-- **`ShareRegistrationFeature.State`** `struct` · public · [ShareRegistrationFeature.swift:51](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L51) · 채택: Equatable, Sendable  
+- **`ShareRegistrationFeature.State`** `struct` · public · [ShareRegistrationFeature.swift:38](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L38) · 채택: Equatable, Sendable  
   ShareRegistrationFeature의 @ObservableState 상태 구조체다. sharedURL(String?)과 status, 세 자식 Feature의 State(repositoryConfirmation·quizLevelSelection·quizGenerationConfirmation)를 보유하고 repository·quizLevel·isBusy·canDismiss·canRetry 계산 속성을 제공한다.  
   단어(단일): `State` 상태. 여기서는 공유 등록 리듀서가 소유하는 관찰 가능한 상태 값 묶음
-- **`ShareRegistrationFeature.Action`** `enum` · public · [ShareRegistrationFeature.swift:97](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L97) · 채택: ViewAction, Sendable, Equatable  
+- **`ShareRegistrationFeature.Action`** `enum` · public · [ShareRegistrationFeature.swift:84](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L84) · 채택: ViewAction, Sendable, Equatable  
   ShareRegistrationFeature의 액션 루트 enum이다. view(View)·effect(EffectEvent)·delegate(Delegate)와 세 자식 Feature 액션(repositoryConfirmation, quizLevelSelection, quizGenerationConfirmation) 케이스로 나뉘며 ViewAction을 채택한다.  
   단어(단일): `Action` 동작·행위. 여기서는 공유 등록 리듀서가 처리하는 모든 입력 이벤트의 루트 타입
-- **`ShareRegistrationFeature.Action.View`** `enum` · public · [ShareRegistrationFeature.swift:107](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L107) · 채택: Sendable, Equatable  
+- **`ShareRegistrationFeature.Action.View`** `enum` · public · [ShareRegistrationFeature.swift:95](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L95) · 채택: Sendable, Equatable  
   ShareRegistrationScreen에서 발생하는 생명주기·사용자 입력 액션 enum으로 task, sharedURLResolved(String?), retryTapped, dismissTapped 케이스를 가지며 @CasePathable이 적용돼 있다.  
   단어(단일): `View` 보기·뷰. 여기서는 SwiftUI 뷰에서 올라오는 사용자 입력·생명주기 액션 묶음
-- **`ShareRegistrationFeature.Action.EffectEvent`** `enum` · public · [ShareRegistrationFeature.swift:115](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L115) · 채택: Sendable, Equatable  
+- **`ShareRegistrationFeature.Action.EffectEvent`** `enum` · public · [ShareRegistrationFeature.swift:115](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L115) · 채택: Sendable, Equatable  
   비동기 Effect의 결과를 리듀서로 되돌리는 액션 enum으로 validationFinished(Status), repositoryResolved(ExternalRepository), registrationFinished(Result<ProjectID, ProjectGenerationError>) 케이스를 가진다.  
   단어: `Effect` 효과·부수 효과. 여기서는 TCA Effect(.run)로 실행한 검증·조회·등록 비동기 작업 · `Event` 사건. 여기서는 그 작업이 끝나 리듀서에 알리는 결과 이벤트
-- **`ShareRegistrationFeature.Action.Delegate`** `enum` · public · [ShareRegistrationFeature.swift:122](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L122) · 채택: Sendable, Equatable  
+- **`ShareRegistrationFeature.Action.Delegate`** `enum` · public · [ShareRegistrationFeature.swift:103](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L103) · 채택: Sendable, Equatable  
   상위에 전달하는 결과 액션 enum으로 dismissRequested 케이스 하나를 가진다. 리듀서는 이 액션을 받으면 주입된 dismiss 클로저를 실행하는 Effect를 돌려준다.  
   단어(단일): `Delegate` 위임·대리인. 여기서는 닫기 처리를 상위(확장 컨텍스트)에 위임하기 위해 내보내는 액션
-- **`ShareRegistrationFeature.CancelID`** `enum` · private · [ShareRegistrationFeature.swift:223](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationFeature.swift#L223) · 채택: Hashable  
+- **`ShareRegistrationFeature.CancelID`** `enum` · private · [ShareRegistrationFeature.swift:223](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationFeature.swift#L223) · 채택: Hashable  
   ShareRegistrationFeature Effect의 취소 식별자 enum으로 validation과 registration 케이스를 가진다. validate·submit Effect의 cancelInFlight 취소와 dismissIfIdle에서의 명시적 취소에 사용된다.  
   단어: `Cancel` 취소. 여기서는 진행 중인 검증·등록 Effect를 취소하는 일 · `ID` Identifier(식별자). 여기서는 취소 대상 Effect를 구분하는 Hashable 키
-- **`ShareRegistrationScreen`** `struct` · public · [ShareRegistrationScreen.swift:9](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationScreen.swift#L9) · 채택: View · 그래프 미수집(grep 보강)  
+- **`ShareRegistrationScreen`** `struct` · public · [ShareRegistrationScreen.swift:9](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationScreen.swift#L9) · 채택: View · 그래프 미수집(grep 보강)  
   StoreOf<ShareRegistrationFeature>를 받아 공유 등록 화면을 그리는 @ViewAction public View다. store.status에 따라 LoadingView, 자식 화면(RepositoryConfirmationScreen·QuizLevelSelectionScreen·QuizGenerationConfirmationScreen), GuidanceView 중 하나를 ScreenContainer 안에 표시하고 task·재시도·닫기를 send로 보낸다.  
   단어: `Share` 공유. 여기서는 iOS 공유 시트(Share Extension)로 링크를 앱에 넘기는 행위 · `Registration` 등록. 여기서는 공유받은 GitHub 저장소 링크를 학습 프로젝트로 등록(생성 요청)하는 일 · `Screen` 화면. 여기서는 Feature 스토어를 받아 한 화면 전체를 그리는 SwiftUI View 접미어
-- **`ShareRegistrationScreen.Constant`** `enum` · fileprivate · [ShareRegistrationScreen.swift:97](../../../sources/Projects/Feature/ShareRegistration/ShareRegistrationScreen.swift#L97)  
+- **`ShareRegistrationScreen.Constant`** `enum` · fileprivate · [ShareRegistrationScreen.swift:97](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/ShareRegistrationScreen.swift#L97)  
   ShareRegistrationScreen의 안내 문구 상수 enum이다. 조회·요청 중 로딩 메시지, 잘못된 링크·로그인 필요·앱 실행 필요·성공·실패 제목과 안내 문장, 재시도·닫기 버튼 문구를 담는다.  
   단어(단일): `Constant` 상수. 여기서는 공유 등록 화면의 문구 네임스페이스
 
 ## ShareRegistration/SubViews
 
-- **`ShareRegistrationScreen.GuidanceView`** `struct` · internal · [ShareRegistrationScreen+GuidanceView.swift:7](../../../sources/Projects/Feature/ShareRegistration/SubViews/ShareRegistrationScreen+GuidanceView.swift#L7) · 채택: View  
+- **`ShareRegistrationScreen.GuidanceView`** `struct` · internal · [ShareRegistrationScreen+GuidanceView.swift:7](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/SubViews/ShareRegistrationScreen+GuidanceView.swift#L7) · 채택: View  
   제목·메시지와 재시도(retryTitle이 있을 때만)·닫기 버튼을 세로로 배치한 안내 화면 View다. 상단 ScreenControlBar의 leading 탭도 onDismiss로 연결하며 ShareRegistrationScreen이 invalidURL·signInRequired·appLaunchRequired·succeeded·failed 상태에 사용한다.  
   단어: `Guidance` 안내·지도. 여기서는 사용자에게 현재 결과와 다음 행동을 알려 주는 안내 문구 화면 · `View` 보기·뷰. 여기서는 화면 일부를 그리는 SwiftUI View 타입 접미어
-- **`ShareRegistrationScreen.GuidanceView.Constant`** `enum` · private · [ShareRegistrationScreen+GuidanceView.swift:47](../../../sources/Projects/Feature/ShareRegistration/SubViews/ShareRegistrationScreen+GuidanceView.swift#L47)  
+- **`ShareRegistrationScreen.GuidanceView.Constant`** `enum` · private · [ShareRegistrationScreen+GuidanceView.swift:58](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/SubViews/ShareRegistrationScreen+GuidanceView.swift#L58)  
   GuidanceView의 텍스트 묶음 간격(textSetSpacing 16)과 하단 버튼 패딩(bottomButtonPadding 24) 상수를 담는 enum이다.  
   단어(단일): `Constant` 상수. 여기서는 안내 화면의 레이아웃 수치 네임스페이스
-- **`ShareRegistrationScreen.LoadingView`** `struct` · internal · [ShareRegistrationScreen+LoadingView.swift:7](../../../sources/Projects/Feature/ShareRegistration/SubViews/ShareRegistrationScreen+LoadingView.swift#L7) · 채택: View  
+- **`ShareRegistrationScreen.LoadingView`** `struct` · internal · [ShareRegistrationScreen+LoadingView.swift:7](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/SubViews/ShareRegistrationScreen+LoadingView.swift#L7) · 채택: View  
   generalLoading 반복 애니메이션(120pt)과 메시지 텍스트를 화면 가운데 세로로 배치한 로딩 화면 View다. ShareRegistrationScreen이 validating·submitting 상태에서 각각 조회 중·요청 중 메시지와 함께 사용한다.  
   단어: `Loading` 불러오는 중·적재 중. 여기서는 저장소 조회나 생성 요청이 진행 중임을 보여 주는 상태 · `View` 보기·뷰. 여기서는 화면 일부를 그리는 SwiftUI View 타입 접미어
-- **`ShareRegistrationScreen.LoadingView.Constant`** `enum` · private · [ShareRegistrationScreen+LoadingView.swift:30](../../../sources/Projects/Feature/ShareRegistration/SubViews/ShareRegistrationScreen+LoadingView.swift#L30)  
+- **`ShareRegistrationScreen.LoadingView.Constant`** `enum` · private · [ShareRegistrationScreen+LoadingView.swift:35](../../../sources/Projects/Feature/ShareRegistration/ShareRegistration/SubViews/ShareRegistrationScreen+LoadingView.swift#L35)  
   LoadingView의 애니메이션 인디케이터 크기(indicatorSize 120)와 텍스트 간격(textSetSpacing 16) 상수를 담는 enum이다.  
   단어(단일): `Constant` 상수. 여기서는 로딩 화면의 레이아웃 수치 네임스페이스

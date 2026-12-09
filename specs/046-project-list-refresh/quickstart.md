@@ -1,6 +1,6 @@
 # 빠른 시작: 프로젝트 목록 자동 갱신 검증
 
-**명세**: [spec.md](./spec.md) | **계약**: [contracts/app-lifecycle-refresh.md](./contracts/app-lifecycle-refresh.md), [contracts/domain-contracts.md](./contracts/domain-contracts.md) | **기록**: [device-verification.md](./device-verification.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계약**: [앱 생명주기·생성 결과 계기에 따른 목록 새로고침 계약(app-lifecycle-refresh.md)](./contracts/app-lifecycle-refresh.md), [Domain 공개 API 계약(domain-contracts.md)](./contracts/domain-contracts.md) | **기록**: [실기기 검증 기록: 프로젝트 목록 갱신과 생성 상태 고착 해결(device-verification.md)](./device-verification.md)
 
 이 문서는 구현이 끝난 뒤 기능이 동작함을 확인하는 실행 절차다. 구현 코드는 담지 않는다.
 
@@ -46,7 +46,7 @@ project_build_runner=$(./.tools/repository-paths/bin/repository-paths.sh GIT_IT_
 
 ## 4. 실기기 검증(FR-019, SC-013)
 
-[device-verification.md](./device-verification.md)의 빈칸을 채운다. 병합 빌드로 검증하므로 "검증 환경" 표에 새 행(빌드 커밋)을
+[실기기 검증 기록: 프로젝트 목록 갱신과 생성 상태 고착 해결(device-verification.md)](./device-verification.md)의 빈칸을 채운다. 병합 빌드로 검증하므로 "검증 환경" 표에 새 행(빌드 커밋)을
 추가한다. "목록 자동 갱신" 표에는 "갱신 응답에 알림 프로젝트 포함" 칸이 있어야 한다(작업으로 추가).
 
 | 순서 | 조작 | 기대 결과 | 기록 위치 |
@@ -74,5 +74,5 @@ Composition `GenerationOutcomeRepositoryAdapterTests`).
 보낸다(시뮬레이터는 content-available 콜백을 부르지 않으므로 누락 상황이 재현된다). 알림을 누르지 않고 앱 아이콘으로 돌아와
 버튼이 활성화되고 목록 요청이 1회인지 확인한다.
 
-실기기 검증은 [device-verification.md](./device-verification.md)의 "알림 누락 뒤 앱 아이콘 복귀 복구" 표와 생성 중 목록 포함 여부 항목을 채운다.
+실기기 검증은 [실기기 검증 기록: 프로젝트 목록 갱신과 생성 상태 고착 해결(device-verification.md)](./device-verification.md)의 "알림 누락 뒤 앱 아이콘 복귀 복구" 표와 생성 중 목록 포함 여부 항목을 채운다.
 목록 포함 여부는 생성 기록 판정에 쓰지 않는다(FR-026 폐기). 관찰 결과는 기록만 한다.

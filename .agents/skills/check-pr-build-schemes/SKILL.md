@@ -1,6 +1,6 @@
 ---
 name: check-pr-build-schemes
-description: Git-It-iOS의 PR 생성 전에 Tuist 공유 scheme, 테스트 target 연결, 전체 production build, build-for-testing과 test-without-building을 점검하고 실패를 구성·컴파일·테스트·Simulator 환경으로 분류한다. PR 준비 상태를 확인하거나 build/test scheme 검증을 요청할 때 사용하며, 코드 수정·커밋·푸시·PR 생성은 수행하지 않는다.
+description: PR을 만들기 전에 공유 빌드 구성과 테스트 연결, 전체 빌드와 테스트 실행을 점검하고 실패 원인을 종류별로 나눈다. PR 준비 상태나 빌드 검증을 요청할 때 쓰며 코드는 고치지 않는다.
 ---
 
 # PR 전 build scheme 점검
@@ -22,7 +22,7 @@ description: Git-It-iOS의 PR 생성 전에 Tuist 공유 scheme, 테스트 targe
 
 ## 점검 절차
 
-1. `AGENTS.md`, `.specify/memory/constitution.md`, `README.md`의 현재 build·test 명령을 확인한다.
+1. [에이전트 작업 안내(AGENTS.md)](../../../AGENTS.md), [프로젝트 헌법(constitution.md)](../../../.specify/memory/constitution.md), [저장소 안내(README.md)](../../../README.md)의 현재 build·test 명령을 확인한다.
 2. `sources/Tuist/ProjectDescriptionHelpers/ProjectName.swift`와 관련 ModuleName 선언을 읽어 production
    target, test target, shared scheme의 의도된 관계를 확인한다.
 3. 생성된 `*.xcscheme`을 관찰해 전체 공유 scheme과 `<TestableReference>`가 있는 testable scheme을

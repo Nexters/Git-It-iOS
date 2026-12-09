@@ -64,4 +64,4 @@ GitHub 앱은 레포지토리를 공유할 때 URL 항목을 제공하므로 이
 `DataExternalRepository` 참조가 필요 없다(R-014).
 
 manifest와 확장 소스는 함께 있어야 `tuist generate`가 성립하므로 하나의 통합 단위로
-구현한다([plan.md](../plan.md)의 실행 단위 참조).
+구현한다([구현 계획(plan.md)](../plan.md)의 실행 단위 참조).

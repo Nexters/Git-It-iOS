@@ -1,6 +1,6 @@
 ---
 name: fix-project-swift-lint
-description: sources/Projects 전체에 프로젝트 공개 Swift lint를 실행하고, 보고된 포맷·린트 오류를 소스 동작 변경 없이 교정한 뒤 전체 검사를 다시 통과시킨다. "전체 Swift lint 교정", "sources/Projects lint 오류 수정", "make format 후 남은 린트 해소"를 요청할 때 사용합니다. 특정 변경 파일만 포맷하는 Spec-Kit 마무리 작업에는 사용하지 않습니다.
+description: 앱 소스 전체에 프로젝트 린트를 실행하고 보고된 포맷과 린트 오류를 동작 변경 없이 고쳐 검사를 다시 통과시킨다. 전체 린트 오류 교정을 요청할 때 쓰며, 변경한 파일만 포맷하는 작업에는 쓰지 않는다.
 ---
 
 # Projects Swift lint 오류 교정

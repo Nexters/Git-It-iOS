@@ -2,7 +2,7 @@
 
 타깃별 공개 선언의 정본입니다. 모든 모델은 `Equatable, Sendable`(enum은 필요 시 `CaseIterable`), 오류는
 `Equatable, Error, Sendable`입니다. 생성자는 모든 저장 속성을 같은 이름·순서로 받는 멤버 생성자를 공개합니다.
-동작 규칙은 [data-model.md](../data-model.md)를 따릅니다.
+동작 규칙은 [데이터 모델(data-model.md)](../data-model.md)를 따릅니다.
 
 ## DomainIdentifier (`Domain/Identifier/`)
 

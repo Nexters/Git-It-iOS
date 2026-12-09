@@ -1,6 +1,6 @@
 # 조사: Git-It 학습 도메인 UseCase 요구사항
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 이 기능은 소스 코드를 변경하지 않는다(spec.md `범위 밖`, `/speckit-plan` 사전 확인 질문 답변).
 따라서 이 조사는 기술 스택 선택이 아니라, `data-model.md`·`contracts/`·`quickstart.md`를

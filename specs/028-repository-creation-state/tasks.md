@@ -7,8 +7,8 @@ description: "기능 구현 작업 목록: 레포지토리 생성 상태관리 R
 
 **입력**: `/specs/028-repository-creation-state/`의 설계 문서
 
-**선행 조건**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md),
-[data-model.md](./data-model.md), [contracts/repository-creation-state-repository.md](./contracts/repository-creation-state-repository.md)
+**선행 조건**: [구현 계획(plan.md)](./plan.md), [기능 명세(spec.md)](./spec.md), [조사 문서(research.md)](./research.md),
+[데이터 모델(data-model.md)](./data-model.md), [Domain 계약: RepositoryCreationStateRepository(repository-creation-state-repository.md)](./contracts/repository-creation-state-repository.md)
 
 **Git 기준선**: `/speckit-implement`를 시작할 때 이 tasks.md의 blob hash와 전체 diff를
 snapshot한다. 별도 기준선 commit은 사용자가 요청했거나 협업상 영속 기준선이 필요한 경우에만

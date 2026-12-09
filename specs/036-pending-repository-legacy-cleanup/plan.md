@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/pending-repository-legacy-cleanup`
 
-**날짜**: 2026-09-17 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-17 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/036-pending-repository-legacy-cleanup/spec.md`의 기능 명세
 
@@ -23,8 +23,8 @@
    생성 진입점만 사용한다. 허용 의존성 설정·Tuist manifest·아키텍처 문서를 `Composition: Domain Data`로 맞춘다.
 5. **Home 관찰 재개**: 관찰 상태 플래그를 없애고 `.task`마다 취소 가능한 관찰 Effect를 시작한다.
 
-결정 근거는 [research.md](./research.md), 공개 모양은 [contracts/](./contracts/), 저장 좌표는
-[data-model.md](./data-model.md), 검증 절차는 [quickstart.md](./quickstart.md)를 따른다.
+결정 근거는 [조사 문서(research.md)](./research.md), 공개 모양은 [계약 문서 폴더(contracts/)](./contracts/), 저장 좌표는
+[데이터 모델(data-model.md)](./data-model.md), 검증 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md)를 따른다.
 
 ## 기술 맥락
 
@@ -67,7 +67,7 @@ group `6924CABL23.com.nexters.hytime.gitit.shared`)
 |------|------|----------|----------|
 | 1. 명시적인 경계 | 새 target 의존을 Tuist에 명시하고 순환이 없다(`DataShared` ← 기능 Data target, `DataNotification`은 독립). Composition → Infrastructure 제거로 의존 표가 좁아진다 | 통과 | 통과 |
 | 2. 상태와 데이터 안전성 | 생성 대기 상태의 소유자는 프로세스당 `LocalPendingGenerationStore` 1개(actor). 스트림 구독 등록·해제 경합 제거. 저장 좌표 불변. 취소 경로: Home 관찰은 `.task` 취소, 결과 관찰은 프로세스 수명 | 통과 | 통과 |
-| 3. 검증 가능한 변경 | 단위마다 테스트·grep 검증을 두고 전체 검증 명령을 [quickstart.md](./quickstart.md)에 기록. 문서는 구조 결정이 바뀌는 곳만 갱신(아키텍처 3.1·3.3·7.1). 예외(UIKit import, 추상화 근거 추가)는 복잡성 추적과 PR에 기록 | 통과 | 통과 |
+| 3. 검증 가능한 변경 | 단위마다 테스트·grep 검증을 두고 전체 검증 명령을 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 기록. 문서는 구조 결정이 바뀌는 곳만 갱신(아키텍처 3.1·3.3·7.1). 예외(UIKit import, 추상화 근거 추가)는 복잡성 추적과 PR에 기록 | 통과 | 통과 |
 | 4. 스킬별 수정 경로 | 이 명령은 `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 수정 | 통과 | 통과 |
 | 5·6. Spec-Kit 범위·한국어 산출물 | 내부 변경과 사용자 결함 수정의 실제 이해관계자를 명세에 기록. 산출물은 한국어, 식별자는 원문 | 통과 | 통과 |
 | 7. 위험 기반 실행 단위 | 아키텍처 3.1 위상 순서를 따르고 공개 API 이전은 integration unit으로 묶음(아래 "실행 단위") | 통과 | 통과 |
@@ -87,7 +87,7 @@ group `6924CABL23.com.nexters.hytime.gitit.shared`)
 **커밋 단위 구현**: 아래 실행 단위 하나가 하나 이상의 커밋 단위가 된다. 각 단위는 작업 ID, 정확한 파일,
 검증, 커밋 메시지를 `/speckit-implement` 시점에 확정한다.
 
-**책임 기반 네이밍**: [docs/conventions/naming.md](../../docs/conventions/naming.md)와 D-ARCH-004를 적용했다.
+**책임 기반 네이밍**: [네이밍 컨벤션(naming.md)](../../docs/conventions/naming.md)와 D-ARCH-004를 적용했다.
 
 **실행 단위 진행**: 아래 "실행 단위"를 따른다.
 
@@ -147,7 +147,7 @@ docs/{architecture.md,assets/package-dependency-graph.*,package-rules/*.md,conve
 
 ## 패키지 위상 순서
 
-[아키텍처 문서](../../docs/architecture.md) 3.1 의존 표 기준 위상 순서:
+[아키텍처 문서(architecture.md)](../../docs/architecture.md) 3.1 의존 표 기준 위상 순서:
 Infrastructure → Domain → Data → Composition → Feature → App.
 
 | 패키지 | 이 기능의 변경 | 순서 근거 |
@@ -277,7 +277,7 @@ Infrastructure → Domain → Data → Composition → Feature → App.
 
 - 분리 불가 근거: Remote 7개 공개 initializer의 `HTTPClient` 인자 제거와 Composition `makeHTTPClient` 제거가 함께
   바뀐다. 소스가 없어지는 `CompositionShared` target 제거와, Data target 간 `package` 접근 수준을 위한
-  `Target+Module.swift`의 `-package-name` 설정도 같은 단위에서 해야 빌드된다([research.md](./research.md) R9 추가 결정).
+  `Target+Module.swift`의 `-package-name` 설정도 같은 단위에서 해야 빌드된다([조사 문서(research.md)](./research.md) R9 추가 결정).
 - 파일:
   - `sources/Projects/Data/Shared/**`(`RequestTransport`, 요청·응답·오류 값, 실제 구현, `RequestClientFactory`)와 테스트
   - `sources/Projects/Data/{Authentication,ExternalRepository,LearningProject,Member}/Remotes/*.swift`
@@ -339,7 +339,7 @@ Infrastructure → Domain → Data → Composition → Feature → App.
 
 ### U10. 규칙 문서 정합과 전체 검증 — docs
 
-- 파일: [contracts/dependency-rules.md](./contracts/dependency-rules.md) 3장의 나머지 문서
+- 파일: [패키지 의존성 규칙과 자동 검사 계약(dependency-rules.md)](./contracts/dependency-rules.md) 3장의 나머지 문서
   (`docs/architecture.md` L11·L22·L35·3.3·6장·9장, `docs/package-rules/{composition,data,infrastructure,app}.md`,
   `docs/conventions/abstraction/{protocol-criteria,test-double-injection,structure-baseline}.md`,
   `docs/conventions/file-vocabulary/shape-vocabulary.md`(`Factories/`),

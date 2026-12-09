@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/local-reminder-notification`
 
-**날짜**: 2026-08-31 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-08-31 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/020-local-reminder-notification/spec.md`의 기능 명세
 
@@ -22,7 +22,7 @@ Feature가 갖는 의존성은 019가 확립한 패턴(Domain UseCase + Domain �
 Adapter가 구현)을 그대로 따라 하나의 명시적 Domain UseCase(`RequestGenerationReminderUseCase`)로
 표현한다. 결과 타입(`NotificationAuthorizationOutcome`)도 Domain이 소유해 Feature가 이미
 허용된 Domain 의존성만으로 필요한 정보를 받으며, Infrastructure 타입을 Bool/String으로 깎아
-경계를 우회하지 않는다(근거: [research.md](./research.md) 3절).
+경계를 우회하지 않는다(근거: [조사 문서(research.md)](./research.md) 3절).
 
 ## 기술 맥락
 

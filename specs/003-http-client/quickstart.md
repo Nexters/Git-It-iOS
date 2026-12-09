@@ -1,10 +1,10 @@
 # 빠른 시작: HTTP 통신 기술 API 검증
 
-**날짜**: 2026-08-14 | **명세**: [spec.md](./spec.md) |
-**계약**: [contracts/http-client-api.md](./contracts/http-client-api.md)
+**날짜**: 2026-08-14 | **명세**: [기능 명세(spec.md)](./spec.md) |
+**계약**: [CoreHTTP 공개 API 계약(http-client-api.md)](./contracts/http-client-api.md)
 
 이 문서는 구현이 끝난 뒤 기능이 실제로 동작하는지 확인하는 실행 절차입니다. 타입의 상세
-정의는 [data-model.md](./data-model.md), 서명은 계약 문서를 참조합니다. 구현 코드는 여기에
+정의는 [데이터 모델(data-model.md)](./data-model.md), 서명은 계약 문서를 참조합니다. 구현 코드는 여기에
 싣지 않으며 실제 작업 배정은 `tasks.md`가 담당합니다.
 
 ## 사전 조건

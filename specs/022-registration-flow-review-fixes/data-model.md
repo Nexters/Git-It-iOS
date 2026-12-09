@@ -71,7 +71,7 @@
 않는다(FR-004).
 
 **형태 폴더**: `Sources/`는 새 어휘다. 같은 작업 단위에서
-[`docs/conventions/file-vocabulary.md`](../../docs/conventions/file-vocabulary.md) §3의
+[파일·형태 어휘 컨벤션(file-vocabulary.md)](../../docs/conventions/file-vocabulary.md) §3의
 `Data/<관심사>/` 행에 추가한다.
 
 ## 3. Composition 경계 값

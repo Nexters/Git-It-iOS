@@ -1,6 +1,6 @@
 # 조사: 프로젝트 목록 자동 갱신과 생성 상태 고착 해결
 
-**명세**: [spec.md](./spec.md) | **계획**: [plan.md](./plan.md)
+**명세**: [기능 명세(spec.md)](./spec.md) | **계획**: [구현 계획(plan.md)](./plan.md)
 
 기술 맥락에 남은 미해결 항목은 없다. 1부는 이번 계획에서 새로 정한 목록 자동 갱신 설계(L1~L9)이고,
 2부는 045(`feature/fix-generation-stuck`)에서 이관해 이미 구현된 생성 상태 고착 해결 설계(R1~R12)다.
@@ -51,7 +51,7 @@
     필요하다. 포그라운드에서 alert와 content-available을 함께 담은 알림은 표시 콜백과 백그라운드 수신 콜백으로 두 번
     전달될 수 있고(R2), 경로마다 방출하면 계기 하나로 요청이 두 번 시작된다. 알림 하나를 식별하는 값은 payload의
     `projectId`·`status`뿐이므로 이 쌍을 결과의 동일성 기준으로 삼는다.
-  - 억제 상태는 [Domain 규칙](../../docs/package-rules/domain.md)의 "순서 보장이나 중복 억제 같은 실행 보장은 계약 구현
+  - 억제 상태는 [Domain 규칙(domain.md)](../../docs/package-rules/domain.md)의 "순서 보장이나 중복 억제 같은 실행 보장은 계약 구현
     내부의 상태로 둔다"에 따라 `ProjectGeneration` actor 내부에 둔다. 보관 기한과 상한은 기존 보존 결과(R4)와 같은
     정책 값(`retentionLimit`)과 Data 결과 소스 버퍼 상한(32)을 따른다.
   - 같은 프로젝트라도 상태가 다른 결과(예: 실패 뒤 완료)는 다른 알림이므로 방출한다.
@@ -59,7 +59,7 @@
   - App이 `GenerationOutcomeRepository`를 직접 구독한다. App은 Composition이 공개하는 UseCase 프로토콜만 받고,
     보존 결과를 빼앗는 문제가 있어 기각했다.
   - 중복을 App에서 거른다(예: 짧은 시간 창 안의 같은 `projectID` 무시). App이 Domain 규칙(결과 동일성)을 다시 판단하게
-    되어 [App 규칙](../../docs/package-rules/app.md)과 어긋나고 시간 창 값이 임의적이라 기각했다.
+    되어 [App 규칙(app.md)](../../docs/package-rules/app.md)과 어긋나고 시간 창 값이 임의적이라 기각했다.
   - 명세 경계 사례의 "경로마다 갱신 계기가 될 수 있다"를 근거로 중복 방출을 허용한다. FR-005·SC-005 문장과 어긋나므로
     기각했다. 경계 사례 문구 정리는 명세 소유 스킬(`/speckit-clarify`)의 범위로 남긴다.
   - `states()`가 방출하는 `ProjectGenerationState`에 마지막 도착 결과를 담는다. 상태 스냅숏에 일회성 사건을 섞게 되고,
@@ -96,9 +96,9 @@
     탭의 `ProjectSummaryListFeature`가 `.unexpected`로 바꿔, 목록을 아직 받지 못한 상태에서 오류 화면을 띄운다.
   - 다음 페이지 요청이 오류로 끝나면 목록 탭 `ProjectListPaginationFeature`가 다음 페이지 재시도 footer를 띄운다.
     대체된 경우 오류 없이 끝나야 FR-006·FR-007을 지킨다. 목록은 첫 페이지로 교체된다(명확화 2026-09-28 질문 1).
-  - [요청 식별 컨벤션](../../docs/conventions/tca/state/request-identity.md): 취소만으로 늦은 응답이 반영되지
+  - [요청 식별 컨벤션(request-identity.md)](../../docs/conventions/tca/state/request-identity.md): 취소만으로 늦은 응답이 반영되지
     않는다고 가정하지 않는다. 판정은 오류 종류가 아니라 세대 비교로 한다.
-  - [Domain 규칙](../../docs/package-rules/domain.md): 순서 보장·중복 억제는 UseCase 구현 내부 상태로 둔다.
+  - [Domain 규칙(domain.md)](../../docs/package-rules/domain.md): 순서 보장·중복 억제는 UseCase 구현 내부 상태로 둔다.
 - **검토한 대안**:
   - 대체된 호출자에게 `CancellationError`를 던지고 Feature가 무시한다. Feature의 오류 해석을 모든 호출 경로에서
     바꿔야 하고, 목록을 아직 받지 못한 화면은 결과를 알 방법이 없어 기각했다.
@@ -109,10 +109,10 @@
 - **결정**: 두 계기의 판정과 새로고침 호출은 App `AppRootFeature`가 소유한다. `MainShellRouterFeature`와
   Home·목록 탭 Feature는 바꾸지 않는다.
 - **근거**:
-  - [App 규칙](../../docs/package-rules/app.md): 플랫폼 생명주기 연결은 App 책임이고, `AppRootFeature`는 이미
+  - [App 규칙(app.md)](../../docs/package-rules/app.md): 플랫폼 생명주기 연결은 App 책임이고, `AppRootFeature`는 이미
     활성화 이벤트로 로그인 확인·생성 상태 동기화·기기 등록 재시도를 조정한다. 두 Domain 관심사(`Project`,
     `ProjectGeneration`)는 서로 import할 수 없으므로 연결도 App이 한다.
-  - [Router 컨벤션](../../docs/conventions/tca/navigation/router.md): Router는 전환 상태만 소유한다. 새로고침
+  - [Router 컨벤션(router.md)](../../docs/conventions/tca/navigation/router.md): Router는 전환 상태만 소유한다. 새로고침
     Effect를 `MainShellRouterFeature`에 두면 전환 외 관심사를 Router가 갖게 된다.
   - Home과 목록 탭은 같은 Domain 목록 스트림을 관찰하므로, 새로고침을 한 번 호출하면 두 화면에 같은 결과가
     반영된다(FR-008). `ProjectListFeature`는 `listUpdated`로 페이지 상태를 교체한다.
@@ -144,10 +144,10 @@
   - 앱 첫 실행은 `.background`를 거치지 않으므로 계기가 아니며, 목록은 화면 시작 시 최초 로드로 받는다(명세 경계 사례).
   - `isInBackground`가 `true`인 동안 도착한 결과는 백그라운드 수신이므로 요청하지 않고, 이어지는 복귀 계기가
     갱신한다(시나리오 2-3). `.inactive`(알림 센터를 내린 상태 등) 동안의 도착은 포그라운드로 본다.
-  - [State 형태 컨벤션](../../docs/conventions/tca/state/shape.md): 두 값뿐이고 연관값이 없어 `Bool`이 맞다.
+  - [State 형태 컨벤션(shape.md)](../../docs/conventions/tca/state/shape.md): 두 값뿐이고 연관값이 없어 `Bool`이 맞다.
 - **검토한 대안**:
   - `scenePhase` 전체를 State에 저장한다. `.inactive` 구분이 판정에 쓰이지 않아 기각했다.
-  - SwiftUI `@State`로 기억한다. Effect를 시작하는 판정이므로 [SwiftUI 지역 상태 컨벤션](../../docs/conventions/tca/state/swiftui-local.md)에 맞지 않아 기각했다.
+  - SwiftUI `@State`로 기억한다. Effect를 시작하는 판정이므로 [SwiftUI 지역 상태 컨벤션(swiftui-local.md)](../../docs/conventions/tca/state/swiftui-local.md)에 맞지 않아 기각했다.
 
 ### L6. App의 새로고침 Effect
 
@@ -157,13 +157,13 @@
   바꾸지 않고 `.none`을 반환하는 분기를 명시한다. 알 수 없는 오류는 `ProjectError`의 fallback case로 바꾼다.
   생성 결과 도착 관찰은 `.task`에서 `CancelID.generationOutcomeObservation`으로 시작한다.
 - **근거**:
-  - [Reducer 책임](../../docs/conventions/tca/effect/reducer.md): "오류를 무시하거나 View가 Domain 오류를 직접
+  - [Reducer 책임(reducer.md)](../../docs/conventions/tca/effect/reducer.md): "오류를 무시하거나 View가 Domain 오류를 직접
     해석하게 하지 않습니다." `try?`로 결과를 버리지 않고 Reducer가 결과를 받아 "상태를 바꾸지 않는다"는 판단을
-    코드로 드러낸다. [Effect 작성](../../docs/conventions/tca/effect/writing.md)의 "`any Error`를 Action에 전달하지
+    코드로 드러낸다. [Effect 작성(writing.md)](../../docs/conventions/tca/effect/writing.md)의 "`any Error`를 Action에 전달하지
     않는다"에 따라 `ProjectError?`로 전달한다.
   - FR-006: 자동 갱신 실패는 마지막 성공 목록을 유지하고 오류를 표시하지 않는다. App은 목록 상태를 소유하지 않으므로
     반영할 State가 없다. 목록을 아직 받지 못한 화면은 자신의 `refresh()` 호출이 최신 요청 결과를 받아 처리한다(L3).
-  - 결과를 State에 반영하지 않으므로 [요청 식별](../../docs/conventions/tca/state/request-identity.md)의 request ID는
+  - 결과를 State에 반영하지 않으므로 [요청 식별(request-identity.md)](../../docs/conventions/tca/state/request-identity.md)의 request ID는
     두지 않는다. 늦은 응답의 목록 반영 차단은 Domain 요청 세대가 담당한다(L3).
   - 계기가 연달아 오면 새 Effect가 이전 Effect를 대체하고, Domain은 이전 서버 요청을 취소한다(L3). 동시에 진행되는
     첫 페이지 요청은 1개다(SC-005).
@@ -177,11 +177,11 @@
 
 | 이름 | 책임 문장 | 근거 |
 |---|---|---|
-| `ProjectUseCase.refreshReplacingInFlightRequest()` | 진행 중인 목록 요청을 대체하고 첫 페이지를 새로 받는다 | `refresh()`와 다른 효과(대체)를 동사구로 드러낸다([operation.md](../../docs/conventions/naming/operation.md)). 비동기·실패는 시그니처가 표현한다 |
-| `ProjectGenerationUseCase.outcomeArrivals() -> AsyncStream<ProjectID>` | 생성 결과가 도착한 프로젝트를 관찰한다 | 관찰 연산은 기존 `states()`처럼 방출 대상 명사로 짓는다. 원소가 "결과가 도착한 프로젝트의 식별자"임을 스트림 이름이 제공한다([boundary-value.md](../../docs/conventions/naming/boundary-value.md)) |
-| `AppRootFeature.Action.View.applicationEnteredBackground` | 앱이 백그라운드에 들어갔다는 생명주기 사건 | 기존 `applicationBecameActive`와 짝을 이루는 관찰형 이름([action/naming.md](../../docs/conventions/tca/action/naming.md)) |
+| `ProjectUseCase.refreshReplacingInFlightRequest()` | 진행 중인 목록 요청을 대체하고 첫 페이지를 새로 받는다 | `refresh()`와 다른 효과(대체)를 동사구로 드러낸다([네이밍 컨벤션의 연산 이름 규칙(operation.md)](../../docs/conventions/naming/operation.md)). 비동기·실패는 시그니처가 표현한다 |
+| `ProjectGenerationUseCase.outcomeArrivals() -> AsyncStream<ProjectID>` | 생성 결과가 도착한 프로젝트를 관찰한다 | 관찰 연산은 기존 `states()`처럼 방출 대상 명사로 짓는다. 원소가 "결과가 도착한 프로젝트의 식별자"임을 스트림 이름이 제공한다([네이밍 컨벤션의 경계를 넘는 값(boundary-value.md)](../../docs/conventions/naming/boundary-value.md)) |
+| `AppRootFeature.Action.View.applicationEnteredBackground` | 앱이 백그라운드에 들어갔다는 생명주기 사건 | 기존 `applicationBecameActive`와 짝을 이루는 관찰형 이름([TCA Action 컨벤션의 Action 이름과 payload(naming.md)](../../docs/conventions/tca/action/naming.md)) |
 | `AppRootFeature.Action.EffectEvent.generationOutcomeArrived(ProjectID)` | 생성 결과 도착 스트림 사건 | Effect 그룹의 스트림 사건 이름 |
-| `AppRootFeature.Action.EffectEvent.learningProjectsRefreshFinished(error: ProjectError?)` | 목록 새로고침 완료 | 완료된 작업을 표현하는 Effect event 이름([action/naming.md](../../docs/conventions/tca/action/naming.md)). 기존 `refreshFinished(requestID:error:)`와 같은 오류 전달 형태 |
+| `AppRootFeature.Action.EffectEvent.learningProjectsRefreshFinished(error: ProjectError?)` | 목록 새로고침 완료 | 완료된 작업을 표현하는 Effect event 이름([TCA Action 컨벤션의 Action 이름과 payload(naming.md)](../../docs/conventions/tca/action/naming.md)). 기존 `refreshFinished(requestID:error:)`와 같은 오류 전달 형태 |
 | `AppRootFeature.State.isInBackground` | 마지막 활성화 이후 백그라운드에 있는지 | 판정 조건을 그대로 드러낸다 |
 
 ### L8. 테스트 설계
@@ -198,29 +198,29 @@
   게스트·온보딩 0회, 포그라운드 결과 도착 1회, 백그라운드 중 도착 0회, 연달아 온 계기는 새 Effect가 이전을 대체한다.
   새로고침 실패는 `learningProjectsRefreshFinished(error:)`를 받아도 State가 바뀌지 않는다. 장기 관찰 Effect는
   테스트 더블의 `outcomeArrivals()` 스트림을 끝낸 뒤 `store.finish()`로 정리한다(기존 `deviceTokenRefreshes` 테스트와 같은 방식,
-  [Effect 테스트](../../docs/conventions/tca/effect/testing.md)).
+  [Effect 테스트(testing.md)](../../docs/conventions/tca/effect/testing.md)).
   기존 `AppRootFeatureTests`의 활성화 목록 재조회 테스트 3건(`mainShell 표시 중 앱이 활성화되면…`,
   `onboarding 표시 중 앱이 활성화되면…`, `포그라운드 목록 갱신이 실패해도…`)은 이 파일로 옮기고 계기 규칙에 맞게 고친다.
 - **Feature**: 공개 계약이 바뀌지 않는다. 기존 수동 새로고침·페이지 이어 받기·삭제 후 갱신 테스트가 변경 없이
   통과해야 한다(SC-006). 테스트 더블은 새 요구사항만 추가한다.
-- **SC-001·SC-002(2초)**와 요청 횟수 실측은 자동 테스트로 재지 않고 [quickstart](./quickstart.md)의 실기기 절차에서
+- **SC-001·SC-002(2초)**와 요청 횟수 실측은 자동 테스트로 재지 않고 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 실기기 절차에서
   네트워크 계측으로 확인한다(명확화 2026-09-28 질문 2).
 
 ### L9. 컨벤션과 기존 관행의 충돌
 
 - **발견**: `Feature/ShareRegistration/Previews/ShareRegistrationPreviewSupport.swift`가 production target 안에서
   `ExternalRepositoryLocator`, `ExternalRepositoryUseCase`, `ProjectGenerationUseCase`를 구현한다.
-  [feature.md 제약조건](../../docs/package-rules/feature.md)은 프리뷰를 위해서도 Domain 프로토콜을 Feature 안에서
+  [Feature 패키지 규칙 제약조건(feature.md)](../../docs/package-rules/feature.md)은 프리뷰를 위해서도 Domain 프로토콜을 Feature 안에서
   구현하지 말고 프리뷰는 Reducer 없이 State를 구성하라고 정한다.
 - **결정**: 컨벤션을 따른다. 프리뷰 Store를 Reducer 없이(`EmptyReducer`) 구성하고 세 적합 타입을 제거한다.
   `ProjectGenerationUseCase` 요구사항을 추가하면 이 파일을 반드시 바꿔야 compile되므로, 그 integration unit 안에서
   메서드를 덧붙이는 대신 적합 타입을 제거하는 방식으로 처리한다. 별도 단위로 앞에 두면 Feature 변경이 Domain 변경보다
   먼저 오게 되어 위상 순서(Constitution 원칙 7)와 어긋난다.
 - **후속 항목(범위 밖)**: `AppRootFeature`의 풀이 흐름 종료 경로가 `try? await project.refresh()`로 결과를 버리는 것은
-  [Reducer 책임](../../docs/conventions/tca/effect/reducer.md)과 충돌한다. 이 기능은 그 경로를 바꾸지 않으므로 PR에
+  [Reducer 책임(reducer.md)](../../docs/conventions/tca/effect/reducer.md)과 충돌한다. 이 기능은 그 경로를 바꾸지 않으므로 PR에
   후속 항목으로 기록한다.
 - **해석 기록**: 같은 문장의 "테스트를 위해서도"는 Feature **production target** 안에 테스트용 구현을 두지 말라는
-  뜻으로 해석한다. [테스트 컨벤션 — 의존성 격리](../../docs/conventions/test/dependency-isolation.md)가 테스트
+  뜻으로 해석한다. [테스트 컨벤션 — 의존성 격리(dependency-isolation.md)](../../docs/conventions/test/dependency-isolation.md)가 테스트
   target의 Test Double이 소유 패키지 프로토콜을 구현하도록 정하고, Router Feature는 UseCase 프로토콜을 받으므로
   테스트 target의 적합 타입은 허용된다. 이 해석은 컨벤션 문서를 수정하지 않으며, 문서 갱신이 필요하면 별도 사용자
   지시로 처리한다.
@@ -363,7 +363,7 @@
     `QuizGenerationOutcomeDTO(rawPayload:deliveredAt:)`로 변환하고 파싱 실패분을 버린 뒤 Domain `GenerationOutcome`으로 바꾼다.
     두 조립 지점(`ConcernUseCaseAssembly`, `LearningProjectAssembly`)은 `LocalReminderNotifier`와 같이 선택 인자로 reader를 받고,
     없으면 Factory 기본값을 쓴다.
-- 근거: [data.md](../../docs/package-rules/data.md) — 기술 API는 Data 역할 타입 내부에서만 쓰고, Composition·테스트가 대체할 수
+- 근거: [Data 패키지 규칙(data.md)](../../docs/package-rules/data.md) — 기술 API는 Data 역할 타입 내부에서만 쓰고, Composition·테스트가 대체할 수
   있도록 Data가 역할 계약과 Factory를 공개한다. 파싱 규칙은 원격 수신 경로와 같은 DTO 생성자를 공유해 FR-023의
   "같은 파싱 기준"을 보장한다. manifest 의존성 변경이 필요 없다.
 - 검토한 대안: `PushQuizGenerationOutcomeSource`가 알림 센터를 직접 읽는 방식. DataLearningProject에 Infrastructure·

@@ -10,7 +10,7 @@
 
 **입력**: 사용자 설명: "해당 엔드포인트에 대한 Data 모듈을 구현"
 
-**참조 문서**: [GitHub Public Repository 조회 — 서비스 필요 데이터 구현 명세](../../GitHub%20Public%20Repository%20%EC%A1%B0%ED%9A%8C%20%E2%80%94%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%ED%95%84%EC%9A%94%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EA%B5%AC%ED%98%84%20%EB%AA%85%EC%84%B8.md)
+**참조 문서**: GitHub Public Repository 조회 — 서비스 필요 데이터 구현 명세
 (문서 ID: `U02-GITHUB-REPOSITORY-LOOKUP`, 대상 API: `GET https://api.github.com/repos/{owner}/{repo}`)
 
 ## 명확화

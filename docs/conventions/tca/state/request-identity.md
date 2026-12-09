@@ -1,6 +1,6 @@
 # 요청 식별
 
-[Git It iOS TCA 컨벤션 — State](../state.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — State(state.md)](../state.md)의 규칙 문서입니다.
 
 - 새 요청이 이전 요청을 대체하거나 같은 종류의 요청이 겹칠 수 있으면 State가 현재
   request generation 또는 request ID를 보존합니다.

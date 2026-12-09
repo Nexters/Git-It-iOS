@@ -1,7 +1,7 @@
 # 데이터 모델: 관심사별 Domain UseCase
 
-선언 모양은 [contracts/domain-api.md](./contracts/domain-api.md), 결정 근거는
-[재설계 문서](../../docs/review/domain-usecase-redesign.md)와 [research.md](./research.md)입니다. 이 문서는 동작 규칙,
+선언 모양은 [Domain 공개 API 계약(domain-api.md)](./contracts/domain-api.md), 결정 근거는
+[재설계 문서(domain-usecase-redesign.md)](../../docs/review/domain-usecase-redesign.md)와 [조사 문서(research.md)](./research.md)입니다. 이 문서는 동작 규칙,
 상태 전이, 현재 타입과의 대응만 정의합니다.
 
 ## 1. Account

@@ -1,6 +1,6 @@
 # 레이아웃·모서리·컨트롤 크기
 
-[Git It iOS View 토큰 컨벤션](../view-tokens.md)의 규칙 문서입니다.
+[Git It iOS View 토큰 컨벤션(view-tokens.md)](../view-tokens.md)의 규칙 문서입니다.
 
 여러 컴포넌트나 화면이 공유하는 수치는 컴포넌트마다 복제하지 않고 DesignSystem
 토큰으로 승격한 뒤 토큰 적용 API로 사용합니다.
@@ -17,7 +17,7 @@
 
 토큰 적용 API가 존재하는데도 같은 수치를 리터럴로 반복하지 않습니다. 반대로 한
 컴포넌트 안에서만 의미를 갖는 수치는 토큰이 아니라
-[View 내부 선언 컨벤션 — `Constant`](../view-declarations/constant.md)의 `Constant`로
+[View 내부 선언 컨벤션 — Constant(constant.md)](../view-declarations/constant.md)의 `Constant`로
 둡니다.
 
 컨트롤 크기 토큰은 DesignSystem의 토큰 검증에서 44pt 미만을 오류로 판정합니다.

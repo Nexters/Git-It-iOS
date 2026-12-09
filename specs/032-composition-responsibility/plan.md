@@ -4,7 +4,7 @@
 
 **브랜치**: `feature/composition-responsibility`
 
-**날짜**: 2026-09-16 | **명세**: [spec.md](./spec.md)
+**날짜**: 2026-09-16 | **명세**: [기능 명세(spec.md)](./spec.md)
 
 **입력**: `/specs/032-composition-responsibility/spec.md`의 기능 명세
 
@@ -18,9 +18,9 @@ Domain 계약과 Data·Infrastructure 구현을 잇는 Adapter와 조립만 남�
 저장 값의 형식과 키는 바꾸지 않는다. 키가 바뀌면 기존 사용자의 로그인이 끊기므로, 이동 대상
 저장소마다 고정 문자열로 키를 확인하는 테스트를 소유 패키지에 둔다.
 
-기술 판단의 근거는 [research.md](./research.md), 이동 대상과 불변 좌표는
-[data-model.md](./data-model.md), 경계 계약 변경은 [contracts/README.md](./contracts/README.md),
-검증 절차는 [quickstart.md](./quickstart.md)에 있다.
+기술 판단의 근거는 [조사 문서(research.md)](./research.md), 이동 대상과 불변 좌표는
+[데이터 모델(data-model.md)](./data-model.md), 경계 계약 변경은 [Composition 책임 경계 계약 변경(README.md)](./contracts/README.md),
+검증 절차는 [빠른 시작 안내(quickstart.md)](./quickstart.md)에 있다.
 
 ## 기술 맥락
 
@@ -33,7 +33,7 @@ Domain 계약과 Data·Infrastructure 구현을 잇는 Adapter와 조립만 남�
 바꾸지 않는다
 
 **테스트**: Swift Testing. 테스트 함수 이름은 한국어 동작 문장
-([테스트 컨벤션](../../docs/conventions/test.md))
+([테스트 컨벤션(test.md)](../../docs/conventions/test.md))
 
 **대상 플랫폼**: iOS 26.0 이상
 
@@ -57,10 +57,10 @@ Domain 계약과 Data·Infrastructure 구현을 잇는 Adapter와 조립만 남�
 
 **SC-002**를 이 계획은 **"Composition이 Infrastructure 저장 API로 직접 읽고 쓰는 지점 0개,
 저장 스키마를 정의하는 지점 0개"**로 읽는다. 명세 문장은 "생성하거나 읽고 쓰는 지점이 0개"지만,
-[아키텍처 3.5](../../docs/architecture.md)가 Composition을 "Data가 Infrastructure 기술 API 위에서
+[아키텍처 3.5(architecture.md)](../../docs/architecture.md)가 Composition을 "Data가 Infrastructure 기술 API 위에서
 소유하는 concrete 구현을 실행 환경에 맞게 선택해 객체 생성 순서와 수명을 결정"하는 경계로
 정의한다. 조립 시점의 인스턴스 생성까지 금지하면 조립 경계가 할 일이 없어지고, 테스트가 격리된
-저장소를 주입할 지점도 사라진다. 근거와 검토한 대안은 [research.md](./research.md) 1절에 있다.
+저장소를 주입할 지점도 사라진다. 근거와 검토한 대안은 [조사 문서(research.md)](./research.md) 1절에 있다.
 
 명세 본문은 이 계획이 수정하지 않는다. 이 해석이 받아들여지지 않으면 `/speckit-clarify`로
 SC-002를 고친 뒤 계획을 다시 맞춘다.
@@ -73,7 +73,7 @@ SC-002를 고친 뒤 계획을 다시 맞춘다.
 | --- | --- | --- |
 | 1. 명시적인 경계 | 통과 | 모든 이동이 아키텍처 3.1의 허용 방향 안에서 일어난다. App→Domain, Data→Infrastructure만 쓰고 새 방향을 만들지 않는다 |
 | 2. 상태와 데이터 안전성 | 통과 | 저장 좌표와 인코딩을 고정하고 키 보존 테스트로 증명한다. 소유 패키지만 바뀐다 |
-| 3. 검증 가능한 변경 | 통과 | [quickstart.md](./quickstart.md)가 기준선·시나리오별 검증과 기존 설치 상태 수동 회귀를 정의한다 |
+| 3. 검증 가능한 변경 | 통과 | [빠른 시작 안내(quickstart.md)](./quickstart.md)가 기준선·시나리오별 검증과 기존 설치 상태 수동 회귀를 정의한다 |
 | 4. 스킬별 수정 경로 | 통과 | 이 단계는 계획 산출물만 작성한다. 구현 파일 경로는 `tasks.md`가 소유한다 |
 | 5. Spec-Kit 범위 | 통과 | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/**`만 작성했다 |
 | 6. 한국어 산출물 | 통과 | 모든 산출물을 한국어로 작성했다. 식별자와 키 문자열은 원문 유지 |
@@ -131,7 +131,7 @@ sources/Projects/
 
 ## 실행 단위
 
-[아키텍처 3.1](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Infrastructure`가
+[아키텍처 3.1(architecture.md)](../../docs/architecture.md)의 의존성 표에 따른 위상 순서다. `Infrastructure`가
 가장 아래, `Data`는 그 뒤, `Domain`은 독립, `Composition`은 셋 뒤, `App`이 마지막이다.
 
 | 단위 | 패키지 | 목적 | 분리 가능성 |
@@ -219,7 +219,7 @@ App의 호출부가 함께 바뀐다.
 - I6 완료 후 전체 `build` → `compile` → `test`를 다시 실행하고 결과를 기록한다.
 - 이동한 정책마다 이동 전 테스트가 보장하던 항목의 이관처를 1:1로 기록한다.
 - Composition 프로덕션 줄수와 위반 지표 4종을 적용 전후로 세어 비교한다.
-- 기존 설치 상태를 지우지 않은 수동 회귀 3종은 [quickstart.md](./quickstart.md)의 절차를 따른다.
+- 기존 설치 상태를 지우지 않은 수동 회귀 3종은 [빠른 시작 안내(quickstart.md)](./quickstart.md)의 절차를 따른다.
 
 ## 복잡성 추적
 

@@ -1,6 +1,6 @@
 # 데이터 모델: 생성 대기 상태와 Data 기술 능력 계약
 
-**기능**: [spec.md](./spec.md) | **조사**: [research.md](./research.md)
+**기능**: [기능 명세(spec.md)](./spec.md) | **조사**: [조사 문서(research.md)](./research.md)
 
 ## 1. Domain 모델(변경 없음, 소유 계약만 변경)
 
@@ -104,5 +104,5 @@ Composition Adapter ──> Data concrete(Remote·Store·Coding) ──> Data �
 Domain UseCase ──> Domain 계약(PendingGenerationRepository 등) <── Composition Adapter
 ```
 
-상세 시그니처는 [contracts/data-capability-contracts.md](./contracts/data-capability-contracts.md)와
-[contracts/pending-generation-repository.md](./contracts/pending-generation-repository.md)를 따른다.
+상세 시그니처는 [Data 기술 능력 역할 Protocol과 생성 진입점 계약(data-capability-contracts.md)](./contracts/data-capability-contracts.md)와
+[생성 대기 Repository 계약(pending-generation-repository.md)](./contracts/pending-generation-repository.md)를 따른다.

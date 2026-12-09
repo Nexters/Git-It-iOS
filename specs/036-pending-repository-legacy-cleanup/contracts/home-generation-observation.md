@@ -1,6 +1,6 @@
 # 계약: Home 생성 결과 관찰 lifecycle
 
-**요구사항**: FR-025·FR-026, SC-012 | **결정**: [research.md](../research.md) R12
+**요구사항**: FR-025·FR-026, SC-012 | **결정**: [조사 문서(research.md)](../research.md) R12
 
 ## 1. 동작
 

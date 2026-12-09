@@ -10,14 +10,14 @@
 
 이 문서는 UI 패키지의 재사용 컴포넌트와 Feature 패키지의 화면이 **공통으로** 지켜야
 하는 구현 컨벤션 중 공개 생성 경로, 화면 조립과 프리뷰를 정의합니다. 디자인 토큰
-사용 규칙은 [View 토큰 컨벤션](./view-tokens.md), View 내부 선언(`Constant`, `Style`
-등)은 [View 내부 선언 컨벤션](./view-declarations.md)이 소유합니다. TCA
-상태·Effect·의존성 규칙은 [TCA 컨벤션](./tca/README.md)을 따릅니다.
+사용 규칙은 [View 토큰 컨벤션(view-tokens.md)](./view-tokens.md), View 내부 선언(`Constant`, `Style`
+등)은 [View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)이 소유합니다. TCA
+상태·Effect·의존성 규칙은 [TCA 컨벤션(README.md)](./tca/README.md)을 따릅니다.
 
-공개 이름은 [네이밍 컨벤션](./naming.md), 각 패키지의 소유 범위와 제약조건은
-[UI 패키지 규칙](../package-rules/ui.md) · [Feature 패키지 규칙](../package-rules/feature.md)을
+공개 이름은 [네이밍 컨벤션(naming.md)](./naming.md), 각 패키지의 소유 범위와 제약조건은
+[UI 패키지 규칙(ui.md)](../package-rules/ui.md) · [Feature 패키지 규칙(feature.md)](../package-rules/feature.md)을
 정본으로 따릅니다. 문서 우선순위, 문서 구조와 문서 간 참조 규칙은
-[컨벤션 공통 원칙](common/README.md)이 소유합니다.
+[컨벤션 공통 원칙(README.md)](common/README.md)이 소유합니다.
 
 ## 1. 적용 범위
 
@@ -28,12 +28,12 @@
 
 다음은 이 문서가 다루지 않습니다.
 
-- 디자인 토큰 사용 규칙 — [View 토큰 컨벤션](./view-tokens.md)
-- View 내부 선언(`Constant`, `Style`, 중첩 규칙) — [View 내부 선언 컨벤션](./view-declarations.md)
-- 컴포넌트를 **분리할지 말지**의 판단 — [UIComponent 컨벤션](./ui-component/reuse.md)
-- 컴포넌트의 **역할 분류 기준** — [UIComponent 컨벤션](./ui-component.md#3-컴포넌트-역할-분류)
-- 폴더 뎁스와 파일 분할 — [디렉터리·파일 컨벤션](./directory-file.md)
-- 공개 **이름**의 어휘 선택 — [네이밍 컨벤션](./naming.md)
+- 디자인 토큰 사용 규칙 — [View 토큰 컨벤션(view-tokens.md)](./view-tokens.md)
+- View 내부 선언(`Constant`, `Style`, 중첩 규칙) — [View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)
+- 컴포넌트를 **분리할지 말지**의 판단 — [UIComponent 컨벤션(reuse.md)](./ui-component/reuse.md)
+- 컴포넌트의 **역할 분류 기준** — [UIComponent 컨벤션(ui-component.md)](./ui-component.md#3-컴포넌트-역할-분류)
+- 폴더 뎁스와 파일 분할 — [디렉터리·파일 컨벤션(directory-file.md)](./directory-file.md)
+- 공개 **이름**의 어휘 선택 — [네이밍 컨벤션(naming.md)](./naming.md)
 - `// MARK:` 구획, 선언 순서, 들여쓰기 — Swift Style의 `organizeDeclarations`가
   빌드 시 자동 적용하므로 사람이 관리하지 않습니다.
 
@@ -49,7 +49,7 @@
 
 ### 2.1 검토·디버그 전용 컴포넌트
 
-→ [검토·디버그 전용 컴포넌트](./view/debug-component.md)
+→ [검토·디버그 전용 컴포넌트(debug-component.md)](./view/debug-component.md)
 
 ## 3. 공개 생성 경로
 
@@ -59,22 +59,22 @@ View의 공개 생성 경로는 그 View가 외부에서 무엇을 받는지 선
 
 ### 3.1 표시 값, Binding과 콜백
 
-→ [표시 값, Binding과 콜백](./view/display-value-binding-callback.md)
+→ [표시 값, Binding과 콜백(display-value-binding-callback.md)](./view/display-value-binding-callback.md)
 
 ### 3.2 컴포넌트의 공개 생성 경로는 초기화 메서드 하나입니다
 
-→ [컴포넌트의 공개 생성 경로는 초기화 메서드 하나입니다](./view/component-init.md)
+→ [컴포넌트의 공개 생성 경로는 초기화 메서드 하나입니다(component-init.md)](./view/component-init.md)
 
 ### 3.4 화면의 생성 경로
 
 Feature 화면은 TCA `Store`를 화면 상태의 단일 정본으로 사용하므로 `init(store: StoreOf<Feature>)`를 생성 경로로
 둡니다.
 
-→ [화면의 생성 경로](./view/screen-init.md)
+→ [화면의 생성 경로(screen-init.md)](./view/screen-init.md)
 
 ### 3.5 접근 수준
 
-→ [접근 수준](./view/access-level.md)
+→ [접근 수준(access-level.md)](./view/access-level.md)
 
 ## 4. 화면 조립
 
@@ -83,24 +83,24 @@ Feature 화면은 TCA `Store`를 화면 상태의 단일 정본으로 사용하�
 
 ### 4.1 화면 골격
 
-→ [화면 골격](./view/screen-skeleton.md)
+→ [화면 골격(screen-skeleton.md)](./view/screen-skeleton.md)
 
 ### 4.2 화면이 소유하는 것과 소유하지 않는 것
 
-→ [화면이 소유하는 것과 소유하지 않는 것](./view/screen-ownership.md)
+→ [화면이 소유하는 것과 소유하지 않는 것(screen-ownership.md)](./view/screen-ownership.md)
 
 ### 4.3 화면 전용 서브뷰
 
 UIComponent가 지원하지 않는 표현이면서 한 화면에서만 쓰는 렌더링 조각은, 화면 타입에 중첩한 `View` 타입으로 정의해 화면에서 그 책임을
 분리합니다.
 
-→ [화면 전용 서브뷰](./view/screen-subview.md)
+→ [화면 전용 서브뷰(screen-subview.md)](./view/screen-subview.md)
 
 ## 5. 프리뷰
 
 프리뷰는 대상에 따라 정해진 위치와 이름 규칙을 따르고, 화면 프리뷰는 `Previews/`로 분리합니다.
 
-→ [프리뷰](./view/preview.md)
+→ [프리뷰(preview.md)](./view/preview.md)
 
 ## 6. 검토 체크리스트
 
@@ -133,24 +133,24 @@ UIComponent가 지원하지 않는 표현이면서 한 화면에서만 쓰는 �
 - [ ] 화면 프리뷰가 그 화면 폴더의 `Previews/` 안 `<화면 타입 이름>Previews.swift`에 있는가?
 
 디자인 토큰과 View 내부 선언의 체크리스트는 각 문서 —
-[View 토큰 컨벤션](./view-tokens.md#3-검토-체크리스트),
-[View 내부 선언 컨벤션](./view-declarations.md#3-검토-체크리스트) — 이 소유합니다.
+[View 토큰 컨벤션(view-tokens.md)](./view-tokens.md#3-검토-체크리스트),
+[View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md#3-검토-체크리스트) — 이 소유합니다.
 
 ## 관련 문서
 
-- [아키텍처](../architecture.md)
-- [네이밍 컨벤션](./naming.md)
-- [View 토큰 컨벤션](./view-tokens.md)
-- [View 내부 선언 컨벤션](./view-declarations.md)
-- [UIComponent 컨벤션](./ui-component.md)
-- [TCA 컨벤션](./tca/README.md)
-- [UI 패키지 규칙](../package-rules/ui.md)
-- [Feature 패키지 규칙](../package-rules/feature.md)
+- [아키텍처(architecture.md)](../architecture.md)
+- [네이밍 컨벤션(naming.md)](./naming.md)
+- [View 토큰 컨벤션(view-tokens.md)](./view-tokens.md)
+- [View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)
+- [UIComponent 컨벤션(ui-component.md)](./ui-component.md)
+- [TCA 컨벤션(README.md)](./tca/README.md)
+- [UI 패키지 규칙(ui.md)](../package-rules/ui.md)
+- [Feature 패키지 규칙(feature.md)](../package-rules/feature.md)
 
 ## 문서 변경 기준
 
 공개 생성 경로, 화면 조립 또는 프리뷰 배치 규칙이 바뀔 때 수정합니다. 디자인 토큰
-사용 규칙이 바뀌면 이 문서가 아니라 [View 토큰 컨벤션](./view-tokens.md)을, View
+사용 규칙이 바뀌면 이 문서가 아니라 [View 토큰 컨벤션(view-tokens.md)](./view-tokens.md)을, View
 내부 선언(`Constant`, `Style`, 중첩 규칙)이 바뀌면
-[View 내부 선언 컨벤션](./view-declarations.md)을 갱신합니다. 한 패키지에만 적용되는
+[View 내부 선언 컨벤션(view-declarations.md)](./view-declarations.md)을 갱신합니다. 한 패키지에만 적용되는
 규칙은 해당 패키지 규칙 문서에서 관리합니다.

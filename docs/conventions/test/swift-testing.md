@@ -1,6 +1,6 @@
 # Swift Testing을 기본으로 사용합니다
 
-[Git It iOS 테스트 컨벤션](../test.md)의 규칙 문서입니다.
+[Git It iOS 테스트 컨벤션(test.md)](../test.md)의 규칙 문서입니다.
 
 일반 테스트는 `Testing`을 import하고 `@Suite`, `@Test`, `#expect`, `#require`를
 사용합니다.

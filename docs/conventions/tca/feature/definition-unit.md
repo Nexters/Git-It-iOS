@@ -1,6 +1,6 @@
 # 정의 단위 — 관심사
 
-[Git It iOS TCA 컨벤션 — Feature 분리](../feature.md)의 규칙 문서입니다.
+[Git It iOS TCA 컨벤션 — Feature 분리(feature.md)](../feature.md)의 규칙 문서입니다.
 
 **Feature 하나의 정의 단위는 하나의 관심사입니다.** 관심사는 함께 변하고 함께 검증되는
 상태·전이·Effect의 묶음이고, 그 묶음이 `TestStore` 하나로 독립적으로 검증되면 하나의
@@ -16,7 +16,7 @@ Feature입니다(§4). Feature는 관심사별로 나누고 **조합해서** 화
 - **Router-Feature도 관심사 하나입니다.** Router의 관심사는 화면 집합이 아니라 화면
   전환 자체입니다. Router는 전환과 무관한 관심사를 함께 쥐지 않고 별개 Feature로
   조합하며, Router의 관심사 범위는
-  [Navigation 컨벤션 — Router-Feature와 화면 전환 소유](../navigation/router.md)이
+  [Navigation 컨벤션 — Router-Feature와 화면 전환 소유(router.md)](../navigation/router.md)이
   소유합니다.
 - 같은 관심사 안의 loading, loaded, empty, confirmation과 오류 표현은 별도 Feature가
   아니라 하나의 Feature가 소유하는 State 변형입니다.

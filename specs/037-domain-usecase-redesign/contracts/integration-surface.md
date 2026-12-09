@@ -1,6 +1,6 @@
 # 계약: Infrastructure·Data·Composition·App 연결 표면
 
-Domain 밖에서 바뀌는 공개 선언과 조립 규칙입니다. Domain 선언은 [domain-api.md](./domain-api.md)를 따릅니다.
+Domain 밖에서 바뀌는 공개 선언과 조립 규칙입니다. Domain 선언은 [Domain 공개 API 계약(domain-api.md)](./domain-api.md)를 따릅니다.
 
 ## 1. Infrastructure — `InfrastructureLocalNotification`
 

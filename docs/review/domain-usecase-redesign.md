@@ -2,7 +2,7 @@
 
 **작성** 개발자 초안(관심사별 섹션) + 기존 기능 배치·모델 정의 보완 · **작성일** 2026-09-17
 **기준 코드** branch `feature/pending-repository-legacy-cleanup` @ `760e1e3` (UseCase 프로토콜 20개)
-**관련 문서** [의도 점검표](domain-usecase-review.md) · [Domain 패키지 규칙](../package-rules/domain.md) · [D-ARCH-004](../architecture.md#d-arch-004--domaindatainfrastructure-관심사-경계)
+**관련 문서** [의도 점검표(domain-usecase-review.md)](domain-usecase-review.md) · [Domain 패키지 규칙(domain.md)](../package-rules/domain.md) · [아키텍처 문서 D-ARCH-004(architecture.md)](../architecture.md#d-arch-004--domaindatainfrastructure-관심사-경계)
 
 섹션 하나는 **관심사 하나**이고, 관심사마다 UseCase 객체 하나와 그 관심사의 모델을 정의합니다. 모든 섹션은 아래 [공통 API 규칙](#공통-api-규칙)을 따르며, 현재 기능은 [기존 기능 대응표](#기존-기능-대응표)에서 빠짐없이 새 API로 이어집니다.
 

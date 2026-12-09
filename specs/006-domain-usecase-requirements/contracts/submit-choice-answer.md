@@ -1,7 +1,7 @@
 # 계약: SubmitChoiceAnswer
 
-**날짜**: 2026-08-19 | **명세**: [spec.md](../spec.md) FR-028~031, FR-036 |
-**데이터 모델**: [data-model.md](../data-model.md) `Question`, `MyAnswer` |
+**날짜**: 2026-08-19 | **명세**: [기능 명세(spec.md)](../spec.md) FR-028~031, FR-036 |
+**데이터 모델**: [데이터 모델(data-model.md)](../data-model.md) `Question`, `MyAnswer` |
 
 객관식 문제에 대한 답변을 제출하고 채점 결과를 받는다.
 
